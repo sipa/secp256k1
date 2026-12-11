@@ -17,7 +17,11 @@
 #                   which can have * and ?
 #   make clean
 #
-# check.sh compares the program generated/fe_ge.v with the C code, and writes it again.
+# check.sh compares the programs generated/fe_ge.v and generated/pre_g.v with the C code, and
+# writes them again.
+#
+# The stack limit is raised for the build: pre_g.v, the tables of precomputed_ecmult.c as a
+# term, needs more than the usual 8 MB.
 
 GENFLAGS =
 FUNCS =
@@ -26,6 +30,7 @@ FUNCS =
 VFILES = $(sort $(filter-out wip_%.v,$(wildcard *.v)) $(wildcard generated/*.v))
 
 all: Makefile.coq
+	ulimit -s unlimited 2>/dev/null || ulimit -s 1048576 2>/dev/null || true; \
 	$(MAKE) -f Makefile.coq
 
 # Written every time, for the files that there are now. This does not compile anything again.

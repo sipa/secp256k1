@@ -2,6 +2,8 @@
  *
  * It contains the code of the library that the proofs are about, with the code that it depends
  * on. The table at the end names the functions.
+ * The tables of multiples of the generator are not part of it: precomputed_ecmult.h declares
+ * them, and pre_g.c is the translation unit that has them.
  *
  * Four things differ from how the library itself may compile this code. They are needed
  * because Verifiable C has no rules for the constructs, and the last two do not change what
@@ -35,6 +37,7 @@
 #include "../src/secp521r1/field_impl.h"
 #include "../src/secp521r1/scalar_impl.h"
 #include "../src/secp521r1/group_impl.h"
+#include "../src/secp521r1/ecmult_impl.h"
 
 /* CompCert leaves out static functions that nothing refers to, and all functions above are static.
  * This table refers to the functions that the proofs are about, so that all of them are
@@ -135,5 +138,14 @@ secp521r1_verif_fn const secp521r1_verif_roots[] = {
     (secp521r1_verif_fn)secp521r1_gej_rescale,
     (secp521r1_verif_fn)secp521r1_gej_set_ge,
     (secp521r1_verif_fn)secp521r1_gej_set_infinity,
-    (secp521r1_verif_fn)secp521r1_gej_verify
+    (secp521r1_verif_fn)secp521r1_gej_verify,
+    /* The multiplication of points. */
+    (secp521r1_verif_fn)secp521r1_ecmult_odd_multiples_table_gej,
+    (secp521r1_verif_fn)secp521r1_ecmult_table_verify,
+    (secp521r1_verif_fn)secp521r1_ecmult_table_get_ge,
+    (secp521r1_verif_fn)secp521r1_ecmult_table_get_ge_storage,
+    (secp521r1_verif_fn)secp521r1_ecmult_wnaf,
+    (secp521r1_verif_fn)secp521r1_ecmult_wnaf_small,
+    (secp521r1_verif_fn)secp521r1_ecmult_strauss_wnaf,
+    (secp521r1_verif_fn)secp521r1_ecmult
 };

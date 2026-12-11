@@ -6,6 +6,7 @@ tests
 exhaustive_tests
 precompute_ecmult_gen
 precompute_ecmult
+secp521r1_precompute_ecmult
 ctime_tests
 ecdh_example
 ecdsa_example

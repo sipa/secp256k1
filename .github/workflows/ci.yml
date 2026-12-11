@@ -27,6 +27,7 @@ env:
   ### secp256k1 config
   ECMULTWINDOW: 15
   ECMULTGENKB: 86
+  SECP521R1ECMULTWINDOW: 14
   ASM: 'no'
   WIDEMUL: 'auto'
   CTZ: 'auto'
@@ -111,8 +112,8 @@ jobs:
           - env_vars: { CPPFLAGS: '-DDETERMINISTIC' }
           - env_vars: { CFLAGS: '-O0', CTIMETESTS: 'no' }
           - env_vars: { CFLAGS: '-O1' }
-          - env_vars: { ECMULTGENKB: 2, ECMULTWINDOW: 2 }
-          - env_vars: { ECMULTGENKB: 86, ECMULTWINDOW: 4 }
+          - env_vars: { ECMULTGENKB: 2, ECMULTWINDOW: 2, SECP521R1ECMULTWINDOW: 2 }
+          - env_vars: { ECMULTGENKB: 86, ECMULTWINDOW: 4, SECP521R1ECMULTWINDOW: 4 }
           - env_vars: { ECDH: 'no' }
           - env_vars: { RECOVERY: 'no' }
           - env_vars: { EXTRAKEYS: 'no', SCHNORRSIG: 'no', MUSIG: 'no', SILENTPAYMENTS: 'no' }
@@ -307,13 +308,13 @@ jobs:
             env_vars: { CC: 'clang',                                      ASM: 'auto', CTIMETESTS: 'yes' }
           - runner: ubuntu-latest
             binary_arch: x64
-            env_vars: { CC: 'clang',                                      ASM: 'no', ECMULTGENKB: 2, ECMULTWINDOW: 2 }
+            env_vars: { CC: 'clang',                                      ASM: 'no', ECMULTGENKB: 2, ECMULTWINDOW: 2, SECP521R1ECMULTWINDOW: 2 }
           - runner: ubuntu-latest
             binary_arch: i686
-            env_vars: { CC: 'i686-linux-gnu-gcc', HOST: 'i686-linux-gnu', ASM: 'no', ECMULTGENKB: 2, ECMULTWINDOW: 2 }
+            env_vars: { CC: 'i686-linux-gnu-gcc', HOST: 'i686-linux-gnu', ASM: 'no', ECMULTGENKB: 2, ECMULTWINDOW: 2, SECP521R1ECMULTWINDOW: 2 }
           - runner: ubuntu-24.04-arm
             binary_arch: arm64
-            env_vars: { CC: 'clang',                                      ASM: 'no', ECMULTGENKB: 2, ECMULTWINDOW: 2, CTIMETESTS: 'yes' }
+            env_vars: { CC: 'clang',                                      ASM: 'no', ECMULTGENKB: 2, ECMULTWINDOW: 2, SECP521R1ECMULTWINDOW: 2, CTIMETESTS: 'yes' }
 
     env:
       # The `--error-exitcode` is required to make the test fail if valgrind found errors,
@@ -338,8 +339,8 @@ jobs:
         configuration:
           - env_vars: { CC: 'clang',                                      ASM: 'auto' }
           - env_vars: { CC: 'i686-linux-gnu-gcc', HOST: 'i686-linux-gnu', ASM: 'auto' }
-          - env_vars: { CC: 'clang',                                      ASM: 'no', ECMULTGENKB: 2, ECMULTWINDOW: 2 }
-          - env_vars: { CC: 'i686-linux-gnu-gcc', HOST: 'i686-linux-gnu', ASM: 'no', ECMULTGENKB: 2, ECMULTWINDOW: 2 }
+          - env_vars: { CC: 'clang',                                      ASM: 'no', ECMULTGENKB: 2, ECMULTWINDOW: 2, SECP521R1ECMULTWINDOW: 2 }
+          - env_vars: { CC: 'i686-linux-gnu-gcc', HOST: 'i686-linux-gnu', ASM: 'no', ECMULTGENKB: 2, ECMULTWINDOW: 2, SECP521R1ECMULTWINDOW: 2 }
           - env_vars: { CC: 'clang',                                      ASM: 'no', WIDEMUL: 'int128_struct', CTZ: 'debruijn' }
 
     env:
@@ -398,6 +399,7 @@ jobs:
           - env_vars:
               ECMULTGENKB: 2
               ECMULTWINDOW: 2
+              SECP521R1ECMULTWINDOW: 2
               CTIMETESTS: 'yes'
               CFLAGS: '-fsanitize=memory -fsanitize-recover=memory -g -O3'
           - env_vars:
@@ -461,7 +463,7 @@ jobs:
       matrix:
         env_vars:
           - { WIDEMUL: 'int64' }
-          - { WIDEMUL: 'int128_struct', ECMULTGENKB: 2, ECMULTWINDOW: 4 }
+          - { WIDEMUL: 'int128_struct', ECMULTGENKB: 2, ECMULTWINDOW: 4, SECP521R1ECMULTWINDOW: 4 }
           - { WIDEMUL: 'int128' }
           - { WIDEMUL: 'int128', CC: 'gcc' }
           - { WIDEMUL: 'int128',            WRAPPER_CMD: 'valgrind --error-exitcode=42', SECP256K1_TEST_ITERS: 2 }
@@ -518,7 +520,7 @@ jobs:
       matrix:
         env_vars:
           - { WIDEMUL: 'int64' }
-          - { WIDEMUL: 'int128_struct', ECMULTGENKB: 2, ECMULTWINDOW: 4 }
+          - { WIDEMUL: 'int128_struct', ECMULTGENKB: 2, ECMULTWINDOW: 4, SECP521R1ECMULTWINDOW: 4 }
           - { WIDEMUL: 'int128' }
           - { WIDEMUL: 'int128', CC: 'gcc' }
           - { WIDEMUL: 'int128', CPPFLAGS: '-DVERIFY' }

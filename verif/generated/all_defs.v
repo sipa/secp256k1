@@ -19,6 +19,7 @@ Require Import fv521.spec_group.
 Require Import fv521.cl_spec.
 Require Import fv521.by_spec.
 Require Import fv521.spec_scalar.
+Require Import fv521.spec_ecmult.
 Require Import fv521.by_memvals.
 Require fv521.i128_spec.
 Require fv521.spec_inv_signed62.
@@ -587,6 +588,16 @@ Definition global_definitions_ext : list (ident * globdef Clight.fundef type) :=
  (_secp521r1_ge_to_bytes, Gfun(Ctypes.Internal f_secp521r1_ge_to_bytes)) ::
  (_secp521r1_ge_impl_from_bytes, Gfun(Ctypes.Internal f_secp521r1_ge_impl_from_bytes)) ::
  (_secp521r1_ge_from_bytes, Gfun(Ctypes.Internal f_secp521r1_ge_from_bytes)) ::
+ (_secp521r1_pre_g, Gvar v_secp521r1_pre_g) ::
+ (_secp521r1_pre_g_261, Gvar v_secp521r1_pre_g_261) ::
+ (_secp521r1_ecmult_odd_multiples_table_gej, Gfun(Ctypes.Internal f_secp521r1_ecmult_odd_multiples_table_gej)) ::
+ (_secp521r1_ecmult_table_verify, Gfun(Ctypes.Internal f_secp521r1_ecmult_table_verify)) ::
+ (_secp521r1_ecmult_table_get_ge, Gfun(Ctypes.Internal f_secp521r1_ecmult_table_get_ge)) ::
+ (_secp521r1_ecmult_table_get_ge_storage, Gfun(Ctypes.Internal f_secp521r1_ecmult_table_get_ge_storage)) ::
+ (_secp521r1_ecmult_wnaf, Gfun(Ctypes.Internal f_secp521r1_ecmult_wnaf)) ::
+ (_secp521r1_ecmult_wnaf_small, Gfun(Ctypes.Internal f_secp521r1_ecmult_wnaf_small)) ::
+ (_secp521r1_ecmult_strauss_wnaf, Gfun(Ctypes.Internal f_secp521r1_ecmult_strauss_wnaf)) ::
+ (_secp521r1_ecmult, Gfun(Ctypes.Internal f_secp521r1_ecmult)) ::
  (_secp521r1_verif_roots, Gvar v_secp521r1_verif_roots) :: nil).
 
 Definition prog_ext : Clight.program :=
@@ -644,7 +655,8 @@ Qed.
 
 Definition Gall : funspecs :=
   int128_specs ++ fe_inner_specs ++ i128s_specs ++ modinv_inner_specs ++ modinv_specs ++ fe_specs ++
-  group_specs ++ cl_specs ++ by_specs ++ sc_helper_specs ++ scalar_specs ++ [memcpy_memvals_spec] ++
+  group_specs ++ cl_specs ++ by_specs ++ sc_helper_specs ++ scalar_specs ++ ecmult_specs ++
+  [memcpy_memvals_spec] ++
   [i128_spec.umul128_spec;
    spec_inv_signed62.fe_from_signed62_spec;
    spec_inv_signed62.fe_to_signed62_spec;

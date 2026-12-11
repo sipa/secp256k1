@@ -3026,6 +3026,329 @@ static void run_secp521r1_ge_storage_cmov(void) {
     CHECK(memcmp(&r, &one, sizeof(r)) == 0);
 }
 
+/***** ECMULT TESTS *****/
+
+static void secp521r1_test_pre_g_table(const secp521r1_ge_storage * pre_g, size_t n) {
+    /* Tests the pre_g table for consistency.
+     * For independent verification we take a "geometric" approach to verification.
+     * We check that every entry is on-curve.
+     * We check that for consecutive entries p and q, that p + gg - q = 0 by checking
+     *  (1) p, gg, and -q are colinear.
+     *  (2) p, gg, and -q are all distinct.
+     * where gg is twice the generator, where the generator is the first table entry.
+     *
+     * Checking the tables' generators are correct is done in run_secp521r1_ecmult_pre_g.
+     */
+    secp521r1_gej g2;
+    secp521r1_ge p, q, gg;
+    secp521r1_fe dpx, dpy, dqx, dqy;
+    size_t i;
+
+    CHECK(0 < n);
+
+    secp521r1_ge_from_storage(&p, &pre_g[0]);
+    CHECK(secp521r1_ge_is_valid_var(&p));
+
+    secp521r1_gej_set_ge(&g2, &p);
+    secp521r1_gej_double_var(&g2, &g2, NULL);
+    secp521r1_ge_set_gej_var(&gg, &g2);
+    for (i = 1; i < n; ++i) {
+        secp521r1_fe_negate(&dpx, &p.x, 1); secp521r1_fe_add(&dpx, &gg.x); secp521r1_fe_normalize_weak(&dpx);
+        secp521r1_fe_negate(&dpy, &p.y, 1); secp521r1_fe_add(&dpy, &gg.y); secp521r1_fe_normalize_weak(&dpy);
+        /* Check that p is not equal to gg */
+        CHECK(!secp521r1_fe_normalizes_to_zero_var(&dpx) || !secp521r1_fe_normalizes_to_zero_var(&dpy));
+
+        secp521r1_ge_from_storage(&q, &pre_g[i]);
+        CHECK(secp521r1_ge_is_valid_var(&q));
+
+        secp521r1_fe_negate(&dqx, &q.x, 1); secp521r1_fe_add(&dqx, &gg.x);
+        dqy = q.y; secp521r1_fe_add(&dqy, &gg.y);
+        /* Check that -q is not equal to gg */
+        CHECK(!secp521r1_fe_normalizes_to_zero_var(&dqx) || !secp521r1_fe_normalizes_to_zero_var(&dqy));
+
+        /* Check that -q is not equal to p */
+        CHECK(!secp521r1_fe_equal(&dpx, &dqx) || !secp521r1_fe_equal(&dpy, &dqy));
+
+        /* Check that p, -q and gg are colinear */
+        secp521r1_fe_mul(&dpx, &dpx, &dqy);
+        secp521r1_fe_mul(&dpy, &dpy, &dqx);
+        CHECK(secp521r1_fe_equal(&dpx, &dpy));
+
+        p = q;
+    }
+}
+
+static void run_secp521r1_ecmult_pre_g(void) {
+    secp521r1_ge_storage gs;
+    secp521r1_gej gj;
+    secp521r1_ge g;
+    size_t i;
+
+    /* Check that the pre_g and pre_g_261 tables are consistent. */
+    secp521r1_test_pre_g_table(secp521r1_pre_g, ECMULT_TABLE_SIZE(SECP521R1_WINDOW_G));
+    secp521r1_test_pre_g_table(secp521r1_pre_g_261, ECMULT_TABLE_SIZE(SECP521R1_WINDOW_G));
+
+    /* Check the first entry from the pre_g table. */
+    secp521r1_ge_to_storage(&gs, &secp521r1_ge_const_g);
+    CHECK(memcmp(&gs, &secp521r1_pre_g[0], sizeof(gs)) == 0);
+
+    /* Check the first entry from the pre_g_261 table. */
+    secp521r1_gej_set_ge(&gj, &secp521r1_ge_const_g);
+    for (i = 0; i < 261; ++i) {
+        secp521r1_gej_double_var(&gj, &gj, NULL);
+    }
+    secp521r1_ge_set_gej(&g, &gj);
+    secp521r1_ge_to_storage(&gs, &g);
+    CHECK(memcmp(&gs, &secp521r1_pre_g_261[0], sizeof(gs)) == 0);
+}
+
+static void run_secp521r1_ecmult_chain(void) {
+    /* random starting point A (on the curve) */
+    secp521r1_gej a = SECP521R1_GEJ_CONST(
+        0x0000009e, 0x1e3511de, 0xc6e5c1d9, 0xa0c507ad,
+        0x0c36e81b, 0x604de43b, 0x4caa7221, 0x09591954,
+        0x1c1c0156, 0xef201eb6, 0xc395b67e, 0x5d5e7479,
+        0x4a6ffb09, 0xdba7c302, 0x46befdd5, 0x78de5b1b,
+        0x81bef46b,
+        0x0000008d, 0x908631a5, 0xccb800fc, 0xc9d5c58d,
+        0x8668d6de, 0x7c5b59ee, 0xeb9ebf14, 0xc9aca199,
+        0x502d2fa1, 0x4590e0b4, 0xfc305237, 0xbafcf4ad,
+        0x8eca1637, 0xde6552da, 0xdbae798c, 0xbed502e1,
+        0x28ed31bb
+    );
+    /* two random initial factors xn and gn */
+    secp521r1_scalar xn = SECP521R1_SCALAR_CONST(
+        0x0000014b, 0x6e0e66a9, 0x3d11c672, 0xc2be35db,
+        0xad3c760c, 0x0b803d34, 0x9ed6347c, 0xc74847d0,
+        0x1037ee44, 0xb0fcf3c6, 0xf50a6bae, 0x7fd5841c,
+        0x01de8e47, 0xbc502552, 0xd88d04a5, 0xa1b53a23,
+        0x8687408a
+    );
+    secp521r1_scalar gn = SECP521R1_SCALAR_CONST(
+        0x000001d3, 0x943a3a5c, 0x3d93d533, 0x460e6b44,
+        0x212022ae, 0xc85c8ea2, 0x93e8b34b, 0x58fdef93,
+        0x634a0f6f, 0x19af9d0e, 0xf1ea64b1, 0x9d3cdc7b,
+        0xfc9be702, 0x3323621a, 0x03cc7705, 0x67cfa209,
+        0x14dd289a
+    );
+    /* two small multipliers to be applied to xn and gn in every iteration: */
+    static const secp521r1_scalar xf = SECP521R1_SCALAR_CONST(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x1337);
+    static const secp521r1_scalar gf = SECP521R1_SCALAR_CONST(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x7113);
+    /* accumulators with the resulting coefficients to A and G */
+    secp521r1_scalar ae = secp521r1_scalar_one;
+    secp521r1_scalar ge = secp521r1_scalar_zero;
+    /* actual points */
+    secp521r1_gej x;
+    secp521r1_gej x2;
+    int i;
+
+    /* the point being computed */
+    x = a;
+    for (i = 0; i < 200*COUNT; i++) {
+        /* in each iteration, compute X = xn*X + gn*G; */
+        secp521r1_ecmult(&x, &x, &xn, &gn);
+        /* also compute ae and ge: the actual accumulated factors for A and G */
+        /* if X was (ae*A+ge*G), xn*X + gn*G results in (xn*ae*A + (xn*ge+gn)*G) */
+        secp521r1_scalar_mul(&ae, &ae, &xn);
+        secp521r1_scalar_mul(&ge, &ge, &xn);
+        secp521r1_scalar_add(&ge, &ge, &gn);
+        /* modify xn and gn */
+        secp521r1_scalar_mul(&xn, &xn, &xf);
+        secp521r1_scalar_mul(&gn, &gn, &gf);
+
+        /* verify */
+        if (i == 19999) {
+            /* expected result after 19999 iterations */
+            secp521r1_gej rp = SECP521R1_GEJ_CONST(
+                0x000000de, 0x0586dbd1, 0x4be91b1d, 0xa2c5701c,
+                0x06c77fc4, 0x76c9f5ff, 0xaa7852d3, 0xa234646d,
+                0x8f449106, 0x5708443a, 0xed882fac, 0x1e952431,
+                0xef1a9c5a, 0x398b0e1c, 0x48adb42a, 0xf56a94d9,
+                0x25ec18de,
+                0x0000001f, 0xee24f99a, 0xb21a73a9, 0x9d0a0e50,
+                0x22d4a2e3, 0xc12a8082, 0x4e6e6ba1, 0xbde7bd85,
+                0xdfc0d22b, 0xfb4f606b, 0x8d96ddf6, 0x1e8979f5,
+                0xfd8b4b20, 0x4dcfee54, 0xa952e7fa, 0xffa5fe6c,
+                0xe76089be
+            );
+            CHECK(secp521r1_gej_eq_var(&rp, &x));
+        }
+    }
+    /* redo the computation, but directly with the resulting ae and ge coefficients: */
+    secp521r1_ecmult(&x2, &a, &ae, &ge);
+    CHECK(secp521r1_gej_eq_var(&x, &x2));
+}
+
+static void secp521r1_test_ecmult_g_split(const secp521r1_scalar *x) {
+    /* Compute x*G with the tables for G and 2^261*G, and with G as a variable point (which does
+     * not split x). */
+    secp521r1_gej gj, infj, res1, res2;
+    secp521r1_gej_set_ge(&gj, &secp521r1_ge_const_g);
+    secp521r1_gej_set_infinity(&infj);
+    secp521r1_ecmult(&res1, &infj, &secp521r1_scalar_zero, x);
+    secp521r1_ecmult(&res2, &gj, x, NULL);
+    CHECK(secp521r1_gej_eq_var(&res1, &res2));
+}
+
+static void run_secp521r1_ecmult_g_split(void) {
+    /* secp521r1_ecmult splits the scalar that multiplies G into its 261 low bits and its 260 high
+     * bits. Test scalars lo + hi*2^261 for which lo and hi are extreme values, and their
+     * negations. A value of hi from 2^260 - 2 on makes the scalar exceed the group order, which
+     * replaces the scalar by a small one. */
+    secp521r1_scalar parts[13];
+    secp521r1_scalar shift, x;
+    size_t i, j;
+
+    /* 0, 1, 2, 2^259, 2^260 - 3, 2^260 - 1, 2^260, 2^260 + 1, 2^261 - 2, 2^261 - 1. */
+    secp521r1_scalar_set_int(&parts[0], 0);
+    secp521r1_scalar_set_int(&parts[1], 1);
+    secp521r1_scalar_set_int(&parts[2], 2);
+    shift = secp521r1_scalar_one;
+    for (i = 0; i < 259; i++) {
+        secp521r1_scalar_add(&shift, &shift, &shift);
+    }
+    parts[3] = shift;
+    secp521r1_scalar_add(&shift, &shift, &shift);
+    secp521r1_scalar_set_int(&x, 3);
+    secp521r1_scalar_negate(&x, &x);
+    secp521r1_scalar_add(&parts[4], &shift, &x);
+    secp521r1_scalar_negate(&x, &secp521r1_scalar_one);
+    secp521r1_scalar_add(&parts[5], &shift, &x);
+    parts[6] = shift;
+    secp521r1_scalar_add(&parts[7], &shift, &secp521r1_scalar_one);
+    secp521r1_scalar_add(&shift, &shift, &shift);
+    secp521r1_scalar_set_int(&x, 2);
+    secp521r1_scalar_negate(&x, &x);
+    secp521r1_scalar_add(&parts[8], &shift, &x);
+    secp521r1_scalar_negate(&x, &secp521r1_scalar_one);
+    secp521r1_scalar_add(&parts[9], &shift, &x);
+    /* The two parts of random scalars. */
+    secp521r1_testutil_random_scalar_order_test(&x);
+    secp521r1_scalar_split_261(&parts[10], &parts[11], &x);
+    secp521r1_testutil_random_scalar_order(&x);
+    secp521r1_scalar_split_261(&x, &parts[12], &x);
+
+    /* Here, shift is 2^261. */
+    for (i = 0; i < ARRAY_SIZE(parts); i++) {
+        for (j = 0; j < ARRAY_SIZE(parts); j++) {
+            secp521r1_scalar_mul(&x, &parts[j], &shift);
+            secp521r1_scalar_add(&x, &x, &parts[i]);
+            secp521r1_test_ecmult_g_split(&x);
+            secp521r1_scalar_negate(&x, &x);
+            secp521r1_test_ecmult_g_split(&x);
+        }
+    }
+}
+
+static void secp521r1_test_point_times_order(const secp521r1_gej *point) {
+    /* X * (point + G) + (order-X) * (pointer + G) = 0 */
+    secp521r1_scalar x;
+    secp521r1_scalar nx;
+    secp521r1_gej res1, res2;
+    secp521r1_ge res3;
+    secp521r1_testutil_random_scalar_order_test(&x);
+    secp521r1_scalar_negate(&nx, &x);
+    secp521r1_ecmult(&res1, point, &x, &x); /* calc res1 = x * point + x * G; */
+    secp521r1_ecmult(&res2, point, &nx, &nx); /* calc res2 = (order - x) * point + (order - x) * G; */
+    secp521r1_gej_add_var(&res1, &res1, &res2, NULL);
+    CHECK(secp521r1_gej_is_infinity(&res1));
+    secp521r1_ge_set_gej(&res3, &res1);
+    CHECK(secp521r1_ge_is_infinity(&res3));
+    CHECK(secp521r1_ge_is_valid_var(&res3) == 0);
+    /* check zero/one edge cases */
+    secp521r1_ecmult(&res1, point, &secp521r1_scalar_zero, &secp521r1_scalar_zero);
+    secp521r1_ecmult(&res2, point, &secp521r1_scalar_zero, NULL);
+    secp521r1_ge_set_gej(&res3, &res1);
+    CHECK(secp521r1_gej_is_infinity(&res1));
+    CHECK(secp521r1_gej_is_infinity(&res2));
+    CHECK(secp521r1_ge_is_infinity(&res3));
+
+    secp521r1_ecmult(&res1, point, &secp521r1_scalar_one, &secp521r1_scalar_zero);
+    secp521r1_ecmult(&res2, point, &secp521r1_scalar_one, NULL);
+    secp521r1_ge_set_gej(&res3, &res1);
+    CHECK(secp521r1_gej_eq_ge_var(point, &res3));
+    secp521r1_ge_set_gej(&res3, &res2);
+    CHECK(secp521r1_gej_eq_ge_var(point, &res3));
+
+    secp521r1_ecmult(&res1, point, &secp521r1_scalar_zero, &secp521r1_scalar_one);
+    secp521r1_ge_set_gej(&res3, &res1);
+    CHECK(secp521r1_ge_eq_var(&secp521r1_ge_const_g, &res3));
+
+    secp521r1_gej_set_infinity(&res1);
+    secp521r1_ecmult(&res2, &res1, &x, NULL);
+    CHECK(secp521r1_gej_is_infinity(&res2));
+}
+
+static void run_secp521r1_point_times_order(void) {
+    int i;
+    secp521r1_fe x = SECP521R1_FE_CONST(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2);
+    /* 2^(2^500) mod (2^521-1), computed with Python pow(2, 1 << 500, p). */
+    static const secp521r1_fe xr = SECP521R1_FE_CONST(
+        0x00000000, 0x00000000, 0x00000000, 0x00000000,
+        0x00000000, 0x00000000, 0x00000001, 0x00000000,
+        0x00000000, 0x00000000, 0x00000000, 0x00000000,
+        0x00000000, 0x00000000, 0x00000000, 0x00000000,
+        0x00000000
+    );
+    for (i = 0; i < 500; i++) {
+        secp521r1_ge p;
+        if (secp521r1_ge_set_xo_var(&p, &x, 1)) {
+            secp521r1_gej j;
+            CHECK(secp521r1_ge_is_valid_var(&p));
+            secp521r1_gej_set_ge(&j, &p);
+            secp521r1_test_point_times_order(&j);
+        }
+        secp521r1_fe_sqr(&x, &x);
+    }
+    secp521r1_fe_normalize_var(&x);
+    CHECK(secp521r1_fe_equal(&x, &xr));
+}
+
+static void secp521r1_test_wnaf(const secp521r1_scalar *number, int w) {
+    secp521r1_scalar x, two, t;
+    int wnaf[SECP521R1_ECMULT_SCALAR_BITS];
+    int zeroes = -1;
+    int i;
+    int bits;
+    secp521r1_scalar_set_int(&x, 0);
+    secp521r1_scalar_set_int(&two, 2);
+    bits = secp521r1_ecmult_wnaf(wnaf, SECP521R1_ECMULT_SCALAR_BITS, number, w);
+    CHECK(bits <= SECP521R1_ECMULT_SCALAR_BITS);
+    for (i = bits-1; i >= 0; i--) {
+        int v = wnaf[i];
+        secp521r1_scalar_mul(&x, &x, &two);
+        if (v) {
+            CHECK(zeroes == -1 || zeroes >= w-1); /* check that distance between non-zero elements is at least w-1 */
+            zeroes=0;
+            CHECK((v & 1) == 1); /* check non-zero elements are odd */
+            CHECK(v <= (1 << (w-1)) - 1); /* check range below */
+            CHECK(v >= -(1 << (w-1)) - 1); /* check range above */
+        } else {
+            CHECK(zeroes != -1); /* check that no unnecessary zero padding exists */
+            zeroes++;
+        }
+        if (v >= 0) {
+            secp521r1_scalar_set_int(&t, v);
+        } else {
+            secp521r1_scalar_set_int(&t, -v);
+            secp521r1_scalar_negate(&t, &t);
+        }
+        secp521r1_scalar_add(&x, &x, &t);
+    }
+    CHECK(secp521r1_scalar_eq(&x, number)); /* check that wnaf represents number */
+}
+
+static void run_secp521r1_wnaf(void) {
+    int i;
+    secp521r1_scalar n;
+
+    /* Random tests */
+    for (i = 0; i < COUNT; i++) {
+        secp521r1_testutil_random_scalar_order(&n);
+        secp521r1_test_wnaf(&n, 4+(i%10));
+    }
+}
+
 /* --- Test registry --- */
 static const struct tf_test_entry tests_secp521r1[] = {
     /* Field tests */
@@ -3050,6 +3373,12 @@ static const struct tf_test_entry tests_secp521r1[] = {
     CASE(secp521r1_gej),
     CASE(secp521r1_group_decompress),
     CASE(secp521r1_ge_storage_cmov),
+    /* Ecmult tests */
+    CASE(secp521r1_ecmult_pre_g),
+    CASE(secp521r1_wnaf),
+    CASE(secp521r1_ecmult_g_split),
+    CASE(secp521r1_point_times_order),
+    CASE(secp521r1_ecmult_chain),
 };
 
 #endif /* SECP256K1_MODULE_SECP521R1_TESTS_H */

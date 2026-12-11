@@ -9,5 +9,6 @@
 #include "../../secp521r1/field_impl.h"
 #include "../../secp521r1/scalar_impl.h"
 #include "../../secp521r1/group_impl.h"
+#include "../../secp521r1/ecmult_impl.h"
 
 #endif /* SECP256K1_MODULE_SECP521R1_MAIN_H */

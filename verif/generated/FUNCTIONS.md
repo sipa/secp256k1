@@ -153,8 +153,16 @@ the lemmas are in the directory above this one.
 | `secp521r1_ge_to_bytes` | proved | `ge_to_bytes_spec` (by_spec.v) | `body_ge_to_bytes` (verif_by_bytes.v) |
 | `secp521r1_ge_impl_from_bytes` | proved | `ge_from_bytes_impl_spec` (by_spec.v) | `body_ge_impl_from_bytes` (verif_by_bytes.v) |
 | `secp521r1_ge_from_bytes` | proved | `ge_from_bytes_spec` (by_spec.v) | `body_ge_from_bytes` (verif_by_bytes.v) |
+| `secp521r1_ecmult_odd_multiples_table_gej` | proved | `ecmult_odd_multiples_table_gej_spec` (spec_ecmult.v) | `body_ecmult_odd_multiples_table_gej` (verif_ea_odd_multiples.v) |
+| `secp521r1_ecmult_table_verify` | proved | `ecmult_table_verify_spec` (spec_ecmult.v) | `body_ecmult_table_verify` (verif_ea_table_get.v) |
+| `secp521r1_ecmult_table_get_ge` | proved | `ecmult_table_get_ge_spec` (spec_ecmult.v) | `body_ecmult_table_get_ge` (verif_ea_table_get.v) |
+| `secp521r1_ecmult_table_get_ge_storage` | proved | `ecmult_table_get_ge_storage_spec` (spec_ecmult.v) | `body_ecmult_table_get_ge_storage` (verif_ea_table_get.v) |
+| `secp521r1_ecmult_wnaf` | proved | `ecmult_wnaf_spec` (spec_ecmult.v) | `body_ecmult_wnaf` (verif_eb_wnaf.v) |
+| `secp521r1_ecmult_wnaf_small` | proved | `ecmult_wnaf_small_spec` (spec_ecmult.v) | `body_ecmult_wnaf_small` (verif_eb_wnaf_small.v) |
+| `secp521r1_ecmult_strauss_wnaf` | proved | `ecmult_strauss_wnaf_spec` (spec_ecmult.v) | `body_ecmult_strauss_wnaf` (verif_ec_strauss.v) |
+| `secp521r1_ecmult` | proved | `ecmult_spec` (spec_ecmult.v) | `body_ecmult` (verif_ec_ecmult.v) |
 
-148 functions: 147 proved, 1 assumed.
+156 functions: 155 proved, 1 assumed.
 
 ## What the theorem assumes
 

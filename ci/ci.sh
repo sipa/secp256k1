@@ -12,7 +12,7 @@ print_environment() {
     # There are many ways to print variable names and their content. This one
     # does not rely on bash.
     for var in WERROR_CFLAGS MAKEFLAGS BUILD \
-            ECMULTWINDOW ECMULTGENKB ASM WIDEMUL CTZ WITH_VALGRIND EXTRAFLAGS \
+            ECMULTWINDOW ECMULTGENKB SECP521R1ECMULTWINDOW ASM WIDEMUL CTZ WITH_VALGRIND EXTRAFLAGS \
             EXPERIMENTAL ECDH RECOVERY EXTRAKEYS MUSIG SCHNORRSIG ELLSWIFT SILENTPAYMENTS SECP521R1 \
             SECP256K1_TEST_ITERS BENCH SECP256K1_BENCH_ITERS CTIMETESTS SYMBOL_CHECK \
             EXAMPLES EXHAUSTIVE_TEST_ORDER EXHAUSTIVE_TEST_ARGS \
@@ -60,6 +60,7 @@ fi
     --with-test-override-ctz="$CTZ" \
     --with-ecmult-window="$ECMULTWINDOW" \
     --with-ecmult-gen-kb="$ECMULTGENKB" \
+    --with-secp521r1-ecmult-window="$SECP521R1ECMULTWINDOW" \
     --enable-module-ecdh="$ECDH" --enable-module-recovery="$RECOVERY" \
     --enable-module-ellswift="$ELLSWIFT" \
     --enable-module-extrakeys="$EXTRAKEYS" \

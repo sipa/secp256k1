@@ -85,6 +85,9 @@ add_library(secp256k1_precomputed OBJECT EXCLUDE_FROM_ALL
   precomputed_ecmult.c
   precomputed_ecmult_gen.c
 )
+if(SECP256K1_ENABLE_MODULE_SECP521R1)
+  target_sources(secp256k1_precomputed PRIVATE secp521r1/precomputed_ecmult.c)
+endif()
 target_link_libraries(secp256k1_precomputed PRIVATE secp256k1_common secp256k1_modules)
 
 # Add objects explicitly rather than linking to the object libs to keep them

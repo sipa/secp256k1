@@ -17,6 +17,8 @@ Definition t_scalar := Tstruct _secp521r1_scalar noattr.
 Definition t_ge := Tstruct _secp521r1_ge noattr.
 Definition t_gej := Tstruct _secp521r1_gej noattr.
 Definition t_ge_storage := Tstruct _secp521r1_ge_storage noattr.
+Definition t_strauss_point_state := Tstruct _secp521r1_strauss_point_state noattr.
+Definition t_strauss_state := Tstruct _secp521r1_strauss_state noattr.
 
 (** A uint64_t with value [x], and an array of them. *)
 Abbreviation u64 x := (Vlong (Int64.repr x)).

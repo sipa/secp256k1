@@ -232,6 +232,16 @@ AC_ARG_WITH([ecmult-window], [AS_HELP_STRING([--with-ecmult-window=SIZE],
 )],
 [set_ecmult_window=$withval], [set_ecmult_window=15])
 
+AC_ARG_WITH([secp521r1-ecmult-window], [AS_HELP_STRING([--with-secp521r1-ecmult-window=SIZE],
+[window size for ecmult precomputation for verification in the secp521r1 module, specified as integer in range [2..24].]
+[Larger values result in possibly better performance at the cost of an exponentially larger precomputed table.]
+[The table will store 2^(SIZE-1) * 144 bytes of data but can be larger in memory due to platform-specific padding and alignment.]
+[A window size larger than 14 will require you delete the prebuilt secp521r1/precomputed_ecmult.c file so that it can be rebuilt.]
+[For very large window sizes, use "make -j 1" to reduce memory use during compilation.]
+[The default value is a reasonable setting for desktop machines (currently 14). [default=14]]
+)],
+[set_secp521r1_ecmult_window=$withval], [set_secp521r1_ecmult_window=14])
+
 AC_ARG_WITH([ecmult-gen-kb], [AS_HELP_STRING([--with-ecmult-gen-kb=2|22|86],
 [The size of the precomputed table for signing in multiples of 1024 bytes (on typical platforms).]
 [Larger values result in possibly better signing/keygeneration performance at the cost of a larger table.]
@@ -395,6 +405,21 @@ case $set_ecmult_window in
   ;;
 esac
 
+error_secp521r1_window_size=['window size for secp521r1 ecmult precomputation not an integer in range [2..24]']
+case $set_secp521r1_ecmult_window in
+''|*[[!0-9]]*)
+  # no valid integer
+  AC_MSG_ERROR($error_secp521r1_window_size)
+  ;;
+*)
+  if test "$set_secp521r1_ecmult_window" -lt 2 -o "$set_secp521r1_ecmult_window" -gt 24 ; then
+    # not in range
+    AC_MSG_ERROR($error_secp521r1_window_size)
+  fi
+  SECP_CONFIG_DEFINES="$SECP_CONFIG_DEFINES -DSECP521R1_ECMULT_WINDOW_SIZE=$set_secp521r1_ecmult_window"
+  ;;
+esac
+
 case $set_ecmult_gen_kb in
 2)
   SECP_CONFIG_DEFINES="$SECP_CONFIG_DEFINES -DCOMB_BLOCKS=2 -DCOMB_TEETH=5"
@@ -542,6 +567,9 @@ echo
 echo "  asm                     = $set_asm"
 echo "  ecmult window size      = $set_ecmult_window"
 echo "  ecmult gen table size   = $set_ecmult_gen_kb KiB"
+if test x"$enable_module_secp521r1" = x"yes"; then
+echo "  secp521r1 ecmult window = $set_secp521r1_ecmult_window"
+fi
 # Hide test-only options unless they're used.
 if test x"$set_widemul" != xauto; then
 echo "  wide multiplication     = $set_widemul"
