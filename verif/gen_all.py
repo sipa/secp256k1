@@ -94,7 +94,9 @@ SPEC_LISTS = [
     ("spec_modinv_inner", "modinv_inner_specs"),
     ("spec_modinv", "modinv_specs"),
     ("spec_fe", "fe_specs"),
+    ("spec_group", "group_specs"),
     ("cl_spec", "cl_specs"),
+    ("by_spec", "by_specs"),
     ("spec_scalar", "sc_helper_specs"),
     ("spec_scalar", "scalar_specs"),
 ]

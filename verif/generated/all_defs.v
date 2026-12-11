@@ -15,11 +15,16 @@ Require Import fv521.spec_fe_inner.
 Require Import fv521.spec_modinv_inner.
 Require Import fv521.spec_modinv.
 Require Import fv521.spec_fe.
+Require Import fv521.spec_group.
 Require Import fv521.cl_spec.
+Require Import fv521.by_spec.
 Require Import fv521.spec_scalar.
 Require Import fv521.by_memvals.
 Require fv521.i128_spec.
 Require fv521.spec_inv_signed62.
+Require fv521.gb_spec.
+Require fv521.verif_gs_clear.
+Require fv521.verif_gs_storage.
 
 (** * Lemmas that do not depend on the program *)
 
@@ -457,6 +462,7 @@ Definition global_definitions_ext : list (ident * globdef Clight.fundef type) :=
  (_secp256k1_modinv64_521_update_fg_62_var, Gfun(Ctypes.Internal f_secp256k1_modinv64_521_update_fg_62_var)) ::
  (_secp256k1_modinv64_521, Gfun(Ctypes.Internal f_secp256k1_modinv64_521)) ::
  (_secp256k1_modinv64_521_var, Gfun(Ctypes.Internal f_secp256k1_modinv64_521_var)) ::
+ (_secp521r1_fe_one, Gvar v_secp521r1_fe_one) ::
  (_secp521r1_fe_mul_inner, Gfun(Ctypes.Internal f_secp521r1_fe_mul_inner)) ::
  (_secp521r1_fe_sqr_inner, Gfun(Ctypes.Internal f_secp521r1_fe_sqr_inner)) ::
  (_secp521r1_fe_sqrn_inner, Gfun(Ctypes.Internal f_secp521r1_fe_sqrn_inner)) ::
@@ -520,6 +526,67 @@ Definition global_definitions_ext : list (ident * globdef Clight.fundef type) :=
  (_secp521r1_scalar_clear, Gfun(Ctypes.Internal f_secp521r1_scalar_clear)) ::
  (_secp521r1_scalar_set_b66_seckey, Gfun(Ctypes.Internal f_secp521r1_scalar_set_b66_seckey)) ::
  (_secp521r1_scalar_verify, Gfun(Ctypes.Internal f_secp521r1_scalar_verify)) ::
+ (_secp521r1_fe_const_b, Gvar v_secp521r1_fe_const_b) ::
+ (_secp521r1_ge_verify, Gfun(Ctypes.Internal f_secp521r1_ge_verify)) ::
+ (_secp521r1_gej_verify, Gfun(Ctypes.Internal f_secp521r1_gej_verify)) ::
+ (_secp521r1_ge_impl_set_gej_zinv, Gfun(Ctypes.Internal f_secp521r1_ge_impl_set_gej_zinv)) ::
+ (_secp521r1_ge_set_gej_zinv, Gfun(Ctypes.Internal f_secp521r1_ge_set_gej_zinv)) ::
+ (_secp521r1_ge_impl_set_xy, Gfun(Ctypes.Internal f_secp521r1_ge_impl_set_xy)) ::
+ (_secp521r1_ge_set_xy, Gfun(Ctypes.Internal f_secp521r1_ge_set_xy)) ::
+ (_secp521r1_ge_impl_is_infinity, Gfun(Ctypes.Internal f_secp521r1_ge_impl_is_infinity)) ::
+ (_secp521r1_ge_is_infinity, Gfun(Ctypes.Internal f_secp521r1_ge_is_infinity)) ::
+ (_secp521r1_ge_impl_neg, Gfun(Ctypes.Internal f_secp521r1_ge_impl_neg)) ::
+ (_secp521r1_ge_neg, Gfun(Ctypes.Internal f_secp521r1_ge_neg)) ::
+ (_secp521r1_ge_impl_set_gej, Gfun(Ctypes.Internal f_secp521r1_ge_impl_set_gej)) ::
+ (_secp521r1_ge_set_gej, Gfun(Ctypes.Internal f_secp521r1_ge_set_gej)) ::
+ (_secp521r1_ge_impl_set_gej_var, Gfun(Ctypes.Internal f_secp521r1_ge_impl_set_gej_var)) ::
+ (_secp521r1_ge_set_gej_var, Gfun(Ctypes.Internal f_secp521r1_ge_set_gej_var)) ::
+ (_secp521r1_ge_impl_set_all_gej_var, Gfun(Ctypes.Internal f_secp521r1_ge_impl_set_all_gej_var)) ::
+ (_secp521r1_ge_set_all_gej_var, Gfun(Ctypes.Internal f_secp521r1_ge_set_all_gej_var)) ::
+ (_secp521r1_gej_set_infinity, Gfun(Ctypes.Internal f_secp521r1_gej_set_infinity)) ::
+ (_secp521r1_ge_set_infinity, Gfun(Ctypes.Internal f_secp521r1_ge_set_infinity)) ::
+ (_secp521r1_gej_clear, Gfun(Ctypes.Internal f_secp521r1_gej_clear)) ::
+ (_secp521r1_ge_clear, Gfun(Ctypes.Internal f_secp521r1_ge_clear)) ::
+ (_secp521r1_ge_copy, Gfun(Ctypes.Internal f_secp521r1_ge_copy)) ::
+ (_secp521r1_gej_copy, Gfun(Ctypes.Internal f_secp521r1_gej_copy)) ::
+ (_secp521r1_ge_impl_set_xo_var, Gfun(Ctypes.Internal f_secp521r1_ge_impl_set_xo_var)) ::
+ (_secp521r1_ge_set_xo_var, Gfun(Ctypes.Internal f_secp521r1_ge_set_xo_var)) ::
+ (_secp521r1_gej_impl_set_ge, Gfun(Ctypes.Internal f_secp521r1_gej_impl_set_ge)) ::
+ (_secp521r1_gej_set_ge, Gfun(Ctypes.Internal f_secp521r1_gej_set_ge)) ::
+ (_secp521r1_gej_impl_eq_var, Gfun(Ctypes.Internal f_secp521r1_gej_impl_eq_var)) ::
+ (_secp521r1_gej_eq_var, Gfun(Ctypes.Internal f_secp521r1_gej_eq_var)) ::
+ (_secp521r1_gej_impl_eq_ge_var, Gfun(Ctypes.Internal f_secp521r1_gej_impl_eq_ge_var)) ::
+ (_secp521r1_gej_eq_ge_var, Gfun(Ctypes.Internal f_secp521r1_gej_eq_ge_var)) ::
+ (_secp521r1_ge_impl_eq_var, Gfun(Ctypes.Internal f_secp521r1_ge_impl_eq_var)) ::
+ (_secp521r1_ge_eq_var, Gfun(Ctypes.Internal f_secp521r1_ge_eq_var)) ::
+ (_secp521r1_gej_impl_neg, Gfun(Ctypes.Internal f_secp521r1_gej_impl_neg)) ::
+ (_secp521r1_gej_neg, Gfun(Ctypes.Internal f_secp521r1_gej_neg)) ::
+ (_secp521r1_gej_impl_is_infinity, Gfun(Ctypes.Internal f_secp521r1_gej_impl_is_infinity)) ::
+ (_secp521r1_gej_is_infinity, Gfun(Ctypes.Internal f_secp521r1_gej_is_infinity)) ::
+ (_secp521r1_ge_impl_is_valid_var, Gfun(Ctypes.Internal f_secp521r1_ge_impl_is_valid_var)) ::
+ (_secp521r1_ge_is_valid_var, Gfun(Ctypes.Internal f_secp521r1_ge_is_valid_var)) ::
+ (_secp521r1_gej_impl_double, Gfun(Ctypes.Internal f_secp521r1_gej_impl_double)) ::
+ (_secp521r1_gej_double, Gfun(Ctypes.Internal f_secp521r1_gej_double)) ::
+ (_secp521r1_gej_impl_double_var, Gfun(Ctypes.Internal f_secp521r1_gej_impl_double_var)) ::
+ (_secp521r1_gej_double_var, Gfun(Ctypes.Internal f_secp521r1_gej_double_var)) ::
+ (_secp521r1_gej_impl_add_var, Gfun(Ctypes.Internal f_secp521r1_gej_impl_add_var)) ::
+ (_secp521r1_gej_add_var, Gfun(Ctypes.Internal f_secp521r1_gej_add_var)) ::
+ (_secp521r1_gej_impl_add_ge_var, Gfun(Ctypes.Internal f_secp521r1_gej_impl_add_ge_var)) ::
+ (_secp521r1_gej_add_ge_var, Gfun(Ctypes.Internal f_secp521r1_gej_add_ge_var)) ::
+ (_secp521r1_gej_impl_add_ge, Gfun(Ctypes.Internal f_secp521r1_gej_impl_add_ge)) ::
+ (_secp521r1_gej_add_ge, Gfun(Ctypes.Internal f_secp521r1_gej_add_ge)) ::
+ (_secp521r1_gej_impl_rescale, Gfun(Ctypes.Internal f_secp521r1_gej_impl_rescale)) ::
+ (_secp521r1_gej_rescale, Gfun(Ctypes.Internal f_secp521r1_gej_rescale)) ::
+ (_secp521r1_ge_impl_to_storage, Gfun(Ctypes.Internal f_secp521r1_ge_impl_to_storage)) ::
+ (_secp521r1_ge_to_storage, Gfun(Ctypes.Internal f_secp521r1_ge_to_storage)) ::
+ (_secp521r1_ge_from_storage, Gfun(Ctypes.Internal f_secp521r1_ge_from_storage)) ::
+ (_secp521r1_ge_storage_cmov, Gfun(Ctypes.Internal f_secp521r1_ge_storage_cmov)) ::
+ (_secp521r1_ge_impl_is_in_correct_subgroup, Gfun(Ctypes.Internal f_secp521r1_ge_impl_is_in_correct_subgroup)) ::
+ (_secp521r1_ge_is_in_correct_subgroup, Gfun(Ctypes.Internal f_secp521r1_ge_is_in_correct_subgroup)) ::
+ (_secp521r1_ge_impl_to_bytes, Gfun(Ctypes.Internal f_secp521r1_ge_impl_to_bytes)) ::
+ (_secp521r1_ge_to_bytes, Gfun(Ctypes.Internal f_secp521r1_ge_to_bytes)) ::
+ (_secp521r1_ge_impl_from_bytes, Gfun(Ctypes.Internal f_secp521r1_ge_impl_from_bytes)) ::
+ (_secp521r1_ge_from_bytes, Gfun(Ctypes.Internal f_secp521r1_ge_from_bytes)) ::
  (_secp521r1_verif_roots, Gvar v_secp521r1_verif_roots) :: nil).
 
 Definition prog_ext : Clight.program :=
@@ -577,10 +644,15 @@ Qed.
 
 Definition Gall : funspecs :=
   int128_specs ++ fe_inner_specs ++ i128s_specs ++ modinv_inner_specs ++ modinv_specs ++ fe_specs ++
-  cl_specs ++ sc_helper_specs ++ scalar_specs ++ [memcpy_memvals_spec] ++
+  group_specs ++ cl_specs ++ by_specs ++ sc_helper_specs ++ scalar_specs ++ [memcpy_memvals_spec] ++
   [i128_spec.umul128_spec;
    spec_inv_signed62.fe_from_signed62_spec;
-   spec_inv_signed62.fe_to_signed62_spec].
+   spec_inv_signed62.fe_to_signed62_spec;
+   gb_spec.ge_set_all_gej_var_impl_spec;
+   gb_spec.ge_set_all_gej_var_spec;
+   verif_gs_clear.gej_clear_spec;
+   verif_gs_clear.ge_clear_spec;
+   verif_gs_storage.ge_is_in_correct_subgroup_spec].
 
 (** [Gall], with a specification that says nothing for every other function. *)
 Definition Gfull : funspecs := ltac:(old_with_library prog_ext Gall).

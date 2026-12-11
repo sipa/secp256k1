@@ -7,6 +7,7 @@
 #define SECP521R1_TESTUTIL_H
 
 #include "field.h"
+#include "group.h"
 #include "scalar.h"
 #include "../testrand.h"
 #include "../util.h"
@@ -55,6 +56,56 @@ static void secp521r1_testutil_random_fe_test(secp521r1_fe *x) {
             return;
         }
     } while(1);
+}
+
+static void secp521r1_testutil_random_fe_non_zero_test(secp521r1_fe *fe) {
+    do {
+        secp521r1_testutil_random_fe_test(fe);
+    } while(secp521r1_fe_is_zero(fe));
+}
+
+static void secp521r1_testutil_random_ge_x_magnitude(secp521r1_ge *ge) {
+    secp521r1_testutil_random_fe_magnitude(&ge->x, SECP521R1_GE_X_MAGNITUDE_MAX);
+}
+
+static void secp521r1_testutil_random_ge_y_magnitude(secp521r1_ge *ge) {
+    secp521r1_testutil_random_fe_magnitude(&ge->y, SECP521R1_GE_Y_MAGNITUDE_MAX);
+}
+
+static void secp521r1_testutil_random_gej_x_magnitude(secp521r1_gej *gej) {
+    secp521r1_testutil_random_fe_magnitude(&gej->x, SECP521R1_GEJ_X_MAGNITUDE_MAX);
+}
+
+static void secp521r1_testutil_random_gej_y_magnitude(secp521r1_gej *gej) {
+    secp521r1_testutil_random_fe_magnitude(&gej->y, SECP521R1_GEJ_Y_MAGNITUDE_MAX);
+}
+
+static void secp521r1_testutil_random_gej_z_magnitude(secp521r1_gej *gej) {
+    secp521r1_testutil_random_fe_magnitude(&gej->z, SECP521R1_GEJ_Z_MAGNITUDE_MAX);
+}
+
+static void secp521r1_testutil_random_ge_test(secp521r1_ge *ge) {
+    secp521r1_fe fe;
+    do {
+        secp521r1_testutil_random_fe_test(&fe);
+        if (secp521r1_ge_set_xo_var(ge, &fe, testrand_bits(1))) {
+            secp521r1_fe_normalize(&ge->y);
+            break;
+        }
+    } while(1);
+}
+
+static void secp521r1_testutil_random_ge_jacobian_test(secp521r1_gej *gej, const secp521r1_ge *ge) {
+    secp521r1_fe z;
+    secp521r1_testutil_random_fe_non_zero_test(&z);
+    secp521r1_gej_set_ge(gej, ge);
+    secp521r1_gej_rescale(gej, &z);
+}
+
+static void secp521r1_testutil_random_gej_test(secp521r1_gej *gej) {
+    secp521r1_ge ge;
+    secp521r1_testutil_random_ge_test(&ge);
+    secp521r1_testutil_random_ge_jacobian_test(gej, &ge);
 }
 
 /* group order of the P-521 curve in 66-byte big endian representation */

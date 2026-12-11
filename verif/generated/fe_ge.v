@@ -84,6 +84,7 @@ Definition _b : ident := $"b".
 Definition _b66 : ident := $"b66".
 Definition _bin : ident := $"bin".
 Definition _bits : ident := $"bits".
+Definition _buf : ident := $"buf".
 Definition _c : ident := $"c".
 Definition _c1 : ident := $"c1".
 Definition _c2 : ident := $"c2".
@@ -106,6 +107,7 @@ Definition _d6 : ident := $"d6".
 Definition _d7 : ident := $"d7".
 Definition _d8 : ident := $"d8".
 Definition _debruijn : ident := $"debruijn".
+Definition _degenerate : ident := $"degenerate".
 Definition _di : ident := $"di".
 Definition _e : ident := $"e".
 Definition _ei : ident := $"ei".
@@ -117,14 +119,19 @@ Definition _flag : ident := $"flag".
 Definition _fn : ident := $"fn".
 Definition _g : ident := $"g".
 Definition _g0 : ident := $"g0".
+Definition _ge : ident := $"ge".
 Definition _gi : ident := $"gi".
 Definition _gn : ident := $"gn".
+Definition _h : ident := $"h".
+Definition _h2 : ident := $"h2".
+Definition _h3 : ident := $"h3".
 Definition _hh : ident := $"hh".
 Definition _hi : ident := $"hi".
 Definition _high : ident := $"high".
 Definition _high_limbs : ident := $"high_limbs".
 Definition _hl : ident := $"hl".
 Definition _i : ident := $"i".
+Definition _infinity : ident := $"infinity".
 Definition _j : ident := $"j".
 Definition _k : ident := $"k".
 Definition _k0 : ident := $"k0".
@@ -137,6 +144,7 @@ Definition _k6 : ident := $"k6".
 Definition _k7 : ident := $"k7".
 Definition _k8 : ident := $"k8".
 Definition _l : ident := $"l".
+Definition _last_i : ident := $"last_i".
 Definition _len : ident := $"len".
 Definition _lh : ident := $"lh".
 Definition _limb : ident := $"limb".
@@ -144,6 +152,7 @@ Definition _limit : ident := $"limit".
 Definition _ll : ident := $"ll".
 Definition _lo : ident := $"lo".
 Definition _m : ident := $"m".
+Definition _m_alt : ident := $"m_alt".
 Definition _main : ident := $"main".
 Definition _mask : ident := $"mask".
 Definition _mask0 : ident := $"mask0".
@@ -181,7 +190,12 @@ Definition _r6 : ident := $"r6".
 Definition _r7 : ident := $"r7".
 Definition _r8 : ident := $"r8".
 Definition _ret : ident := $"ret".
+Definition _rr : ident := $"rr".
+Definition _rr_alt : ident := $"rr_alt".
+Definition _rzr : ident := $"rzr".
 Definition _s : ident := $"s".
+Definition _s1 : ident := $"s1".
+Definition _s2 : ident := $"s2".
 Definition _sd : ident := $"sd".
 Definition _se : ident := $"se".
 Definition _secp256k1_ctz64_var : ident := $"secp256k1_ctz64_var".
@@ -220,6 +234,7 @@ Definition _secp256k1_write_be64 : ident := $"secp256k1_write_be64".
 Definition _secp521r1_const_modinfo_fe : ident := $"secp521r1_const_modinfo_fe".
 Definition _secp521r1_fe : ident := $"secp521r1_fe".
 Definition _secp521r1_fe_clear : ident := $"secp521r1_fe_clear".
+Definition _secp521r1_fe_const_b : ident := $"secp521r1_fe_const_b".
 Definition _secp521r1_fe_copy : ident := $"secp521r1_fe_copy".
 Definition _secp521r1_fe_equal : ident := $"secp521r1_fe_equal".
 Definition _secp521r1_fe_from_signed62 : ident := $"secp521r1_fe_from_signed62".
@@ -249,6 +264,7 @@ Definition _secp521r1_fe_impl_sqr : ident := $"secp521r1_fe_impl_sqr".
 Definition _secp521r1_fe_impl_sqrn : ident := $"secp521r1_fe_impl_sqrn".
 Definition _secp521r1_fe_impl_to_storage : ident := $"secp521r1_fe_impl_to_storage".
 Definition _secp521r1_fe_mul_inner : ident := $"secp521r1_fe_mul_inner".
+Definition _secp521r1_fe_one : ident := $"secp521r1_fe_one".
 Definition _secp521r1_fe_sqr_inner : ident := $"secp521r1_fe_sqr_inner".
 Definition _secp521r1_fe_sqrn_inner : ident := $"secp521r1_fe_sqrn_inner".
 Definition _secp521r1_fe_sqrt : ident := $"secp521r1_fe_sqrt".
@@ -257,6 +273,69 @@ Definition _secp521r1_fe_storage_cmov : ident := $"secp521r1_fe_storage_cmov".
 Definition _secp521r1_fe_to_signed62 : ident := $"secp521r1_fe_to_signed62".
 Definition _secp521r1_fe_verify : ident := $"secp521r1_fe_verify".
 Definition _secp521r1_fe_verify_magnitude : ident := $"secp521r1_fe_verify_magnitude".
+Definition _secp521r1_ge : ident := $"secp521r1_ge".
+Definition _secp521r1_ge_clear : ident := $"secp521r1_ge_clear".
+Definition _secp521r1_ge_copy : ident := $"secp521r1_ge_copy".
+Definition _secp521r1_ge_eq_var : ident := $"secp521r1_ge_eq_var".
+Definition _secp521r1_ge_from_bytes : ident := $"secp521r1_ge_from_bytes".
+Definition _secp521r1_ge_from_storage : ident := $"secp521r1_ge_from_storage".
+Definition _secp521r1_ge_impl_eq_var : ident := $"secp521r1_ge_impl_eq_var".
+Definition _secp521r1_ge_impl_from_bytes : ident := $"secp521r1_ge_impl_from_bytes".
+Definition _secp521r1_ge_impl_is_in_correct_subgroup : ident := $"secp521r1_ge_impl_is_in_correct_subgroup".
+Definition _secp521r1_ge_impl_is_infinity : ident := $"secp521r1_ge_impl_is_infinity".
+Definition _secp521r1_ge_impl_is_valid_var : ident := $"secp521r1_ge_impl_is_valid_var".
+Definition _secp521r1_ge_impl_neg : ident := $"secp521r1_ge_impl_neg".
+Definition _secp521r1_ge_impl_set_all_gej_var : ident := $"secp521r1_ge_impl_set_all_gej_var".
+Definition _secp521r1_ge_impl_set_gej : ident := $"secp521r1_ge_impl_set_gej".
+Definition _secp521r1_ge_impl_set_gej_var : ident := $"secp521r1_ge_impl_set_gej_var".
+Definition _secp521r1_ge_impl_set_gej_zinv : ident := $"secp521r1_ge_impl_set_gej_zinv".
+Definition _secp521r1_ge_impl_set_xo_var : ident := $"secp521r1_ge_impl_set_xo_var".
+Definition _secp521r1_ge_impl_set_xy : ident := $"secp521r1_ge_impl_set_xy".
+Definition _secp521r1_ge_impl_to_bytes : ident := $"secp521r1_ge_impl_to_bytes".
+Definition _secp521r1_ge_impl_to_storage : ident := $"secp521r1_ge_impl_to_storage".
+Definition _secp521r1_ge_is_in_correct_subgroup : ident := $"secp521r1_ge_is_in_correct_subgroup".
+Definition _secp521r1_ge_is_infinity : ident := $"secp521r1_ge_is_infinity".
+Definition _secp521r1_ge_is_valid_var : ident := $"secp521r1_ge_is_valid_var".
+Definition _secp521r1_ge_neg : ident := $"secp521r1_ge_neg".
+Definition _secp521r1_ge_set_all_gej_var : ident := $"secp521r1_ge_set_all_gej_var".
+Definition _secp521r1_ge_set_gej : ident := $"secp521r1_ge_set_gej".
+Definition _secp521r1_ge_set_gej_var : ident := $"secp521r1_ge_set_gej_var".
+Definition _secp521r1_ge_set_gej_zinv : ident := $"secp521r1_ge_set_gej_zinv".
+Definition _secp521r1_ge_set_infinity : ident := $"secp521r1_ge_set_infinity".
+Definition _secp521r1_ge_set_xo_var : ident := $"secp521r1_ge_set_xo_var".
+Definition _secp521r1_ge_set_xy : ident := $"secp521r1_ge_set_xy".
+Definition _secp521r1_ge_storage : ident := $"secp521r1_ge_storage".
+Definition _secp521r1_ge_storage_cmov : ident := $"secp521r1_ge_storage_cmov".
+Definition _secp521r1_ge_to_bytes : ident := $"secp521r1_ge_to_bytes".
+Definition _secp521r1_ge_to_storage : ident := $"secp521r1_ge_to_storage".
+Definition _secp521r1_ge_verify : ident := $"secp521r1_ge_verify".
+Definition _secp521r1_gej : ident := $"secp521r1_gej".
+Definition _secp521r1_gej_add_ge : ident := $"secp521r1_gej_add_ge".
+Definition _secp521r1_gej_add_ge_var : ident := $"secp521r1_gej_add_ge_var".
+Definition _secp521r1_gej_add_var : ident := $"secp521r1_gej_add_var".
+Definition _secp521r1_gej_clear : ident := $"secp521r1_gej_clear".
+Definition _secp521r1_gej_copy : ident := $"secp521r1_gej_copy".
+Definition _secp521r1_gej_double : ident := $"secp521r1_gej_double".
+Definition _secp521r1_gej_double_var : ident := $"secp521r1_gej_double_var".
+Definition _secp521r1_gej_eq_ge_var : ident := $"secp521r1_gej_eq_ge_var".
+Definition _secp521r1_gej_eq_var : ident := $"secp521r1_gej_eq_var".
+Definition _secp521r1_gej_impl_add_ge : ident := $"secp521r1_gej_impl_add_ge".
+Definition _secp521r1_gej_impl_add_ge_var : ident := $"secp521r1_gej_impl_add_ge_var".
+Definition _secp521r1_gej_impl_add_var : ident := $"secp521r1_gej_impl_add_var".
+Definition _secp521r1_gej_impl_double : ident := $"secp521r1_gej_impl_double".
+Definition _secp521r1_gej_impl_double_var : ident := $"secp521r1_gej_impl_double_var".
+Definition _secp521r1_gej_impl_eq_ge_var : ident := $"secp521r1_gej_impl_eq_ge_var".
+Definition _secp521r1_gej_impl_eq_var : ident := $"secp521r1_gej_impl_eq_var".
+Definition _secp521r1_gej_impl_is_infinity : ident := $"secp521r1_gej_impl_is_infinity".
+Definition _secp521r1_gej_impl_neg : ident := $"secp521r1_gej_impl_neg".
+Definition _secp521r1_gej_impl_rescale : ident := $"secp521r1_gej_impl_rescale".
+Definition _secp521r1_gej_impl_set_ge : ident := $"secp521r1_gej_impl_set_ge".
+Definition _secp521r1_gej_is_infinity : ident := $"secp521r1_gej_is_infinity".
+Definition _secp521r1_gej_neg : ident := $"secp521r1_gej_neg".
+Definition _secp521r1_gej_rescale : ident := $"secp521r1_gej_rescale".
+Definition _secp521r1_gej_set_ge : ident := $"secp521r1_gej_set_ge".
+Definition _secp521r1_gej_set_infinity : ident := $"secp521r1_gej_set_infinity".
+Definition _secp521r1_gej_verify : ident := $"secp521r1_gej_verify".
 Definition _secp521r1_scalar : ident := $"secp521r1_scalar".
 Definition _secp521r1_scalar_add : ident := $"secp521r1_scalar_add".
 Definition _secp521r1_scalar_check_overflow : ident := $"secp521r1_scalar_check_overflow".
@@ -298,7 +377,10 @@ Definition _t6 : ident := $"t6".
 Definition _t7 : ident := $"t7".
 Definition _t8 : ident := $"t8".
 Definition _tmp : ident := $"tmp".
+Definition _tt : ident := $"tt".
 Definition _u : ident := $"u".
+Definition _u1 : ident := $"u1".
+Definition _u2 : ident := $"u2".
 Definition _v : ident := $"v".
 Definition _vcond_add : ident := $"vcond_add".
 Definition _vcond_negate : ident := $"vcond_negate".
@@ -306,13 +388,24 @@ Definition _vflag : ident := $"vflag".
 Definition _volatile_memset : ident := $"volatile_memset".
 Definition _w : ident := $"w".
 Definition _x : ident := $"x".
+Definition _x2 : ident := $"x2".
+Definition _x3 : ident := $"x3".
 Definition _y : ident := $"y".
+Definition _y2 : ident := $"y2".
 Definition _yes : ident := $"yes".
 Definition _z : ident := $"z".
 Definition _z0 : ident := $"z0".
 Definition _z1 : ident := $"z1".
+Definition _z12 : ident := $"z12".
+Definition _z2 : ident := $"z2".
+Definition _z22 : ident := $"z22".
+Definition _z3 : ident := $"z3".
 Definition _zeros : ident := $"zeros".
 Definition _zeta : ident := $"zeta".
+Definition _zi : ident := $"zi".
+Definition _zi2 : ident := $"zi2".
+Definition _zi3 : ident := $"zi3".
+Definition _zz : ident := $"zz".
 Definition _t'1 : ident := 128%positive.
 Definition _t'10 : ident := 137%positive.
 Definition _t'100 : ident := 227%positive.
@@ -4517,6 +4610,17 @@ Definition f_secp256k1_modinv64_521_var := {|
                                                      (Evar _d (Tstruct _secp256k1_modinv64_521_signed62 noattr))
                                                      (tptr (Tstruct _secp256k1_modinv64_521_signed62 noattr))) ::
                                                    nil))))))))))))))))))))))))))
+|}.
+
+Definition v_secp521r1_fe_one := {|
+  gvar_info := (Tstruct _secp521r1_fe noattr);
+  gvar_init := (Init_int64 (Int64.repr 1) :: Init_int64 (Int64.repr 0) ::
+                Init_int64 (Int64.repr 0) :: Init_int64 (Int64.repr 0) ::
+                Init_int64 (Int64.repr 0) :: Init_int64 (Int64.repr 0) ::
+                Init_int64 (Int64.repr 0) :: Init_int64 (Int64.repr 0) ::
+                Init_int64 (Int64.repr 0) :: nil);
+  gvar_readonly := true;
+  gvar_volatile := false
 |}.
 
 Definition f_secp521r1_fe_mul_inner := {|
@@ -19079,8 +19183,5343 @@ Definition f_secp521r1_scalar_verify := {|
 Sskip
 |}.
 
+Definition v_secp521r1_fe_const_b := {|
+  gvar_info := (Tstruct _secp521r1_fe noattr);
+  gvar_init := (Init_int64 (Int64.repr 235629552700768000) ::
+                Init_int64 (Int64.repr 69772874559077499) ::
+                Init_int64 (Int64.repr 3329025324905303) ::
+                Init_int64 (Int64.repr 92238005991659851) ::
+                Init_int64 (Int64.repr 112292065468356921) ::
+                Init_int64 (Int64.repr 174731625923158628) ::
+                Init_int64 (Int64.repr 23660296994760121) ::
+                Init_int64 (Int64.repr 173527443700089562) ::
+                Init_int64 (Int64.repr 22963569744252444) :: nil);
+  gvar_readonly := true;
+  gvar_volatile := false
+|}.
+
+Definition f_secp521r1_ge_verify := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_a, (tptr (Tstruct _secp521r1_ge noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := nil;
+  fn_body :=
+(Ssequence
+  (Scall None
+    (Evar _secp521r1_fe_verify (Tfunction
+                                 ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                  nil) tvoid cc_default))
+    ((Eaddrof
+       (Efield
+         (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_ge noattr)))
+           (Tstruct _secp521r1_ge noattr)) _x (Tstruct _secp521r1_fe noattr))
+       (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+  (Ssequence
+    (Scall None
+      (Evar _secp521r1_fe_verify (Tfunction
+                                   ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                    nil) tvoid cc_default))
+      ((Eaddrof
+         (Efield
+           (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_ge noattr)))
+             (Tstruct _secp521r1_ge noattr)) _y
+           (Tstruct _secp521r1_fe noattr))
+         (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+    (Ssequence
+      (Scall None
+        (Evar _secp521r1_fe_verify_magnitude (Tfunction
+                                               ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                tint :: nil) tvoid
+                                               cc_default))
+        ((Eaddrof
+           (Efield
+             (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_ge noattr)))
+               (Tstruct _secp521r1_ge noattr)) _x
+             (Tstruct _secp521r1_fe noattr))
+           (tptr (Tstruct _secp521r1_fe noattr))) ::
+         (Econst_int (Int.repr 4) tint) :: nil))
+      (Scall None
+        (Evar _secp521r1_fe_verify_magnitude (Tfunction
+                                               ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                tint :: nil) tvoid
+                                               cc_default))
+        ((Eaddrof
+           (Efield
+             (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_ge noattr)))
+               (Tstruct _secp521r1_ge noattr)) _y
+             (Tstruct _secp521r1_fe noattr))
+           (tptr (Tstruct _secp521r1_fe noattr))) ::
+         (Econst_int (Int.repr 3) tint) :: nil)))))
+|}.
+
+Definition f_secp521r1_gej_verify := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_a, (tptr (Tstruct _secp521r1_gej noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := nil;
+  fn_body :=
+(Ssequence
+  (Scall None
+    (Evar _secp521r1_fe_verify (Tfunction
+                                 ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                  nil) tvoid cc_default))
+    ((Eaddrof
+       (Efield
+         (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+           (Tstruct _secp521r1_gej noattr)) _x
+         (Tstruct _secp521r1_fe noattr))
+       (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+  (Ssequence
+    (Scall None
+      (Evar _secp521r1_fe_verify (Tfunction
+                                   ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                    nil) tvoid cc_default))
+      ((Eaddrof
+         (Efield
+           (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+             (Tstruct _secp521r1_gej noattr)) _y
+           (Tstruct _secp521r1_fe noattr))
+         (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+    (Ssequence
+      (Scall None
+        (Evar _secp521r1_fe_verify (Tfunction
+                                     ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                      nil) tvoid cc_default))
+        ((Eaddrof
+           (Efield
+             (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+               (Tstruct _secp521r1_gej noattr)) _z
+             (Tstruct _secp521r1_fe noattr))
+           (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+      (Ssequence
+        (Scall None
+          (Evar _secp521r1_fe_verify_magnitude (Tfunction
+                                                 ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                  tint :: nil) tvoid
+                                                 cc_default))
+          ((Eaddrof
+             (Efield
+               (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+                 (Tstruct _secp521r1_gej noattr)) _x
+               (Tstruct _secp521r1_fe noattr))
+             (tptr (Tstruct _secp521r1_fe noattr))) ::
+           (Econst_int (Int.repr 4) tint) :: nil))
+        (Ssequence
+          (Scall None
+            (Evar _secp521r1_fe_verify_magnitude (Tfunction
+                                                   ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                    tint :: nil) tvoid
+                                                   cc_default))
+            ((Eaddrof
+               (Efield
+                 (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+                   (Tstruct _secp521r1_gej noattr)) _y
+                 (Tstruct _secp521r1_fe noattr))
+               (tptr (Tstruct _secp521r1_fe noattr))) ::
+             (Econst_int (Int.repr 4) tint) :: nil))
+          (Scall None
+            (Evar _secp521r1_fe_verify_magnitude (Tfunction
+                                                   ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                    tint :: nil) tvoid
+                                                   cc_default))
+            ((Eaddrof
+               (Efield
+                 (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+                   (Tstruct _secp521r1_gej noattr)) _z
+                 (Tstruct _secp521r1_fe noattr))
+               (tptr (Tstruct _secp521r1_fe noattr))) ::
+             (Econst_int (Int.repr 1) tint) :: nil)))))))
+|}.
+
+Definition f_secp521r1_ge_impl_set_gej_zinv := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_ge noattr))) ::
+                (_a, (tptr (Tstruct _secp521r1_gej noattr))) ::
+                (_zi, (tptr (Tstruct _secp521r1_fe noattr))) :: nil);
+  fn_vars := ((_zi2, (Tstruct _secp521r1_fe noattr)) ::
+              (_zi3, (Tstruct _secp521r1_fe noattr)) :: nil);
+  fn_temps := nil;
+  fn_body :=
+(Ssequence
+  (Scall None
+    (Evar _secp521r1_fe_impl_sqr (Tfunction
+                                   ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                    (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                    nil) tvoid cc_default))
+    ((Eaddrof (Evar _zi2 (Tstruct _secp521r1_fe noattr))
+       (tptr (Tstruct _secp521r1_fe noattr))) ::
+     (Etempvar _zi (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+  (Ssequence
+    (Scall None
+      (Evar _secp521r1_fe_impl_mul (Tfunction
+                                     ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                      (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                      (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                      nil) tvoid cc_default))
+      ((Eaddrof (Evar _zi3 (Tstruct _secp521r1_fe noattr))
+         (tptr (Tstruct _secp521r1_fe noattr))) ::
+       (Eaddrof (Evar _zi2 (Tstruct _secp521r1_fe noattr))
+         (tptr (Tstruct _secp521r1_fe noattr))) ::
+       (Etempvar _zi (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+    (Ssequence
+      (Scall None
+        (Evar _secp521r1_fe_impl_mul (Tfunction
+                                       ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                        (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                        (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                        nil) tvoid cc_default))
+        ((Eaddrof
+           (Efield
+             (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_ge noattr)))
+               (Tstruct _secp521r1_ge noattr)) _x
+             (Tstruct _secp521r1_fe noattr))
+           (tptr (Tstruct _secp521r1_fe noattr))) ::
+         (Eaddrof
+           (Efield
+             (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+               (Tstruct _secp521r1_gej noattr)) _x
+             (Tstruct _secp521r1_fe noattr))
+           (tptr (Tstruct _secp521r1_fe noattr))) ::
+         (Eaddrof (Evar _zi2 (Tstruct _secp521r1_fe noattr))
+           (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+      (Ssequence
+        (Scall None
+          (Evar _secp521r1_fe_impl_mul (Tfunction
+                                         ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                          (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                          (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                          nil) tvoid cc_default))
+          ((Eaddrof
+             (Efield
+               (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_ge noattr)))
+                 (Tstruct _secp521r1_ge noattr)) _y
+               (Tstruct _secp521r1_fe noattr))
+             (tptr (Tstruct _secp521r1_fe noattr))) ::
+           (Eaddrof
+             (Efield
+               (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+                 (Tstruct _secp521r1_gej noattr)) _y
+               (Tstruct _secp521r1_fe noattr))
+             (tptr (Tstruct _secp521r1_fe noattr))) ::
+           (Eaddrof (Evar _zi3 (Tstruct _secp521r1_fe noattr))
+             (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+        (Sassign
+          (Efield
+            (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_ge noattr)))
+              (Tstruct _secp521r1_ge noattr)) _infinity tint)
+          (Econst_int (Int.repr 0) tint))))))
+|}.
+
+Definition f_secp521r1_ge_set_gej_zinv := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_ge noattr))) ::
+                (_a, (tptr (Tstruct _secp521r1_gej noattr))) ::
+                (_zi, (tptr (Tstruct _secp521r1_fe noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := nil;
+  fn_body :=
+(Ssequence
+  (Scall None
+    (Evar _secp521r1_gej_verify (Tfunction
+                                  ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                   nil) tvoid cc_default))
+    ((Etempvar _a (tptr (Tstruct _secp521r1_gej noattr))) :: nil))
+  (Ssequence
+    (Scall None
+      (Evar _secp521r1_fe_verify (Tfunction
+                                   ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                    nil) tvoid cc_default))
+      ((Etempvar _zi (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+    (Ssequence
+      (Scall None
+        (Evar _secp521r1_ge_impl_set_gej_zinv (Tfunction
+                                                ((tptr (Tstruct _secp521r1_ge noattr)) ::
+                                                 (tptr (Tstruct _secp521r1_gej noattr)) ::
+                                                 (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                 nil) tvoid cc_default))
+        ((Etempvar _r (tptr (Tstruct _secp521r1_ge noattr))) ::
+         (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr))) ::
+         (Etempvar _zi (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+      (Scall None
+        (Evar _secp521r1_ge_verify (Tfunction
+                                     ((tptr (Tstruct _secp521r1_ge noattr)) ::
+                                      nil) tvoid cc_default))
+        ((Etempvar _r (tptr (Tstruct _secp521r1_ge noattr))) :: nil)))))
+|}.
+
+Definition f_secp521r1_ge_impl_set_xy := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_ge noattr))) ::
+                (_x, (tptr (Tstruct _secp521r1_fe noattr))) ::
+                (_y, (tptr (Tstruct _secp521r1_fe noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := nil;
+  fn_body :=
+(Ssequence
+  (Sassign
+    (Efield
+      (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_ge noattr)))
+        (Tstruct _secp521r1_ge noattr)) _infinity tint)
+    (Econst_int (Int.repr 0) tint))
+  (Ssequence
+    (Scall None
+      (Evar _secp521r1_fe_copy (Tfunction
+                                 ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                  (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                  nil) tvoid cc_default))
+      ((Eaddrof
+         (Efield
+           (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_ge noattr)))
+             (Tstruct _secp521r1_ge noattr)) _x
+           (Tstruct _secp521r1_fe noattr))
+         (tptr (Tstruct _secp521r1_fe noattr))) ::
+       (Etempvar _x (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+    (Scall None
+      (Evar _secp521r1_fe_copy (Tfunction
+                                 ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                  (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                  nil) tvoid cc_default))
+      ((Eaddrof
+         (Efield
+           (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_ge noattr)))
+             (Tstruct _secp521r1_ge noattr)) _y
+           (Tstruct _secp521r1_fe noattr))
+         (tptr (Tstruct _secp521r1_fe noattr))) ::
+       (Etempvar _y (tptr (Tstruct _secp521r1_fe noattr))) :: nil))))
+|}.
+
+Definition f_secp521r1_ge_set_xy := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_ge noattr))) ::
+                (_x, (tptr (Tstruct _secp521r1_fe noattr))) ::
+                (_y, (tptr (Tstruct _secp521r1_fe noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := nil;
+  fn_body :=
+(Ssequence
+  (Scall None
+    (Evar _secp521r1_fe_verify (Tfunction
+                                 ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                  nil) tvoid cc_default))
+    ((Etempvar _x (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+  (Ssequence
+    (Scall None
+      (Evar _secp521r1_fe_verify (Tfunction
+                                   ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                    nil) tvoid cc_default))
+      ((Etempvar _y (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+    (Ssequence
+      (Scall None
+        (Evar _secp521r1_ge_impl_set_xy (Tfunction
+                                          ((tptr (Tstruct _secp521r1_ge noattr)) ::
+                                           (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                           (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                           nil) tvoid cc_default))
+        ((Etempvar _r (tptr (Tstruct _secp521r1_ge noattr))) ::
+         (Etempvar _x (tptr (Tstruct _secp521r1_fe noattr))) ::
+         (Etempvar _y (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+      (Scall None
+        (Evar _secp521r1_ge_verify (Tfunction
+                                     ((tptr (Tstruct _secp521r1_ge noattr)) ::
+                                      nil) tvoid cc_default))
+        ((Etempvar _r (tptr (Tstruct _secp521r1_ge noattr))) :: nil)))))
+|}.
+
+Definition f_secp521r1_ge_impl_is_infinity := {|
+  fn_return := tint;
+  fn_callconv := cc_default;
+  fn_params := ((_a, (tptr (Tstruct _secp521r1_ge noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := ((_t'1, tint) :: nil);
+  fn_body :=
+(Ssequence
+  (Sset _t'1
+    (Efield
+      (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_ge noattr)))
+        (Tstruct _secp521r1_ge noattr)) _infinity tint))
+  (Sreturn (Some (Etempvar _t'1 tint))))
+|}.
+
+Definition f_secp521r1_ge_is_infinity := {|
+  fn_return := tint;
+  fn_callconv := cc_default;
+  fn_params := ((_a, (tptr (Tstruct _secp521r1_ge noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := ((_t'1, tint) :: nil);
+  fn_body :=
+(Ssequence
+  (Scall None
+    (Evar _secp521r1_ge_verify (Tfunction
+                                 ((tptr (Tstruct _secp521r1_ge noattr)) ::
+                                  nil) tvoid cc_default))
+    ((Etempvar _a (tptr (Tstruct _secp521r1_ge noattr))) :: nil))
+  (Ssequence
+    (Scall (Some _t'1)
+      (Evar _secp521r1_ge_impl_is_infinity (Tfunction
+                                             ((tptr (Tstruct _secp521r1_ge noattr)) ::
+                                              nil) tint cc_default))
+      ((Etempvar _a (tptr (Tstruct _secp521r1_ge noattr))) :: nil))
+    (Sreturn (Some (Etempvar _t'1 tint)))))
+|}.
+
+Definition f_secp521r1_ge_impl_neg := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_ge noattr))) ::
+                (_a, (tptr (Tstruct _secp521r1_ge noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := nil;
+  fn_body :=
+(Ssequence
+  (Scall None
+    (Evar _secp521r1_ge_copy (Tfunction
+                               ((tptr (Tstruct _secp521r1_ge noattr)) ::
+                                (tptr (Tstruct _secp521r1_ge noattr)) :: nil)
+                               tvoid cc_default))
+    ((Etempvar _r (tptr (Tstruct _secp521r1_ge noattr))) ::
+     (Etempvar _a (tptr (Tstruct _secp521r1_ge noattr))) :: nil))
+  (Ssequence
+    (Scall None
+      (Evar _secp521r1_fe_impl_normalize_weak (Tfunction
+                                                ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                 nil) tvoid cc_default))
+      ((Eaddrof
+         (Efield
+           (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_ge noattr)))
+             (Tstruct _secp521r1_ge noattr)) _y
+           (Tstruct _secp521r1_fe noattr))
+         (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+    (Scall None
+      (Evar _secp521r1_fe_impl_negate_unchecked (Tfunction
+                                                  ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                   (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                   tint :: nil) tvoid
+                                                  cc_default))
+      ((Eaddrof
+         (Efield
+           (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_ge noattr)))
+             (Tstruct _secp521r1_ge noattr)) _y
+           (Tstruct _secp521r1_fe noattr))
+         (tptr (Tstruct _secp521r1_fe noattr))) ::
+       (Eaddrof
+         (Efield
+           (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_ge noattr)))
+             (Tstruct _secp521r1_ge noattr)) _y
+           (Tstruct _secp521r1_fe noattr))
+         (tptr (Tstruct _secp521r1_fe noattr))) ::
+       (Econst_int (Int.repr 1) tint) :: nil))))
+|}.
+
+Definition f_secp521r1_ge_neg := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_ge noattr))) ::
+                (_a, (tptr (Tstruct _secp521r1_ge noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := nil;
+  fn_body :=
+(Ssequence
+  (Scall None
+    (Evar _secp521r1_ge_verify (Tfunction
+                                 ((tptr (Tstruct _secp521r1_ge noattr)) ::
+                                  nil) tvoid cc_default))
+    ((Etempvar _a (tptr (Tstruct _secp521r1_ge noattr))) :: nil))
+  (Ssequence
+    (Scall None
+      (Evar _secp521r1_ge_impl_neg (Tfunction
+                                     ((tptr (Tstruct _secp521r1_ge noattr)) ::
+                                      (tptr (Tstruct _secp521r1_ge noattr)) ::
+                                      nil) tvoid cc_default))
+      ((Etempvar _r (tptr (Tstruct _secp521r1_ge noattr))) ::
+       (Etempvar _a (tptr (Tstruct _secp521r1_ge noattr))) :: nil))
+    (Scall None
+      (Evar _secp521r1_ge_verify (Tfunction
+                                   ((tptr (Tstruct _secp521r1_ge noattr)) ::
+                                    nil) tvoid cc_default))
+      ((Etempvar _r (tptr (Tstruct _secp521r1_ge noattr))) :: nil))))
+|}.
+
+Definition f_secp521r1_ge_impl_set_gej := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_ge noattr))) ::
+                (_a, (tptr (Tstruct _secp521r1_gej noattr))) :: nil);
+  fn_vars := ((_z2, (Tstruct _secp521r1_fe noattr)) ::
+              (_z3, (Tstruct _secp521r1_fe noattr)) :: nil);
+  fn_temps := ((_t'1, tint) :: nil);
+  fn_body :=
+(Ssequence
+  (Ssequence
+    (Sset _t'1
+      (Efield
+        (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+          (Tstruct _secp521r1_gej noattr)) _infinity tint))
+    (Sassign
+      (Efield
+        (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_ge noattr)))
+          (Tstruct _secp521r1_ge noattr)) _infinity tint)
+      (Etempvar _t'1 tint)))
+  (Ssequence
+    (Scall None
+      (Evar _secp521r1_fe_impl_inv (Tfunction
+                                     ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                      (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                      nil) tvoid cc_default))
+      ((Eaddrof
+         (Efield
+           (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+             (Tstruct _secp521r1_gej noattr)) _z
+           (Tstruct _secp521r1_fe noattr))
+         (tptr (Tstruct _secp521r1_fe noattr))) ::
+       (Eaddrof
+         (Efield
+           (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+             (Tstruct _secp521r1_gej noattr)) _z
+           (Tstruct _secp521r1_fe noattr))
+         (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+    (Ssequence
+      (Scall None
+        (Evar _secp521r1_fe_impl_sqr (Tfunction
+                                       ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                        (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                        nil) tvoid cc_default))
+        ((Eaddrof (Evar _z2 (Tstruct _secp521r1_fe noattr))
+           (tptr (Tstruct _secp521r1_fe noattr))) ::
+         (Eaddrof
+           (Efield
+             (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+               (Tstruct _secp521r1_gej noattr)) _z
+             (Tstruct _secp521r1_fe noattr))
+           (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+      (Ssequence
+        (Scall None
+          (Evar _secp521r1_fe_impl_mul (Tfunction
+                                         ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                          (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                          (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                          nil) tvoid cc_default))
+          ((Eaddrof (Evar _z3 (Tstruct _secp521r1_fe noattr))
+             (tptr (Tstruct _secp521r1_fe noattr))) ::
+           (Eaddrof
+             (Efield
+               (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+                 (Tstruct _secp521r1_gej noattr)) _z
+               (Tstruct _secp521r1_fe noattr))
+             (tptr (Tstruct _secp521r1_fe noattr))) ::
+           (Eaddrof (Evar _z2 (Tstruct _secp521r1_fe noattr))
+             (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+        (Ssequence
+          (Scall None
+            (Evar _secp521r1_fe_impl_mul (Tfunction
+                                           ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                            (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                            (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                            nil) tvoid cc_default))
+            ((Eaddrof
+               (Efield
+                 (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+                   (Tstruct _secp521r1_gej noattr)) _x
+                 (Tstruct _secp521r1_fe noattr))
+               (tptr (Tstruct _secp521r1_fe noattr))) ::
+             (Eaddrof
+               (Efield
+                 (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+                   (Tstruct _secp521r1_gej noattr)) _x
+                 (Tstruct _secp521r1_fe noattr))
+               (tptr (Tstruct _secp521r1_fe noattr))) ::
+             (Eaddrof (Evar _z2 (Tstruct _secp521r1_fe noattr))
+               (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+          (Ssequence
+            (Scall None
+              (Evar _secp521r1_fe_impl_mul (Tfunction
+                                             ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                              (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                              (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                              nil) tvoid cc_default))
+              ((Eaddrof
+                 (Efield
+                   (Ederef
+                     (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+                     (Tstruct _secp521r1_gej noattr)) _y
+                   (Tstruct _secp521r1_fe noattr))
+                 (tptr (Tstruct _secp521r1_fe noattr))) ::
+               (Eaddrof
+                 (Efield
+                   (Ederef
+                     (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+                     (Tstruct _secp521r1_gej noattr)) _y
+                   (Tstruct _secp521r1_fe noattr))
+                 (tptr (Tstruct _secp521r1_fe noattr))) ::
+               (Eaddrof (Evar _z3 (Tstruct _secp521r1_fe noattr))
+                 (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+            (Ssequence
+              (Scall None
+                (Evar _secp521r1_fe_impl_set_int_unchecked (Tfunction
+                                                             ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                              tint :: nil)
+                                                             tvoid
+                                                             cc_default))
+                ((Eaddrof
+                   (Efield
+                     (Ederef
+                       (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+                       (Tstruct _secp521r1_gej noattr)) _z
+                     (Tstruct _secp521r1_fe noattr))
+                   (tptr (Tstruct _secp521r1_fe noattr))) ::
+                 (Econst_int (Int.repr 1) tint) :: nil))
+              (Ssequence
+                (Scall None
+                  (Evar _secp521r1_fe_copy (Tfunction
+                                             ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                              (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                              nil) tvoid cc_default))
+                  ((Eaddrof
+                     (Efield
+                       (Ederef
+                         (Etempvar _r (tptr (Tstruct _secp521r1_ge noattr)))
+                         (Tstruct _secp521r1_ge noattr)) _x
+                       (Tstruct _secp521r1_fe noattr))
+                     (tptr (Tstruct _secp521r1_fe noattr))) ::
+                   (Eaddrof
+                     (Efield
+                       (Ederef
+                         (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+                         (Tstruct _secp521r1_gej noattr)) _x
+                       (Tstruct _secp521r1_fe noattr))
+                     (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+                (Scall None
+                  (Evar _secp521r1_fe_copy (Tfunction
+                                             ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                              (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                              nil) tvoid cc_default))
+                  ((Eaddrof
+                     (Efield
+                       (Ederef
+                         (Etempvar _r (tptr (Tstruct _secp521r1_ge noattr)))
+                         (Tstruct _secp521r1_ge noattr)) _y
+                       (Tstruct _secp521r1_fe noattr))
+                     (tptr (Tstruct _secp521r1_fe noattr))) ::
+                   (Eaddrof
+                     (Efield
+                       (Ederef
+                         (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+                         (Tstruct _secp521r1_gej noattr)) _y
+                       (Tstruct _secp521r1_fe noattr))
+                     (tptr (Tstruct _secp521r1_fe noattr))) :: nil))))))))))
+|}.
+
+Definition f_secp521r1_ge_set_gej := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_ge noattr))) ::
+                (_a, (tptr (Tstruct _secp521r1_gej noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := nil;
+  fn_body :=
+(Ssequence
+  (Scall None
+    (Evar _secp521r1_gej_verify (Tfunction
+                                  ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                   nil) tvoid cc_default))
+    ((Etempvar _a (tptr (Tstruct _secp521r1_gej noattr))) :: nil))
+  (Ssequence
+    (Scall None
+      (Evar _secp521r1_ge_impl_set_gej (Tfunction
+                                         ((tptr (Tstruct _secp521r1_ge noattr)) ::
+                                          (tptr (Tstruct _secp521r1_gej noattr)) ::
+                                          nil) tvoid cc_default))
+      ((Etempvar _r (tptr (Tstruct _secp521r1_ge noattr))) ::
+       (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr))) :: nil))
+    (Ssequence
+      (Scall None
+        (Evar _secp521r1_gej_verify (Tfunction
+                                      ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                       nil) tvoid cc_default))
+        ((Etempvar _a (tptr (Tstruct _secp521r1_gej noattr))) :: nil))
+      (Scall None
+        (Evar _secp521r1_ge_verify (Tfunction
+                                     ((tptr (Tstruct _secp521r1_ge noattr)) ::
+                                      nil) tvoid cc_default))
+        ((Etempvar _r (tptr (Tstruct _secp521r1_ge noattr))) :: nil)))))
+|}.
+
+Definition f_secp521r1_ge_impl_set_gej_var := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_ge noattr))) ::
+                (_a, (tptr (Tstruct _secp521r1_gej noattr))) :: nil);
+  fn_vars := ((_z2, (Tstruct _secp521r1_fe noattr)) ::
+              (_z3, (Tstruct _secp521r1_fe noattr)) :: nil);
+  fn_temps := ((_t'1, tint) :: nil);
+  fn_body :=
+(Ssequence
+  (Ssequence
+    (Scall (Some _t'1)
+      (Evar _secp521r1_gej_is_infinity (Tfunction
+                                         ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                          nil) tint cc_default))
+      ((Etempvar _a (tptr (Tstruct _secp521r1_gej noattr))) :: nil))
+    (Sifthenelse (Etempvar _t'1 tint)
+      (Ssequence
+        (Scall None
+          (Evar _secp521r1_ge_set_infinity (Tfunction
+                                             ((tptr (Tstruct _secp521r1_ge noattr)) ::
+                                              nil) tvoid cc_default))
+          ((Etempvar _r (tptr (Tstruct _secp521r1_ge noattr))) :: nil))
+        (Sreturn None))
+      Sskip))
+  (Ssequence
+    (Sassign
+      (Efield
+        (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_ge noattr)))
+          (Tstruct _secp521r1_ge noattr)) _infinity tint)
+      (Econst_int (Int.repr 0) tint))
+    (Ssequence
+      (Scall None
+        (Evar _secp521r1_fe_impl_inv_var (Tfunction
+                                           ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                            (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                            nil) tvoid cc_default))
+        ((Eaddrof
+           (Efield
+             (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+               (Tstruct _secp521r1_gej noattr)) _z
+             (Tstruct _secp521r1_fe noattr))
+           (tptr (Tstruct _secp521r1_fe noattr))) ::
+         (Eaddrof
+           (Efield
+             (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+               (Tstruct _secp521r1_gej noattr)) _z
+             (Tstruct _secp521r1_fe noattr))
+           (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+      (Ssequence
+        (Scall None
+          (Evar _secp521r1_fe_impl_sqr (Tfunction
+                                         ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                          (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                          nil) tvoid cc_default))
+          ((Eaddrof (Evar _z2 (Tstruct _secp521r1_fe noattr))
+             (tptr (Tstruct _secp521r1_fe noattr))) ::
+           (Eaddrof
+             (Efield
+               (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+                 (Tstruct _secp521r1_gej noattr)) _z
+               (Tstruct _secp521r1_fe noattr))
+             (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+        (Ssequence
+          (Scall None
+            (Evar _secp521r1_fe_impl_mul (Tfunction
+                                           ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                            (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                            (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                            nil) tvoid cc_default))
+            ((Eaddrof (Evar _z3 (Tstruct _secp521r1_fe noattr))
+               (tptr (Tstruct _secp521r1_fe noattr))) ::
+             (Eaddrof
+               (Efield
+                 (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+                   (Tstruct _secp521r1_gej noattr)) _z
+                 (Tstruct _secp521r1_fe noattr))
+               (tptr (Tstruct _secp521r1_fe noattr))) ::
+             (Eaddrof (Evar _z2 (Tstruct _secp521r1_fe noattr))
+               (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+          (Ssequence
+            (Scall None
+              (Evar _secp521r1_fe_impl_mul (Tfunction
+                                             ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                              (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                              (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                              nil) tvoid cc_default))
+              ((Eaddrof
+                 (Efield
+                   (Ederef
+                     (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+                     (Tstruct _secp521r1_gej noattr)) _x
+                   (Tstruct _secp521r1_fe noattr))
+                 (tptr (Tstruct _secp521r1_fe noattr))) ::
+               (Eaddrof
+                 (Efield
+                   (Ederef
+                     (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+                     (Tstruct _secp521r1_gej noattr)) _x
+                   (Tstruct _secp521r1_fe noattr))
+                 (tptr (Tstruct _secp521r1_fe noattr))) ::
+               (Eaddrof (Evar _z2 (Tstruct _secp521r1_fe noattr))
+                 (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+            (Ssequence
+              (Scall None
+                (Evar _secp521r1_fe_impl_mul (Tfunction
+                                               ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                nil) tvoid cc_default))
+                ((Eaddrof
+                   (Efield
+                     (Ederef
+                       (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+                       (Tstruct _secp521r1_gej noattr)) _y
+                     (Tstruct _secp521r1_fe noattr))
+                   (tptr (Tstruct _secp521r1_fe noattr))) ::
+                 (Eaddrof
+                   (Efield
+                     (Ederef
+                       (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+                       (Tstruct _secp521r1_gej noattr)) _y
+                     (Tstruct _secp521r1_fe noattr))
+                   (tptr (Tstruct _secp521r1_fe noattr))) ::
+                 (Eaddrof (Evar _z3 (Tstruct _secp521r1_fe noattr))
+                   (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+              (Ssequence
+                (Scall None
+                  (Evar _secp521r1_fe_impl_set_int_unchecked (Tfunction
+                                                               ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                tint :: nil)
+                                                               tvoid
+                                                               cc_default))
+                  ((Eaddrof
+                     (Efield
+                       (Ederef
+                         (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+                         (Tstruct _secp521r1_gej noattr)) _z
+                       (Tstruct _secp521r1_fe noattr))
+                     (tptr (Tstruct _secp521r1_fe noattr))) ::
+                   (Econst_int (Int.repr 1) tint) :: nil))
+                (Scall None
+                  (Evar _secp521r1_ge_set_xy (Tfunction
+                                               ((tptr (Tstruct _secp521r1_ge noattr)) ::
+                                                (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                nil) tvoid cc_default))
+                  ((Etempvar _r (tptr (Tstruct _secp521r1_ge noattr))) ::
+                   (Eaddrof
+                     (Efield
+                       (Ederef
+                         (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+                         (Tstruct _secp521r1_gej noattr)) _x
+                       (Tstruct _secp521r1_fe noattr))
+                     (tptr (Tstruct _secp521r1_fe noattr))) ::
+                   (Eaddrof
+                     (Efield
+                       (Ederef
+                         (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+                         (Tstruct _secp521r1_gej noattr)) _y
+                       (Tstruct _secp521r1_fe noattr))
+                     (tptr (Tstruct _secp521r1_fe noattr))) :: nil))))))))))
+|}.
+
+Definition f_secp521r1_ge_set_gej_var := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_ge noattr))) ::
+                (_a, (tptr (Tstruct _secp521r1_gej noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := nil;
+  fn_body :=
+(Ssequence
+  (Scall None
+    (Evar _secp521r1_gej_verify (Tfunction
+                                  ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                   nil) tvoid cc_default))
+    ((Etempvar _a (tptr (Tstruct _secp521r1_gej noattr))) :: nil))
+  (Ssequence
+    (Scall None
+      (Evar _secp521r1_ge_impl_set_gej_var (Tfunction
+                                             ((tptr (Tstruct _secp521r1_ge noattr)) ::
+                                              (tptr (Tstruct _secp521r1_gej noattr)) ::
+                                              nil) tvoid cc_default))
+      ((Etempvar _r (tptr (Tstruct _secp521r1_ge noattr))) ::
+       (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr))) :: nil))
+    (Ssequence
+      (Scall None
+        (Evar _secp521r1_gej_verify (Tfunction
+                                      ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                       nil) tvoid cc_default))
+        ((Etempvar _a (tptr (Tstruct _secp521r1_gej noattr))) :: nil))
+      (Scall None
+        (Evar _secp521r1_ge_verify (Tfunction
+                                     ((tptr (Tstruct _secp521r1_ge noattr)) ::
+                                      nil) tvoid cc_default))
+        ((Etempvar _r (tptr (Tstruct _secp521r1_ge noattr))) :: nil)))))
+|}.
+
+Definition f_secp521r1_ge_impl_set_all_gej_var := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_ge noattr))) ::
+                (_a, (tptr (Tstruct _secp521r1_gej noattr))) ::
+                (_len, tulong) :: nil);
+  fn_vars := ((_u, (Tstruct _secp521r1_fe noattr)) :: nil);
+  fn_temps := ((_i, tulong) :: (_last_i, tulong) :: (_t'3, tint) ::
+               (_t'2, tint) :: (_t'1, tint) :: nil);
+  fn_body :=
+(Ssequence
+  (Sset _last_i (Econst_long (Int64.repr (-1)) tulong))
+  (Ssequence
+    (Ssequence
+      (Sset _i (Ecast (Econst_int (Int.repr 0) tint) tulong))
+      (Sloop
+        (Ssequence
+          (Sifthenelse (Ebinop Olt (Etempvar _i tulong)
+                         (Etempvar _len tulong) tint)
+            Sskip
+            Sbreak)
+          (Ssequence
+            (Sset _t'3
+              (Efield
+                (Ederef
+                  (Ebinop Oadd
+                    (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+                    (Etempvar _i tulong)
+                    (tptr (Tstruct _secp521r1_gej noattr)))
+                  (Tstruct _secp521r1_gej noattr)) _infinity tint))
+            (Sifthenelse (Etempvar _t'3 tint)
+              (Scall None
+                (Evar _secp521r1_ge_set_infinity (Tfunction
+                                                   ((tptr (Tstruct _secp521r1_ge noattr)) ::
+                                                    nil) tvoid cc_default))
+                ((Ebinop Oadd
+                   (Etempvar _r (tptr (Tstruct _secp521r1_ge noattr)))
+                   (Etempvar _i tulong)
+                   (tptr (Tstruct _secp521r1_ge noattr))) :: nil))
+              (Ssequence
+                (Sifthenelse (Ebinop Oeq (Etempvar _last_i tulong)
+                               (Econst_long (Int64.repr (-1)) tulong) tint)
+                  (Scall None
+                    (Evar _secp521r1_fe_copy (Tfunction
+                                               ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                nil) tvoid cc_default))
+                    ((Eaddrof
+                       (Efield
+                         (Ederef
+                           (Ebinop Oadd
+                             (Etempvar _r (tptr (Tstruct _secp521r1_ge noattr)))
+                             (Etempvar _i tulong)
+                             (tptr (Tstruct _secp521r1_ge noattr)))
+                           (Tstruct _secp521r1_ge noattr)) _x
+                         (Tstruct _secp521r1_fe noattr))
+                       (tptr (Tstruct _secp521r1_fe noattr))) ::
+                     (Eaddrof
+                       (Efield
+                         (Ederef
+                           (Ebinop Oadd
+                             (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+                             (Etempvar _i tulong)
+                             (tptr (Tstruct _secp521r1_gej noattr)))
+                           (Tstruct _secp521r1_gej noattr)) _z
+                         (Tstruct _secp521r1_fe noattr))
+                       (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+                  (Scall None
+                    (Evar _secp521r1_fe_impl_mul (Tfunction
+                                                   ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                    (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                    (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                    nil) tvoid cc_default))
+                    ((Eaddrof
+                       (Efield
+                         (Ederef
+                           (Ebinop Oadd
+                             (Etempvar _r (tptr (Tstruct _secp521r1_ge noattr)))
+                             (Etempvar _i tulong)
+                             (tptr (Tstruct _secp521r1_ge noattr)))
+                           (Tstruct _secp521r1_ge noattr)) _x
+                         (Tstruct _secp521r1_fe noattr))
+                       (tptr (Tstruct _secp521r1_fe noattr))) ::
+                     (Eaddrof
+                       (Efield
+                         (Ederef
+                           (Ebinop Oadd
+                             (Etempvar _r (tptr (Tstruct _secp521r1_ge noattr)))
+                             (Etempvar _last_i tulong)
+                             (tptr (Tstruct _secp521r1_ge noattr)))
+                           (Tstruct _secp521r1_ge noattr)) _x
+                         (Tstruct _secp521r1_fe noattr))
+                       (tptr (Tstruct _secp521r1_fe noattr))) ::
+                     (Eaddrof
+                       (Efield
+                         (Ederef
+                           (Ebinop Oadd
+                             (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+                             (Etempvar _i tulong)
+                             (tptr (Tstruct _secp521r1_gej noattr)))
+                           (Tstruct _secp521r1_gej noattr)) _z
+                         (Tstruct _secp521r1_fe noattr))
+                       (tptr (Tstruct _secp521r1_fe noattr))) :: nil)))
+                (Sset _last_i (Etempvar _i tulong))))))
+        (Sset _i
+          (Ebinop Oadd (Etempvar _i tulong) (Econst_int (Int.repr 1) tint)
+            tulong))))
+    (Ssequence
+      (Sifthenelse (Ebinop Oeq (Etempvar _last_i tulong)
+                     (Econst_long (Int64.repr (-1)) tulong) tint)
+        (Sreturn None)
+        Sskip)
+      (Ssequence
+        (Scall None
+          (Evar _secp521r1_fe_impl_inv_var (Tfunction
+                                             ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                              (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                              nil) tvoid cc_default))
+          ((Eaddrof (Evar _u (Tstruct _secp521r1_fe noattr))
+             (tptr (Tstruct _secp521r1_fe noattr))) ::
+           (Eaddrof
+             (Efield
+               (Ederef
+                 (Ebinop Oadd
+                   (Etempvar _r (tptr (Tstruct _secp521r1_ge noattr)))
+                   (Etempvar _last_i tulong)
+                   (tptr (Tstruct _secp521r1_ge noattr)))
+                 (Tstruct _secp521r1_ge noattr)) _x
+               (Tstruct _secp521r1_fe noattr))
+             (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+        (Ssequence
+          (Sset _i (Etempvar _last_i tulong))
+          (Ssequence
+            (Swhile
+              (Ebinop Ogt (Etempvar _i tulong) (Econst_int (Int.repr 0) tint)
+                tint)
+              (Ssequence
+                (Sset _i
+                  (Ebinop Osub (Etempvar _i tulong)
+                    (Econst_int (Int.repr 1) tint) tulong))
+                (Ssequence
+                  (Sset _t'2
+                    (Efield
+                      (Ederef
+                        (Ebinop Oadd
+                          (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+                          (Etempvar _i tulong)
+                          (tptr (Tstruct _secp521r1_gej noattr)))
+                        (Tstruct _secp521r1_gej noattr)) _infinity tint))
+                  (Sifthenelse (Eunop Onotbool (Etempvar _t'2 tint) tint)
+                    (Ssequence
+                      (Scall None
+                        (Evar _secp521r1_fe_impl_mul (Tfunction
+                                                       ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                        (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                        (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                        nil) tvoid
+                                                       cc_default))
+                        ((Eaddrof
+                           (Efield
+                             (Ederef
+                               (Ebinop Oadd
+                                 (Etempvar _r (tptr (Tstruct _secp521r1_ge noattr)))
+                                 (Etempvar _last_i tulong)
+                                 (tptr (Tstruct _secp521r1_ge noattr)))
+                               (Tstruct _secp521r1_ge noattr)) _x
+                             (Tstruct _secp521r1_fe noattr))
+                           (tptr (Tstruct _secp521r1_fe noattr))) ::
+                         (Eaddrof
+                           (Efield
+                             (Ederef
+                               (Ebinop Oadd
+                                 (Etempvar _r (tptr (Tstruct _secp521r1_ge noattr)))
+                                 (Etempvar _i tulong)
+                                 (tptr (Tstruct _secp521r1_ge noattr)))
+                               (Tstruct _secp521r1_ge noattr)) _x
+                             (Tstruct _secp521r1_fe noattr))
+                           (tptr (Tstruct _secp521r1_fe noattr))) ::
+                         (Eaddrof (Evar _u (Tstruct _secp521r1_fe noattr))
+                           (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+                      (Ssequence
+                        (Scall None
+                          (Evar _secp521r1_fe_impl_mul (Tfunction
+                                                         ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                          (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                          (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                          nil) tvoid
+                                                         cc_default))
+                          ((Eaddrof (Evar _u (Tstruct _secp521r1_fe noattr))
+                             (tptr (Tstruct _secp521r1_fe noattr))) ::
+                           (Eaddrof (Evar _u (Tstruct _secp521r1_fe noattr))
+                             (tptr (Tstruct _secp521r1_fe noattr))) ::
+                           (Eaddrof
+                             (Efield
+                               (Ederef
+                                 (Ebinop Oadd
+                                   (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+                                   (Etempvar _last_i tulong)
+                                   (tptr (Tstruct _secp521r1_gej noattr)))
+                                 (Tstruct _secp521r1_gej noattr)) _z
+                               (Tstruct _secp521r1_fe noattr))
+                             (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+                        (Sset _last_i (Etempvar _i tulong))))
+                    Sskip))))
+            (Ssequence
+              (Scall None
+                (Evar _secp521r1_fe_copy (Tfunction
+                                           ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                            (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                            nil) tvoid cc_default))
+                ((Eaddrof
+                   (Efield
+                     (Ederef
+                       (Ebinop Oadd
+                         (Etempvar _r (tptr (Tstruct _secp521r1_ge noattr)))
+                         (Etempvar _last_i tulong)
+                         (tptr (Tstruct _secp521r1_ge noattr)))
+                       (Tstruct _secp521r1_ge noattr)) _x
+                     (Tstruct _secp521r1_fe noattr))
+                   (tptr (Tstruct _secp521r1_fe noattr))) ::
+                 (Eaddrof (Evar _u (Tstruct _secp521r1_fe noattr))
+                   (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+              (Ssequence
+                (Sset _i (Ecast (Econst_int (Int.repr 0) tint) tulong))
+                (Sloop
+                  (Ssequence
+                    (Sifthenelse (Ebinop Olt (Etempvar _i tulong)
+                                   (Etempvar _len tulong) tint)
+                      Sskip
+                      Sbreak)
+                    (Ssequence
+                      (Sset _t'1
+                        (Efield
+                          (Ederef
+                            (Ebinop Oadd
+                              (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+                              (Etempvar _i tulong)
+                              (tptr (Tstruct _secp521r1_gej noattr)))
+                            (Tstruct _secp521r1_gej noattr)) _infinity tint))
+                      (Sifthenelse (Eunop Onotbool (Etempvar _t'1 tint) tint)
+                        (Scall None
+                          (Evar _secp521r1_ge_set_gej_zinv (Tfunction
+                                                             ((tptr (Tstruct _secp521r1_ge noattr)) ::
+                                                              (tptr (Tstruct _secp521r1_gej noattr)) ::
+                                                              (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                              nil) tvoid
+                                                             cc_default))
+                          ((Ebinop Oadd
+                             (Etempvar _r (tptr (Tstruct _secp521r1_ge noattr)))
+                             (Etempvar _i tulong)
+                             (tptr (Tstruct _secp521r1_ge noattr))) ::
+                           (Ebinop Oadd
+                             (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+                             (Etempvar _i tulong)
+                             (tptr (Tstruct _secp521r1_gej noattr))) ::
+                           (Eaddrof
+                             (Efield
+                               (Ederef
+                                 (Ebinop Oadd
+                                   (Etempvar _r (tptr (Tstruct _secp521r1_ge noattr)))
+                                   (Etempvar _i tulong)
+                                   (tptr (Tstruct _secp521r1_ge noattr)))
+                                 (Tstruct _secp521r1_ge noattr)) _x
+                               (Tstruct _secp521r1_fe noattr))
+                             (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+                        Sskip)))
+                  (Sset _i
+                    (Ebinop Oadd (Etempvar _i tulong)
+                      (Econst_int (Int.repr 1) tint) tulong)))))))))))
+|}.
+
+Definition f_secp521r1_ge_set_all_gej_var := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_ge noattr))) ::
+                (_a, (tptr (Tstruct _secp521r1_gej noattr))) ::
+                (_len, tulong) :: nil);
+  fn_vars := nil;
+  fn_temps := nil;
+  fn_body :=
+(Scall None
+  (Evar _secp521r1_ge_impl_set_all_gej_var (Tfunction
+                                             ((tptr (Tstruct _secp521r1_ge noattr)) ::
+                                              (tptr (Tstruct _secp521r1_gej noattr)) ::
+                                              tulong :: nil) tvoid
+                                             cc_default))
+  ((Etempvar _r (tptr (Tstruct _secp521r1_ge noattr))) ::
+   (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr))) ::
+   (Etempvar _len tulong) :: nil))
+|}.
+
+Definition f_secp521r1_gej_set_infinity := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_gej noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := nil;
+  fn_body :=
+(Ssequence
+  (Sassign
+    (Efield
+      (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+        (Tstruct _secp521r1_gej noattr)) _infinity tint)
+    (Econst_int (Int.repr 1) tint))
+  (Ssequence
+    (Scall None
+      (Evar _secp521r1_fe_impl_set_int_unchecked (Tfunction
+                                                   ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                    tint :: nil) tvoid
+                                                   cc_default))
+      ((Eaddrof
+         (Efield
+           (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+             (Tstruct _secp521r1_gej noattr)) _x
+           (Tstruct _secp521r1_fe noattr))
+         (tptr (Tstruct _secp521r1_fe noattr))) ::
+       (Econst_int (Int.repr 0) tint) :: nil))
+    (Ssequence
+      (Scall None
+        (Evar _secp521r1_fe_impl_set_int_unchecked (Tfunction
+                                                     ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                      tint :: nil) tvoid
+                                                     cc_default))
+        ((Eaddrof
+           (Efield
+             (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+               (Tstruct _secp521r1_gej noattr)) _y
+             (Tstruct _secp521r1_fe noattr))
+           (tptr (Tstruct _secp521r1_fe noattr))) ::
+         (Econst_int (Int.repr 0) tint) :: nil))
+      (Ssequence
+        (Scall None
+          (Evar _secp521r1_fe_impl_set_int_unchecked (Tfunction
+                                                       ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                        tint :: nil) tvoid
+                                                       cc_default))
+          ((Eaddrof
+             (Efield
+               (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+                 (Tstruct _secp521r1_gej noattr)) _z
+               (Tstruct _secp521r1_fe noattr))
+             (tptr (Tstruct _secp521r1_fe noattr))) ::
+           (Econst_int (Int.repr 0) tint) :: nil))
+        (Scall None
+          (Evar _secp521r1_gej_verify (Tfunction
+                                        ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                         nil) tvoid cc_default))
+          ((Etempvar _r (tptr (Tstruct _secp521r1_gej noattr))) :: nil))))))
+|}.
+
+Definition f_secp521r1_ge_set_infinity := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_ge noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := nil;
+  fn_body :=
+(Ssequence
+  (Sassign
+    (Efield
+      (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_ge noattr)))
+        (Tstruct _secp521r1_ge noattr)) _infinity tint)
+    (Econst_int (Int.repr 1) tint))
+  (Ssequence
+    (Scall None
+      (Evar _secp521r1_fe_impl_set_int_unchecked (Tfunction
+                                                   ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                    tint :: nil) tvoid
+                                                   cc_default))
+      ((Eaddrof
+         (Efield
+           (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_ge noattr)))
+             (Tstruct _secp521r1_ge noattr)) _x
+           (Tstruct _secp521r1_fe noattr))
+         (tptr (Tstruct _secp521r1_fe noattr))) ::
+       (Econst_int (Int.repr 0) tint) :: nil))
+    (Ssequence
+      (Scall None
+        (Evar _secp521r1_fe_impl_set_int_unchecked (Tfunction
+                                                     ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                      tint :: nil) tvoid
+                                                     cc_default))
+        ((Eaddrof
+           (Efield
+             (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_ge noattr)))
+               (Tstruct _secp521r1_ge noattr)) _y
+             (Tstruct _secp521r1_fe noattr))
+           (tptr (Tstruct _secp521r1_fe noattr))) ::
+         (Econst_int (Int.repr 0) tint) :: nil))
+      (Scall None
+        (Evar _secp521r1_ge_verify (Tfunction
+                                     ((tptr (Tstruct _secp521r1_ge noattr)) ::
+                                      nil) tvoid cc_default))
+        ((Etempvar _r (tptr (Tstruct _secp521r1_ge noattr))) :: nil)))))
+|}.
+
+Definition f_secp521r1_gej_clear := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_gej noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := nil;
+  fn_body :=
+(Scall None
+  (Evar _secp256k1_memclear_explicit (Tfunction
+                                       ((tptr tvoid) :: tulong :: nil) tvoid
+                                       cc_default))
+  ((Etempvar _r (tptr (Tstruct _secp521r1_gej noattr))) ::
+   (Esizeof (Tstruct _secp521r1_gej noattr) tulong) :: nil))
+|}.
+
+Definition f_secp521r1_ge_clear := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_ge noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := nil;
+  fn_body :=
+(Scall None
+  (Evar _secp256k1_memclear_explicit (Tfunction
+                                       ((tptr tvoid) :: tulong :: nil) tvoid
+                                       cc_default))
+  ((Etempvar _r (tptr (Tstruct _secp521r1_ge noattr))) ::
+   (Esizeof (Tstruct _secp521r1_ge noattr) tulong) :: nil))
+|}.
+
+Definition f_secp521r1_ge_copy := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_ge noattr))) ::
+                (_a, (tptr (Tstruct _secp521r1_ge noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := ((_t'1, tint) :: nil);
+  fn_body :=
+(Ssequence
+  (Scall None
+    (Evar _secp521r1_fe_copy (Tfunction
+                               ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                (tptr (Tstruct _secp521r1_fe noattr)) :: nil)
+                               tvoid cc_default))
+    ((Eaddrof
+       (Efield
+         (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_ge noattr)))
+           (Tstruct _secp521r1_ge noattr)) _x (Tstruct _secp521r1_fe noattr))
+       (tptr (Tstruct _secp521r1_fe noattr))) ::
+     (Eaddrof
+       (Efield
+         (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_ge noattr)))
+           (Tstruct _secp521r1_ge noattr)) _x (Tstruct _secp521r1_fe noattr))
+       (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+  (Ssequence
+    (Scall None
+      (Evar _secp521r1_fe_copy (Tfunction
+                                 ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                  (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                  nil) tvoid cc_default))
+      ((Eaddrof
+         (Efield
+           (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_ge noattr)))
+             (Tstruct _secp521r1_ge noattr)) _y
+           (Tstruct _secp521r1_fe noattr))
+         (tptr (Tstruct _secp521r1_fe noattr))) ::
+       (Eaddrof
+         (Efield
+           (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_ge noattr)))
+             (Tstruct _secp521r1_ge noattr)) _y
+           (Tstruct _secp521r1_fe noattr))
+         (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+    (Ssequence
+      (Sset _t'1
+        (Efield
+          (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_ge noattr)))
+            (Tstruct _secp521r1_ge noattr)) _infinity tint))
+      (Sassign
+        (Efield
+          (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_ge noattr)))
+            (Tstruct _secp521r1_ge noattr)) _infinity tint)
+        (Etempvar _t'1 tint)))))
+|}.
+
+Definition f_secp521r1_gej_copy := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_gej noattr))) ::
+                (_a, (tptr (Tstruct _secp521r1_gej noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := ((_t'1, tint) :: nil);
+  fn_body :=
+(Ssequence
+  (Scall None
+    (Evar _secp521r1_fe_copy (Tfunction
+                               ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                (tptr (Tstruct _secp521r1_fe noattr)) :: nil)
+                               tvoid cc_default))
+    ((Eaddrof
+       (Efield
+         (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+           (Tstruct _secp521r1_gej noattr)) _x
+         (Tstruct _secp521r1_fe noattr))
+       (tptr (Tstruct _secp521r1_fe noattr))) ::
+     (Eaddrof
+       (Efield
+         (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+           (Tstruct _secp521r1_gej noattr)) _x
+         (Tstruct _secp521r1_fe noattr))
+       (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+  (Ssequence
+    (Scall None
+      (Evar _secp521r1_fe_copy (Tfunction
+                                 ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                  (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                  nil) tvoid cc_default))
+      ((Eaddrof
+         (Efield
+           (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+             (Tstruct _secp521r1_gej noattr)) _y
+           (Tstruct _secp521r1_fe noattr))
+         (tptr (Tstruct _secp521r1_fe noattr))) ::
+       (Eaddrof
+         (Efield
+           (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+             (Tstruct _secp521r1_gej noattr)) _y
+           (Tstruct _secp521r1_fe noattr))
+         (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+    (Ssequence
+      (Scall None
+        (Evar _secp521r1_fe_copy (Tfunction
+                                   ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                    (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                    nil) tvoid cc_default))
+        ((Eaddrof
+           (Efield
+             (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+               (Tstruct _secp521r1_gej noattr)) _z
+             (Tstruct _secp521r1_fe noattr))
+           (tptr (Tstruct _secp521r1_fe noattr))) ::
+         (Eaddrof
+           (Efield
+             (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+               (Tstruct _secp521r1_gej noattr)) _z
+             (Tstruct _secp521r1_fe noattr))
+           (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+      (Ssequence
+        (Sset _t'1
+          (Efield
+            (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+              (Tstruct _secp521r1_gej noattr)) _infinity tint))
+        (Sassign
+          (Efield
+            (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+              (Tstruct _secp521r1_gej noattr)) _infinity tint)
+          (Etempvar _t'1 tint))))))
+|}.
+
+Definition f_secp521r1_ge_impl_set_xo_var := {|
+  fn_return := tint;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_ge noattr))) ::
+                (_x, (tptr (Tstruct _secp521r1_fe noattr))) ::
+                (_odd, tint) :: nil);
+  fn_vars := ((_x2, (Tstruct _secp521r1_fe noattr)) ::
+              (_x3, (Tstruct _secp521r1_fe noattr)) :: nil);
+  fn_temps := ((_ret, tint) :: (_t'2, tint) :: (_t'1, tint) :: nil);
+  fn_body :=
+(Ssequence
+  (Scall None
+    (Evar _secp521r1_fe_copy (Tfunction
+                               ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                (tptr (Tstruct _secp521r1_fe noattr)) :: nil)
+                               tvoid cc_default))
+    ((Eaddrof
+       (Efield
+         (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_ge noattr)))
+           (Tstruct _secp521r1_ge noattr)) _x (Tstruct _secp521r1_fe noattr))
+       (tptr (Tstruct _secp521r1_fe noattr))) ::
+     (Etempvar _x (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+  (Ssequence
+    (Scall None
+      (Evar _secp521r1_fe_impl_sqr (Tfunction
+                                     ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                      (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                      nil) tvoid cc_default))
+      ((Eaddrof (Evar _x2 (Tstruct _secp521r1_fe noattr))
+         (tptr (Tstruct _secp521r1_fe noattr))) ::
+       (Etempvar _x (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+    (Ssequence
+      (Scall None
+        (Evar _secp521r1_fe_impl_set_int_unchecked (Tfunction
+                                                     ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                      tint :: nil) tvoid
+                                                     cc_default))
+        ((Eaddrof (Evar _x3 (Tstruct _secp521r1_fe noattr))
+           (tptr (Tstruct _secp521r1_fe noattr))) ::
+         (Econst_int (Int.repr 3) tint) :: nil))
+      (Ssequence
+        (Scall None
+          (Evar _secp521r1_fe_impl_negate_unchecked (Tfunction
+                                                      ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                       (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                       tint :: nil) tvoid
+                                                      cc_default))
+          ((Eaddrof (Evar _x3 (Tstruct _secp521r1_fe noattr))
+             (tptr (Tstruct _secp521r1_fe noattr))) ::
+           (Eaddrof (Evar _x3 (Tstruct _secp521r1_fe noattr))
+             (tptr (Tstruct _secp521r1_fe noattr))) ::
+           (Econst_int (Int.repr 1) tint) :: nil))
+        (Ssequence
+          (Scall None
+            (Evar _secp521r1_fe_impl_add (Tfunction
+                                           ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                            (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                            nil) tvoid cc_default))
+            ((Eaddrof (Evar _x2 (Tstruct _secp521r1_fe noattr))
+               (tptr (Tstruct _secp521r1_fe noattr))) ::
+             (Eaddrof (Evar _x3 (Tstruct _secp521r1_fe noattr))
+               (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+          (Ssequence
+            (Scall None
+              (Evar _secp521r1_fe_impl_mul (Tfunction
+                                             ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                              (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                              (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                              nil) tvoid cc_default))
+              ((Eaddrof (Evar _x3 (Tstruct _secp521r1_fe noattr))
+                 (tptr (Tstruct _secp521r1_fe noattr))) ::
+               (Etempvar _x (tptr (Tstruct _secp521r1_fe noattr))) ::
+               (Eaddrof (Evar _x2 (Tstruct _secp521r1_fe noattr))
+                 (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+            (Ssequence
+              (Sassign
+                (Efield
+                  (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_ge noattr)))
+                    (Tstruct _secp521r1_ge noattr)) _infinity tint)
+                (Econst_int (Int.repr 0) tint))
+              (Ssequence
+                (Scall None
+                  (Evar _secp521r1_fe_impl_add (Tfunction
+                                                 ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                  (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                  nil) tvoid cc_default))
+                  ((Eaddrof (Evar _x3 (Tstruct _secp521r1_fe noattr))
+                     (tptr (Tstruct _secp521r1_fe noattr))) ::
+                   (Eaddrof
+                     (Evar _secp521r1_fe_const_b (Tstruct _secp521r1_fe noattr))
+                     (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+                (Ssequence
+                  (Ssequence
+                    (Scall (Some _t'1)
+                      (Evar _secp521r1_fe_sqrt (Tfunction
+                                                 ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                  (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                  nil) tint cc_default))
+                      ((Eaddrof
+                         (Efield
+                           (Ederef
+                             (Etempvar _r (tptr (Tstruct _secp521r1_ge noattr)))
+                             (Tstruct _secp521r1_ge noattr)) _y
+                           (Tstruct _secp521r1_fe noattr))
+                         (tptr (Tstruct _secp521r1_fe noattr))) ::
+                       (Eaddrof (Evar _x3 (Tstruct _secp521r1_fe noattr))
+                         (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+                    (Sset _ret (Etempvar _t'1 tint)))
+                  (Ssequence
+                    (Scall None
+                      (Evar _secp521r1_fe_impl_normalize_var (Tfunction
+                                                               ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                nil) tvoid
+                                                               cc_default))
+                      ((Eaddrof
+                         (Efield
+                           (Ederef
+                             (Etempvar _r (tptr (Tstruct _secp521r1_ge noattr)))
+                             (Tstruct _secp521r1_ge noattr)) _y
+                           (Tstruct _secp521r1_fe noattr))
+                         (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+                    (Ssequence
+                      (Ssequence
+                        (Scall (Some _t'2)
+                          (Evar _secp521r1_fe_impl_is_odd (Tfunction
+                                                            ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                             nil) tint
+                                                            cc_default))
+                          ((Eaddrof
+                             (Efield
+                               (Ederef
+                                 (Etempvar _r (tptr (Tstruct _secp521r1_ge noattr)))
+                                 (Tstruct _secp521r1_ge noattr)) _y
+                               (Tstruct _secp521r1_fe noattr))
+                             (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+                        (Sifthenelse (Ebinop One (Etempvar _t'2 tint)
+                                       (Etempvar _odd tint) tint)
+                          (Scall None
+                            (Evar _secp521r1_fe_impl_negate_unchecked 
+                            (Tfunction
+                              ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                               (tptr (Tstruct _secp521r1_fe noattr)) ::
+                               tint :: nil) tvoid cc_default))
+                            ((Eaddrof
+                               (Efield
+                                 (Ederef
+                                   (Etempvar _r (tptr (Tstruct _secp521r1_ge noattr)))
+                                   (Tstruct _secp521r1_ge noattr)) _y
+                                 (Tstruct _secp521r1_fe noattr))
+                               (tptr (Tstruct _secp521r1_fe noattr))) ::
+                             (Eaddrof
+                               (Efield
+                                 (Ederef
+                                   (Etempvar _r (tptr (Tstruct _secp521r1_ge noattr)))
+                                   (Tstruct _secp521r1_ge noattr)) _y
+                                 (Tstruct _secp521r1_fe noattr))
+                               (tptr (Tstruct _secp521r1_fe noattr))) ::
+                             (Econst_int (Int.repr 1) tint) :: nil))
+                          Sskip))
+                      (Sreturn (Some (Etempvar _ret tint))))))))))))))
+|}.
+
+Definition f_secp521r1_ge_set_xo_var := {|
+  fn_return := tint;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_ge noattr))) ::
+                (_x, (tptr (Tstruct _secp521r1_fe noattr))) ::
+                (_odd, tint) :: nil);
+  fn_vars := nil;
+  fn_temps := ((_ret, tint) :: (_t'1, tint) :: nil);
+  fn_body :=
+(Ssequence
+  (Scall None
+    (Evar _secp521r1_fe_verify (Tfunction
+                                 ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                  nil) tvoid cc_default))
+    ((Etempvar _x (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+  (Ssequence
+    (Ssequence
+      (Scall (Some _t'1)
+        (Evar _secp521r1_ge_impl_set_xo_var (Tfunction
+                                              ((tptr (Tstruct _secp521r1_ge noattr)) ::
+                                               (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                               tint :: nil) tint cc_default))
+        ((Etempvar _r (tptr (Tstruct _secp521r1_ge noattr))) ::
+         (Etempvar _x (tptr (Tstruct _secp521r1_fe noattr))) ::
+         (Etempvar _odd tint) :: nil))
+      (Sset _ret (Etempvar _t'1 tint)))
+    (Ssequence
+      (Scall None
+        (Evar _secp521r1_ge_verify (Tfunction
+                                     ((tptr (Tstruct _secp521r1_ge noattr)) ::
+                                      nil) tvoid cc_default))
+        ((Etempvar _r (tptr (Tstruct _secp521r1_ge noattr))) :: nil))
+      (Sreturn (Some (Etempvar _ret tint))))))
+|}.
+
+Definition f_secp521r1_gej_impl_set_ge := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_gej noattr))) ::
+                (_a, (tptr (Tstruct _secp521r1_ge noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := ((_t'1, tint) :: nil);
+  fn_body :=
+(Ssequence
+  (Ssequence
+    (Sset _t'1
+      (Efield
+        (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_ge noattr)))
+          (Tstruct _secp521r1_ge noattr)) _infinity tint))
+    (Sassign
+      (Efield
+        (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+          (Tstruct _secp521r1_gej noattr)) _infinity tint)
+      (Etempvar _t'1 tint)))
+  (Ssequence
+    (Scall None
+      (Evar _secp521r1_fe_copy (Tfunction
+                                 ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                  (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                  nil) tvoid cc_default))
+      ((Eaddrof
+         (Efield
+           (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+             (Tstruct _secp521r1_gej noattr)) _x
+           (Tstruct _secp521r1_fe noattr))
+         (tptr (Tstruct _secp521r1_fe noattr))) ::
+       (Eaddrof
+         (Efield
+           (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_ge noattr)))
+             (Tstruct _secp521r1_ge noattr)) _x
+           (Tstruct _secp521r1_fe noattr))
+         (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+    (Ssequence
+      (Scall None
+        (Evar _secp521r1_fe_copy (Tfunction
+                                   ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                    (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                    nil) tvoid cc_default))
+        ((Eaddrof
+           (Efield
+             (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+               (Tstruct _secp521r1_gej noattr)) _y
+             (Tstruct _secp521r1_fe noattr))
+           (tptr (Tstruct _secp521r1_fe noattr))) ::
+         (Eaddrof
+           (Efield
+             (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_ge noattr)))
+               (Tstruct _secp521r1_ge noattr)) _y
+             (Tstruct _secp521r1_fe noattr))
+           (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+      (Scall None
+        (Evar _secp521r1_fe_impl_set_int_unchecked (Tfunction
+                                                     ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                      tint :: nil) tvoid
+                                                     cc_default))
+        ((Eaddrof
+           (Efield
+             (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+               (Tstruct _secp521r1_gej noattr)) _z
+             (Tstruct _secp521r1_fe noattr))
+           (tptr (Tstruct _secp521r1_fe noattr))) ::
+         (Econst_int (Int.repr 1) tint) :: nil)))))
+|}.
+
+Definition f_secp521r1_gej_set_ge := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_gej noattr))) ::
+                (_a, (tptr (Tstruct _secp521r1_ge noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := nil;
+  fn_body :=
+(Ssequence
+  (Scall None
+    (Evar _secp521r1_ge_verify (Tfunction
+                                 ((tptr (Tstruct _secp521r1_ge noattr)) ::
+                                  nil) tvoid cc_default))
+    ((Etempvar _a (tptr (Tstruct _secp521r1_ge noattr))) :: nil))
+  (Ssequence
+    (Scall None
+      (Evar _secp521r1_gej_impl_set_ge (Tfunction
+                                         ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                          (tptr (Tstruct _secp521r1_ge noattr)) ::
+                                          nil) tvoid cc_default))
+      ((Etempvar _r (tptr (Tstruct _secp521r1_gej noattr))) ::
+       (Etempvar _a (tptr (Tstruct _secp521r1_ge noattr))) :: nil))
+    (Scall None
+      (Evar _secp521r1_gej_verify (Tfunction
+                                    ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                     nil) tvoid cc_default))
+      ((Etempvar _r (tptr (Tstruct _secp521r1_gej noattr))) :: nil))))
+|}.
+
+Definition f_secp521r1_gej_impl_eq_var := {|
+  fn_return := tint;
+  fn_callconv := cc_default;
+  fn_params := ((_a, (tptr (Tstruct _secp521r1_gej noattr))) ::
+                (_b, (tptr (Tstruct _secp521r1_gej noattr))) :: nil);
+  fn_vars := ((_tmp, (Tstruct _secp521r1_gej noattr)) :: nil);
+  fn_temps := ((_t'1, tint) :: nil);
+  fn_body :=
+(Ssequence
+  (Scall None
+    (Evar _secp521r1_gej_neg (Tfunction
+                               ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                (tptr (Tstruct _secp521r1_gej noattr)) ::
+                                nil) tvoid cc_default))
+    ((Eaddrof (Evar _tmp (Tstruct _secp521r1_gej noattr))
+       (tptr (Tstruct _secp521r1_gej noattr))) ::
+     (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr))) :: nil))
+  (Ssequence
+    (Scall None
+      (Evar _secp521r1_gej_add_var (Tfunction
+                                     ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                      (tptr (Tstruct _secp521r1_gej noattr)) ::
+                                      (tptr (Tstruct _secp521r1_gej noattr)) ::
+                                      (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                      nil) tvoid cc_default))
+      ((Eaddrof (Evar _tmp (Tstruct _secp521r1_gej noattr))
+         (tptr (Tstruct _secp521r1_gej noattr))) ::
+       (Eaddrof (Evar _tmp (Tstruct _secp521r1_gej noattr))
+         (tptr (Tstruct _secp521r1_gej noattr))) ::
+       (Etempvar _b (tptr (Tstruct _secp521r1_gej noattr))) ::
+       (Ecast (Econst_int (Int.repr 0) tint) (tptr tvoid)) :: nil))
+    (Ssequence
+      (Scall (Some _t'1)
+        (Evar _secp521r1_gej_is_infinity (Tfunction
+                                           ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                            nil) tint cc_default))
+        ((Eaddrof (Evar _tmp (Tstruct _secp521r1_gej noattr))
+           (tptr (Tstruct _secp521r1_gej noattr))) :: nil))
+      (Sreturn (Some (Etempvar _t'1 tint))))))
+|}.
+
+Definition f_secp521r1_gej_eq_var := {|
+  fn_return := tint;
+  fn_callconv := cc_default;
+  fn_params := ((_a, (tptr (Tstruct _secp521r1_gej noattr))) ::
+                (_b, (tptr (Tstruct _secp521r1_gej noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := ((_t'1, tint) :: nil);
+  fn_body :=
+(Ssequence
+  (Scall None
+    (Evar _secp521r1_gej_verify (Tfunction
+                                  ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                   nil) tvoid cc_default))
+    ((Etempvar _b (tptr (Tstruct _secp521r1_gej noattr))) :: nil))
+  (Ssequence
+    (Scall None
+      (Evar _secp521r1_gej_verify (Tfunction
+                                    ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                     nil) tvoid cc_default))
+      ((Etempvar _a (tptr (Tstruct _secp521r1_gej noattr))) :: nil))
+    (Ssequence
+      (Scall (Some _t'1)
+        (Evar _secp521r1_gej_impl_eq_var (Tfunction
+                                           ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                            (tptr (Tstruct _secp521r1_gej noattr)) ::
+                                            nil) tint cc_default))
+        ((Etempvar _a (tptr (Tstruct _secp521r1_gej noattr))) ::
+         (Etempvar _b (tptr (Tstruct _secp521r1_gej noattr))) :: nil))
+      (Sreturn (Some (Etempvar _t'1 tint))))))
+|}.
+
+Definition f_secp521r1_gej_impl_eq_ge_var := {|
+  fn_return := tint;
+  fn_callconv := cc_default;
+  fn_params := ((_a, (tptr (Tstruct _secp521r1_gej noattr))) ::
+                (_b, (tptr (Tstruct _secp521r1_ge noattr))) :: nil);
+  fn_vars := ((_tmp, (Tstruct _secp521r1_gej noattr)) :: nil);
+  fn_temps := ((_t'1, tint) :: nil);
+  fn_body :=
+(Ssequence
+  (Scall None
+    (Evar _secp521r1_gej_neg (Tfunction
+                               ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                (tptr (Tstruct _secp521r1_gej noattr)) ::
+                                nil) tvoid cc_default))
+    ((Eaddrof (Evar _tmp (Tstruct _secp521r1_gej noattr))
+       (tptr (Tstruct _secp521r1_gej noattr))) ::
+     (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr))) :: nil))
+  (Ssequence
+    (Scall None
+      (Evar _secp521r1_gej_add_ge_var (Tfunction
+                                        ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                         (tptr (Tstruct _secp521r1_gej noattr)) ::
+                                         (tptr (Tstruct _secp521r1_ge noattr)) ::
+                                         (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                         nil) tvoid cc_default))
+      ((Eaddrof (Evar _tmp (Tstruct _secp521r1_gej noattr))
+         (tptr (Tstruct _secp521r1_gej noattr))) ::
+       (Eaddrof (Evar _tmp (Tstruct _secp521r1_gej noattr))
+         (tptr (Tstruct _secp521r1_gej noattr))) ::
+       (Etempvar _b (tptr (Tstruct _secp521r1_ge noattr))) ::
+       (Ecast (Econst_int (Int.repr 0) tint) (tptr tvoid)) :: nil))
+    (Ssequence
+      (Scall (Some _t'1)
+        (Evar _secp521r1_gej_is_infinity (Tfunction
+                                           ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                            nil) tint cc_default))
+        ((Eaddrof (Evar _tmp (Tstruct _secp521r1_gej noattr))
+           (tptr (Tstruct _secp521r1_gej noattr))) :: nil))
+      (Sreturn (Some (Etempvar _t'1 tint))))))
+|}.
+
+Definition f_secp521r1_gej_eq_ge_var := {|
+  fn_return := tint;
+  fn_callconv := cc_default;
+  fn_params := ((_a, (tptr (Tstruct _secp521r1_gej noattr))) ::
+                (_b, (tptr (Tstruct _secp521r1_ge noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := ((_t'1, tint) :: nil);
+  fn_body :=
+(Ssequence
+  (Scall None
+    (Evar _secp521r1_gej_verify (Tfunction
+                                  ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                   nil) tvoid cc_default))
+    ((Etempvar _a (tptr (Tstruct _secp521r1_gej noattr))) :: nil))
+  (Ssequence
+    (Scall None
+      (Evar _secp521r1_ge_verify (Tfunction
+                                   ((tptr (Tstruct _secp521r1_ge noattr)) ::
+                                    nil) tvoid cc_default))
+      ((Etempvar _b (tptr (Tstruct _secp521r1_ge noattr))) :: nil))
+    (Ssequence
+      (Scall (Some _t'1)
+        (Evar _secp521r1_gej_impl_eq_ge_var (Tfunction
+                                              ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                               (tptr (Tstruct _secp521r1_ge noattr)) ::
+                                               nil) tint cc_default))
+        ((Etempvar _a (tptr (Tstruct _secp521r1_gej noattr))) ::
+         (Etempvar _b (tptr (Tstruct _secp521r1_ge noattr))) :: nil))
+      (Sreturn (Some (Etempvar _t'1 tint))))))
+|}.
+
+Definition f_secp521r1_ge_impl_eq_var := {|
+  fn_return := tint;
+  fn_callconv := cc_default;
+  fn_params := ((_a, (tptr (Tstruct _secp521r1_ge noattr))) ::
+                (_b, (tptr (Tstruct _secp521r1_ge noattr))) :: nil);
+  fn_vars := ((_tmp, (Tstruct _secp521r1_fe noattr)) :: nil);
+  fn_temps := ((_t'2, tint) :: (_t'1, tint) :: (_t'5, tint) ::
+               (_t'4, tint) :: (_t'3, tint) :: nil);
+  fn_body :=
+(Ssequence
+  (Ssequence
+    (Sset _t'4
+      (Efield
+        (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_ge noattr)))
+          (Tstruct _secp521r1_ge noattr)) _infinity tint))
+    (Ssequence
+      (Sset _t'5
+        (Efield
+          (Ederef (Etempvar _b (tptr (Tstruct _secp521r1_ge noattr)))
+            (Tstruct _secp521r1_ge noattr)) _infinity tint))
+      (Sifthenelse (Ebinop One (Etempvar _t'4 tint) (Etempvar _t'5 tint)
+                     tint)
+        (Sreturn (Some (Econst_int (Int.repr 0) tint)))
+        Sskip)))
+  (Ssequence
+    (Ssequence
+      (Sset _t'3
+        (Efield
+          (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_ge noattr)))
+            (Tstruct _secp521r1_ge noattr)) _infinity tint))
+      (Sifthenelse (Etempvar _t'3 tint)
+        (Sreturn (Some (Econst_int (Int.repr 1) tint)))
+        Sskip))
+    (Ssequence
+      (Scall None
+        (Evar _secp521r1_fe_copy (Tfunction
+                                   ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                    (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                    nil) tvoid cc_default))
+        ((Eaddrof (Evar _tmp (Tstruct _secp521r1_fe noattr))
+           (tptr (Tstruct _secp521r1_fe noattr))) ::
+         (Eaddrof
+           (Efield
+             (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_ge noattr)))
+               (Tstruct _secp521r1_ge noattr)) _x
+             (Tstruct _secp521r1_fe noattr))
+           (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+      (Ssequence
+        (Scall None
+          (Evar _secp521r1_fe_impl_normalize_weak (Tfunction
+                                                    ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                     nil) tvoid cc_default))
+          ((Eaddrof (Evar _tmp (Tstruct _secp521r1_fe noattr))
+             (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+        (Ssequence
+          (Ssequence
+            (Scall (Some _t'1)
+              (Evar _secp521r1_fe_equal (Tfunction
+                                          ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                           (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                           nil) tint cc_default))
+              ((Eaddrof (Evar _tmp (Tstruct _secp521r1_fe noattr))
+                 (tptr (Tstruct _secp521r1_fe noattr))) ::
+               (Eaddrof
+                 (Efield
+                   (Ederef
+                     (Etempvar _b (tptr (Tstruct _secp521r1_ge noattr)))
+                     (Tstruct _secp521r1_ge noattr)) _x
+                   (Tstruct _secp521r1_fe noattr))
+                 (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+            (Sifthenelse (Eunop Onotbool (Etempvar _t'1 tint) tint)
+              (Sreturn (Some (Econst_int (Int.repr 0) tint)))
+              Sskip))
+          (Ssequence
+            (Scall None
+              (Evar _secp521r1_fe_copy (Tfunction
+                                         ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                          (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                          nil) tvoid cc_default))
+              ((Eaddrof (Evar _tmp (Tstruct _secp521r1_fe noattr))
+                 (tptr (Tstruct _secp521r1_fe noattr))) ::
+               (Eaddrof
+                 (Efield
+                   (Ederef
+                     (Etempvar _a (tptr (Tstruct _secp521r1_ge noattr)))
+                     (Tstruct _secp521r1_ge noattr)) _y
+                   (Tstruct _secp521r1_fe noattr))
+                 (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+            (Ssequence
+              (Scall None
+                (Evar _secp521r1_fe_impl_normalize_weak (Tfunction
+                                                          ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                           nil) tvoid
+                                                          cc_default))
+                ((Eaddrof (Evar _tmp (Tstruct _secp521r1_fe noattr))
+                   (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+              (Ssequence
+                (Ssequence
+                  (Scall (Some _t'2)
+                    (Evar _secp521r1_fe_equal (Tfunction
+                                                ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                 (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                 nil) tint cc_default))
+                    ((Eaddrof (Evar _tmp (Tstruct _secp521r1_fe noattr))
+                       (tptr (Tstruct _secp521r1_fe noattr))) ::
+                     (Eaddrof
+                       (Efield
+                         (Ederef
+                           (Etempvar _b (tptr (Tstruct _secp521r1_ge noattr)))
+                           (Tstruct _secp521r1_ge noattr)) _y
+                         (Tstruct _secp521r1_fe noattr))
+                       (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+                  (Sifthenelse (Eunop Onotbool (Etempvar _t'2 tint) tint)
+                    (Sreturn (Some (Econst_int (Int.repr 0) tint)))
+                    Sskip))
+                (Sreturn (Some (Econst_int (Int.repr 1) tint)))))))))))
+|}.
+
+Definition f_secp521r1_ge_eq_var := {|
+  fn_return := tint;
+  fn_callconv := cc_default;
+  fn_params := ((_a, (tptr (Tstruct _secp521r1_ge noattr))) ::
+                (_b, (tptr (Tstruct _secp521r1_ge noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := ((_t'1, tint) :: nil);
+  fn_body :=
+(Ssequence
+  (Scall None
+    (Evar _secp521r1_ge_verify (Tfunction
+                                 ((tptr (Tstruct _secp521r1_ge noattr)) ::
+                                  nil) tvoid cc_default))
+    ((Etempvar _a (tptr (Tstruct _secp521r1_ge noattr))) :: nil))
+  (Ssequence
+    (Scall None
+      (Evar _secp521r1_ge_verify (Tfunction
+                                   ((tptr (Tstruct _secp521r1_ge noattr)) ::
+                                    nil) tvoid cc_default))
+      ((Etempvar _b (tptr (Tstruct _secp521r1_ge noattr))) :: nil))
+    (Ssequence
+      (Scall (Some _t'1)
+        (Evar _secp521r1_ge_impl_eq_var (Tfunction
+                                          ((tptr (Tstruct _secp521r1_ge noattr)) ::
+                                           (tptr (Tstruct _secp521r1_ge noattr)) ::
+                                           nil) tint cc_default))
+        ((Etempvar _a (tptr (Tstruct _secp521r1_ge noattr))) ::
+         (Etempvar _b (tptr (Tstruct _secp521r1_ge noattr))) :: nil))
+      (Sreturn (Some (Etempvar _t'1 tint))))))
+|}.
+
+Definition f_secp521r1_gej_impl_neg := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_gej noattr))) ::
+                (_a, (tptr (Tstruct _secp521r1_gej noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := ((_t'1, tint) :: nil);
+  fn_body :=
+(Ssequence
+  (Ssequence
+    (Sset _t'1
+      (Efield
+        (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+          (Tstruct _secp521r1_gej noattr)) _infinity tint))
+    (Sassign
+      (Efield
+        (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+          (Tstruct _secp521r1_gej noattr)) _infinity tint)
+      (Etempvar _t'1 tint)))
+  (Ssequence
+    (Scall None
+      (Evar _secp521r1_fe_copy (Tfunction
+                                 ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                  (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                  nil) tvoid cc_default))
+      ((Eaddrof
+         (Efield
+           (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+             (Tstruct _secp521r1_gej noattr)) _x
+           (Tstruct _secp521r1_fe noattr))
+         (tptr (Tstruct _secp521r1_fe noattr))) ::
+       (Eaddrof
+         (Efield
+           (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+             (Tstruct _secp521r1_gej noattr)) _x
+           (Tstruct _secp521r1_fe noattr))
+         (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+    (Ssequence
+      (Scall None
+        (Evar _secp521r1_fe_copy (Tfunction
+                                   ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                    (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                    nil) tvoid cc_default))
+        ((Eaddrof
+           (Efield
+             (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+               (Tstruct _secp521r1_gej noattr)) _y
+             (Tstruct _secp521r1_fe noattr))
+           (tptr (Tstruct _secp521r1_fe noattr))) ::
+         (Eaddrof
+           (Efield
+             (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+               (Tstruct _secp521r1_gej noattr)) _y
+             (Tstruct _secp521r1_fe noattr))
+           (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+      (Ssequence
+        (Scall None
+          (Evar _secp521r1_fe_copy (Tfunction
+                                     ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                      (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                      nil) tvoid cc_default))
+          ((Eaddrof
+             (Efield
+               (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+                 (Tstruct _secp521r1_gej noattr)) _z
+               (Tstruct _secp521r1_fe noattr))
+             (tptr (Tstruct _secp521r1_fe noattr))) ::
+           (Eaddrof
+             (Efield
+               (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+                 (Tstruct _secp521r1_gej noattr)) _z
+               (Tstruct _secp521r1_fe noattr))
+             (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+        (Ssequence
+          (Scall None
+            (Evar _secp521r1_fe_impl_normalize_weak (Tfunction
+                                                      ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                       nil) tvoid cc_default))
+            ((Eaddrof
+               (Efield
+                 (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+                   (Tstruct _secp521r1_gej noattr)) _y
+                 (Tstruct _secp521r1_fe noattr))
+               (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+          (Scall None
+            (Evar _secp521r1_fe_impl_negate_unchecked (Tfunction
+                                                        ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                         (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                         tint :: nil) tvoid
+                                                        cc_default))
+            ((Eaddrof
+               (Efield
+                 (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+                   (Tstruct _secp521r1_gej noattr)) _y
+                 (Tstruct _secp521r1_fe noattr))
+               (tptr (Tstruct _secp521r1_fe noattr))) ::
+             (Eaddrof
+               (Efield
+                 (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+                   (Tstruct _secp521r1_gej noattr)) _y
+                 (Tstruct _secp521r1_fe noattr))
+               (tptr (Tstruct _secp521r1_fe noattr))) ::
+             (Econst_int (Int.repr 1) tint) :: nil)))))))
+|}.
+
+Definition f_secp521r1_gej_neg := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_gej noattr))) ::
+                (_a, (tptr (Tstruct _secp521r1_gej noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := nil;
+  fn_body :=
+(Ssequence
+  (Scall None
+    (Evar _secp521r1_gej_verify (Tfunction
+                                  ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                   nil) tvoid cc_default))
+    ((Etempvar _a (tptr (Tstruct _secp521r1_gej noattr))) :: nil))
+  (Ssequence
+    (Scall None
+      (Evar _secp521r1_gej_impl_neg (Tfunction
+                                      ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                       (tptr (Tstruct _secp521r1_gej noattr)) ::
+                                       nil) tvoid cc_default))
+      ((Etempvar _r (tptr (Tstruct _secp521r1_gej noattr))) ::
+       (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr))) :: nil))
+    (Scall None
+      (Evar _secp521r1_gej_verify (Tfunction
+                                    ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                     nil) tvoid cc_default))
+      ((Etempvar _r (tptr (Tstruct _secp521r1_gej noattr))) :: nil))))
+|}.
+
+Definition f_secp521r1_gej_impl_is_infinity := {|
+  fn_return := tint;
+  fn_callconv := cc_default;
+  fn_params := ((_a, (tptr (Tstruct _secp521r1_gej noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := ((_t'1, tint) :: nil);
+  fn_body :=
+(Ssequence
+  (Sset _t'1
+    (Efield
+      (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+        (Tstruct _secp521r1_gej noattr)) _infinity tint))
+  (Sreturn (Some (Etempvar _t'1 tint))))
+|}.
+
+Definition f_secp521r1_gej_is_infinity := {|
+  fn_return := tint;
+  fn_callconv := cc_default;
+  fn_params := ((_a, (tptr (Tstruct _secp521r1_gej noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := ((_t'1, tint) :: nil);
+  fn_body :=
+(Ssequence
+  (Scall None
+    (Evar _secp521r1_gej_verify (Tfunction
+                                  ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                   nil) tvoid cc_default))
+    ((Etempvar _a (tptr (Tstruct _secp521r1_gej noattr))) :: nil))
+  (Ssequence
+    (Scall (Some _t'1)
+      (Evar _secp521r1_gej_impl_is_infinity (Tfunction
+                                              ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                               nil) tint cc_default))
+      ((Etempvar _a (tptr (Tstruct _secp521r1_gej noattr))) :: nil))
+    (Sreturn (Some (Etempvar _t'1 tint)))))
+|}.
+
+Definition f_secp521r1_ge_impl_is_valid_var := {|
+  fn_return := tint;
+  fn_callconv := cc_default;
+  fn_params := ((_a, (tptr (Tstruct _secp521r1_ge noattr))) :: nil);
+  fn_vars := ((_y2, (Tstruct _secp521r1_fe noattr)) ::
+              (_x3, (Tstruct _secp521r1_fe noattr)) ::
+              (_t, (Tstruct _secp521r1_fe noattr)) :: nil);
+  fn_temps := ((_t'1, tint) :: (_t'2, tint) :: nil);
+  fn_body :=
+(Ssequence
+  (Ssequence
+    (Sset _t'2
+      (Efield
+        (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_ge noattr)))
+          (Tstruct _secp521r1_ge noattr)) _infinity tint))
+    (Sifthenelse (Etempvar _t'2 tint)
+      (Sreturn (Some (Econst_int (Int.repr 0) tint)))
+      Sskip))
+  (Ssequence
+    (Scall None
+      (Evar _secp521r1_fe_impl_sqr (Tfunction
+                                     ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                      (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                      nil) tvoid cc_default))
+      ((Eaddrof (Evar _y2 (Tstruct _secp521r1_fe noattr))
+         (tptr (Tstruct _secp521r1_fe noattr))) ::
+       (Eaddrof
+         (Efield
+           (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_ge noattr)))
+             (Tstruct _secp521r1_ge noattr)) _y
+           (Tstruct _secp521r1_fe noattr))
+         (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+    (Ssequence
+      (Scall None
+        (Evar _secp521r1_fe_impl_sqr (Tfunction
+                                       ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                        (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                        nil) tvoid cc_default))
+        ((Eaddrof (Evar _x3 (Tstruct _secp521r1_fe noattr))
+           (tptr (Tstruct _secp521r1_fe noattr))) ::
+         (Eaddrof
+           (Efield
+             (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_ge noattr)))
+               (Tstruct _secp521r1_ge noattr)) _x
+             (Tstruct _secp521r1_fe noattr))
+           (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+      (Ssequence
+        (Scall None
+          (Evar _secp521r1_fe_impl_set_int_unchecked (Tfunction
+                                                       ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                        tint :: nil) tvoid
+                                                       cc_default))
+          ((Eaddrof (Evar _t (Tstruct _secp521r1_fe noattr))
+             (tptr (Tstruct _secp521r1_fe noattr))) ::
+           (Econst_int (Int.repr 3) tint) :: nil))
+        (Ssequence
+          (Scall None
+            (Evar _secp521r1_fe_impl_negate_unchecked (Tfunction
+                                                        ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                         (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                         tint :: nil) tvoid
+                                                        cc_default))
+            ((Eaddrof (Evar _t (Tstruct _secp521r1_fe noattr))
+               (tptr (Tstruct _secp521r1_fe noattr))) ::
+             (Eaddrof (Evar _t (Tstruct _secp521r1_fe noattr))
+               (tptr (Tstruct _secp521r1_fe noattr))) ::
+             (Econst_int (Int.repr 1) tint) :: nil))
+          (Ssequence
+            (Scall None
+              (Evar _secp521r1_fe_impl_add (Tfunction
+                                             ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                              (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                              nil) tvoid cc_default))
+              ((Eaddrof (Evar _x3 (Tstruct _secp521r1_fe noattr))
+                 (tptr (Tstruct _secp521r1_fe noattr))) ::
+               (Eaddrof (Evar _t (Tstruct _secp521r1_fe noattr))
+                 (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+            (Ssequence
+              (Scall None
+                (Evar _secp521r1_fe_impl_mul (Tfunction
+                                               ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                nil) tvoid cc_default))
+                ((Eaddrof (Evar _x3 (Tstruct _secp521r1_fe noattr))
+                   (tptr (Tstruct _secp521r1_fe noattr))) ::
+                 (Eaddrof (Evar _x3 (Tstruct _secp521r1_fe noattr))
+                   (tptr (Tstruct _secp521r1_fe noattr))) ::
+                 (Eaddrof
+                   (Efield
+                     (Ederef
+                       (Etempvar _a (tptr (Tstruct _secp521r1_ge noattr)))
+                       (Tstruct _secp521r1_ge noattr)) _x
+                     (Tstruct _secp521r1_fe noattr))
+                   (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+              (Ssequence
+                (Scall None
+                  (Evar _secp521r1_fe_impl_add (Tfunction
+                                                 ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                  (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                  nil) tvoid cc_default))
+                  ((Eaddrof (Evar _x3 (Tstruct _secp521r1_fe noattr))
+                     (tptr (Tstruct _secp521r1_fe noattr))) ::
+                   (Eaddrof
+                     (Evar _secp521r1_fe_const_b (Tstruct _secp521r1_fe noattr))
+                     (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+                (Ssequence
+                  (Scall (Some _t'1)
+                    (Evar _secp521r1_fe_equal (Tfunction
+                                                ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                 (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                 nil) tint cc_default))
+                    ((Eaddrof (Evar _y2 (Tstruct _secp521r1_fe noattr))
+                       (tptr (Tstruct _secp521r1_fe noattr))) ::
+                     (Eaddrof (Evar _x3 (Tstruct _secp521r1_fe noattr))
+                       (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+                  (Sreturn (Some (Etempvar _t'1 tint))))))))))))
+|}.
+
+Definition f_secp521r1_ge_is_valid_var := {|
+  fn_return := tint;
+  fn_callconv := cc_default;
+  fn_params := ((_a, (tptr (Tstruct _secp521r1_ge noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := ((_t'1, tint) :: nil);
+  fn_body :=
+(Ssequence
+  (Scall None
+    (Evar _secp521r1_ge_verify (Tfunction
+                                 ((tptr (Tstruct _secp521r1_ge noattr)) ::
+                                  nil) tvoid cc_default))
+    ((Etempvar _a (tptr (Tstruct _secp521r1_ge noattr))) :: nil))
+  (Ssequence
+    (Scall (Some _t'1)
+      (Evar _secp521r1_ge_impl_is_valid_var (Tfunction
+                                              ((tptr (Tstruct _secp521r1_ge noattr)) ::
+                                               nil) tint cc_default))
+      ((Etempvar _a (tptr (Tstruct _secp521r1_ge noattr))) :: nil))
+    (Sreturn (Some (Etempvar _t'1 tint)))))
+|}.
+
+Definition f_secp521r1_gej_impl_double := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_gej noattr))) ::
+                (_a, (tptr (Tstruct _secp521r1_gej noattr))) :: nil);
+  fn_vars := ((_l, (Tstruct _secp521r1_fe noattr)) ::
+              (_s, (Tstruct _secp521r1_fe noattr)) ::
+              (_t, (Tstruct _secp521r1_fe noattr)) ::
+              (_zz, (Tstruct _secp521r1_fe noattr)) :: nil);
+  fn_temps := ((_t'1, tint) :: nil);
+  fn_body :=
+(Ssequence
+  (Ssequence
+    (Sset _t'1
+      (Efield
+        (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+          (Tstruct _secp521r1_gej noattr)) _infinity tint))
+    (Sassign
+      (Efield
+        (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+          (Tstruct _secp521r1_gej noattr)) _infinity tint)
+      (Etempvar _t'1 tint)))
+  (Ssequence
+    (Scall None
+      (Evar _secp521r1_fe_impl_sqr (Tfunction
+                                     ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                      (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                      nil) tvoid cc_default))
+      ((Eaddrof (Evar _zz (Tstruct _secp521r1_fe noattr))
+         (tptr (Tstruct _secp521r1_fe noattr))) ::
+       (Eaddrof
+         (Efield
+           (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+             (Tstruct _secp521r1_gej noattr)) _z
+           (Tstruct _secp521r1_fe noattr))
+         (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+    (Ssequence
+      (Scall None
+        (Evar _secp521r1_fe_impl_negate_unchecked (Tfunction
+                                                    ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                     (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                     tint :: nil) tvoid
+                                                    cc_default))
+        ((Eaddrof (Evar _l (Tstruct _secp521r1_fe noattr))
+           (tptr (Tstruct _secp521r1_fe noattr))) ::
+         (Eaddrof (Evar _zz (Tstruct _secp521r1_fe noattr))
+           (tptr (Tstruct _secp521r1_fe noattr))) ::
+         (Econst_int (Int.repr 1) tint) :: nil))
+      (Ssequence
+        (Scall None
+          (Evar _secp521r1_fe_impl_add (Tfunction
+                                         ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                          (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                          nil) tvoid cc_default))
+          ((Eaddrof (Evar _l (Tstruct _secp521r1_fe noattr))
+             (tptr (Tstruct _secp521r1_fe noattr))) ::
+           (Eaddrof
+             (Efield
+               (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+                 (Tstruct _secp521r1_gej noattr)) _x
+               (Tstruct _secp521r1_fe noattr))
+             (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+        (Ssequence
+          (Scall None
+            (Evar _secp521r1_fe_impl_add (Tfunction
+                                           ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                            (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                            nil) tvoid cc_default))
+            ((Eaddrof (Evar _zz (Tstruct _secp521r1_fe noattr))
+               (tptr (Tstruct _secp521r1_fe noattr))) ::
+             (Eaddrof
+               (Efield
+                 (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+                   (Tstruct _secp521r1_gej noattr)) _x
+                 (Tstruct _secp521r1_fe noattr))
+               (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+          (Ssequence
+            (Scall None
+              (Evar _secp521r1_fe_impl_mul (Tfunction
+                                             ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                              (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                              (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                              nil) tvoid cc_default))
+              ((Eaddrof (Evar _l (Tstruct _secp521r1_fe noattr))
+                 (tptr (Tstruct _secp521r1_fe noattr))) ::
+               (Eaddrof (Evar _l (Tstruct _secp521r1_fe noattr))
+                 (tptr (Tstruct _secp521r1_fe noattr))) ::
+               (Eaddrof (Evar _zz (Tstruct _secp521r1_fe noattr))
+                 (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+            (Ssequence
+              (Scall None
+                (Evar _secp521r1_fe_impl_mul (Tfunction
+                                               ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                nil) tvoid cc_default))
+                ((Eaddrof
+                   (Efield
+                     (Ederef
+                       (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+                       (Tstruct _secp521r1_gej noattr)) _z
+                     (Tstruct _secp521r1_fe noattr))
+                   (tptr (Tstruct _secp521r1_fe noattr))) ::
+                 (Eaddrof
+                   (Efield
+                     (Ederef
+                       (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+                       (Tstruct _secp521r1_gej noattr)) _z
+                     (Tstruct _secp521r1_fe noattr))
+                   (tptr (Tstruct _secp521r1_fe noattr))) ::
+                 (Eaddrof
+                   (Efield
+                     (Ederef
+                       (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+                       (Tstruct _secp521r1_gej noattr)) _y
+                     (Tstruct _secp521r1_fe noattr))
+                   (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+              (Ssequence
+                (Scall None
+                  (Evar _secp521r1_fe_impl_sqr (Tfunction
+                                                 ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                  (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                  nil) tvoid cc_default))
+                  ((Eaddrof (Evar _s (Tstruct _secp521r1_fe noattr))
+                     (tptr (Tstruct _secp521r1_fe noattr))) ::
+                   (Eaddrof
+                     (Efield
+                       (Ederef
+                         (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+                         (Tstruct _secp521r1_gej noattr)) _y
+                       (Tstruct _secp521r1_fe noattr))
+                     (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+                (Ssequence
+                  (Scall None
+                    (Evar _secp521r1_fe_impl_mul_int_unchecked (Tfunction
+                                                                 ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                  tint ::
+                                                                  nil) tvoid
+                                                                 cc_default))
+                    ((Eaddrof (Evar _l (Tstruct _secp521r1_fe noattr))
+                       (tptr (Tstruct _secp521r1_fe noattr))) ::
+                     (Econst_int (Int.repr 3) tint) :: nil))
+                  (Ssequence
+                    (Scall None
+                      (Evar _secp521r1_fe_impl_half (Tfunction
+                                                      ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                       nil) tvoid cc_default))
+                      ((Eaddrof (Evar _l (Tstruct _secp521r1_fe noattr))
+                         (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+                    (Ssequence
+                      (Scall None
+                        (Evar _secp521r1_fe_impl_negate_unchecked (Tfunction
+                                                                    ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                    (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                    tint ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                        ((Eaddrof (Evar _t (Tstruct _secp521r1_fe noattr))
+                           (tptr (Tstruct _secp521r1_fe noattr))) ::
+                         (Eaddrof (Evar _s (Tstruct _secp521r1_fe noattr))
+                           (tptr (Tstruct _secp521r1_fe noattr))) ::
+                         (Econst_int (Int.repr 1) tint) :: nil))
+                      (Ssequence
+                        (Scall None
+                          (Evar _secp521r1_fe_impl_mul (Tfunction
+                                                         ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                          (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                          (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                          nil) tvoid
+                                                         cc_default))
+                          ((Eaddrof (Evar _t (Tstruct _secp521r1_fe noattr))
+                             (tptr (Tstruct _secp521r1_fe noattr))) ::
+                           (Eaddrof (Evar _t (Tstruct _secp521r1_fe noattr))
+                             (tptr (Tstruct _secp521r1_fe noattr))) ::
+                           (Eaddrof
+                             (Efield
+                               (Ederef
+                                 (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+                                 (Tstruct _secp521r1_gej noattr)) _x
+                               (Tstruct _secp521r1_fe noattr))
+                             (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+                        (Ssequence
+                          (Scall None
+                            (Evar _secp521r1_fe_impl_sqr (Tfunction
+                                                           ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                            (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                            nil) tvoid
+                                                           cc_default))
+                            ((Eaddrof
+                               (Efield
+                                 (Ederef
+                                   (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+                                   (Tstruct _secp521r1_gej noattr)) _x
+                                 (Tstruct _secp521r1_fe noattr))
+                               (tptr (Tstruct _secp521r1_fe noattr))) ::
+                             (Eaddrof
+                               (Evar _l (Tstruct _secp521r1_fe noattr))
+                               (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+                          (Ssequence
+                            (Scall None
+                              (Evar _secp521r1_fe_impl_add (Tfunction
+                                                             ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                              (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                              nil) tvoid
+                                                             cc_default))
+                              ((Eaddrof
+                                 (Efield
+                                   (Ederef
+                                     (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+                                     (Tstruct _secp521r1_gej noattr)) _x
+                                   (Tstruct _secp521r1_fe noattr))
+                                 (tptr (Tstruct _secp521r1_fe noattr))) ::
+                               (Eaddrof
+                                 (Evar _t (Tstruct _secp521r1_fe noattr))
+                                 (tptr (Tstruct _secp521r1_fe noattr))) ::
+                               nil))
+                            (Ssequence
+                              (Scall None
+                                (Evar _secp521r1_fe_impl_add (Tfunction
+                                                               ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                nil) tvoid
+                                                               cc_default))
+                                ((Eaddrof
+                                   (Efield
+                                     (Ederef
+                                       (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+                                       (Tstruct _secp521r1_gej noattr)) _x
+                                     (Tstruct _secp521r1_fe noattr))
+                                   (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                 (Eaddrof
+                                   (Evar _t (Tstruct _secp521r1_fe noattr))
+                                   (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                 nil))
+                              (Ssequence
+                                (Scall None
+                                  (Evar _secp521r1_fe_impl_sqr (Tfunction
+                                                                 ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                  (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                  nil) tvoid
+                                                                 cc_default))
+                                  ((Eaddrof
+                                     (Evar _s (Tstruct _secp521r1_fe noattr))
+                                     (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                   (Eaddrof
+                                     (Evar _s (Tstruct _secp521r1_fe noattr))
+                                     (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                   nil))
+                                (Ssequence
+                                  (Scall None
+                                    (Evar _secp521r1_fe_impl_add (Tfunction
+                                                                   ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                    (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                    nil)
+                                                                   tvoid
+                                                                   cc_default))
+                                    ((Eaddrof
+                                       (Evar _t (Tstruct _secp521r1_fe noattr))
+                                       (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                     (Eaddrof
+                                       (Efield
+                                         (Ederef
+                                           (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+                                           (Tstruct _secp521r1_gej noattr))
+                                         _x (Tstruct _secp521r1_fe noattr))
+                                       (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                     nil))
+                                  (Ssequence
+                                    (Scall None
+                                      (Evar _secp521r1_fe_impl_mul (Tfunction
+                                                                    ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                    (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                    (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                      ((Eaddrof
+                                         (Efield
+                                           (Ederef
+                                             (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+                                             (Tstruct _secp521r1_gej noattr))
+                                           _y (Tstruct _secp521r1_fe noattr))
+                                         (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                       (Eaddrof
+                                         (Evar _t (Tstruct _secp521r1_fe noattr))
+                                         (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                       (Eaddrof
+                                         (Evar _l (Tstruct _secp521r1_fe noattr))
+                                         (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                       nil))
+                                    (Ssequence
+                                      (Scall None
+                                        (Evar _secp521r1_fe_impl_add 
+                                        (Tfunction
+                                          ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                           (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                           nil) tvoid cc_default))
+                                        ((Eaddrof
+                                           (Efield
+                                             (Ederef
+                                               (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+                                               (Tstruct _secp521r1_gej noattr))
+                                             _y
+                                             (Tstruct _secp521r1_fe noattr))
+                                           (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                         (Eaddrof
+                                           (Evar _s (Tstruct _secp521r1_fe noattr))
+                                           (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                         nil))
+                                      (Scall None
+                                        (Evar _secp521r1_fe_impl_negate_unchecked 
+                                        (Tfunction
+                                          ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                           (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                           tint :: nil) tvoid cc_default))
+                                        ((Eaddrof
+                                           (Efield
+                                             (Ederef
+                                               (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+                                               (Tstruct _secp521r1_gej noattr))
+                                             _y
+                                             (Tstruct _secp521r1_fe noattr))
+                                           (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                         (Eaddrof
+                                           (Efield
+                                             (Ederef
+                                               (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+                                               (Tstruct _secp521r1_gej noattr))
+                                             _y
+                                             (Tstruct _secp521r1_fe noattr))
+                                           (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                         (Econst_int (Int.repr 2) tint) ::
+                                         nil)))))))))))))))))))))
+|}.
+
+Definition f_secp521r1_gej_double := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_gej noattr))) ::
+                (_a, (tptr (Tstruct _secp521r1_gej noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := nil;
+  fn_body :=
+(Ssequence
+  (Scall None
+    (Evar _secp521r1_gej_verify (Tfunction
+                                  ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                   nil) tvoid cc_default))
+    ((Etempvar _a (tptr (Tstruct _secp521r1_gej noattr))) :: nil))
+  (Ssequence
+    (Scall None
+      (Evar _secp521r1_gej_impl_double (Tfunction
+                                         ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                          (tptr (Tstruct _secp521r1_gej noattr)) ::
+                                          nil) tvoid cc_default))
+      ((Etempvar _r (tptr (Tstruct _secp521r1_gej noattr))) ::
+       (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr))) :: nil))
+    (Scall None
+      (Evar _secp521r1_gej_verify (Tfunction
+                                    ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                     nil) tvoid cc_default))
+      ((Etempvar _r (tptr (Tstruct _secp521r1_gej noattr))) :: nil))))
+|}.
+
+Definition f_secp521r1_gej_impl_double_var := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_gej noattr))) ::
+                (_a, (tptr (Tstruct _secp521r1_gej noattr))) ::
+                (_rzr, (tptr (Tstruct _secp521r1_fe noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := ((_t'1, tint) :: nil);
+  fn_body :=
+(Ssequence
+  (Ssequence
+    (Sset _t'1
+      (Efield
+        (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+          (Tstruct _secp521r1_gej noattr)) _infinity tint))
+    (Sifthenelse (Etempvar _t'1 tint)
+      (Ssequence
+        (Scall None
+          (Evar _secp521r1_gej_set_infinity (Tfunction
+                                              ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                               nil) tvoid cc_default))
+          ((Etempvar _r (tptr (Tstruct _secp521r1_gej noattr))) :: nil))
+        (Ssequence
+          (Sifthenelse (Ebinop One
+                         (Etempvar _rzr (tptr (Tstruct _secp521r1_fe noattr)))
+                         (Ecast (Econst_int (Int.repr 0) tint) (tptr tvoid))
+                         tint)
+            (Scall None
+              (Evar _secp521r1_fe_impl_set_int_unchecked (Tfunction
+                                                           ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                            tint :: nil)
+                                                           tvoid cc_default))
+              ((Etempvar _rzr (tptr (Tstruct _secp521r1_fe noattr))) ::
+               (Econst_int (Int.repr 1) tint) :: nil))
+            Sskip)
+          (Sreturn None)))
+      Sskip))
+  (Ssequence
+    (Sifthenelse (Ebinop One
+                   (Etempvar _rzr (tptr (Tstruct _secp521r1_fe noattr)))
+                   (Ecast (Econst_int (Int.repr 0) tint) (tptr tvoid)) tint)
+      (Ssequence
+        (Scall None
+          (Evar _secp521r1_fe_copy (Tfunction
+                                     ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                      (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                      nil) tvoid cc_default))
+          ((Etempvar _rzr (tptr (Tstruct _secp521r1_fe noattr))) ::
+           (Eaddrof
+             (Efield
+               (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+                 (Tstruct _secp521r1_gej noattr)) _y
+               (Tstruct _secp521r1_fe noattr))
+             (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+        (Scall None
+          (Evar _secp521r1_fe_impl_normalize_weak (Tfunction
+                                                    ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                     nil) tvoid cc_default))
+          ((Etempvar _rzr (tptr (Tstruct _secp521r1_fe noattr))) :: nil)))
+      Sskip)
+    (Scall None
+      (Evar _secp521r1_gej_double (Tfunction
+                                    ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                     (tptr (Tstruct _secp521r1_gej noattr)) ::
+                                     nil) tvoid cc_default))
+      ((Etempvar _r (tptr (Tstruct _secp521r1_gej noattr))) ::
+       (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr))) :: nil))))
+|}.
+
+Definition f_secp521r1_gej_double_var := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_gej noattr))) ::
+                (_a, (tptr (Tstruct _secp521r1_gej noattr))) ::
+                (_rzr, (tptr (Tstruct _secp521r1_fe noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := nil;
+  fn_body :=
+(Ssequence
+  (Scall None
+    (Evar _secp521r1_gej_verify (Tfunction
+                                  ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                   nil) tvoid cc_default))
+    ((Etempvar _a (tptr (Tstruct _secp521r1_gej noattr))) :: nil))
+  (Ssequence
+    (Scall None
+      (Evar _secp521r1_gej_impl_double_var (Tfunction
+                                             ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                              (tptr (Tstruct _secp521r1_gej noattr)) ::
+                                              (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                              nil) tvoid cc_default))
+      ((Etempvar _r (tptr (Tstruct _secp521r1_gej noattr))) ::
+       (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr))) ::
+       (Etempvar _rzr (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+    (Ssequence
+      (Scall None
+        (Evar _secp521r1_gej_verify (Tfunction
+                                      ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                       nil) tvoid cc_default))
+        ((Etempvar _r (tptr (Tstruct _secp521r1_gej noattr))) :: nil))
+      (Sifthenelse (Ebinop One
+                     (Etempvar _rzr (tptr (Tstruct _secp521r1_fe noattr)))
+                     (Ecast (Econst_int (Int.repr 0) tint) (tptr tvoid))
+                     tint)
+        (Scall None
+          (Evar _secp521r1_fe_verify (Tfunction
+                                       ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                        nil) tvoid cc_default))
+          ((Etempvar _rzr (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+        Sskip))))
+|}.
+
+Definition f_secp521r1_gej_impl_add_var := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_gej noattr))) ::
+                (_a, (tptr (Tstruct _secp521r1_gej noattr))) ::
+                (_b, (tptr (Tstruct _secp521r1_gej noattr))) ::
+                (_rzr, (tptr (Tstruct _secp521r1_fe noattr))) :: nil);
+  fn_vars := ((_z22, (Tstruct _secp521r1_fe noattr)) ::
+              (_z12, (Tstruct _secp521r1_fe noattr)) ::
+              (_u1, (Tstruct _secp521r1_fe noattr)) ::
+              (_u2, (Tstruct _secp521r1_fe noattr)) ::
+              (_s1, (Tstruct _secp521r1_fe noattr)) ::
+              (_s2, (Tstruct _secp521r1_fe noattr)) ::
+              (_h, (Tstruct _secp521r1_fe noattr)) ::
+              (_i, (Tstruct _secp521r1_fe noattr)) ::
+              (_h2, (Tstruct _secp521r1_fe noattr)) ::
+              (_h3, (Tstruct _secp521r1_fe noattr)) ::
+              (_t, (Tstruct _secp521r1_fe noattr)) :: nil);
+  fn_temps := ((_t'2, tint) :: (_t'1, tint) :: (_t'4, tint) ::
+               (_t'3, tint) :: nil);
+  fn_body :=
+(Ssequence
+  (Ssequence
+    (Sset _t'4
+      (Efield
+        (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+          (Tstruct _secp521r1_gej noattr)) _infinity tint))
+    (Sifthenelse (Etempvar _t'4 tint)
+      (Ssequence
+        (Scall None
+          (Evar _secp521r1_gej_copy (Tfunction
+                                      ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                       (tptr (Tstruct _secp521r1_gej noattr)) ::
+                                       nil) tvoid cc_default))
+          ((Etempvar _r (tptr (Tstruct _secp521r1_gej noattr))) ::
+           (Etempvar _b (tptr (Tstruct _secp521r1_gej noattr))) :: nil))
+        (Sreturn None))
+      Sskip))
+  (Ssequence
+    (Ssequence
+      (Sset _t'3
+        (Efield
+          (Ederef (Etempvar _b (tptr (Tstruct _secp521r1_gej noattr)))
+            (Tstruct _secp521r1_gej noattr)) _infinity tint))
+      (Sifthenelse (Etempvar _t'3 tint)
+        (Ssequence
+          (Sifthenelse (Ebinop One
+                         (Etempvar _rzr (tptr (Tstruct _secp521r1_fe noattr)))
+                         (Ecast (Econst_int (Int.repr 0) tint) (tptr tvoid))
+                         tint)
+            (Scall None
+              (Evar _secp521r1_fe_impl_set_int_unchecked (Tfunction
+                                                           ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                            tint :: nil)
+                                                           tvoid cc_default))
+              ((Etempvar _rzr (tptr (Tstruct _secp521r1_fe noattr))) ::
+               (Econst_int (Int.repr 1) tint) :: nil))
+            Sskip)
+          (Ssequence
+            (Scall None
+              (Evar _secp521r1_gej_copy (Tfunction
+                                          ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                           (tptr (Tstruct _secp521r1_gej noattr)) ::
+                                           nil) tvoid cc_default))
+              ((Etempvar _r (tptr (Tstruct _secp521r1_gej noattr))) ::
+               (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr))) :: nil))
+            (Sreturn None)))
+        Sskip))
+    (Ssequence
+      (Scall None
+        (Evar _secp521r1_fe_impl_sqr (Tfunction
+                                       ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                        (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                        nil) tvoid cc_default))
+        ((Eaddrof (Evar _z22 (Tstruct _secp521r1_fe noattr))
+           (tptr (Tstruct _secp521r1_fe noattr))) ::
+         (Eaddrof
+           (Efield
+             (Ederef (Etempvar _b (tptr (Tstruct _secp521r1_gej noattr)))
+               (Tstruct _secp521r1_gej noattr)) _z
+             (Tstruct _secp521r1_fe noattr))
+           (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+      (Ssequence
+        (Scall None
+          (Evar _secp521r1_fe_impl_sqr (Tfunction
+                                         ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                          (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                          nil) tvoid cc_default))
+          ((Eaddrof (Evar _z12 (Tstruct _secp521r1_fe noattr))
+             (tptr (Tstruct _secp521r1_fe noattr))) ::
+           (Eaddrof
+             (Efield
+               (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+                 (Tstruct _secp521r1_gej noattr)) _z
+               (Tstruct _secp521r1_fe noattr))
+             (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+        (Ssequence
+          (Scall None
+            (Evar _secp521r1_fe_impl_mul (Tfunction
+                                           ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                            (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                            (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                            nil) tvoid cc_default))
+            ((Eaddrof (Evar _u1 (Tstruct _secp521r1_fe noattr))
+               (tptr (Tstruct _secp521r1_fe noattr))) ::
+             (Eaddrof
+               (Efield
+                 (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+                   (Tstruct _secp521r1_gej noattr)) _x
+                 (Tstruct _secp521r1_fe noattr))
+               (tptr (Tstruct _secp521r1_fe noattr))) ::
+             (Eaddrof (Evar _z22 (Tstruct _secp521r1_fe noattr))
+               (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+          (Ssequence
+            (Scall None
+              (Evar _secp521r1_fe_impl_mul (Tfunction
+                                             ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                              (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                              (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                              nil) tvoid cc_default))
+              ((Eaddrof (Evar _u2 (Tstruct _secp521r1_fe noattr))
+                 (tptr (Tstruct _secp521r1_fe noattr))) ::
+               (Eaddrof
+                 (Efield
+                   (Ederef
+                     (Etempvar _b (tptr (Tstruct _secp521r1_gej noattr)))
+                     (Tstruct _secp521r1_gej noattr)) _x
+                   (Tstruct _secp521r1_fe noattr))
+                 (tptr (Tstruct _secp521r1_fe noattr))) ::
+               (Eaddrof (Evar _z12 (Tstruct _secp521r1_fe noattr))
+                 (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+            (Ssequence
+              (Scall None
+                (Evar _secp521r1_fe_impl_mul (Tfunction
+                                               ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                nil) tvoid cc_default))
+                ((Eaddrof (Evar _s1 (Tstruct _secp521r1_fe noattr))
+                   (tptr (Tstruct _secp521r1_fe noattr))) ::
+                 (Eaddrof
+                   (Efield
+                     (Ederef
+                       (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+                       (Tstruct _secp521r1_gej noattr)) _y
+                     (Tstruct _secp521r1_fe noattr))
+                   (tptr (Tstruct _secp521r1_fe noattr))) ::
+                 (Eaddrof (Evar _z22 (Tstruct _secp521r1_fe noattr))
+                   (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+              (Ssequence
+                (Scall None
+                  (Evar _secp521r1_fe_impl_mul (Tfunction
+                                                 ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                  (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                  (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                  nil) tvoid cc_default))
+                  ((Eaddrof (Evar _s1 (Tstruct _secp521r1_fe noattr))
+                     (tptr (Tstruct _secp521r1_fe noattr))) ::
+                   (Eaddrof (Evar _s1 (Tstruct _secp521r1_fe noattr))
+                     (tptr (Tstruct _secp521r1_fe noattr))) ::
+                   (Eaddrof
+                     (Efield
+                       (Ederef
+                         (Etempvar _b (tptr (Tstruct _secp521r1_gej noattr)))
+                         (Tstruct _secp521r1_gej noattr)) _z
+                       (Tstruct _secp521r1_fe noattr))
+                     (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+                (Ssequence
+                  (Scall None
+                    (Evar _secp521r1_fe_impl_mul (Tfunction
+                                                   ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                    (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                    (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                    nil) tvoid cc_default))
+                    ((Eaddrof (Evar _s2 (Tstruct _secp521r1_fe noattr))
+                       (tptr (Tstruct _secp521r1_fe noattr))) ::
+                     (Eaddrof
+                       (Efield
+                         (Ederef
+                           (Etempvar _b (tptr (Tstruct _secp521r1_gej noattr)))
+                           (Tstruct _secp521r1_gej noattr)) _y
+                         (Tstruct _secp521r1_fe noattr))
+                       (tptr (Tstruct _secp521r1_fe noattr))) ::
+                     (Eaddrof (Evar _z12 (Tstruct _secp521r1_fe noattr))
+                       (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+                  (Ssequence
+                    (Scall None
+                      (Evar _secp521r1_fe_impl_mul (Tfunction
+                                                     ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                      (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                      (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                      nil) tvoid cc_default))
+                      ((Eaddrof (Evar _s2 (Tstruct _secp521r1_fe noattr))
+                         (tptr (Tstruct _secp521r1_fe noattr))) ::
+                       (Eaddrof (Evar _s2 (Tstruct _secp521r1_fe noattr))
+                         (tptr (Tstruct _secp521r1_fe noattr))) ::
+                       (Eaddrof
+                         (Efield
+                           (Ederef
+                             (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+                             (Tstruct _secp521r1_gej noattr)) _z
+                           (Tstruct _secp521r1_fe noattr))
+                         (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+                    (Ssequence
+                      (Scall None
+                        (Evar _secp521r1_fe_impl_negate_unchecked (Tfunction
+                                                                    ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                    (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                    tint ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                        ((Eaddrof (Evar _h (Tstruct _secp521r1_fe noattr))
+                           (tptr (Tstruct _secp521r1_fe noattr))) ::
+                         (Eaddrof (Evar _u1 (Tstruct _secp521r1_fe noattr))
+                           (tptr (Tstruct _secp521r1_fe noattr))) ::
+                         (Econst_int (Int.repr 1) tint) :: nil))
+                      (Ssequence
+                        (Scall None
+                          (Evar _secp521r1_fe_impl_add (Tfunction
+                                                         ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                          (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                          nil) tvoid
+                                                         cc_default))
+                          ((Eaddrof (Evar _h (Tstruct _secp521r1_fe noattr))
+                             (tptr (Tstruct _secp521r1_fe noattr))) ::
+                           (Eaddrof (Evar _u2 (Tstruct _secp521r1_fe noattr))
+                             (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+                        (Ssequence
+                          (Scall None
+                            (Evar _secp521r1_fe_impl_negate_unchecked 
+                            (Tfunction
+                              ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                               (tptr (Tstruct _secp521r1_fe noattr)) ::
+                               tint :: nil) tvoid cc_default))
+                            ((Eaddrof
+                               (Evar _i (Tstruct _secp521r1_fe noattr))
+                               (tptr (Tstruct _secp521r1_fe noattr))) ::
+                             (Eaddrof
+                               (Evar _s2 (Tstruct _secp521r1_fe noattr))
+                               (tptr (Tstruct _secp521r1_fe noattr))) ::
+                             (Econst_int (Int.repr 1) tint) :: nil))
+                          (Ssequence
+                            (Scall None
+                              (Evar _secp521r1_fe_impl_add (Tfunction
+                                                             ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                              (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                              nil) tvoid
+                                                             cc_default))
+                              ((Eaddrof
+                                 (Evar _i (Tstruct _secp521r1_fe noattr))
+                                 (tptr (Tstruct _secp521r1_fe noattr))) ::
+                               (Eaddrof
+                                 (Evar _s1 (Tstruct _secp521r1_fe noattr))
+                                 (tptr (Tstruct _secp521r1_fe noattr))) ::
+                               nil))
+                            (Ssequence
+                              (Ssequence
+                                (Scall (Some _t'2)
+                                  (Evar _secp521r1_fe_impl_normalizes_to_zero_var 
+                                  (Tfunction
+                                    ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                     nil) tint cc_default))
+                                  ((Eaddrof
+                                     (Evar _h (Tstruct _secp521r1_fe noattr))
+                                     (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                   nil))
+                                (Sifthenelse (Etempvar _t'2 tint)
+                                  (Ssequence
+                                    (Ssequence
+                                      (Scall (Some _t'1)
+                                        (Evar _secp521r1_fe_impl_normalizes_to_zero_var 
+                                        (Tfunction
+                                          ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                           nil) tint cc_default))
+                                        ((Eaddrof
+                                           (Evar _i (Tstruct _secp521r1_fe noattr))
+                                           (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                         nil))
+                                      (Sifthenelse (Etempvar _t'1 tint)
+                                        (Scall None
+                                          (Evar _secp521r1_gej_double_var 
+                                          (Tfunction
+                                            ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                             (tptr (Tstruct _secp521r1_gej noattr)) ::
+                                             (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                             nil) tvoid cc_default))
+                                          ((Etempvar _r (tptr (Tstruct _secp521r1_gej noattr))) ::
+                                           (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr))) ::
+                                           (Etempvar _rzr (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                           nil))
+                                        (Ssequence
+                                          (Sifthenelse (Ebinop One
+                                                         (Etempvar _rzr (tptr (Tstruct _secp521r1_fe noattr)))
+                                                         (Ecast
+                                                           (Econst_int (Int.repr 0) tint)
+                                                           (tptr tvoid))
+                                                         tint)
+                                            (Scall None
+                                              (Evar _secp521r1_fe_impl_set_int_unchecked 
+                                              (Tfunction
+                                                ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                 tint :: nil) tvoid
+                                                cc_default))
+                                              ((Etempvar _rzr (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                               (Econst_int (Int.repr 0) tint) ::
+                                               nil))
+                                            Sskip)
+                                          (Scall None
+                                            (Evar _secp521r1_gej_set_infinity 
+                                            (Tfunction
+                                              ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                               nil) tvoid cc_default))
+                                            ((Etempvar _r (tptr (Tstruct _secp521r1_gej noattr))) ::
+                                             nil)))))
+                                    (Sreturn None))
+                                  Sskip))
+                              (Ssequence
+                                (Sassign
+                                  (Efield
+                                    (Ederef
+                                      (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+                                      (Tstruct _secp521r1_gej noattr))
+                                    _infinity tint)
+                                  (Econst_int (Int.repr 0) tint))
+                                (Ssequence
+                                  (Scall None
+                                    (Evar _secp521r1_fe_impl_mul (Tfunction
+                                                                   ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                    (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                    (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                    nil)
+                                                                   tvoid
+                                                                   cc_default))
+                                    ((Eaddrof
+                                       (Evar _t (Tstruct _secp521r1_fe noattr))
+                                       (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                     (Eaddrof
+                                       (Evar _h (Tstruct _secp521r1_fe noattr))
+                                       (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                     (Eaddrof
+                                       (Efield
+                                         (Ederef
+                                           (Etempvar _b (tptr (Tstruct _secp521r1_gej noattr)))
+                                           (Tstruct _secp521r1_gej noattr))
+                                         _z (Tstruct _secp521r1_fe noattr))
+                                       (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                     nil))
+                                  (Ssequence
+                                    (Sifthenelse (Ebinop One
+                                                   (Etempvar _rzr (tptr (Tstruct _secp521r1_fe noattr)))
+                                                   (Ecast
+                                                     (Econst_int (Int.repr 0) tint)
+                                                     (tptr tvoid)) tint)
+                                      (Scall None
+                                        (Evar _secp521r1_fe_copy (Tfunction
+                                                                   ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                    (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                    nil)
+                                                                   tvoid
+                                                                   cc_default))
+                                        ((Etempvar _rzr (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                         (Eaddrof
+                                           (Evar _t (Tstruct _secp521r1_fe noattr))
+                                           (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                         nil))
+                                      Sskip)
+                                    (Ssequence
+                                      (Scall None
+                                        (Evar _secp521r1_fe_impl_mul 
+                                        (Tfunction
+                                          ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                           (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                           (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                           nil) tvoid cc_default))
+                                        ((Eaddrof
+                                           (Efield
+                                             (Ederef
+                                               (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+                                               (Tstruct _secp521r1_gej noattr))
+                                             _z
+                                             (Tstruct _secp521r1_fe noattr))
+                                           (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                         (Eaddrof
+                                           (Efield
+                                             (Ederef
+                                               (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+                                               (Tstruct _secp521r1_gej noattr))
+                                             _z
+                                             (Tstruct _secp521r1_fe noattr))
+                                           (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                         (Eaddrof
+                                           (Evar _t (Tstruct _secp521r1_fe noattr))
+                                           (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                         nil))
+                                      (Ssequence
+                                        (Scall None
+                                          (Evar _secp521r1_fe_impl_sqr 
+                                          (Tfunction
+                                            ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                             (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                             nil) tvoid cc_default))
+                                          ((Eaddrof
+                                             (Evar _h2 (Tstruct _secp521r1_fe noattr))
+                                             (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                           (Eaddrof
+                                             (Evar _h (Tstruct _secp521r1_fe noattr))
+                                             (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                           nil))
+                                        (Ssequence
+                                          (Scall None
+                                            (Evar _secp521r1_fe_impl_negate_unchecked 
+                                            (Tfunction
+                                              ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                               (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                               tint :: nil) tvoid cc_default))
+                                            ((Eaddrof
+                                               (Evar _h2 (Tstruct _secp521r1_fe noattr))
+                                               (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                             (Eaddrof
+                                               (Evar _h2 (Tstruct _secp521r1_fe noattr))
+                                               (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                             (Econst_int (Int.repr 1) tint) ::
+                                             nil))
+                                          (Ssequence
+                                            (Scall None
+                                              (Evar _secp521r1_fe_impl_mul 
+                                              (Tfunction
+                                                ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                 (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                 (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                 nil) tvoid cc_default))
+                                              ((Eaddrof
+                                                 (Evar _h3 (Tstruct _secp521r1_fe noattr))
+                                                 (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                               (Eaddrof
+                                                 (Evar _h2 (Tstruct _secp521r1_fe noattr))
+                                                 (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                               (Eaddrof
+                                                 (Evar _h (Tstruct _secp521r1_fe noattr))
+                                                 (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                               nil))
+                                            (Ssequence
+                                              (Scall None
+                                                (Evar _secp521r1_fe_impl_mul 
+                                                (Tfunction
+                                                  ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                   (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                   (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                   nil) tvoid cc_default))
+                                                ((Eaddrof
+                                                   (Evar _t (Tstruct _secp521r1_fe noattr))
+                                                   (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                 (Eaddrof
+                                                   (Evar _u1 (Tstruct _secp521r1_fe noattr))
+                                                   (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                 (Eaddrof
+                                                   (Evar _h2 (Tstruct _secp521r1_fe noattr))
+                                                   (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                 nil))
+                                              (Ssequence
+                                                (Scall None
+                                                  (Evar _secp521r1_fe_impl_sqr 
+                                                  (Tfunction
+                                                    ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                     (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                     nil) tvoid cc_default))
+                                                  ((Eaddrof
+                                                     (Efield
+                                                       (Ederef
+                                                         (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+                                                         (Tstruct _secp521r1_gej noattr))
+                                                       _x
+                                                       (Tstruct _secp521r1_fe noattr))
+                                                     (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                   (Eaddrof
+                                                     (Evar _i (Tstruct _secp521r1_fe noattr))
+                                                     (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                   nil))
+                                                (Ssequence
+                                                  (Scall None
+                                                    (Evar _secp521r1_fe_impl_add 
+                                                    (Tfunction
+                                                      ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                       (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                       nil) tvoid cc_default))
+                                                    ((Eaddrof
+                                                       (Efield
+                                                         (Ederef
+                                                           (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+                                                           (Tstruct _secp521r1_gej noattr))
+                                                         _x
+                                                         (Tstruct _secp521r1_fe noattr))
+                                                       (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                     (Eaddrof
+                                                       (Evar _h3 (Tstruct _secp521r1_fe noattr))
+                                                       (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                     nil))
+                                                  (Ssequence
+                                                    (Scall None
+                                                      (Evar _secp521r1_fe_impl_add 
+                                                      (Tfunction
+                                                        ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                         (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                         nil) tvoid
+                                                        cc_default))
+                                                      ((Eaddrof
+                                                         (Efield
+                                                           (Ederef
+                                                             (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+                                                             (Tstruct _secp521r1_gej noattr))
+                                                           _x
+                                                           (Tstruct _secp521r1_fe noattr))
+                                                         (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                       (Eaddrof
+                                                         (Evar _t (Tstruct _secp521r1_fe noattr))
+                                                         (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                       nil))
+                                                    (Ssequence
+                                                      (Scall None
+                                                        (Evar _secp521r1_fe_impl_add 
+                                                        (Tfunction
+                                                          ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                           (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                           nil) tvoid
+                                                          cc_default))
+                                                        ((Eaddrof
+                                                           (Efield
+                                                             (Ederef
+                                                               (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+                                                               (Tstruct _secp521r1_gej noattr))
+                                                             _x
+                                                             (Tstruct _secp521r1_fe noattr))
+                                                           (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                         (Eaddrof
+                                                           (Evar _t (Tstruct _secp521r1_fe noattr))
+                                                           (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                         nil))
+                                                      (Ssequence
+                                                        (Scall None
+                                                          (Evar _secp521r1_fe_impl_add 
+                                                          (Tfunction
+                                                            ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                             (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                             nil) tvoid
+                                                            cc_default))
+                                                          ((Eaddrof
+                                                             (Evar _t (Tstruct _secp521r1_fe noattr))
+                                                             (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                           (Eaddrof
+                                                             (Efield
+                                                               (Ederef
+                                                                 (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+                                                                 (Tstruct _secp521r1_gej noattr))
+                                                               _x
+                                                               (Tstruct _secp521r1_fe noattr))
+                                                             (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                           nil))
+                                                        (Ssequence
+                                                          (Scall None
+                                                            (Evar _secp521r1_fe_impl_mul 
+                                                            (Tfunction
+                                                              ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                               (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                               (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                               nil) tvoid
+                                                              cc_default))
+                                                            ((Eaddrof
+                                                               (Efield
+                                                                 (Ederef
+                                                                   (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+                                                                   (Tstruct _secp521r1_gej noattr))
+                                                                 _y
+                                                                 (Tstruct _secp521r1_fe noattr))
+                                                               (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                             (Eaddrof
+                                                               (Evar _t (Tstruct _secp521r1_fe noattr))
+                                                               (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                             (Eaddrof
+                                                               (Evar _i (Tstruct _secp521r1_fe noattr))
+                                                               (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                             nil))
+                                                          (Ssequence
+                                                            (Scall None
+                                                              (Evar _secp521r1_fe_impl_mul 
+                                                              (Tfunction
+                                                                ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                 (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                 (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                 nil) tvoid
+                                                                cc_default))
+                                                              ((Eaddrof
+                                                                 (Evar _h3 (Tstruct _secp521r1_fe noattr))
+                                                                 (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                               (Eaddrof
+                                                                 (Evar _h3 (Tstruct _secp521r1_fe noattr))
+                                                                 (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                               (Eaddrof
+                                                                 (Evar _s1 (Tstruct _secp521r1_fe noattr))
+                                                                 (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                               nil))
+                                                            (Scall None
+                                                              (Evar _secp521r1_fe_impl_add 
+                                                              (Tfunction
+                                                                ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                 (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                 nil) tvoid
+                                                                cc_default))
+                                                              ((Eaddrof
+                                                                 (Efield
+                                                                   (Ederef
+                                                                    (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+                                                                    (Tstruct _secp521r1_gej noattr))
+                                                                   _y
+                                                                   (Tstruct _secp521r1_fe noattr))
+                                                                 (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                               (Eaddrof
+                                                                 (Evar _h3 (Tstruct _secp521r1_fe noattr))
+                                                                 (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                               nil))))))))))))))))))))))))))))))))
+|}.
+
+Definition f_secp521r1_gej_add_var := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_gej noattr))) ::
+                (_a, (tptr (Tstruct _secp521r1_gej noattr))) ::
+                (_b, (tptr (Tstruct _secp521r1_gej noattr))) ::
+                (_rzr, (tptr (Tstruct _secp521r1_fe noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := nil;
+  fn_body :=
+(Ssequence
+  (Scall None
+    (Evar _secp521r1_gej_verify (Tfunction
+                                  ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                   nil) tvoid cc_default))
+    ((Etempvar _a (tptr (Tstruct _secp521r1_gej noattr))) :: nil))
+  (Ssequence
+    (Scall None
+      (Evar _secp521r1_gej_verify (Tfunction
+                                    ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                     nil) tvoid cc_default))
+      ((Etempvar _b (tptr (Tstruct _secp521r1_gej noattr))) :: nil))
+    (Ssequence
+      (Scall None
+        (Evar _secp521r1_gej_impl_add_var (Tfunction
+                                            ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                             (tptr (Tstruct _secp521r1_gej noattr)) ::
+                                             (tptr (Tstruct _secp521r1_gej noattr)) ::
+                                             (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                             nil) tvoid cc_default))
+        ((Etempvar _r (tptr (Tstruct _secp521r1_gej noattr))) ::
+         (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr))) ::
+         (Etempvar _b (tptr (Tstruct _secp521r1_gej noattr))) ::
+         (Etempvar _rzr (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+      (Ssequence
+        (Scall None
+          (Evar _secp521r1_gej_verify (Tfunction
+                                        ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                         nil) tvoid cc_default))
+          ((Etempvar _r (tptr (Tstruct _secp521r1_gej noattr))) :: nil))
+        (Sifthenelse (Ebinop One
+                       (Etempvar _rzr (tptr (Tstruct _secp521r1_fe noattr)))
+                       (Ecast (Econst_int (Int.repr 0) tint) (tptr tvoid))
+                       tint)
+          (Scall None
+            (Evar _secp521r1_fe_verify (Tfunction
+                                         ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                          nil) tvoid cc_default))
+            ((Etempvar _rzr (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+          Sskip)))))
+|}.
+
+Definition f_secp521r1_gej_impl_add_ge_var := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_gej noattr))) ::
+                (_a, (tptr (Tstruct _secp521r1_gej noattr))) ::
+                (_b, (tptr (Tstruct _secp521r1_ge noattr))) ::
+                (_rzr, (tptr (Tstruct _secp521r1_fe noattr))) :: nil);
+  fn_vars := ((_z12, (Tstruct _secp521r1_fe noattr)) ::
+              (_u1, (Tstruct _secp521r1_fe noattr)) ::
+              (_u2, (Tstruct _secp521r1_fe noattr)) ::
+              (_s1, (Tstruct _secp521r1_fe noattr)) ::
+              (_s2, (Tstruct _secp521r1_fe noattr)) ::
+              (_h, (Tstruct _secp521r1_fe noattr)) ::
+              (_i, (Tstruct _secp521r1_fe noattr)) ::
+              (_h2, (Tstruct _secp521r1_fe noattr)) ::
+              (_h3, (Tstruct _secp521r1_fe noattr)) ::
+              (_t, (Tstruct _secp521r1_fe noattr)) :: nil);
+  fn_temps := ((_t'2, tint) :: (_t'1, tint) :: (_t'4, tint) ::
+               (_t'3, tint) :: nil);
+  fn_body :=
+(Ssequence
+  (Ssequence
+    (Sset _t'4
+      (Efield
+        (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+          (Tstruct _secp521r1_gej noattr)) _infinity tint))
+    (Sifthenelse (Etempvar _t'4 tint)
+      (Ssequence
+        (Scall None
+          (Evar _secp521r1_gej_set_ge (Tfunction
+                                        ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                         (tptr (Tstruct _secp521r1_ge noattr)) ::
+                                         nil) tvoid cc_default))
+          ((Etempvar _r (tptr (Tstruct _secp521r1_gej noattr))) ::
+           (Etempvar _b (tptr (Tstruct _secp521r1_ge noattr))) :: nil))
+        (Sreturn None))
+      Sskip))
+  (Ssequence
+    (Ssequence
+      (Sset _t'3
+        (Efield
+          (Ederef (Etempvar _b (tptr (Tstruct _secp521r1_ge noattr)))
+            (Tstruct _secp521r1_ge noattr)) _infinity tint))
+      (Sifthenelse (Etempvar _t'3 tint)
+        (Ssequence
+          (Sifthenelse (Ebinop One
+                         (Etempvar _rzr (tptr (Tstruct _secp521r1_fe noattr)))
+                         (Ecast (Econst_int (Int.repr 0) tint) (tptr tvoid))
+                         tint)
+            (Scall None
+              (Evar _secp521r1_fe_impl_set_int_unchecked (Tfunction
+                                                           ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                            tint :: nil)
+                                                           tvoid cc_default))
+              ((Etempvar _rzr (tptr (Tstruct _secp521r1_fe noattr))) ::
+               (Econst_int (Int.repr 1) tint) :: nil))
+            Sskip)
+          (Ssequence
+            (Scall None
+              (Evar _secp521r1_gej_copy (Tfunction
+                                          ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                           (tptr (Tstruct _secp521r1_gej noattr)) ::
+                                           nil) tvoid cc_default))
+              ((Etempvar _r (tptr (Tstruct _secp521r1_gej noattr))) ::
+               (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr))) :: nil))
+            (Sreturn None)))
+        Sskip))
+    (Ssequence
+      (Scall None
+        (Evar _secp521r1_fe_impl_sqr (Tfunction
+                                       ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                        (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                        nil) tvoid cc_default))
+        ((Eaddrof (Evar _z12 (Tstruct _secp521r1_fe noattr))
+           (tptr (Tstruct _secp521r1_fe noattr))) ::
+         (Eaddrof
+           (Efield
+             (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+               (Tstruct _secp521r1_gej noattr)) _z
+             (Tstruct _secp521r1_fe noattr))
+           (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+      (Ssequence
+        (Scall None
+          (Evar _secp521r1_fe_copy (Tfunction
+                                     ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                      (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                      nil) tvoid cc_default))
+          ((Eaddrof (Evar _u1 (Tstruct _secp521r1_fe noattr))
+             (tptr (Tstruct _secp521r1_fe noattr))) ::
+           (Eaddrof
+             (Efield
+               (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+                 (Tstruct _secp521r1_gej noattr)) _x
+               (Tstruct _secp521r1_fe noattr))
+             (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+        (Ssequence
+          (Scall None
+            (Evar _secp521r1_fe_impl_mul (Tfunction
+                                           ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                            (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                            (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                            nil) tvoid cc_default))
+            ((Eaddrof (Evar _u2 (Tstruct _secp521r1_fe noattr))
+               (tptr (Tstruct _secp521r1_fe noattr))) ::
+             (Eaddrof
+               (Efield
+                 (Ederef (Etempvar _b (tptr (Tstruct _secp521r1_ge noattr)))
+                   (Tstruct _secp521r1_ge noattr)) _x
+                 (Tstruct _secp521r1_fe noattr))
+               (tptr (Tstruct _secp521r1_fe noattr))) ::
+             (Eaddrof (Evar _z12 (Tstruct _secp521r1_fe noattr))
+               (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+          (Ssequence
+            (Scall None
+              (Evar _secp521r1_fe_copy (Tfunction
+                                         ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                          (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                          nil) tvoid cc_default))
+              ((Eaddrof (Evar _s1 (Tstruct _secp521r1_fe noattr))
+                 (tptr (Tstruct _secp521r1_fe noattr))) ::
+               (Eaddrof
+                 (Efield
+                   (Ederef
+                     (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+                     (Tstruct _secp521r1_gej noattr)) _y
+                   (Tstruct _secp521r1_fe noattr))
+                 (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+            (Ssequence
+              (Scall None
+                (Evar _secp521r1_fe_impl_mul (Tfunction
+                                               ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                nil) tvoid cc_default))
+                ((Eaddrof (Evar _s2 (Tstruct _secp521r1_fe noattr))
+                   (tptr (Tstruct _secp521r1_fe noattr))) ::
+                 (Eaddrof
+                   (Efield
+                     (Ederef
+                       (Etempvar _b (tptr (Tstruct _secp521r1_ge noattr)))
+                       (Tstruct _secp521r1_ge noattr)) _y
+                     (Tstruct _secp521r1_fe noattr))
+                   (tptr (Tstruct _secp521r1_fe noattr))) ::
+                 (Eaddrof (Evar _z12 (Tstruct _secp521r1_fe noattr))
+                   (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+              (Ssequence
+                (Scall None
+                  (Evar _secp521r1_fe_impl_mul (Tfunction
+                                                 ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                  (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                  (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                  nil) tvoid cc_default))
+                  ((Eaddrof (Evar _s2 (Tstruct _secp521r1_fe noattr))
+                     (tptr (Tstruct _secp521r1_fe noattr))) ::
+                   (Eaddrof (Evar _s2 (Tstruct _secp521r1_fe noattr))
+                     (tptr (Tstruct _secp521r1_fe noattr))) ::
+                   (Eaddrof
+                     (Efield
+                       (Ederef
+                         (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+                         (Tstruct _secp521r1_gej noattr)) _z
+                       (Tstruct _secp521r1_fe noattr))
+                     (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+                (Ssequence
+                  (Scall None
+                    (Evar _secp521r1_fe_impl_negate_unchecked (Tfunction
+                                                                ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                 (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                 tint :: nil)
+                                                                tvoid
+                                                                cc_default))
+                    ((Eaddrof (Evar _h (Tstruct _secp521r1_fe noattr))
+                       (tptr (Tstruct _secp521r1_fe noattr))) ::
+                     (Eaddrof (Evar _u1 (Tstruct _secp521r1_fe noattr))
+                       (tptr (Tstruct _secp521r1_fe noattr))) ::
+                     (Econst_int (Int.repr 4) tint) :: nil))
+                  (Ssequence
+                    (Scall None
+                      (Evar _secp521r1_fe_impl_add (Tfunction
+                                                     ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                      (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                      nil) tvoid cc_default))
+                      ((Eaddrof (Evar _h (Tstruct _secp521r1_fe noattr))
+                         (tptr (Tstruct _secp521r1_fe noattr))) ::
+                       (Eaddrof (Evar _u2 (Tstruct _secp521r1_fe noattr))
+                         (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+                    (Ssequence
+                      (Scall None
+                        (Evar _secp521r1_fe_impl_negate_unchecked (Tfunction
+                                                                    ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                    (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                    tint ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                        ((Eaddrof (Evar _i (Tstruct _secp521r1_fe noattr))
+                           (tptr (Tstruct _secp521r1_fe noattr))) ::
+                         (Eaddrof (Evar _s2 (Tstruct _secp521r1_fe noattr))
+                           (tptr (Tstruct _secp521r1_fe noattr))) ::
+                         (Econst_int (Int.repr 1) tint) :: nil))
+                      (Ssequence
+                        (Scall None
+                          (Evar _secp521r1_fe_impl_add (Tfunction
+                                                         ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                          (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                          nil) tvoid
+                                                         cc_default))
+                          ((Eaddrof (Evar _i (Tstruct _secp521r1_fe noattr))
+                             (tptr (Tstruct _secp521r1_fe noattr))) ::
+                           (Eaddrof (Evar _s1 (Tstruct _secp521r1_fe noattr))
+                             (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+                        (Ssequence
+                          (Ssequence
+                            (Scall (Some _t'2)
+                              (Evar _secp521r1_fe_impl_normalizes_to_zero_var 
+                              (Tfunction
+                                ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                 nil) tint cc_default))
+                              ((Eaddrof
+                                 (Evar _h (Tstruct _secp521r1_fe noattr))
+                                 (tptr (Tstruct _secp521r1_fe noattr))) ::
+                               nil))
+                            (Sifthenelse (Etempvar _t'2 tint)
+                              (Ssequence
+                                (Ssequence
+                                  (Scall (Some _t'1)
+                                    (Evar _secp521r1_fe_impl_normalizes_to_zero_var 
+                                    (Tfunction
+                                      ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                       nil) tint cc_default))
+                                    ((Eaddrof
+                                       (Evar _i (Tstruct _secp521r1_fe noattr))
+                                       (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                     nil))
+                                  (Sifthenelse (Etempvar _t'1 tint)
+                                    (Scall None
+                                      (Evar _secp521r1_gej_double_var 
+                                      (Tfunction
+                                        ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                         (tptr (Tstruct _secp521r1_gej noattr)) ::
+                                         (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                         nil) tvoid cc_default))
+                                      ((Etempvar _r (tptr (Tstruct _secp521r1_gej noattr))) ::
+                                       (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr))) ::
+                                       (Etempvar _rzr (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                       nil))
+                                    (Ssequence
+                                      (Sifthenelse (Ebinop One
+                                                     (Etempvar _rzr (tptr (Tstruct _secp521r1_fe noattr)))
+                                                     (Ecast
+                                                       (Econst_int (Int.repr 0) tint)
+                                                       (tptr tvoid)) tint)
+                                        (Scall None
+                                          (Evar _secp521r1_fe_impl_set_int_unchecked 
+                                          (Tfunction
+                                            ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                             tint :: nil) tvoid cc_default))
+                                          ((Etempvar _rzr (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                           (Econst_int (Int.repr 0) tint) ::
+                                           nil))
+                                        Sskip)
+                                      (Scall None
+                                        (Evar _secp521r1_gej_set_infinity 
+                                        (Tfunction
+                                          ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                           nil) tvoid cc_default))
+                                        ((Etempvar _r (tptr (Tstruct _secp521r1_gej noattr))) ::
+                                         nil)))))
+                                (Sreturn None))
+                              Sskip))
+                          (Ssequence
+                            (Sassign
+                              (Efield
+                                (Ederef
+                                  (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+                                  (Tstruct _secp521r1_gej noattr)) _infinity
+                                tint) (Econst_int (Int.repr 0) tint))
+                            (Ssequence
+                              (Sifthenelse (Ebinop One
+                                             (Etempvar _rzr (tptr (Tstruct _secp521r1_fe noattr)))
+                                             (Ecast
+                                               (Econst_int (Int.repr 0) tint)
+                                               (tptr tvoid)) tint)
+                                (Scall None
+                                  (Evar _secp521r1_fe_copy (Tfunction
+                                                             ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                              (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                              nil) tvoid
+                                                             cc_default))
+                                  ((Etempvar _rzr (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                   (Eaddrof
+                                     (Evar _h (Tstruct _secp521r1_fe noattr))
+                                     (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                   nil))
+                                Sskip)
+                              (Ssequence
+                                (Scall None
+                                  (Evar _secp521r1_fe_impl_mul (Tfunction
+                                                                 ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                  (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                  (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                  nil) tvoid
+                                                                 cc_default))
+                                  ((Eaddrof
+                                     (Efield
+                                       (Ederef
+                                         (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+                                         (Tstruct _secp521r1_gej noattr)) _z
+                                       (Tstruct _secp521r1_fe noattr))
+                                     (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                   (Eaddrof
+                                     (Efield
+                                       (Ederef
+                                         (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+                                         (Tstruct _secp521r1_gej noattr)) _z
+                                       (Tstruct _secp521r1_fe noattr))
+                                     (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                   (Eaddrof
+                                     (Evar _h (Tstruct _secp521r1_fe noattr))
+                                     (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                   nil))
+                                (Ssequence
+                                  (Scall None
+                                    (Evar _secp521r1_fe_impl_sqr (Tfunction
+                                                                   ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                    (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                    nil)
+                                                                   tvoid
+                                                                   cc_default))
+                                    ((Eaddrof
+                                       (Evar _h2 (Tstruct _secp521r1_fe noattr))
+                                       (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                     (Eaddrof
+                                       (Evar _h (Tstruct _secp521r1_fe noattr))
+                                       (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                     nil))
+                                  (Ssequence
+                                    (Scall None
+                                      (Evar _secp521r1_fe_impl_negate_unchecked 
+                                      (Tfunction
+                                        ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                         (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                         tint :: nil) tvoid cc_default))
+                                      ((Eaddrof
+                                         (Evar _h2 (Tstruct _secp521r1_fe noattr))
+                                         (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                       (Eaddrof
+                                         (Evar _h2 (Tstruct _secp521r1_fe noattr))
+                                         (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                       (Econst_int (Int.repr 1) tint) :: nil))
+                                    (Ssequence
+                                      (Scall None
+                                        (Evar _secp521r1_fe_impl_mul 
+                                        (Tfunction
+                                          ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                           (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                           (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                           nil) tvoid cc_default))
+                                        ((Eaddrof
+                                           (Evar _h3 (Tstruct _secp521r1_fe noattr))
+                                           (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                         (Eaddrof
+                                           (Evar _h2 (Tstruct _secp521r1_fe noattr))
+                                           (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                         (Eaddrof
+                                           (Evar _h (Tstruct _secp521r1_fe noattr))
+                                           (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                         nil))
+                                      (Ssequence
+                                        (Scall None
+                                          (Evar _secp521r1_fe_impl_mul 
+                                          (Tfunction
+                                            ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                             (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                             (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                             nil) tvoid cc_default))
+                                          ((Eaddrof
+                                             (Evar _t (Tstruct _secp521r1_fe noattr))
+                                             (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                           (Eaddrof
+                                             (Evar _u1 (Tstruct _secp521r1_fe noattr))
+                                             (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                           (Eaddrof
+                                             (Evar _h2 (Tstruct _secp521r1_fe noattr))
+                                             (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                           nil))
+                                        (Ssequence
+                                          (Scall None
+                                            (Evar _secp521r1_fe_impl_sqr 
+                                            (Tfunction
+                                              ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                               (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                               nil) tvoid cc_default))
+                                            ((Eaddrof
+                                               (Efield
+                                                 (Ederef
+                                                   (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+                                                   (Tstruct _secp521r1_gej noattr))
+                                                 _x
+                                                 (Tstruct _secp521r1_fe noattr))
+                                               (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                             (Eaddrof
+                                               (Evar _i (Tstruct _secp521r1_fe noattr))
+                                               (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                             nil))
+                                          (Ssequence
+                                            (Scall None
+                                              (Evar _secp521r1_fe_impl_add 
+                                              (Tfunction
+                                                ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                 (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                 nil) tvoid cc_default))
+                                              ((Eaddrof
+                                                 (Efield
+                                                   (Ederef
+                                                     (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+                                                     (Tstruct _secp521r1_gej noattr))
+                                                   _x
+                                                   (Tstruct _secp521r1_fe noattr))
+                                                 (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                               (Eaddrof
+                                                 (Evar _h3 (Tstruct _secp521r1_fe noattr))
+                                                 (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                               nil))
+                                            (Ssequence
+                                              (Scall None
+                                                (Evar _secp521r1_fe_impl_add 
+                                                (Tfunction
+                                                  ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                   (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                   nil) tvoid cc_default))
+                                                ((Eaddrof
+                                                   (Efield
+                                                     (Ederef
+                                                       (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+                                                       (Tstruct _secp521r1_gej noattr))
+                                                     _x
+                                                     (Tstruct _secp521r1_fe noattr))
+                                                   (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                 (Eaddrof
+                                                   (Evar _t (Tstruct _secp521r1_fe noattr))
+                                                   (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                 nil))
+                                              (Ssequence
+                                                (Scall None
+                                                  (Evar _secp521r1_fe_impl_add 
+                                                  (Tfunction
+                                                    ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                     (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                     nil) tvoid cc_default))
+                                                  ((Eaddrof
+                                                     (Efield
+                                                       (Ederef
+                                                         (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+                                                         (Tstruct _secp521r1_gej noattr))
+                                                       _x
+                                                       (Tstruct _secp521r1_fe noattr))
+                                                     (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                   (Eaddrof
+                                                     (Evar _t (Tstruct _secp521r1_fe noattr))
+                                                     (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                   nil))
+                                                (Ssequence
+                                                  (Scall None
+                                                    (Evar _secp521r1_fe_impl_add 
+                                                    (Tfunction
+                                                      ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                       (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                       nil) tvoid cc_default))
+                                                    ((Eaddrof
+                                                       (Evar _t (Tstruct _secp521r1_fe noattr))
+                                                       (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                     (Eaddrof
+                                                       (Efield
+                                                         (Ederef
+                                                           (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+                                                           (Tstruct _secp521r1_gej noattr))
+                                                         _x
+                                                         (Tstruct _secp521r1_fe noattr))
+                                                       (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                     nil))
+                                                  (Ssequence
+                                                    (Scall None
+                                                      (Evar _secp521r1_fe_impl_mul 
+                                                      (Tfunction
+                                                        ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                         (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                         (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                         nil) tvoid
+                                                        cc_default))
+                                                      ((Eaddrof
+                                                         (Efield
+                                                           (Ederef
+                                                             (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+                                                             (Tstruct _secp521r1_gej noattr))
+                                                           _y
+                                                           (Tstruct _secp521r1_fe noattr))
+                                                         (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                       (Eaddrof
+                                                         (Evar _t (Tstruct _secp521r1_fe noattr))
+                                                         (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                       (Eaddrof
+                                                         (Evar _i (Tstruct _secp521r1_fe noattr))
+                                                         (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                       nil))
+                                                    (Ssequence
+                                                      (Scall None
+                                                        (Evar _secp521r1_fe_impl_mul 
+                                                        (Tfunction
+                                                          ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                           (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                           (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                           nil) tvoid
+                                                          cc_default))
+                                                        ((Eaddrof
+                                                           (Evar _h3 (Tstruct _secp521r1_fe noattr))
+                                                           (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                         (Eaddrof
+                                                           (Evar _h3 (Tstruct _secp521r1_fe noattr))
+                                                           (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                         (Eaddrof
+                                                           (Evar _s1 (Tstruct _secp521r1_fe noattr))
+                                                           (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                         nil))
+                                                      (Scall None
+                                                        (Evar _secp521r1_fe_impl_add 
+                                                        (Tfunction
+                                                          ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                           (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                           nil) tvoid
+                                                          cc_default))
+                                                        ((Eaddrof
+                                                           (Efield
+                                                             (Ederef
+                                                               (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+                                                               (Tstruct _secp521r1_gej noattr))
+                                                             _y
+                                                             (Tstruct _secp521r1_fe noattr))
+                                                           (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                         (Eaddrof
+                                                           (Evar _h3 (Tstruct _secp521r1_fe noattr))
+                                                           (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                         nil)))))))))))))))))))))))))))))
+|}.
+
+Definition f_secp521r1_gej_add_ge_var := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_gej noattr))) ::
+                (_a, (tptr (Tstruct _secp521r1_gej noattr))) ::
+                (_b, (tptr (Tstruct _secp521r1_ge noattr))) ::
+                (_rzr, (tptr (Tstruct _secp521r1_fe noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := nil;
+  fn_body :=
+(Ssequence
+  (Scall None
+    (Evar _secp521r1_gej_verify (Tfunction
+                                  ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                   nil) tvoid cc_default))
+    ((Etempvar _a (tptr (Tstruct _secp521r1_gej noattr))) :: nil))
+  (Ssequence
+    (Scall None
+      (Evar _secp521r1_ge_verify (Tfunction
+                                   ((tptr (Tstruct _secp521r1_ge noattr)) ::
+                                    nil) tvoid cc_default))
+      ((Etempvar _b (tptr (Tstruct _secp521r1_ge noattr))) :: nil))
+    (Ssequence
+      (Scall None
+        (Evar _secp521r1_gej_impl_add_ge_var (Tfunction
+                                               ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                                (tptr (Tstruct _secp521r1_gej noattr)) ::
+                                                (tptr (Tstruct _secp521r1_ge noattr)) ::
+                                                (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                nil) tvoid cc_default))
+        ((Etempvar _r (tptr (Tstruct _secp521r1_gej noattr))) ::
+         (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr))) ::
+         (Etempvar _b (tptr (Tstruct _secp521r1_ge noattr))) ::
+         (Etempvar _rzr (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+      (Ssequence
+        (Scall None
+          (Evar _secp521r1_gej_verify (Tfunction
+                                        ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                         nil) tvoid cc_default))
+          ((Etempvar _r (tptr (Tstruct _secp521r1_gej noattr))) :: nil))
+        (Sifthenelse (Ebinop One
+                       (Etempvar _rzr (tptr (Tstruct _secp521r1_fe noattr)))
+                       (Ecast (Econst_int (Int.repr 0) tint) (tptr tvoid))
+                       tint)
+          (Scall None
+            (Evar _secp521r1_fe_verify (Tfunction
+                                         ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                          nil) tvoid cc_default))
+            ((Etempvar _rzr (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+          Sskip)))))
+|}.
+
+Definition f_secp521r1_gej_impl_add_ge := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_gej noattr))) ::
+                (_a, (tptr (Tstruct _secp521r1_gej noattr))) ::
+                (_b, (tptr (Tstruct _secp521r1_ge noattr))) :: nil);
+  fn_vars := ((_zz, (Tstruct _secp521r1_fe noattr)) ::
+              (_u1, (Tstruct _secp521r1_fe noattr)) ::
+              (_u2, (Tstruct _secp521r1_fe noattr)) ::
+              (_s1, (Tstruct _secp521r1_fe noattr)) ::
+              (_s2, (Tstruct _secp521r1_fe noattr)) ::
+              (_t, (Tstruct _secp521r1_fe noattr)) ::
+              (_tt, (Tstruct _secp521r1_fe noattr)) ::
+              (_m, (Tstruct _secp521r1_fe noattr)) ::
+              (_n, (Tstruct _secp521r1_fe noattr)) ::
+              (_q, (Tstruct _secp521r1_fe noattr)) ::
+              (_rr, (Tstruct _secp521r1_fe noattr)) ::
+              (_m_alt, (Tstruct _secp521r1_fe noattr)) ::
+              (_rr_alt, (Tstruct _secp521r1_fe noattr)) :: nil);
+  fn_temps := ((_degenerate, tint) :: (_t'2, tint) :: (_t'1, tint) ::
+               (_t'5, tint) :: (_t'4, tint) :: (_t'3, tint) :: nil);
+  fn_body :=
+(Ssequence
+  (Scall None
+    (Evar _secp521r1_fe_impl_sqr (Tfunction
+                                   ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                    (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                    nil) tvoid cc_default))
+    ((Eaddrof (Evar _zz (Tstruct _secp521r1_fe noattr))
+       (tptr (Tstruct _secp521r1_fe noattr))) ::
+     (Eaddrof
+       (Efield
+         (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+           (Tstruct _secp521r1_gej noattr)) _z
+         (Tstruct _secp521r1_fe noattr))
+       (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+  (Ssequence
+    (Scall None
+      (Evar _secp521r1_fe_copy (Tfunction
+                                 ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                  (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                  nil) tvoid cc_default))
+      ((Eaddrof (Evar _u1 (Tstruct _secp521r1_fe noattr))
+         (tptr (Tstruct _secp521r1_fe noattr))) ::
+       (Eaddrof
+         (Efield
+           (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+             (Tstruct _secp521r1_gej noattr)) _x
+           (Tstruct _secp521r1_fe noattr))
+         (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+    (Ssequence
+      (Scall None
+        (Evar _secp521r1_fe_impl_mul (Tfunction
+                                       ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                        (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                        (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                        nil) tvoid cc_default))
+        ((Eaddrof (Evar _u2 (Tstruct _secp521r1_fe noattr))
+           (tptr (Tstruct _secp521r1_fe noattr))) ::
+         (Eaddrof
+           (Efield
+             (Ederef (Etempvar _b (tptr (Tstruct _secp521r1_ge noattr)))
+               (Tstruct _secp521r1_ge noattr)) _x
+             (Tstruct _secp521r1_fe noattr))
+           (tptr (Tstruct _secp521r1_fe noattr))) ::
+         (Eaddrof (Evar _zz (Tstruct _secp521r1_fe noattr))
+           (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+      (Ssequence
+        (Scall None
+          (Evar _secp521r1_fe_copy (Tfunction
+                                     ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                      (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                      nil) tvoid cc_default))
+          ((Eaddrof (Evar _s1 (Tstruct _secp521r1_fe noattr))
+             (tptr (Tstruct _secp521r1_fe noattr))) ::
+           (Eaddrof
+             (Efield
+               (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+                 (Tstruct _secp521r1_gej noattr)) _y
+               (Tstruct _secp521r1_fe noattr))
+             (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+        (Ssequence
+          (Scall None
+            (Evar _secp521r1_fe_impl_mul (Tfunction
+                                           ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                            (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                            (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                            nil) tvoid cc_default))
+            ((Eaddrof (Evar _s2 (Tstruct _secp521r1_fe noattr))
+               (tptr (Tstruct _secp521r1_fe noattr))) ::
+             (Eaddrof
+               (Efield
+                 (Ederef (Etempvar _b (tptr (Tstruct _secp521r1_ge noattr)))
+                   (Tstruct _secp521r1_ge noattr)) _y
+                 (Tstruct _secp521r1_fe noattr))
+               (tptr (Tstruct _secp521r1_fe noattr))) ::
+             (Eaddrof (Evar _zz (Tstruct _secp521r1_fe noattr))
+               (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+          (Ssequence
+            (Scall None
+              (Evar _secp521r1_fe_impl_mul (Tfunction
+                                             ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                              (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                              (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                              nil) tvoid cc_default))
+              ((Eaddrof (Evar _s2 (Tstruct _secp521r1_fe noattr))
+                 (tptr (Tstruct _secp521r1_fe noattr))) ::
+               (Eaddrof (Evar _s2 (Tstruct _secp521r1_fe noattr))
+                 (tptr (Tstruct _secp521r1_fe noattr))) ::
+               (Eaddrof
+                 (Efield
+                   (Ederef
+                     (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+                     (Tstruct _secp521r1_gej noattr)) _z
+                   (Tstruct _secp521r1_fe noattr))
+                 (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+            (Ssequence
+              (Scall None
+                (Evar _secp521r1_fe_copy (Tfunction
+                                           ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                            (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                            nil) tvoid cc_default))
+                ((Eaddrof (Evar _t (Tstruct _secp521r1_fe noattr))
+                   (tptr (Tstruct _secp521r1_fe noattr))) ::
+                 (Eaddrof (Evar _u1 (Tstruct _secp521r1_fe noattr))
+                   (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+              (Ssequence
+                (Scall None
+                  (Evar _secp521r1_fe_impl_add (Tfunction
+                                                 ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                  (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                  nil) tvoid cc_default))
+                  ((Eaddrof (Evar _t (Tstruct _secp521r1_fe noattr))
+                     (tptr (Tstruct _secp521r1_fe noattr))) ::
+                   (Eaddrof (Evar _u2 (Tstruct _secp521r1_fe noattr))
+                     (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+                (Ssequence
+                  (Scall None
+                    (Evar _secp521r1_fe_copy (Tfunction
+                                               ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                nil) tvoid cc_default))
+                    ((Eaddrof (Evar _m (Tstruct _secp521r1_fe noattr))
+                       (tptr (Tstruct _secp521r1_fe noattr))) ::
+                     (Eaddrof (Evar _s1 (Tstruct _secp521r1_fe noattr))
+                       (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+                  (Ssequence
+                    (Scall None
+                      (Evar _secp521r1_fe_impl_add (Tfunction
+                                                     ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                      (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                      nil) tvoid cc_default))
+                      ((Eaddrof (Evar _m (Tstruct _secp521r1_fe noattr))
+                         (tptr (Tstruct _secp521r1_fe noattr))) ::
+                       (Eaddrof (Evar _s2 (Tstruct _secp521r1_fe noattr))
+                         (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+                    (Ssequence
+                      (Scall None
+                        (Evar _secp521r1_fe_impl_sqr (Tfunction
+                                                       ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                        (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                        nil) tvoid
+                                                       cc_default))
+                        ((Eaddrof (Evar _rr (Tstruct _secp521r1_fe noattr))
+                           (tptr (Tstruct _secp521r1_fe noattr))) ::
+                         (Eaddrof (Evar _t (Tstruct _secp521r1_fe noattr))
+                           (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+                      (Ssequence
+                        (Scall None
+                          (Evar _secp521r1_fe_impl_negate_unchecked (Tfunction
+                                                                    ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                    (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                    tint ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                          ((Eaddrof
+                             (Evar _m_alt (Tstruct _secp521r1_fe noattr))
+                             (tptr (Tstruct _secp521r1_fe noattr))) ::
+                           (Eaddrof (Evar _u2 (Tstruct _secp521r1_fe noattr))
+                             (tptr (Tstruct _secp521r1_fe noattr))) ::
+                           (Econst_int (Int.repr 1) tint) :: nil))
+                        (Ssequence
+                          (Scall None
+                            (Evar _secp521r1_fe_impl_mul (Tfunction
+                                                           ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                            (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                            (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                            nil) tvoid
+                                                           cc_default))
+                            ((Eaddrof
+                               (Evar _tt (Tstruct _secp521r1_fe noattr))
+                               (tptr (Tstruct _secp521r1_fe noattr))) ::
+                             (Eaddrof
+                               (Evar _u1 (Tstruct _secp521r1_fe noattr))
+                               (tptr (Tstruct _secp521r1_fe noattr))) ::
+                             (Eaddrof
+                               (Evar _m_alt (Tstruct _secp521r1_fe noattr))
+                               (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+                          (Ssequence
+                            (Scall None
+                              (Evar _secp521r1_fe_impl_add (Tfunction
+                                                             ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                              (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                              nil) tvoid
+                                                             cc_default))
+                              ((Eaddrof
+                                 (Evar _rr (Tstruct _secp521r1_fe noattr))
+                                 (tptr (Tstruct _secp521r1_fe noattr))) ::
+                               (Eaddrof
+                                 (Evar _tt (Tstruct _secp521r1_fe noattr))
+                                 (tptr (Tstruct _secp521r1_fe noattr))) ::
+                               nil))
+                            (Ssequence
+                              (Scall None
+                                (Evar _secp521r1_fe_impl_sqr (Tfunction
+                                                               ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                nil) tvoid
+                                                               cc_default))
+                                ((Eaddrof
+                                   (Evar _tt (Tstruct _secp521r1_fe noattr))
+                                   (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                 (Eaddrof
+                                   (Evar _zz (Tstruct _secp521r1_fe noattr))
+                                   (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                 nil))
+                              (Ssequence
+                                (Scall None
+                                  (Evar _secp521r1_fe_impl_mul_int_unchecked 
+                                  (Tfunction
+                                    ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                     tint :: nil) tvoid cc_default))
+                                  ((Eaddrof
+                                     (Evar _tt (Tstruct _secp521r1_fe noattr))
+                                     (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                   (Econst_int (Int.repr 3) tint) :: nil))
+                                (Ssequence
+                                  (Scall None
+                                    (Evar _secp521r1_fe_impl_negate_unchecked 
+                                    (Tfunction
+                                      ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                       (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                       tint :: nil) tvoid cc_default))
+                                    ((Eaddrof
+                                       (Evar _tt (Tstruct _secp521r1_fe noattr))
+                                       (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                     (Eaddrof
+                                       (Evar _tt (Tstruct _secp521r1_fe noattr))
+                                       (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                     (Econst_int (Int.repr 3) tint) :: nil))
+                                  (Ssequence
+                                    (Scall None
+                                      (Evar _secp521r1_fe_impl_add (Tfunction
+                                                                    ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                    (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                      ((Eaddrof
+                                         (Evar _rr (Tstruct _secp521r1_fe noattr))
+                                         (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                       (Eaddrof
+                                         (Evar _tt (Tstruct _secp521r1_fe noattr))
+                                         (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                       nil))
+                                    (Ssequence
+                                      (Ssequence
+                                        (Scall (Some _t'1)
+                                          (Evar _secp521r1_fe_impl_normalizes_to_zero 
+                                          (Tfunction
+                                            ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                             nil) tint cc_default))
+                                          ((Eaddrof
+                                             (Evar _m (Tstruct _secp521r1_fe noattr))
+                                             (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                           nil))
+                                        (Sset _degenerate
+                                          (Etempvar _t'1 tint)))
+                                      (Ssequence
+                                        (Scall None
+                                          (Evar _secp521r1_fe_copy (Tfunction
+                                                                    ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                    (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                          ((Eaddrof
+                                             (Evar _rr_alt (Tstruct _secp521r1_fe noattr))
+                                             (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                           (Eaddrof
+                                             (Evar _s1 (Tstruct _secp521r1_fe noattr))
+                                             (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                           nil))
+                                        (Ssequence
+                                          (Scall None
+                                            (Evar _secp521r1_fe_impl_mul_int_unchecked 
+                                            (Tfunction
+                                              ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                               tint :: nil) tvoid cc_default))
+                                            ((Eaddrof
+                                               (Evar _rr_alt (Tstruct _secp521r1_fe noattr))
+                                               (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                             (Econst_int (Int.repr 2) tint) ::
+                                             nil))
+                                          (Ssequence
+                                            (Scall None
+                                              (Evar _secp521r1_fe_impl_add 
+                                              (Tfunction
+                                                ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                 (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                 nil) tvoid cc_default))
+                                              ((Eaddrof
+                                                 (Evar _m_alt (Tstruct _secp521r1_fe noattr))
+                                                 (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                               (Eaddrof
+                                                 (Evar _u1 (Tstruct _secp521r1_fe noattr))
+                                                 (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                               nil))
+                                            (Ssequence
+                                              (Scall None
+                                                (Evar _secp521r1_fe_impl_cmov 
+                                                (Tfunction
+                                                  ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                   (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                   tint :: nil) tvoid
+                                                  cc_default))
+                                                ((Eaddrof
+                                                   (Evar _rr_alt (Tstruct _secp521r1_fe noattr))
+                                                   (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                 (Eaddrof
+                                                   (Evar _rr (Tstruct _secp521r1_fe noattr))
+                                                   (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                 (Eunop Onotbool
+                                                   (Etempvar _degenerate tint)
+                                                   tint) :: nil))
+                                              (Ssequence
+                                                (Scall None
+                                                  (Evar _secp521r1_fe_impl_cmov 
+                                                  (Tfunction
+                                                    ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                     (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                     tint :: nil) tvoid
+                                                    cc_default))
+                                                  ((Eaddrof
+                                                     (Evar _m_alt (Tstruct _secp521r1_fe noattr))
+                                                     (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                   (Eaddrof
+                                                     (Evar _m (Tstruct _secp521r1_fe noattr))
+                                                     (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                   (Eunop Onotbool
+                                                     (Etempvar _degenerate tint)
+                                                     tint) :: nil))
+                                                (Ssequence
+                                                  (Scall None
+                                                    (Evar _secp521r1_fe_impl_sqr 
+                                                    (Tfunction
+                                                      ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                       (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                       nil) tvoid cc_default))
+                                                    ((Eaddrof
+                                                       (Evar _n (Tstruct _secp521r1_fe noattr))
+                                                       (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                     (Eaddrof
+                                                       (Evar _m_alt (Tstruct _secp521r1_fe noattr))
+                                                       (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                     nil))
+                                                  (Ssequence
+                                                    (Scall None
+                                                      (Evar _secp521r1_fe_impl_negate_unchecked 
+                                                      (Tfunction
+                                                        ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                         (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                         tint :: nil) tvoid
+                                                        cc_default))
+                                                      ((Eaddrof
+                                                         (Evar _q (Tstruct _secp521r1_fe noattr))
+                                                         (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                       (Eaddrof
+                                                         (Evar _t (Tstruct _secp521r1_fe noattr))
+                                                         (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                       (Ebinop Oadd
+                                                         (Econst_int (Int.repr 4) tint)
+                                                         (Econst_int (Int.repr 1) tint)
+                                                         tint) :: nil))
+                                                    (Ssequence
+                                                      (Scall None
+                                                        (Evar _secp521r1_fe_impl_mul 
+                                                        (Tfunction
+                                                          ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                           (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                           (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                           nil) tvoid
+                                                          cc_default))
+                                                        ((Eaddrof
+                                                           (Evar _q (Tstruct _secp521r1_fe noattr))
+                                                           (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                         (Eaddrof
+                                                           (Evar _q (Tstruct _secp521r1_fe noattr))
+                                                           (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                         (Eaddrof
+                                                           (Evar _n (Tstruct _secp521r1_fe noattr))
+                                                           (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                         nil))
+                                                      (Ssequence
+                                                        (Scall None
+                                                          (Evar _secp521r1_fe_impl_sqr 
+                                                          (Tfunction
+                                                            ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                             (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                             nil) tvoid
+                                                            cc_default))
+                                                          ((Eaddrof
+                                                             (Evar _n (Tstruct _secp521r1_fe noattr))
+                                                             (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                           (Eaddrof
+                                                             (Evar _n (Tstruct _secp521r1_fe noattr))
+                                                             (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                           nil))
+                                                        (Ssequence
+                                                          (Scall None
+                                                            (Evar _secp521r1_fe_impl_cmov 
+                                                            (Tfunction
+                                                              ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                               (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                               tint :: nil)
+                                                              tvoid
+                                                              cc_default))
+                                                            ((Eaddrof
+                                                               (Evar _n (Tstruct _secp521r1_fe noattr))
+                                                               (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                             (Eaddrof
+                                                               (Evar _m (Tstruct _secp521r1_fe noattr))
+                                                               (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                             (Etempvar _degenerate tint) ::
+                                                             nil))
+                                                          (Ssequence
+                                                            (Scall None
+                                                              (Evar _secp521r1_fe_impl_sqr 
+                                                              (Tfunction
+                                                                ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                 (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                 nil) tvoid
+                                                                cc_default))
+                                                              ((Eaddrof
+                                                                 (Evar _t (Tstruct _secp521r1_fe noattr))
+                                                                 (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                               (Eaddrof
+                                                                 (Evar _rr_alt (Tstruct _secp521r1_fe noattr))
+                                                                 (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                               nil))
+                                                            (Ssequence
+                                                              (Scall None
+                                                                (Evar _secp521r1_fe_impl_mul 
+                                                                (Tfunction
+                                                                  ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                   (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                   (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                   nil) tvoid
+                                                                  cc_default))
+                                                                ((Eaddrof
+                                                                   (Efield
+                                                                    (Ederef
+                                                                    (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+                                                                    (Tstruct _secp521r1_gej noattr))
+                                                                    _z
+                                                                    (Tstruct _secp521r1_fe noattr))
+                                                                   (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                                 (Eaddrof
+                                                                   (Efield
+                                                                    (Ederef
+                                                                    (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+                                                                    (Tstruct _secp521r1_gej noattr))
+                                                                    _z
+                                                                    (Tstruct _secp521r1_fe noattr))
+                                                                   (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                                 (Eaddrof
+                                                                   (Evar _m_alt (Tstruct _secp521r1_fe noattr))
+                                                                   (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                                 nil))
+                                                              (Ssequence
+                                                                (Scall None
+                                                                  (Evar _secp521r1_fe_impl_add 
+                                                                  (Tfunction
+                                                                    ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                    (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                  ((Eaddrof
+                                                                    (Evar _t (Tstruct _secp521r1_fe noattr))
+                                                                    (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                                   (Eaddrof
+                                                                    (Evar _q (Tstruct _secp521r1_fe noattr))
+                                                                    (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                                   nil))
+                                                                (Ssequence
+                                                                  (Scall None
+                                                                    (Evar _secp521r1_fe_copy 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                    (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Efield
+                                                                    (Ederef
+                                                                    (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+                                                                    (Tstruct _secp521r1_gej noattr))
+                                                                    _x
+                                                                    (Tstruct _secp521r1_fe noattr))
+                                                                    (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                                    (Eaddrof
+                                                                    (Evar _t (Tstruct _secp521r1_fe noattr))
+                                                                    (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                                    nil))
+                                                                  (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp521r1_fe_impl_mul_int_unchecked 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                    tint ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _t (Tstruct _secp521r1_fe noattr))
+                                                                    (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                                    (Econst_int (Int.repr 2) tint) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp521r1_fe_impl_add 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                    (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _t (Tstruct _secp521r1_fe noattr))
+                                                                    (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                                    (Eaddrof
+                                                                    (Evar _q (Tstruct _secp521r1_fe noattr))
+                                                                    (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp521r1_fe_impl_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                    (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                    (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _t (Tstruct _secp521r1_fe noattr))
+                                                                    (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                                    (Eaddrof
+                                                                    (Evar _t (Tstruct _secp521r1_fe noattr))
+                                                                    (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                                    (Eaddrof
+                                                                    (Evar _rr_alt (Tstruct _secp521r1_fe noattr))
+                                                                    (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp521r1_fe_impl_add 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                    (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _t (Tstruct _secp521r1_fe noattr))
+                                                                    (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                                    (Eaddrof
+                                                                    (Evar _n (Tstruct _secp521r1_fe noattr))
+                                                                    (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp521r1_fe_impl_negate_unchecked 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                    (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                    tint ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Efield
+                                                                    (Ederef
+                                                                    (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+                                                                    (Tstruct _secp521r1_gej noattr))
+                                                                    _y
+                                                                    (Tstruct _secp521r1_fe noattr))
+                                                                    (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                                    (Eaddrof
+                                                                    (Evar _t (Tstruct _secp521r1_fe noattr))
+                                                                    (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                                    (Ebinop Oadd
+                                                                    (Econst_int (Int.repr 4) tint)
+                                                                    (Econst_int (Int.repr 2) tint)
+                                                                    tint) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp521r1_fe_impl_half 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Efield
+                                                                    (Ederef
+                                                                    (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+                                                                    (Tstruct _secp521r1_gej noattr))
+                                                                    _y
+                                                                    (Tstruct _secp521r1_fe noattr))
+                                                                    (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'5
+                                                                    (Efield
+                                                                    (Ederef
+                                                                    (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+                                                                    (Tstruct _secp521r1_gej noattr))
+                                                                    _infinity
+                                                                    tint))
+                                                                    (Scall None
+                                                                    (Evar _secp521r1_fe_impl_cmov 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                    (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                    tint ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Efield
+                                                                    (Ederef
+                                                                    (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+                                                                    (Tstruct _secp521r1_gej noattr))
+                                                                    _x
+                                                                    (Tstruct _secp521r1_fe noattr))
+                                                                    (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                                    (Eaddrof
+                                                                    (Efield
+                                                                    (Ederef
+                                                                    (Etempvar _b (tptr (Tstruct _secp521r1_ge noattr)))
+                                                                    (Tstruct _secp521r1_ge noattr))
+                                                                    _x
+                                                                    (Tstruct _secp521r1_fe noattr))
+                                                                    (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                                    (Etempvar _t'5 tint) ::
+                                                                    nil)))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'4
+                                                                    (Efield
+                                                                    (Ederef
+                                                                    (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+                                                                    (Tstruct _secp521r1_gej noattr))
+                                                                    _infinity
+                                                                    tint))
+                                                                    (Scall None
+                                                                    (Evar _secp521r1_fe_impl_cmov 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                    (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                    tint ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Efield
+                                                                    (Ederef
+                                                                    (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+                                                                    (Tstruct _secp521r1_gej noattr))
+                                                                    _y
+                                                                    (Tstruct _secp521r1_fe noattr))
+                                                                    (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                                    (Eaddrof
+                                                                    (Efield
+                                                                    (Ederef
+                                                                    (Etempvar _b (tptr (Tstruct _secp521r1_ge noattr)))
+                                                                    (Tstruct _secp521r1_ge noattr))
+                                                                    _y
+                                                                    (Tstruct _secp521r1_fe noattr))
+                                                                    (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                                    (Etempvar _t'4 tint) ::
+                                                                    nil)))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'3
+                                                                    (Efield
+                                                                    (Ederef
+                                                                    (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr)))
+                                                                    (Tstruct _secp521r1_gej noattr))
+                                                                    _infinity
+                                                                    tint))
+                                                                    (Scall None
+                                                                    (Evar _secp521r1_fe_impl_cmov 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                    (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                    tint ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Efield
+                                                                    (Ederef
+                                                                    (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+                                                                    (Tstruct _secp521r1_gej noattr))
+                                                                    _z
+                                                                    (Tstruct _secp521r1_fe noattr))
+                                                                    (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                                    (Eaddrof
+                                                                    (Evar _secp521r1_fe_one (Tstruct _secp521r1_fe noattr))
+                                                                    (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                                    (Etempvar _t'3 tint) ::
+                                                                    nil)))
+                                                                    (Ssequence
+                                                                    (Scall (Some _t'2)
+                                                                    (Evar _secp521r1_fe_impl_normalizes_to_zero 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                    nil) tint
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Efield
+                                                                    (Ederef
+                                                                    (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+                                                                    (Tstruct _secp521r1_gej noattr))
+                                                                    _z
+                                                                    (Tstruct _secp521r1_fe noattr))
+                                                                    (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                                    nil))
+                                                                    (Sassign
+                                                                    (Efield
+                                                                    (Ederef
+                                                                    (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+                                                                    (Tstruct _secp521r1_gej noattr))
+                                                                    _infinity
+                                                                    tint)
+                                                                    (Etempvar _t'2 tint)))))))))))))))))))))))))))))))))))))))))))))
+|}.
+
+Definition f_secp521r1_gej_add_ge := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_gej noattr))) ::
+                (_a, (tptr (Tstruct _secp521r1_gej noattr))) ::
+                (_b, (tptr (Tstruct _secp521r1_ge noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := nil;
+  fn_body :=
+(Ssequence
+  (Scall None
+    (Evar _secp521r1_gej_verify (Tfunction
+                                  ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                   nil) tvoid cc_default))
+    ((Etempvar _a (tptr (Tstruct _secp521r1_gej noattr))) :: nil))
+  (Ssequence
+    (Scall None
+      (Evar _secp521r1_ge_verify (Tfunction
+                                   ((tptr (Tstruct _secp521r1_ge noattr)) ::
+                                    nil) tvoid cc_default))
+      ((Etempvar _b (tptr (Tstruct _secp521r1_ge noattr))) :: nil))
+    (Ssequence
+      (Scall None
+        (Evar _secp521r1_gej_impl_add_ge (Tfunction
+                                           ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                            (tptr (Tstruct _secp521r1_gej noattr)) ::
+                                            (tptr (Tstruct _secp521r1_ge noattr)) ::
+                                            nil) tvoid cc_default))
+        ((Etempvar _r (tptr (Tstruct _secp521r1_gej noattr))) ::
+         (Etempvar _a (tptr (Tstruct _secp521r1_gej noattr))) ::
+         (Etempvar _b (tptr (Tstruct _secp521r1_ge noattr))) :: nil))
+      (Scall None
+        (Evar _secp521r1_gej_verify (Tfunction
+                                      ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                       nil) tvoid cc_default))
+        ((Etempvar _r (tptr (Tstruct _secp521r1_gej noattr))) :: nil)))))
+|}.
+
+Definition f_secp521r1_gej_impl_rescale := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_gej noattr))) ::
+                (_s, (tptr (Tstruct _secp521r1_fe noattr))) :: nil);
+  fn_vars := ((_zz, (Tstruct _secp521r1_fe noattr)) :: nil);
+  fn_temps := nil;
+  fn_body :=
+(Ssequence
+  (Scall None
+    (Evar _secp521r1_fe_impl_sqr (Tfunction
+                                   ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                    (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                    nil) tvoid cc_default))
+    ((Eaddrof (Evar _zz (Tstruct _secp521r1_fe noattr))
+       (tptr (Tstruct _secp521r1_fe noattr))) ::
+     (Etempvar _s (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+  (Ssequence
+    (Scall None
+      (Evar _secp521r1_fe_impl_mul (Tfunction
+                                     ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                      (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                      (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                      nil) tvoid cc_default))
+      ((Eaddrof
+         (Efield
+           (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+             (Tstruct _secp521r1_gej noattr)) _x
+           (Tstruct _secp521r1_fe noattr))
+         (tptr (Tstruct _secp521r1_fe noattr))) ::
+       (Eaddrof
+         (Efield
+           (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+             (Tstruct _secp521r1_gej noattr)) _x
+           (Tstruct _secp521r1_fe noattr))
+         (tptr (Tstruct _secp521r1_fe noattr))) ::
+       (Eaddrof (Evar _zz (Tstruct _secp521r1_fe noattr))
+         (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+    (Ssequence
+      (Scall None
+        (Evar _secp521r1_fe_impl_mul (Tfunction
+                                       ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                        (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                        (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                        nil) tvoid cc_default))
+        ((Eaddrof
+           (Efield
+             (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+               (Tstruct _secp521r1_gej noattr)) _y
+             (Tstruct _secp521r1_fe noattr))
+           (tptr (Tstruct _secp521r1_fe noattr))) ::
+         (Eaddrof
+           (Efield
+             (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+               (Tstruct _secp521r1_gej noattr)) _y
+             (Tstruct _secp521r1_fe noattr))
+           (tptr (Tstruct _secp521r1_fe noattr))) ::
+         (Eaddrof (Evar _zz (Tstruct _secp521r1_fe noattr))
+           (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+      (Ssequence
+        (Scall None
+          (Evar _secp521r1_fe_impl_mul (Tfunction
+                                         ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                          (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                          (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                          nil) tvoid cc_default))
+          ((Eaddrof
+             (Efield
+               (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+                 (Tstruct _secp521r1_gej noattr)) _y
+               (Tstruct _secp521r1_fe noattr))
+             (tptr (Tstruct _secp521r1_fe noattr))) ::
+           (Eaddrof
+             (Efield
+               (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+                 (Tstruct _secp521r1_gej noattr)) _y
+               (Tstruct _secp521r1_fe noattr))
+             (tptr (Tstruct _secp521r1_fe noattr))) ::
+           (Etempvar _s (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+        (Scall None
+          (Evar _secp521r1_fe_impl_mul (Tfunction
+                                         ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                          (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                          (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                          nil) tvoid cc_default))
+          ((Eaddrof
+             (Efield
+               (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+                 (Tstruct _secp521r1_gej noattr)) _z
+               (Tstruct _secp521r1_fe noattr))
+             (tptr (Tstruct _secp521r1_fe noattr))) ::
+           (Eaddrof
+             (Efield
+               (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr)))
+                 (Tstruct _secp521r1_gej noattr)) _z
+               (Tstruct _secp521r1_fe noattr))
+             (tptr (Tstruct _secp521r1_fe noattr))) ::
+           (Etempvar _s (tptr (Tstruct _secp521r1_fe noattr))) :: nil))))))
+|}.
+
+Definition f_secp521r1_gej_rescale := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_gej noattr))) ::
+                (_s, (tptr (Tstruct _secp521r1_fe noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := nil;
+  fn_body :=
+(Ssequence
+  (Scall None
+    (Evar _secp521r1_gej_verify (Tfunction
+                                  ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                   nil) tvoid cc_default))
+    ((Etempvar _r (tptr (Tstruct _secp521r1_gej noattr))) :: nil))
+  (Ssequence
+    (Scall None
+      (Evar _secp521r1_fe_verify (Tfunction
+                                   ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                    nil) tvoid cc_default))
+      ((Etempvar _s (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+    (Ssequence
+      (Scall None
+        (Evar _secp521r1_gej_impl_rescale (Tfunction
+                                            ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                             (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                             nil) tvoid cc_default))
+        ((Etempvar _r (tptr (Tstruct _secp521r1_gej noattr))) ::
+         (Etempvar _s (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+      (Scall None
+        (Evar _secp521r1_gej_verify (Tfunction
+                                      ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                       nil) tvoid cc_default))
+        ((Etempvar _r (tptr (Tstruct _secp521r1_gej noattr))) :: nil)))))
+|}.
+
+Definition f_secp521r1_ge_impl_to_storage := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_ge_storage noattr))) ::
+                (_a, (tptr (Tstruct _secp521r1_ge noattr))) :: nil);
+  fn_vars := ((_x, (Tstruct _secp521r1_fe noattr)) ::
+              (_y, (Tstruct _secp521r1_fe noattr)) :: nil);
+  fn_temps := nil;
+  fn_body :=
+(Ssequence
+  (Scall None
+    (Evar _secp521r1_fe_copy (Tfunction
+                               ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                (tptr (Tstruct _secp521r1_fe noattr)) :: nil)
+                               tvoid cc_default))
+    ((Eaddrof (Evar _x (Tstruct _secp521r1_fe noattr))
+       (tptr (Tstruct _secp521r1_fe noattr))) ::
+     (Eaddrof
+       (Efield
+         (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_ge noattr)))
+           (Tstruct _secp521r1_ge noattr)) _x (Tstruct _secp521r1_fe noattr))
+       (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+  (Ssequence
+    (Scall None
+      (Evar _secp521r1_fe_impl_normalize (Tfunction
+                                           ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                            nil) tvoid cc_default))
+      ((Eaddrof (Evar _x (Tstruct _secp521r1_fe noattr))
+         (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+    (Ssequence
+      (Scall None
+        (Evar _secp521r1_fe_copy (Tfunction
+                                   ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                    (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                    nil) tvoid cc_default))
+        ((Eaddrof (Evar _y (Tstruct _secp521r1_fe noattr))
+           (tptr (Tstruct _secp521r1_fe noattr))) ::
+         (Eaddrof
+           (Efield
+             (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_ge noattr)))
+               (Tstruct _secp521r1_ge noattr)) _y
+             (Tstruct _secp521r1_fe noattr))
+           (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+      (Ssequence
+        (Scall None
+          (Evar _secp521r1_fe_impl_normalize (Tfunction
+                                               ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                nil) tvoid cc_default))
+          ((Eaddrof (Evar _y (Tstruct _secp521r1_fe noattr))
+             (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+        (Ssequence
+          (Scall None
+            (Evar _secp521r1_fe_impl_to_storage (Tfunction
+                                                  ((tptr (Tstruct _secp521r1_fe_storage noattr)) ::
+                                                   (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                   nil) tvoid cc_default))
+            ((Eaddrof
+               (Efield
+                 (Ederef
+                   (Etempvar _r (tptr (Tstruct _secp521r1_ge_storage noattr)))
+                   (Tstruct _secp521r1_ge_storage noattr)) _x
+                 (Tstruct _secp521r1_fe_storage noattr))
+               (tptr (Tstruct _secp521r1_fe_storage noattr))) ::
+             (Eaddrof (Evar _x (Tstruct _secp521r1_fe noattr))
+               (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+          (Scall None
+            (Evar _secp521r1_fe_impl_to_storage (Tfunction
+                                                  ((tptr (Tstruct _secp521r1_fe_storage noattr)) ::
+                                                   (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                   nil) tvoid cc_default))
+            ((Eaddrof
+               (Efield
+                 (Ederef
+                   (Etempvar _r (tptr (Tstruct _secp521r1_ge_storage noattr)))
+                   (Tstruct _secp521r1_ge_storage noattr)) _y
+                 (Tstruct _secp521r1_fe_storage noattr))
+               (tptr (Tstruct _secp521r1_fe_storage noattr))) ::
+             (Eaddrof (Evar _y (Tstruct _secp521r1_fe noattr))
+               (tptr (Tstruct _secp521r1_fe noattr))) :: nil)))))))
+|}.
+
+Definition f_secp521r1_ge_to_storage := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_ge_storage noattr))) ::
+                (_a, (tptr (Tstruct _secp521r1_ge noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := nil;
+  fn_body :=
+(Ssequence
+  (Scall None
+    (Evar _secp521r1_ge_verify (Tfunction
+                                 ((tptr (Tstruct _secp521r1_ge noattr)) ::
+                                  nil) tvoid cc_default))
+    ((Etempvar _a (tptr (Tstruct _secp521r1_ge noattr))) :: nil))
+  (Scall None
+    (Evar _secp521r1_ge_impl_to_storage (Tfunction
+                                          ((tptr (Tstruct _secp521r1_ge_storage noattr)) ::
+                                           (tptr (Tstruct _secp521r1_ge noattr)) ::
+                                           nil) tvoid cc_default))
+    ((Etempvar _r (tptr (Tstruct _secp521r1_ge_storage noattr))) ::
+     (Etempvar _a (tptr (Tstruct _secp521r1_ge noattr))) :: nil)))
+|}.
+
+Definition f_secp521r1_ge_from_storage := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_ge noattr))) ::
+                (_a, (tptr (Tstruct _secp521r1_ge_storage noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := nil;
+  fn_body :=
+(Ssequence
+  (Scall None
+    (Evar _secp521r1_fe_impl_from_storage (Tfunction
+                                            ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                             (tptr (Tstruct _secp521r1_fe_storage noattr)) ::
+                                             nil) tvoid cc_default))
+    ((Eaddrof
+       (Efield
+         (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_ge noattr)))
+           (Tstruct _secp521r1_ge noattr)) _x (Tstruct _secp521r1_fe noattr))
+       (tptr (Tstruct _secp521r1_fe noattr))) ::
+     (Eaddrof
+       (Efield
+         (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_ge_storage noattr)))
+           (Tstruct _secp521r1_ge_storage noattr)) _x
+         (Tstruct _secp521r1_fe_storage noattr))
+       (tptr (Tstruct _secp521r1_fe_storage noattr))) :: nil))
+  (Ssequence
+    (Scall None
+      (Evar _secp521r1_fe_impl_from_storage (Tfunction
+                                              ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                               (tptr (Tstruct _secp521r1_fe_storage noattr)) ::
+                                               nil) tvoid cc_default))
+      ((Eaddrof
+         (Efield
+           (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_ge noattr)))
+             (Tstruct _secp521r1_ge noattr)) _y
+           (Tstruct _secp521r1_fe noattr))
+         (tptr (Tstruct _secp521r1_fe noattr))) ::
+       (Eaddrof
+         (Efield
+           (Ederef
+             (Etempvar _a (tptr (Tstruct _secp521r1_ge_storage noattr)))
+             (Tstruct _secp521r1_ge_storage noattr)) _y
+           (Tstruct _secp521r1_fe_storage noattr))
+         (tptr (Tstruct _secp521r1_fe_storage noattr))) :: nil))
+    (Ssequence
+      (Sassign
+        (Efield
+          (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_ge noattr)))
+            (Tstruct _secp521r1_ge noattr)) _infinity tint)
+        (Econst_int (Int.repr 0) tint))
+      (Scall None
+        (Evar _secp521r1_ge_verify (Tfunction
+                                     ((tptr (Tstruct _secp521r1_ge noattr)) ::
+                                      nil) tvoid cc_default))
+        ((Etempvar _r (tptr (Tstruct _secp521r1_ge noattr))) :: nil)))))
+|}.
+
+Definition f_secp521r1_ge_storage_cmov := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_ge_storage noattr))) ::
+                (_a, (tptr (Tstruct _secp521r1_ge_storage noattr))) ::
+                (_flag, tint) :: nil);
+  fn_vars := nil;
+  fn_temps := nil;
+  fn_body :=
+(Ssequence
+  (Scall None
+    (Evar _secp521r1_fe_storage_cmov (Tfunction
+                                       ((tptr (Tstruct _secp521r1_fe_storage noattr)) ::
+                                        (tptr (Tstruct _secp521r1_fe_storage noattr)) ::
+                                        tint :: nil) tvoid cc_default))
+    ((Eaddrof
+       (Efield
+         (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_ge_storage noattr)))
+           (Tstruct _secp521r1_ge_storage noattr)) _x
+         (Tstruct _secp521r1_fe_storage noattr))
+       (tptr (Tstruct _secp521r1_fe_storage noattr))) ::
+     (Eaddrof
+       (Efield
+         (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_ge_storage noattr)))
+           (Tstruct _secp521r1_ge_storage noattr)) _x
+         (Tstruct _secp521r1_fe_storage noattr))
+       (tptr (Tstruct _secp521r1_fe_storage noattr))) ::
+     (Etempvar _flag tint) :: nil))
+  (Scall None
+    (Evar _secp521r1_fe_storage_cmov (Tfunction
+                                       ((tptr (Tstruct _secp521r1_fe_storage noattr)) ::
+                                        (tptr (Tstruct _secp521r1_fe_storage noattr)) ::
+                                        tint :: nil) tvoid cc_default))
+    ((Eaddrof
+       (Efield
+         (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_ge_storage noattr)))
+           (Tstruct _secp521r1_ge_storage noattr)) _y
+         (Tstruct _secp521r1_fe_storage noattr))
+       (tptr (Tstruct _secp521r1_fe_storage noattr))) ::
+     (Eaddrof
+       (Efield
+         (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_ge_storage noattr)))
+           (Tstruct _secp521r1_ge_storage noattr)) _y
+         (Tstruct _secp521r1_fe_storage noattr))
+       (tptr (Tstruct _secp521r1_fe_storage noattr))) ::
+     (Etempvar _flag tint) :: nil)))
+|}.
+
+Definition f_secp521r1_ge_impl_is_in_correct_subgroup := {|
+  fn_return := tint;
+  fn_callconv := cc_default;
+  fn_params := ((_ge, (tptr (Tstruct _secp521r1_ge noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := nil;
+  fn_body :=
+(Sreturn (Some (Econst_int (Int.repr 1) tint)))
+|}.
+
+Definition f_secp521r1_ge_is_in_correct_subgroup := {|
+  fn_return := tint;
+  fn_callconv := cc_default;
+  fn_params := ((_ge, (tptr (Tstruct _secp521r1_ge noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := ((_t'1, tint) :: nil);
+  fn_body :=
+(Ssequence
+  (Scall None
+    (Evar _secp521r1_ge_verify (Tfunction
+                                 ((tptr (Tstruct _secp521r1_ge noattr)) ::
+                                  nil) tvoid cc_default))
+    ((Etempvar _ge (tptr (Tstruct _secp521r1_ge noattr))) :: nil))
+  (Ssequence
+    (Scall (Some _t'1)
+      (Evar _secp521r1_ge_impl_is_in_correct_subgroup (Tfunction
+                                                        ((tptr (Tstruct _secp521r1_ge noattr)) ::
+                                                         nil) tint
+                                                        cc_default))
+      ((Etempvar _ge (tptr (Tstruct _secp521r1_ge noattr))) :: nil))
+    (Sreturn (Some (Etempvar _t'1 tint)))))
+|}.
+
+Definition f_secp521r1_ge_impl_to_bytes := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_buf, (tptr tuchar)) ::
+                (_a, (tptr (Tstruct _secp521r1_ge noattr))) :: nil);
+  fn_vars := ((_s, (Tstruct _secp521r1_ge_storage noattr)) :: nil);
+  fn_temps := nil;
+  fn_body :=
+(Ssequence
+  (Scall None
+    (Evar _secp521r1_ge_to_storage (Tfunction
+                                     ((tptr (Tstruct _secp521r1_ge_storage noattr)) ::
+                                      (tptr (Tstruct _secp521r1_ge noattr)) ::
+                                      nil) tvoid cc_default))
+    ((Eaddrof (Evar _s (Tstruct _secp521r1_ge_storage noattr))
+       (tptr (Tstruct _secp521r1_ge_storage noattr))) ::
+     (Etempvar _a (tptr (Tstruct _secp521r1_ge noattr))) :: nil))
+  (Scall None
+    (Evar _memcpy (Tfunction ((tptr tvoid) :: (tptr tvoid) :: tulong :: nil)
+                    (tptr tvoid) cc_default))
+    ((Etempvar _buf (tptr tuchar)) ::
+     (Eaddrof (Evar _s (Tstruct _secp521r1_ge_storage noattr))
+       (tptr (Tstruct _secp521r1_ge_storage noattr))) ::
+     (Econst_int (Int.repr 144) tint) :: nil)))
+|}.
+
+Definition f_secp521r1_ge_to_bytes := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_buf, (tptr tuchar)) ::
+                (_a, (tptr (Tstruct _secp521r1_ge noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := nil;
+  fn_body :=
+(Ssequence
+  (Scall None
+    (Evar _secp521r1_ge_verify (Tfunction
+                                 ((tptr (Tstruct _secp521r1_ge noattr)) ::
+                                  nil) tvoid cc_default))
+    ((Etempvar _a (tptr (Tstruct _secp521r1_ge noattr))) :: nil))
+  (Scall None
+    (Evar _secp521r1_ge_impl_to_bytes (Tfunction
+                                        ((tptr tuchar) ::
+                                         (tptr (Tstruct _secp521r1_ge noattr)) ::
+                                         nil) tvoid cc_default))
+    ((Etempvar _buf (tptr tuchar)) ::
+     (Etempvar _a (tptr (Tstruct _secp521r1_ge noattr))) :: nil)))
+|}.
+
+Definition f_secp521r1_ge_impl_from_bytes := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_ge noattr))) ::
+                (_buf, (tptr tuchar)) :: nil);
+  fn_vars := ((_s, (Tstruct _secp521r1_ge_storage noattr)) :: nil);
+  fn_temps := nil;
+  fn_body :=
+(Ssequence
+  (Scall None
+    (Evar _memcpy (Tfunction ((tptr tvoid) :: (tptr tvoid) :: tulong :: nil)
+                    (tptr tvoid) cc_default))
+    ((Eaddrof (Evar _s (Tstruct _secp521r1_ge_storage noattr))
+       (tptr (Tstruct _secp521r1_ge_storage noattr))) ::
+     (Etempvar _buf (tptr tuchar)) :: (Econst_int (Int.repr 144) tint) ::
+     nil))
+  (Scall None
+    (Evar _secp521r1_ge_from_storage (Tfunction
+                                       ((tptr (Tstruct _secp521r1_ge noattr)) ::
+                                        (tptr (Tstruct _secp521r1_ge_storage noattr)) ::
+                                        nil) tvoid cc_default))
+    ((Etempvar _r (tptr (Tstruct _secp521r1_ge noattr))) ::
+     (Eaddrof (Evar _s (Tstruct _secp521r1_ge_storage noattr))
+       (tptr (Tstruct _secp521r1_ge_storage noattr))) :: nil)))
+|}.
+
+Definition f_secp521r1_ge_from_bytes := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_ge noattr))) ::
+                (_buf, (tptr tuchar)) :: nil);
+  fn_vars := nil;
+  fn_temps := nil;
+  fn_body :=
+(Ssequence
+  (Scall None
+    (Evar _secp521r1_ge_impl_from_bytes (Tfunction
+                                          ((tptr (Tstruct _secp521r1_ge noattr)) ::
+                                           (tptr tuchar) :: nil) tvoid
+                                          cc_default))
+    ((Etempvar _r (tptr (Tstruct _secp521r1_ge noattr))) ::
+     (Etempvar _buf (tptr tuchar)) :: nil))
+  (Scall None
+    (Evar _secp521r1_ge_verify (Tfunction
+                                 ((tptr (Tstruct _secp521r1_ge noattr)) ::
+                                  nil) tvoid cc_default))
+    ((Etempvar _r (tptr (Tstruct _secp521r1_ge noattr))) :: nil)))
+|}.
+
 Definition v_secp521r1_verif_roots := {|
-  gvar_info := (tarray (tptr (Tfunction nil tvoid cc_default)) 56);
+  gvar_info := (tarray (tptr (Tfunction nil tvoid cc_default)) 91);
   gvar_init := (Init_addrof _secp256k1_modinv64_521 (Ptrofs.repr 0) ::
                 Init_addrof _secp256k1_modinv64_521_var (Ptrofs.repr 0) ::
                 Init_addrof _secp521r1_fe_clear (Ptrofs.repr 0) ::
@@ -19136,7 +24575,42 @@ Definition v_secp521r1_verif_roots := {|
                 Init_addrof _secp521r1_scalar_is_zero (Ptrofs.repr 0) ::
                 Init_addrof _secp521r1_scalar_eq (Ptrofs.repr 0) ::
                 Init_addrof _secp521r1_scalar_cmov (Ptrofs.repr 0) ::
-                Init_addrof _secp521r1_scalar_verify (Ptrofs.repr 0) :: nil);
+                Init_addrof _secp521r1_scalar_verify (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_ge_clear (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_ge_copy (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_ge_eq_var (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_ge_from_bytes (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_ge_from_storage (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_ge_is_in_correct_subgroup (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_ge_is_infinity (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_ge_is_valid_var (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_ge_neg (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_ge_set_all_gej_var (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_ge_set_gej (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_ge_set_gej_var (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_ge_set_gej_zinv (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_ge_set_infinity (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_ge_set_xo_var (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_ge_set_xy (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_ge_storage_cmov (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_ge_to_bytes (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_ge_to_storage (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_ge_verify (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_gej_add_ge (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_gej_add_ge_var (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_gej_add_var (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_gej_clear (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_gej_copy (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_gej_double (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_gej_double_var (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_gej_eq_ge_var (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_gej_eq_var (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_gej_is_infinity (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_gej_neg (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_gej_rescale (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_gej_set_ge (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_gej_set_infinity (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_gej_verify (Ptrofs.repr 0) :: nil);
   gvar_readonly := true;
   gvar_volatile := false
 |}.
@@ -19164,6 +24638,21 @@ Definition composites : list composite_definition :=
    noattr ::
  Composite _secp521r1_scalar Struct
    (Member_plain _d (tarray tulong 9) :: nil)
+   noattr ::
+ Composite _secp521r1_ge Struct
+   (Member_plain _x (Tstruct _secp521r1_fe noattr) ::
+    Member_plain _y (Tstruct _secp521r1_fe noattr) ::
+    Member_plain _infinity tint :: nil)
+   noattr ::
+ Composite _secp521r1_gej Struct
+   (Member_plain _x (Tstruct _secp521r1_fe noattr) ::
+    Member_plain _y (Tstruct _secp521r1_fe noattr) ::
+    Member_plain _z (Tstruct _secp521r1_fe noattr) ::
+    Member_plain _infinity tint :: nil)
+   noattr ::
+ Composite _secp521r1_ge_storage Struct
+   (Member_plain _x (Tstruct _secp521r1_fe_storage noattr) ::
+    Member_plain _y (Tstruct _secp521r1_fe_storage noattr) :: nil)
    noattr :: nil).
 
 Definition global_definitions : list (ident * globdef fundef type) :=
@@ -19464,6 +24953,7 @@ Definition global_definitions : list (ident * globdef fundef type) :=
  (_secp256k1_modinv64_521_update_fg_62_var, Gfun(Internal f_secp256k1_modinv64_521_update_fg_62_var)) ::
  (_secp256k1_modinv64_521, Gfun(Internal f_secp256k1_modinv64_521)) ::
  (_secp256k1_modinv64_521_var, Gfun(Internal f_secp256k1_modinv64_521_var)) ::
+ (_secp521r1_fe_one, Gvar v_secp521r1_fe_one) ::
  (_secp521r1_fe_mul_inner, Gfun(Internal f_secp521r1_fe_mul_inner)) ::
  (_secp521r1_fe_sqr_inner, Gfun(Internal f_secp521r1_fe_sqr_inner)) ::
  (_secp521r1_fe_sqrn_inner, Gfun(Internal f_secp521r1_fe_sqrn_inner)) ::
@@ -19527,6 +25017,67 @@ Definition global_definitions : list (ident * globdef fundef type) :=
  (_secp521r1_scalar_clear, Gfun(Internal f_secp521r1_scalar_clear)) ::
  (_secp521r1_scalar_set_b66_seckey, Gfun(Internal f_secp521r1_scalar_set_b66_seckey)) ::
  (_secp521r1_scalar_verify, Gfun(Internal f_secp521r1_scalar_verify)) ::
+ (_secp521r1_fe_const_b, Gvar v_secp521r1_fe_const_b) ::
+ (_secp521r1_ge_verify, Gfun(Internal f_secp521r1_ge_verify)) ::
+ (_secp521r1_gej_verify, Gfun(Internal f_secp521r1_gej_verify)) ::
+ (_secp521r1_ge_impl_set_gej_zinv, Gfun(Internal f_secp521r1_ge_impl_set_gej_zinv)) ::
+ (_secp521r1_ge_set_gej_zinv, Gfun(Internal f_secp521r1_ge_set_gej_zinv)) ::
+ (_secp521r1_ge_impl_set_xy, Gfun(Internal f_secp521r1_ge_impl_set_xy)) ::
+ (_secp521r1_ge_set_xy, Gfun(Internal f_secp521r1_ge_set_xy)) ::
+ (_secp521r1_ge_impl_is_infinity, Gfun(Internal f_secp521r1_ge_impl_is_infinity)) ::
+ (_secp521r1_ge_is_infinity, Gfun(Internal f_secp521r1_ge_is_infinity)) ::
+ (_secp521r1_ge_impl_neg, Gfun(Internal f_secp521r1_ge_impl_neg)) ::
+ (_secp521r1_ge_neg, Gfun(Internal f_secp521r1_ge_neg)) ::
+ (_secp521r1_ge_impl_set_gej, Gfun(Internal f_secp521r1_ge_impl_set_gej)) ::
+ (_secp521r1_ge_set_gej, Gfun(Internal f_secp521r1_ge_set_gej)) ::
+ (_secp521r1_ge_impl_set_gej_var, Gfun(Internal f_secp521r1_ge_impl_set_gej_var)) ::
+ (_secp521r1_ge_set_gej_var, Gfun(Internal f_secp521r1_ge_set_gej_var)) ::
+ (_secp521r1_ge_impl_set_all_gej_var, Gfun(Internal f_secp521r1_ge_impl_set_all_gej_var)) ::
+ (_secp521r1_ge_set_all_gej_var, Gfun(Internal f_secp521r1_ge_set_all_gej_var)) ::
+ (_secp521r1_gej_set_infinity, Gfun(Internal f_secp521r1_gej_set_infinity)) ::
+ (_secp521r1_ge_set_infinity, Gfun(Internal f_secp521r1_ge_set_infinity)) ::
+ (_secp521r1_gej_clear, Gfun(Internal f_secp521r1_gej_clear)) ::
+ (_secp521r1_ge_clear, Gfun(Internal f_secp521r1_ge_clear)) ::
+ (_secp521r1_ge_copy, Gfun(Internal f_secp521r1_ge_copy)) ::
+ (_secp521r1_gej_copy, Gfun(Internal f_secp521r1_gej_copy)) ::
+ (_secp521r1_ge_impl_set_xo_var, Gfun(Internal f_secp521r1_ge_impl_set_xo_var)) ::
+ (_secp521r1_ge_set_xo_var, Gfun(Internal f_secp521r1_ge_set_xo_var)) ::
+ (_secp521r1_gej_impl_set_ge, Gfun(Internal f_secp521r1_gej_impl_set_ge)) ::
+ (_secp521r1_gej_set_ge, Gfun(Internal f_secp521r1_gej_set_ge)) ::
+ (_secp521r1_gej_impl_eq_var, Gfun(Internal f_secp521r1_gej_impl_eq_var)) ::
+ (_secp521r1_gej_eq_var, Gfun(Internal f_secp521r1_gej_eq_var)) ::
+ (_secp521r1_gej_impl_eq_ge_var, Gfun(Internal f_secp521r1_gej_impl_eq_ge_var)) ::
+ (_secp521r1_gej_eq_ge_var, Gfun(Internal f_secp521r1_gej_eq_ge_var)) ::
+ (_secp521r1_ge_impl_eq_var, Gfun(Internal f_secp521r1_ge_impl_eq_var)) ::
+ (_secp521r1_ge_eq_var, Gfun(Internal f_secp521r1_ge_eq_var)) ::
+ (_secp521r1_gej_impl_neg, Gfun(Internal f_secp521r1_gej_impl_neg)) ::
+ (_secp521r1_gej_neg, Gfun(Internal f_secp521r1_gej_neg)) ::
+ (_secp521r1_gej_impl_is_infinity, Gfun(Internal f_secp521r1_gej_impl_is_infinity)) ::
+ (_secp521r1_gej_is_infinity, Gfun(Internal f_secp521r1_gej_is_infinity)) ::
+ (_secp521r1_ge_impl_is_valid_var, Gfun(Internal f_secp521r1_ge_impl_is_valid_var)) ::
+ (_secp521r1_ge_is_valid_var, Gfun(Internal f_secp521r1_ge_is_valid_var)) ::
+ (_secp521r1_gej_impl_double, Gfun(Internal f_secp521r1_gej_impl_double)) ::
+ (_secp521r1_gej_double, Gfun(Internal f_secp521r1_gej_double)) ::
+ (_secp521r1_gej_impl_double_var, Gfun(Internal f_secp521r1_gej_impl_double_var)) ::
+ (_secp521r1_gej_double_var, Gfun(Internal f_secp521r1_gej_double_var)) ::
+ (_secp521r1_gej_impl_add_var, Gfun(Internal f_secp521r1_gej_impl_add_var)) ::
+ (_secp521r1_gej_add_var, Gfun(Internal f_secp521r1_gej_add_var)) ::
+ (_secp521r1_gej_impl_add_ge_var, Gfun(Internal f_secp521r1_gej_impl_add_ge_var)) ::
+ (_secp521r1_gej_add_ge_var, Gfun(Internal f_secp521r1_gej_add_ge_var)) ::
+ (_secp521r1_gej_impl_add_ge, Gfun(Internal f_secp521r1_gej_impl_add_ge)) ::
+ (_secp521r1_gej_add_ge, Gfun(Internal f_secp521r1_gej_add_ge)) ::
+ (_secp521r1_gej_impl_rescale, Gfun(Internal f_secp521r1_gej_impl_rescale)) ::
+ (_secp521r1_gej_rescale, Gfun(Internal f_secp521r1_gej_rescale)) ::
+ (_secp521r1_ge_impl_to_storage, Gfun(Internal f_secp521r1_ge_impl_to_storage)) ::
+ (_secp521r1_ge_to_storage, Gfun(Internal f_secp521r1_ge_to_storage)) ::
+ (_secp521r1_ge_from_storage, Gfun(Internal f_secp521r1_ge_from_storage)) ::
+ (_secp521r1_ge_storage_cmov, Gfun(Internal f_secp521r1_ge_storage_cmov)) ::
+ (_secp521r1_ge_impl_is_in_correct_subgroup, Gfun(Internal f_secp521r1_ge_impl_is_in_correct_subgroup)) ::
+ (_secp521r1_ge_is_in_correct_subgroup, Gfun(Internal f_secp521r1_ge_is_in_correct_subgroup)) ::
+ (_secp521r1_ge_impl_to_bytes, Gfun(Internal f_secp521r1_ge_impl_to_bytes)) ::
+ (_secp521r1_ge_to_bytes, Gfun(Internal f_secp521r1_ge_to_bytes)) ::
+ (_secp521r1_ge_impl_from_bytes, Gfun(Internal f_secp521r1_ge_impl_from_bytes)) ::
+ (_secp521r1_ge_from_bytes, Gfun(Internal f_secp521r1_ge_from_bytes)) ::
  (_secp521r1_verif_roots, Gvar v_secp521r1_verif_roots) :: nil).
 
 Definition public_idents : list ident :=

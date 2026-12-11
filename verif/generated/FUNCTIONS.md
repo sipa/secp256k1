@@ -93,8 +93,68 @@ the lemmas are in the directory above this one.
 | `secp521r1_scalar_clear` | proved | `scalar_clear_spec` (spec_scalar.v) | `body_scalar_clear` (verif_sca_basic.v) |
 | `secp521r1_scalar_set_b66_seckey` | proved | `scalar_set_b66_seckey_spec` (spec_scalar.v) | `body_scalar_set_b66_seckey` (verif_sce_set_b66_seckey.v) |
 | `secp521r1_scalar_verify` | proved | `scalar_verify_spec` (spec_scalar.v) | `body_scalar_verify` (verif_sca_basic.v) |
+| `secp521r1_ge_verify` | proved | `ge_verify_spec` (spec_group.v) | `body_ge_verify` (verif_gs_basic.v) |
+| `secp521r1_gej_verify` | proved | `gej_verify_spec` (spec_group.v) | `body_gej_verify` (verif_gs_basic.v) |
+| `secp521r1_ge_impl_set_gej_zinv` | proved | `ge_set_gej_zinv_impl_spec` (spec_group.v) | `body_ge_set_gej_zinv_impl` (verif_gs_zinv.v) |
+| `secp521r1_ge_set_gej_zinv` | proved | `ge_set_gej_zinv_spec` (spec_group.v) | `body_ge_set_gej_zinv` (verif_gs_zinv.v) |
+| `secp521r1_ge_impl_set_xy` | proved | `ge_set_xy_impl_spec` (spec_group.v) | `body_ge_set_xy_impl` (verif_gs_set.v) |
+| `secp521r1_ge_set_xy` | proved | `ge_set_xy_spec` (spec_group.v) | `body_ge_set_xy` (verif_gs_set.v) |
+| `secp521r1_ge_impl_is_infinity` | proved | `ge_is_infinity_impl_spec` (spec_group.v) | `body_ge_is_infinity_impl` (verif_gs_set.v) |
+| `secp521r1_ge_is_infinity` | proved | `ge_is_infinity_spec` (spec_group.v) | `body_ge_is_infinity` (verif_gs_set.v) |
+| `secp521r1_ge_impl_neg` | proved | `ge_neg_impl_spec` (spec_group.v) | `body_ge_neg_impl` (verif_gs_neg.v) |
+| `secp521r1_ge_neg` | proved | `ge_neg_spec` (spec_group.v) | `body_ge_neg` (verif_gs_neg.v) |
+| `secp521r1_ge_impl_set_gej` | proved | `ge_set_gej_impl_spec` (spec_group.v) | `body_ge_set_gej_impl` (verif_gm_set_gej.v) |
+| `secp521r1_ge_set_gej` | proved | `ge_set_gej_spec` (spec_group.v) | `body_ge_set_gej` (verif_gm_set_gej.v) |
+| `secp521r1_ge_impl_set_gej_var` | proved | `ge_set_gej_var_impl_spec` (spec_group.v) | `body_ge_set_gej_var_impl` (verif_gm_set_gej.v) |
+| `secp521r1_ge_set_gej_var` | proved | `ge_set_gej_var_spec` (spec_group.v) | `body_ge_set_gej_var` (verif_gm_set_gej.v) |
+| `secp521r1_ge_impl_set_all_gej_var` | proved | `ge_set_all_gej_var_impl_spec` (gb_spec.v) | `body_ge_set_all_gej_var_impl` (verif_gb_set_all.v) |
+| `secp521r1_ge_set_all_gej_var` | proved | `ge_set_all_gej_var_spec` (gb_spec.v) | `body_ge_set_all_gej_var` (verif_gb_set_all.v) |
+| `secp521r1_gej_set_infinity` | proved | `gej_set_infinity_spec` (spec_group.v) | `body_gej_set_infinity` (verif_gs_basic.v) |
+| `secp521r1_ge_set_infinity` | proved | `ge_set_infinity_spec` (spec_group.v) | `body_ge_set_infinity` (verif_gs_basic.v) |
+| `secp521r1_gej_clear` | proved | `gej_clear_spec` (verif_gs_clear.v) | `body_gej_clear` (verif_gs_clear.v) |
+| `secp521r1_ge_clear` | proved | `ge_clear_spec` (verif_gs_clear.v) | `body_ge_clear` (verif_gs_clear.v) |
+| `secp521r1_ge_copy` | proved | `ge_copy_spec` (spec_group.v) | `body_ge_copy` (verif_gs_basic.v) |
+| `secp521r1_gej_copy` | proved | `gej_copy_spec` (spec_group.v) | `body_gej_copy` (verif_gs_basic.v) |
+| `secp521r1_ge_impl_set_xo_var` | proved | `ge_set_xo_var_impl_spec` (spec_group.v) | `body_ge_set_xo_var_impl` (verif_gm_xo.v) |
+| `secp521r1_ge_set_xo_var` | proved | `ge_set_xo_var_spec` (spec_group.v) | `body_ge_set_xo_var` (verif_gm_xo.v) |
+| `secp521r1_gej_impl_set_ge` | proved | `gej_set_ge_impl_spec` (spec_group.v) | `body_gej_set_ge_impl` (verif_gs_set.v) |
+| `secp521r1_gej_set_ge` | proved | `gej_set_ge_spec` (spec_group.v) | `body_gej_set_ge` (verif_gs_set.v) |
+| `secp521r1_gej_impl_eq_var` | proved | `gej_eq_var_impl_spec` (spec_group.v) | `body_gej_eq_var_impl` (verif_gm_gej_eq.v) |
+| `secp521r1_gej_eq_var` | proved | `gej_eq_var_spec` (spec_group.v) | `body_gej_eq_var` (verif_gm_gej_eq.v) |
+| `secp521r1_gej_impl_eq_ge_var` | proved | `gej_eq_ge_var_impl_spec` (spec_group.v) | `body_gej_eq_ge_var_impl` (verif_gm_gej_eq.v) |
+| `secp521r1_gej_eq_ge_var` | proved | `gej_eq_ge_var_spec` (spec_group.v) | `body_gej_eq_ge_var` (verif_gm_gej_eq.v) |
+| `secp521r1_ge_impl_eq_var` | proved | `ge_eq_var_impl_spec` (spec_group.v) | `body_ge_eq_var_impl` (verif_gm_eq.v) |
+| `secp521r1_ge_eq_var` | proved | `ge_eq_var_spec` (spec_group.v) | `body_ge_eq_var` (verif_gm_eq.v) |
+| `secp521r1_gej_impl_neg` | proved | `gej_neg_impl_spec` (spec_group.v) | `body_gej_neg_impl` (verif_gs_neg.v) |
+| `secp521r1_gej_neg` | proved | `gej_neg_spec` (spec_group.v) | `body_gej_neg` (verif_gs_neg.v) |
+| `secp521r1_gej_impl_is_infinity` | proved | `gej_is_infinity_impl_spec` (spec_group.v) | `body_gej_is_infinity_impl` (verif_gs_set.v) |
+| `secp521r1_gej_is_infinity` | proved | `gej_is_infinity_spec` (spec_group.v) | `body_gej_is_infinity` (verif_gs_set.v) |
+| `secp521r1_ge_impl_is_valid_var` | proved | `ge_is_valid_var_impl_spec` (spec_group.v) | `body_ge_is_valid_var_impl` (verif_gm_valid.v) |
+| `secp521r1_ge_is_valid_var` | proved | `ge_is_valid_var_spec` (spec_group.v) | `body_ge_is_valid_var` (verif_gm_valid.v) |
+| `secp521r1_gej_impl_double` | proved | `gej_double_impl_spec` (spec_group.v) | `body_gej_double_impl` (verif_gej_double.v) |
+| `secp521r1_gej_double` | proved | `gej_double_spec` (spec_group.v) | `body_gej_double` (verif_gej_double.v) |
+| `secp521r1_gej_impl_double_var` | proved | `gej_double_var_impl_spec` (spec_group.v) | `body_gej_double_var_impl` (verif_ga_double_var.v) |
+| `secp521r1_gej_double_var` | proved | `gej_double_var_spec` (spec_group.v) | `body_gej_double_var` (verif_ga_double_var.v) |
+| `secp521r1_gej_impl_add_var` | proved | `gej_add_var_impl_spec` (spec_group.v) | `body_gej_add_var_impl` (verif_ga_add_var.v) |
+| `secp521r1_gej_add_var` | proved | `gej_add_var_spec` (spec_group.v) | `body_gej_add_var` (verif_ga_add_var.v) |
+| `secp521r1_gej_impl_add_ge_var` | proved | `gej_add_ge_var_impl_spec` (spec_group.v) | `body_gej_add_ge_var_impl` (verif_ga_add_ge_var.v) |
+| `secp521r1_gej_add_ge_var` | proved | `gej_add_ge_var_spec` (spec_group.v) | `body_gej_add_ge_var` (verif_ga_add_ge_var.v) |
+| `secp521r1_gej_impl_add_ge` | proved | `gej_add_ge_impl_spec` (spec_group.v) | `body_gej_add_ge_impl` (verif_gc_add_ge.v) |
+| `secp521r1_gej_add_ge` | proved | `gej_add_ge_spec` (spec_group.v) | `body_gej_add_ge` (verif_gc_add_ge.v) |
+| `secp521r1_gej_impl_rescale` | proved | `gej_rescale_impl_spec` (spec_group.v) | `body_gej_rescale_impl` (verif_gs_zinv.v) |
+| `secp521r1_gej_rescale` | proved | `gej_rescale_spec` (spec_group.v) | `body_gej_rescale` (verif_gs_zinv.v) |
+| `secp521r1_ge_impl_to_storage` | proved | `ge_to_storage_impl_spec` (spec_group.v) | `body_ge_to_storage_impl` (verif_gs_storage.v) |
+| `secp521r1_ge_to_storage` | proved | `ge_to_storage_spec` (spec_group.v) | `body_ge_to_storage` (verif_gs_storage.v) |
+| `secp521r1_ge_from_storage` | proved | `ge_from_storage_spec` (spec_group.v) | `body_ge_from_storage` (verif_gs_storage.v) |
+| `secp521r1_ge_storage_cmov` | proved | `ge_storage_cmov_spec` (spec_group.v) | `body_ge_storage_cmov` (verif_gs_storage.v) |
+| `secp521r1_ge_impl_is_in_correct_subgroup` | proved | `ge_is_in_correct_subgroup_impl_spec` (spec_group.v) | `body_ge_is_in_correct_subgroup_impl` (verif_gs_storage.v) |
+| `secp521r1_ge_is_in_correct_subgroup` | proved | `ge_is_in_correct_subgroup_spec` (verif_gs_storage.v) | `body_ge_is_in_correct_subgroup` (verif_gs_storage.v) |
+| `secp521r1_ge_impl_to_bytes` | proved | `ge_to_bytes_impl_spec` (by_spec.v) | `body_ge_impl_to_bytes` (verif_by_bytes.v) |
+| `secp521r1_ge_to_bytes` | proved | `ge_to_bytes_spec` (by_spec.v) | `body_ge_to_bytes` (verif_by_bytes.v) |
+| `secp521r1_ge_impl_from_bytes` | proved | `ge_from_bytes_impl_spec` (by_spec.v) | `body_ge_impl_from_bytes` (verif_by_bytes.v) |
+| `secp521r1_ge_from_bytes` | proved | `ge_from_bytes_spec` (by_spec.v) | `body_ge_from_bytes` (verif_by_bytes.v) |
 
-88 functions: 87 proved, 1 assumed.
+148 functions: 147 proved, 1 assumed.
 
 ## What the theorem assumes
 

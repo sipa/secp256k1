@@ -34,6 +34,7 @@
 #include "../src/modinv64_impl.h"
 #include "../src/secp521r1/field_impl.h"
 #include "../src/secp521r1/scalar_impl.h"
+#include "../src/secp521r1/group_impl.h"
 
 /* CompCert leaves out static functions that nothing refers to, and all functions above are static.
  * This table refers to the functions that the proofs are about, so that all of them are
@@ -98,5 +99,41 @@ secp521r1_verif_fn const secp521r1_verif_roots[] = {
     (secp521r1_verif_fn)secp521r1_scalar_is_zero,
     (secp521r1_verif_fn)secp521r1_scalar_eq,
     (secp521r1_verif_fn)secp521r1_scalar_cmov,
-    (secp521r1_verif_fn)secp521r1_scalar_verify
+    (secp521r1_verif_fn)secp521r1_scalar_verify,
+    /* The group. */
+    (secp521r1_verif_fn)secp521r1_ge_clear,
+    (secp521r1_verif_fn)secp521r1_ge_copy,
+    (secp521r1_verif_fn)secp521r1_ge_eq_var,
+    (secp521r1_verif_fn)secp521r1_ge_from_bytes,
+    (secp521r1_verif_fn)secp521r1_ge_from_storage,
+    (secp521r1_verif_fn)secp521r1_ge_is_in_correct_subgroup,
+    (secp521r1_verif_fn)secp521r1_ge_is_infinity,
+    (secp521r1_verif_fn)secp521r1_ge_is_valid_var,
+    (secp521r1_verif_fn)secp521r1_ge_neg,
+    (secp521r1_verif_fn)secp521r1_ge_set_all_gej_var,
+    (secp521r1_verif_fn)secp521r1_ge_set_gej,
+    (secp521r1_verif_fn)secp521r1_ge_set_gej_var,
+    (secp521r1_verif_fn)secp521r1_ge_set_gej_zinv,
+    (secp521r1_verif_fn)secp521r1_ge_set_infinity,
+    (secp521r1_verif_fn)secp521r1_ge_set_xo_var,
+    (secp521r1_verif_fn)secp521r1_ge_set_xy,
+    (secp521r1_verif_fn)secp521r1_ge_storage_cmov,
+    (secp521r1_verif_fn)secp521r1_ge_to_bytes,
+    (secp521r1_verif_fn)secp521r1_ge_to_storage,
+    (secp521r1_verif_fn)secp521r1_ge_verify,
+    (secp521r1_verif_fn)secp521r1_gej_add_ge,
+    (secp521r1_verif_fn)secp521r1_gej_add_ge_var,
+    (secp521r1_verif_fn)secp521r1_gej_add_var,
+    (secp521r1_verif_fn)secp521r1_gej_clear,
+    (secp521r1_verif_fn)secp521r1_gej_copy,
+    (secp521r1_verif_fn)secp521r1_gej_double,
+    (secp521r1_verif_fn)secp521r1_gej_double_var,
+    (secp521r1_verif_fn)secp521r1_gej_eq_ge_var,
+    (secp521r1_verif_fn)secp521r1_gej_eq_var,
+    (secp521r1_verif_fn)secp521r1_gej_is_infinity,
+    (secp521r1_verif_fn)secp521r1_gej_neg,
+    (secp521r1_verif_fn)secp521r1_gej_rescale,
+    (secp521r1_verif_fn)secp521r1_gej_set_ge,
+    (secp521r1_verif_fn)secp521r1_gej_set_infinity,
+    (secp521r1_verif_fn)secp521r1_gej_verify
 };

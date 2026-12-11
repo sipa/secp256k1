@@ -1,5 +1,5 @@
-(** Part 03 of 4 of the proof of all_correct.v: the functions number 103 to 125 of the
-    program, [secp521r1_fe_impl_get_b66] to [secp521r1_scalar_set_int].
+(** Part 03 of 7 of the proof of all_correct.v: the functions number 101 to 122 of the
+    program, [secp521r1_fe_impl_set_b66_mod] to [secp521r1_fe_verify].
     Written by gen_all.py; do not edit. *)
 Require Import fv521.base.
 Require Import VST.floyd.extcall_lemmas.
@@ -8,11 +8,16 @@ Require Import fv521.spec_fe_inner.
 Require Import fv521.spec_modinv_inner.
 Require Import fv521.spec_modinv.
 Require Import fv521.spec_fe.
+Require Import fv521.spec_group.
 Require Import fv521.cl_spec.
+Require Import fv521.by_spec.
 Require Import fv521.spec_scalar.
 Require Import fv521.by_memvals.
 Require fv521.i128_spec.
 Require fv521.spec_inv_signed62.
+Require fv521.gb_spec.
+Require fv521.verif_gs_clear.
+Require fv521.verif_gs_storage.
 Require Import fv521.generated.all_defs.
 Require fv521.verif_conv_b66.
 Require fv521.verif_ops_negate.
@@ -28,8 +33,6 @@ Require fv521.verif_inv.
 Require fv521.verif_cl_clear.
 Require fv521.verif_ops_equal.
 Require fv521.verif_inv_sqrt.
-Require fv521.verif_sca_copy.
-Require fv521.verif_sca_basic.
 
 Section Part.
 
@@ -46,9 +49,11 @@ Hypothesis H_secp256k1_memzero_explicit :
               (snd memzero_explicit_spec).
 
 Lemma part_03 :
-  semax_func Vprog Gfull (Genv.globalenv prog_ext) (funs_slice 103 23) (G_slice 103 23).
+  semax_func Vprog Gfull (Genv.globalenv prog_ext) (funs_slice 101 22) (G_slice 101 22).
 Proof using Espec H_memcpy H_secp256k1_memzero_explicit.
   part_start.
+  (* secp521r1_fe_impl_set_b66_mod *) part_body verif_conv_b66.body_fe_set_b66_mod.
+  (* secp521r1_fe_impl_set_b66_limit *) part_body verif_conv_b66.body_fe_set_b66_limit.
   (* secp521r1_fe_impl_get_b66 *) part_body verif_conv_b66.body_fe_get_b66.
   (* secp521r1_fe_impl_negate_unchecked *) part_body verif_ops_negate.body_fe_negate.
   (* secp521r1_fe_impl_mul_int_unchecked *) part_body verif_ops_mul_int.body_fe_mul_int.
@@ -69,9 +74,6 @@ Proof using Espec H_memcpy H_secp256k1_memzero_explicit.
   (* secp521r1_fe_equal *) part_body verif_ops_equal.body_fe_equal.
   (* secp521r1_fe_sqrt *) part_body verif_inv_sqrt.body_fe_sqrt.
   (* secp521r1_fe_verify *) part_body verif_ops_equal.body_fe_verify.
-  (* secp521r1_fe_verify_magnitude *) part_body verif_ops_equal.body_fe_verify_magnitude.
-  (* secp521r1_scalar_copy *) part_body verif_sca_copy.body_scalar_copy.
-  (* secp521r1_scalar_set_int *) part_body verif_sca_basic.body_scalar_set_int.
   apply semax_func_nil.
 Qed.
 

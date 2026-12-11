@@ -11,4 +11,6 @@ noinst_HEADERS += src/secp521r1/scalar_9x64.h
 noinst_HEADERS += src/secp521r1/scalar_9x64_impl.h
 noinst_HEADERS += src/secp521r1/scalar_low.h
 noinst_HEADERS += src/secp521r1/scalar_low_impl.h
+noinst_HEADERS += src/secp521r1/group.h
+noinst_HEADERS += src/secp521r1/group_impl.h
 noinst_HEADERS += src/secp521r1/testutil.h

@@ -2617,6 +2617,415 @@ static void run_secp521r1_scalar_cmov(void) {
     CHECK(memcmp(&r, &secp521r1_scalar_one, sizeof(r)) == 0);
 }
 
+/***** GROUP TESTS *****/
+
+static void secp521r1_test_ge(void) {
+    int i, i1;
+    int runs = 4;
+    /* 17 points are used:
+     * - infinity
+     * - for each of four random points p1 p2 p3 p4, we add the point, its
+     *   negation, and then those two again but with randomized Z coordinate.
+     */
+    secp521r1_ge *ge = checked_malloc(&CTX->error_callback, sizeof(secp521r1_ge) * (1 + 4 * runs));
+    secp521r1_gej *gej = checked_malloc(&CTX->error_callback, sizeof(secp521r1_gej) * (1 + 4 * runs));
+
+    secp521r1_gej_set_infinity(&gej[0]);
+    secp521r1_ge_set_infinity(&ge[0]);
+    for (i = 0; i < runs; i++) {
+        int j, k;
+        secp521r1_ge g;
+        secp521r1_testutil_random_ge_test(&g);
+        ge[1 + 4 * i] = g;
+        ge[2 + 4 * i] = g;
+        secp521r1_ge_neg(&ge[3 + 4 * i], &g);
+        secp521r1_ge_neg(&ge[4 + 4 * i], &g);
+        secp521r1_gej_set_ge(&gej[1 + 4 * i], &ge[1 + 4 * i]);
+        secp521r1_testutil_random_ge_jacobian_test(&gej[2 + 4 * i], &ge[2 + 4 * i]);
+        secp521r1_gej_set_ge(&gej[3 + 4 * i], &ge[3 + 4 * i]);
+        secp521r1_testutil_random_ge_jacobian_test(&gej[4 + 4 * i], &ge[4 + 4 * i]);
+        for (j = 0; j < 4; j++) {
+            secp521r1_testutil_random_ge_x_magnitude(&ge[1 + j + 4 * i]);
+            secp521r1_testutil_random_ge_y_magnitude(&ge[1 + j + 4 * i]);
+            secp521r1_testutil_random_gej_x_magnitude(&gej[1 + j + 4 * i]);
+            secp521r1_testutil_random_gej_y_magnitude(&gej[1 + j + 4 * i]);
+            secp521r1_testutil_random_gej_z_magnitude(&gej[1 + j + 4 * i]);
+        }
+
+        for (j = 0; j < 4; ++j) {
+            for (k = 0; k < 4; ++k) {
+                int expect_equal = (j >> 1) == (k >> 1);
+                CHECK(secp521r1_ge_eq_var(&ge[1 + j + 4 * i], &ge[1 + k + 4 * i]) == expect_equal);
+                CHECK(secp521r1_gej_eq_var(&gej[1 + j + 4 * i], &gej[1 + k + 4 * i]) == expect_equal);
+                CHECK(secp521r1_gej_eq_ge_var(&gej[1 + j + 4 * i], &ge[1 + k + 4 * i]) == expect_equal);
+                CHECK(secp521r1_gej_eq_ge_var(&gej[1 + k + 4 * i], &ge[1 + j + 4 * i]) == expect_equal);
+            }
+        }
+    }
+
+    for (i1 = 0; i1 < 1 + 4 * runs; i1++) {
+        int i2;
+        for (i2 = 0; i2 < 1 + 4 * runs; i2++) {
+            /* Compute reference result using gej + gej (var). */
+            secp521r1_gej refj, resj;
+            secp521r1_ge ref;
+            secp521r1_fe zr;
+            secp521r1_gej_add_var(&refj, &gej[i1], &gej[i2], secp521r1_gej_is_infinity(&gej[i1]) ? NULL : &zr);
+            /* Check Z ratio. */
+            if (!secp521r1_gej_is_infinity(&gej[i1]) && !secp521r1_gej_is_infinity(&refj)) {
+                secp521r1_fe zrz; secp521r1_fe_mul(&zrz, &zr, &gej[i1].z);
+                CHECK(secp521r1_fe_equal(&zrz, &refj.z));
+            }
+            secp521r1_ge_set_gej_var(&ref, &refj);
+
+            /* Test gej + ge with Z ratio result (var). */
+            secp521r1_gej_add_ge_var(&resj, &gej[i1], &ge[i2], secp521r1_gej_is_infinity(&gej[i1]) ? NULL : &zr);
+            CHECK(secp521r1_gej_eq_ge_var(&resj, &ref));
+            if (!secp521r1_gej_is_infinity(&gej[i1]) && !secp521r1_gej_is_infinity(&resj)) {
+                secp521r1_fe zrz; secp521r1_fe_mul(&zrz, &zr, &gej[i1].z);
+                CHECK(secp521r1_fe_equal(&zrz, &resj.z));
+            }
+
+            /* Test gej + ge (const). */
+            if (i2 != 0) {
+                /* secp521r1_gej_add_ge does not support its second argument being infinity. */
+                secp521r1_gej_add_ge(&resj, &gej[i1], &ge[i2]);
+                CHECK(secp521r1_gej_eq_ge_var(&resj, &ref));
+            }
+
+            /* Test doubling (var). */
+            if ((i1 == 0 && i2 == 0) || ((i1 + 3)/4 == (i2 + 3)/4 && ((i1 + 3)%4)/2 == ((i2 + 3)%4)/2)) {
+                secp521r1_fe zr2;
+                /* Normal doubling with Z ratio result. */
+                secp521r1_gej_double_var(&resj, &gej[i1], &zr2);
+                CHECK(secp521r1_gej_eq_ge_var(&resj, &ref));
+                /* Check Z ratio. */
+                secp521r1_fe_mul(&zr2, &zr2, &gej[i1].z);
+                CHECK(secp521r1_fe_equal(&zr2, &resj.z));
+                /* Normal doubling. */
+                secp521r1_gej_double_var(&resj, &gej[i2], NULL);
+                CHECK(secp521r1_gej_eq_ge_var(&resj, &ref));
+                /* Constant-time doubling. */
+                secp521r1_gej_double(&resj, &gej[i2]);
+                CHECK(secp521r1_gej_eq_ge_var(&resj, &ref));
+            }
+
+            /* Test adding opposites. */
+            if ((i1 == 0 && i2 == 0) || ((i1 + 3)/4 == (i2 + 3)/4 && ((i1 + 3)%4)/2 != ((i2 + 3)%4)/2)) {
+                CHECK(secp521r1_ge_is_infinity(&ref));
+            }
+
+            /* Test adding infinity. */
+            if (i1 == 0) {
+                CHECK(secp521r1_ge_is_infinity(&ge[i1]));
+                CHECK(secp521r1_gej_is_infinity(&gej[i1]));
+                CHECK(secp521r1_gej_eq_ge_var(&gej[i2], &ref));
+            }
+            if (i2 == 0) {
+                CHECK(secp521r1_ge_is_infinity(&ge[i2]));
+                CHECK(secp521r1_gej_is_infinity(&gej[i2]));
+                CHECK(secp521r1_gej_eq_ge_var(&gej[i1], &ref));
+            }
+        }
+    }
+
+    /* Test adding all points together in random order equals infinity. */
+    {
+        secp521r1_gej sum = SECP521R1_GEJ_CONST_INFINITY;
+        secp521r1_gej *gej_shuffled = checked_malloc(&CTX->error_callback, (4 * runs + 1) * sizeof(secp521r1_gej));
+        for (i = 0; i < 4 * runs + 1; i++) {
+            gej_shuffled[i] = gej[i];
+        }
+        for (i = 0; i < 4 * runs + 1; i++) {
+            int swap = i + testrand_int(4 * runs + 1 - i);
+            if (swap != i) {
+                secp521r1_gej t = gej_shuffled[i];
+                gej_shuffled[i] = gej_shuffled[swap];
+                gej_shuffled[swap] = t;
+            }
+        }
+        for (i = 0; i < 4 * runs + 1; i++) {
+            secp521r1_gej_add_var(&sum, &sum, &gej_shuffled[i], NULL);
+        }
+        CHECK(secp521r1_gej_is_infinity(&sum));
+        free(gej_shuffled);
+    }
+
+    /* Test batch gej -> ge conversion without known z ratios. */
+    {
+        secp521r1_ge *ge_set_all_var = checked_malloc(&CTX->error_callback, (4 * runs + 1) * sizeof(secp521r1_ge));
+        secp521r1_ge_set_all_gej_var(&ge_set_all_var[0], &gej[0], 4 * runs + 1);
+        for (i = 0; i < 4 * runs + 1; i++) {
+            secp521r1_fe s;
+            secp521r1_testutil_random_fe_non_zero(&s);
+            secp521r1_gej_rescale(&gej[i], &s);
+            CHECK(secp521r1_gej_eq_ge_var(&gej[i], &ge_set_all_var[i]));
+        }
+
+        /* Test with an array of length 1. */
+        secp521r1_ge_set_all_gej_var(ge_set_all_var, &gej[1], 1);
+        CHECK(secp521r1_gej_eq_ge_var(&gej[1], &ge_set_all_var[1]));
+
+        /* Test with an array of length 0. */
+        secp521r1_ge_set_all_gej_var(NULL, NULL, 0);
+
+        free(ge_set_all_var);
+    }
+
+    /* Test batch gej -> ge conversion with many infinities. */
+    for (i = 0; i < 4 * runs + 1; i++) {
+        int odd;
+        secp521r1_testutil_random_ge_test(&ge[i]);
+        odd = secp521r1_fe_is_odd(&ge[i].x);
+        CHECK(odd == 0 || odd == 1);
+        /* randomly set half the points to infinity */
+        if (odd == i % 2) {
+            secp521r1_ge_set_infinity(&ge[i]);
+        }
+        secp521r1_gej_set_ge(&gej[i], &ge[i]);
+    }
+    /* batch convert */
+    secp521r1_ge_set_all_gej_var(ge, gej, 4 * runs + 1);
+    /* check result */
+    for (i = 0; i < 4 * runs + 1; i++) {
+        CHECK(secp521r1_gej_eq_ge_var(&gej[i], &ge[i]));
+    }
+
+    /* Test batch gej -> ge conversion with all infinities. */
+    for (i = 0; i < 4 * runs + 1; i++) {
+        secp521r1_gej_set_infinity(&gej[i]);
+    }
+    /* batch convert */
+    secp521r1_ge_set_all_gej_var(ge, gej, 4 * runs + 1);
+    /* check result */
+    for (i = 0; i < 4 * runs + 1; i++) {
+        CHECK(secp521r1_ge_is_infinity(&ge[i]));
+    }
+
+    free(ge);
+    free(gej);
+}
+
+static void secp521r1_test_initialized_inf(void) {
+    secp521r1_ge p;
+    secp521r1_gej pj, npj, infj1, infj2;
+
+    /* Test that adding P+(-P) results in a fully initialized infinity*/
+    secp521r1_testutil_random_ge_test(&p);
+    secp521r1_gej_set_ge(&pj, &p);
+    secp521r1_gej_neg(&npj, &pj);
+
+    secp521r1_gej_add_var(&infj1, &pj, &npj, NULL);
+    CHECK(secp521r1_gej_is_infinity(&infj1));
+    CHECK(secp521r1_fe_is_zero(&infj1.x));
+    CHECK(secp521r1_fe_is_zero(&infj1.y));
+    CHECK(secp521r1_fe_is_zero(&infj1.z));
+
+    secp521r1_gej_add_ge_var(&infj2, &npj, &p, NULL);
+    CHECK(secp521r1_gej_is_infinity(&infj2));
+    CHECK(secp521r1_fe_is_zero(&infj2.x));
+    CHECK(secp521r1_fe_is_zero(&infj2.y));
+    CHECK(secp521r1_fe_is_zero(&infj2.z));
+}
+
+static void secp521r1_test_add_neg_y_diff_x(void) {
+    /* The point of this test is to check that we can add two points
+     * whose y-coordinates are negatives of each other but whose x
+     * coordinates differ. If the x-coordinates were the same, these
+     * points would be negatives of each other and their sum is
+     * infinity. This is cool because it "covers up" any degeneracy
+     * in the addition algorithm that would cause the xy coordinates
+     * of the sum to be wrong (since infinity has no xy coordinates).
+     * HOWEVER, if the x-coordinates are different, infinity is the
+     * wrong answer, and such degeneracies are exposed. This is the
+     * root of https://github.com/bitcoin-core/secp256k1/issues/257
+     * which this test is a regression test for.
+     *
+     * These points were generated as follows:
+     * choose the first x >= 0 for which lift_x(x) exists and 12-3*x^2
+     * is a square modulo p. Set u = (-x + sqrt(12-3*x^2))/2 mod p,
+     * choosing the square root with u != x. Set P = lift_x(x),
+     * Q = (u, -P.y), and compute P+Q by affine addition.
+     * Here x = 1. The identity x^2+x*u+u^2 = 3 makes both the
+     * numerator and denominator of the unified slope vanish.
+     */
+    secp521r1_gej aj = SECP521R1_GEJ_CONST(
+        0x00000000, 0x00000000, 0x00000000, 0x00000000,
+        0x00000000, 0x00000000, 0x00000000, 0x00000000,
+        0x00000000, 0x00000000, 0x00000000, 0x00000000,
+        0x00000000, 0x00000000, 0x00000000, 0x00000000,
+        0x00000001,
+        0x00000010, 0xE59BE93C, 0x4F269C02, 0x69C79E2A,
+        0xFD65D6AE, 0xAA9B701E, 0xACC194FB, 0x3EE03DF4,
+        0x7849BF55, 0x0EC636EB, 0xEE0DDD4A, 0x16F1CD94,
+        0x06605AF3, 0x8F584567, 0x770E3F27, 0x2D688C83,
+        0x2E843564
+    );
+    secp521r1_gej bj = SECP521R1_GEJ_CONST(
+        0x000001FF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF,
+        0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF,
+        0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF,
+        0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF,
+        0xFFFFFFFD,
+        0x000001EF, 0x1A6416C3, 0xB0D963FD, 0x963861D5,
+        0x029A2951, 0x55648FE1, 0x533E6B04, 0xC11FC20B,
+        0x87B640AA, 0xF139C914, 0x11F222B5, 0xE90E326B,
+        0xF99FA50C, 0x70A7BA98, 0x88F1C0D8, 0xD297737C,
+        0xD17BCA9B
+    );
+    secp521r1_gej sumj = SECP521R1_GEJ_CONST(
+        0x000000CE, 0xECFF6ED6, 0x064599D5, 0x24B647D5,
+        0xA6741CDB, 0xD699F9EF, 0xD2887B88, 0xC3DE7607,
+        0xCDC0762B, 0x42B5E096, 0x3038418C, 0x09EBE3E2,
+        0x536B7158, 0x8988D520, 0x1B301787, 0xF8907FEC,
+        0xA178FF8E,
+        0x0000015A, 0x6DB3F29E, 0x66859B8E, 0x8BB372FD,
+        0x2DCC797E, 0x64E4FD80, 0x20327580, 0x89A03D52,
+        0x664A8D19, 0xB8FEC67D, 0xED221A1A, 0x61D6F894,
+        0x69F7A2AB, 0x7A07E941, 0x888D3B6D, 0x9C6E5411,
+        0xC7641253
+    );
+    secp521r1_ge b;
+    secp521r1_gej resj;
+    secp521r1_ge res;
+    secp521r1_ge_set_gej(&b, &bj);
+
+    secp521r1_gej_add_var(&resj, &aj, &bj, NULL);
+    secp521r1_ge_set_gej(&res, &resj);
+    CHECK(secp521r1_gej_eq_ge_var(&sumj, &res));
+
+    secp521r1_gej_add_ge(&resj, &aj, &b);
+    secp521r1_ge_set_gej(&res, &resj);
+    CHECK(secp521r1_gej_eq_ge_var(&sumj, &res));
+
+    secp521r1_gej_add_ge_var(&resj, &aj, &b, NULL);
+    secp521r1_ge_set_gej(&res, &resj);
+    CHECK(secp521r1_gej_eq_ge_var(&sumj, &res));
+}
+
+static void secp521r1_test_ge_bytes(void) {
+    int i;
+
+    for (i = 0; i < COUNT + 1; i++) {
+        unsigned char buf[144];
+        secp521r1_ge p, q;
+
+        secp521r1_testutil_random_ge_test(&p);
+        secp521r1_ge_to_bytes(buf, &p);
+        secp521r1_ge_from_bytes(&q, buf);
+        CHECK(secp521r1_ge_eq_var(&p, &q));
+    }
+}
+
+static void run_secp521r1_ge(void) {
+    int i;
+    for (i = 0; i < COUNT * 32; i++) {
+        secp521r1_test_ge();
+    }
+    secp521r1_test_add_neg_y_diff_x();
+    secp521r1_test_initialized_inf();
+    secp521r1_test_ge_bytes();
+}
+
+static void run_secp521r1_gej(void) {
+    int i;
+    secp521r1_gej a, b;
+
+    /* Tests for secp521r1_gej_eq_var */
+    for (i = 0; i < COUNT; i++) {
+        secp521r1_fe fe;
+        secp521r1_testutil_random_gej_test(&a);
+        secp521r1_testutil_random_gej_test(&b);
+        CHECK(!secp521r1_gej_eq_var(&a, &b));
+
+        b = a;
+        secp521r1_testutil_random_fe_non_zero_test(&fe);
+        secp521r1_gej_rescale(&a, &fe);
+        CHECK(secp521r1_gej_eq_var(&a, &b));
+    }
+}
+
+static void secp521r1_test_group_decompress(const secp521r1_fe* x) {
+    /* The input itself, normalized. */
+    secp521r1_fe fex = *x;
+    /* Results of set_xo_var(..., 0), set_xo_var(..., 1). */
+    secp521r1_ge ge_even, ge_odd;
+    /* Return values of the above calls. */
+    int res_even, res_odd;
+
+    secp521r1_fe_normalize_var(&fex);
+
+    res_even = secp521r1_ge_set_xo_var(&ge_even, &fex, 0);
+    res_odd = secp521r1_ge_set_xo_var(&ge_odd, &fex, 1);
+
+    CHECK(res_even == res_odd);
+
+    if (res_even) {
+        secp521r1_fe_normalize_var(&ge_odd.x);
+        secp521r1_fe_normalize_var(&ge_even.x);
+        secp521r1_fe_normalize_var(&ge_odd.y);
+        secp521r1_fe_normalize_var(&ge_even.y);
+
+        /* No infinity allowed. */
+        CHECK(!secp521r1_ge_is_infinity(&ge_even));
+        CHECK(!secp521r1_ge_is_infinity(&ge_odd));
+
+        /* Check that the x coordinates check out. */
+        CHECK(secp521r1_fe_equal(&ge_even.x, x));
+        CHECK(secp521r1_fe_equal(&ge_odd.x, x));
+
+        /* Check odd/even Y in ge_odd, ge_even. */
+        CHECK(secp521r1_fe_is_odd(&ge_odd.y));
+        CHECK(!secp521r1_fe_is_odd(&ge_even.y));
+    }
+}
+
+static void run_secp521r1_group_decompress(void) {
+    int i;
+    for (i = 0; i < COUNT * 4; i++) {
+        secp521r1_fe fe;
+        secp521r1_testutil_random_fe_test(&fe);
+        secp521r1_test_group_decompress(&fe);
+    }
+}
+
+static void run_secp521r1_ge_storage_cmov(void) {
+    static const secp521r1_ge_storage zero = SECP521R1_GE_STORAGE_CONST(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    static const secp521r1_ge_storage one = SECP521R1_GE_STORAGE_CONST(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1);
+    static const secp521r1_ge_storage max = SECP521R1_GE_STORAGE_CONST(
+        0x000001ff, 0xffffffff, 0xffffffff, 0xffffffff,
+        0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff,
+        0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff,
+        0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff,
+        0xffffffff, 0x000001ff, 0xffffffff, 0xffffffff,
+        0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff,
+        0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff,
+        0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff,
+        0xffffffff, 0xffffffff
+    );
+    secp521r1_ge_storage r = max;
+    secp521r1_ge_storage a = zero;
+
+    secp521r1_ge_storage_cmov(&r, &a, 0);
+    CHECK(memcmp(&r, &max, sizeof(r)) == 0);
+
+    r = zero; a = max;
+    secp521r1_ge_storage_cmov(&r, &a, 1);
+    CHECK(memcmp(&r, &max, sizeof(r)) == 0);
+
+    a = zero;
+    secp521r1_ge_storage_cmov(&r, &a, 1);
+    CHECK(memcmp(&r, &zero, sizeof(r)) == 0);
+
+    a = one;
+    secp521r1_ge_storage_cmov(&r, &a, 1);
+    CHECK(memcmp(&r, &one, sizeof(r)) == 0);
+
+    r = one; a = zero;
+    secp521r1_ge_storage_cmov(&r, &a, 0);
+    CHECK(memcmp(&r, &one, sizeof(r)) == 0);
+}
+
 /* --- Test registry --- */
 static const struct tf_test_entry tests_secp521r1[] = {
     /* Field tests */
@@ -2636,6 +3045,11 @@ static const struct tf_test_entry tests_secp521r1[] = {
     /* Scalar tests */
     CASE(secp521r1_scalar),
     CASE(secp521r1_scalar_cmov),
+    /* Group tests */
+    CASE(secp521r1_ge),
+    CASE(secp521r1_gej),
+    CASE(secp521r1_group_decompress),
+    CASE(secp521r1_ge_storage_cmov),
 };
 
 #endif /* SECP256K1_MODULE_SECP521R1_TESTS_H */

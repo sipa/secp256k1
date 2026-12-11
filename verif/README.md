@@ -7,6 +7,7 @@ specifications here say:
   `secp256k1_modinv64_521_var` of `src/modinv64_impl.h`, and what they call);
 - the field of the secp521r1 module (`src/secp521r1/field*.h`);
 - its scalars (`src/secp521r1/scalar.h`, `scalar_impl.h`, `scalar_9x64*.h`);
+- its group (`src/secp521r1/group*.h`);
 - the functions below these that they use: functions of the emulated 128-bit integers
   (`src/int128_struct_impl.h`), and `secp256k1_ctz64_var` with its software emulation
   `secp256k1_ctz64_var_debruijn`, `secp256k1_read_be64`, `secp256k1_write_be64` and
@@ -57,8 +58,8 @@ Two properties of the C code are there for the proofs, and differ from the code 
   translation unit, system headers included, so that its name changes with every declaration
   before it.
 - Structures are copied by functions (`secp256k1_modinv64_521_signed62_copy`,
-  `secp521r1_fe_copy`, `secp521r1_scalar_copy`) and not by assignments, for which Verifiable C
-  has no rule.
+  `secp521r1_fe_copy`, `secp521r1_scalar_copy`, `secp521r1_ge_copy`, `secp521r1_gej_copy`) and
+  not by assignments, for which Verifiable C has no rule.
 
 ## What is proved
 
@@ -113,7 +114,8 @@ same statement for the functions of one slice of the program (`funs_slice`, `G_s
   specifications follow `field.h`: for instance `fe_mul` takes magnitudes up to 8 and gives
   magnitude 1 and the product; `fe_inv` gives `finv x` (x^(p-2), which `fe_field.v` proves to be
   the inverse); `fe_sqrt` gives `fsqrt x` (x^((p+1)/4)) and reports whether its square is x
-  (`inv_sqrt_theory.v` relates this to "x is a square").
+  (`inv_sqrt_theory.v` relates this to "x is a square"). `inv_sqrt_facts.v` has what `field.h`
+  says in other words: the inverse of 0 is 0, and the result of `fe_sqrt` is a square.
 - Scalars (`spec_scalar.v`). `scalar_rep sh x p`: at `p` there is a `secp521r1_scalar` that
   holds the integer `x`, with 0 <= x < n for the number n that the standards give as the order
   of the group (`n521` in `Sc.v`). Its nine limbs of 64 bits are determined by `x` (`sc_limbs`),
@@ -130,6 +132,33 @@ same statement for the functions of one slice of the program (`funs_slice`, `G_s
   18 limbs (`scalar_mul_512`), one step of the reduction (`scalar_fold`: (l mod 2^521) + (l /
   2^521) (2^521 - n), for arrays whose lengths are arguments) and the reduction of a product
   (`scalar_reduce_512`). `scalar_copy` and `scalar_cmov` are for any limbs too.
+- Group (`spec_group.v`, `gb_spec.v`, `by_spec.v`). `gej_rep sh x y z inf p`: a `secp521r1_gej`
+  with the given coordinates (modulo p) and infinity flag, within the magnitude limits of
+  `group.h`. `ge_rep_m sh mx nx my ny x y inf p`: a `secp521r1_ge`, with the magnitude and the
+  normalization of each coordinate as parameters (`ge_rep` is the case of the limits of
+  `group.h`). The functions with an affine result state what the code gives (for instance
+  normalized coordinates of magnitude 1 from `ge_from_storage`), which is more than `group.h`
+  promises and what code in the layers above relies on; the functions that only read an affine
+  argument accept anything within the limits and give it back as it was. `curve.v` defines the
+  points of y^2 = x^3 - 3x + b, the group law (`pt_add`, `pt_double`, `pt_neg`: the chord and
+  tangent rules, written out) and which coordinates stand for which point (`ge_pt`, `gej_pt`: x
+  = X/Z^2, y = Y/Z^3). The specifications of the additions and doublings say that the result
+  stands for `pt_add P Q` (or `pt_double P`) whenever the inputs stand for `P` and `Q`.
+  Coordinates that stand for no point (not infinity, Z = 0 modulo p) get memory safety and the
+  magnitudes only (not in `ge_set_all_gej_var`, see below). Some specifications need that `P` is
+  not a point of order 2 (`pt_odd`); `curve_order2.v` proves that the curve has none
+  (`on_curve_odd`: x^3 - 3x + b has no root modulo p). `ge_set_xo_var` returns whether a square
+  root test succeeds; `xo_test` in `inv_sqrt_facts.v` proves that it does exactly if the curve
+  has a point with that x coordinate. `ge_bytes_rep sh x y buf` is what `ge_to_bytes` leaves in
+  its buffer and `ge_from_bytes` reads: 144 bytes of memory that hold the 18 words of a
+  `secp521r1_ge_storage` for (x, y), at any alignment (`by_bytes.v`). `ge_to_bytes` and a
+  `secp521r1_ge_storage` give this predicate, and so does a buffer of unsigned char with known
+  values, for instance 144 zero bytes (`by_uchars.v`). The predicate does not give the values of
+  the bytes.
+- The group law (`cg_group.v`; not about code). On the points of the curve `pt_add` is closed
+  (`pt_add_on_curve`), commutative, associative (`pt_add_assoc`, transported from the elliptic
+  curves of Coqprime), has `Inf` as neutral element and `pt_neg` as opposite, and `pt_add P P =
+  pt_double P`. So "the result stands for `pt_add P Q`" means the sum in the group of the curve.
 - Modular inverse (`spec_modinv.v`): the result is the inverse modulo the modulus, in [0,
   modulus), and 0 for 0. `spec_modinv_inner.v` and `divstep.v` have the specifications of the
   functions inside it, in terms of the "divsteps" of the safegcd algorithm. The constant-time
@@ -152,7 +181,8 @@ specification":
 - `H_memcpy`: `memcpy` copies memory values: after it the destination holds the list of memory
   values (of CompCert's memory model) that the source holds, whatever they are
   (`memcpy_memvals_spec` in `by_memvals.v`; the regions do not overlap). It is called in
-  `secp521r1_fe_impl_normalize`; the specification that the calls are verified with
+  `secp521r1_fe_impl_normalize`, `secp521r1_ge_impl_to_bytes` and
+  `secp521r1_ge_impl_from_bytes`; the specification that the calls are verified with
   (`memcpy_spec` in `spec_libc.v`, for memory that holds 64-bit values) is derived from it.
 - `H_secp256k1_memzero_explicit`: `secp256k1_memzero_explicit` is memory safe
   (`memzero_explicit_spec` in `cl_spec.v`). Its body assigns the function `memset` to a pointer
@@ -165,10 +195,12 @@ Beyond these, the result rests on:
   extensionality, excluded middle, extensionality of sets (`Ensembles`), `eq_rect_eq` (of
   `Eqdep`), and two axioms of the real numbers of the standard library. `Print Assumptions
   all_correct_ext` at the end of `generated/all_correct.v` lists them. The mathematics
-  (`cv_converge.v`, `p521_prime.v`, `fe_field.v`, `inv_sqrt_theory.v`, `Sc.v`) uses no axiom.
+  (`cv_converge.v`, `p521_prime.v`, `fe_field.v`, `inv_sqrt_theory.v`, `Sc.v`,
+  `inv_sqrt_facts.v`, `curve_order2.v`, `cg_group.v`) uses no axiom (`cg_assumptions.v` prints
+  this for the group law).
 - The specifications themselves, and the definitions that they use (`Word.v`, `divstep.v`,
-  `Fe.v`, `Sc.v`): the proofs show that the code agrees with them, not that they are what one
-  wants. They are meant to be read.
+  `Fe.v`, `Sc.v`, `curve.v`): the proofs show that the code agrees with them, not that they are
+  what one wants. They are meant to be read.
 - CompCert's semantics of C, and `clightgen` (which is not verified: the proofs are about its
   output `generated/fe_ge.v`). CompCert's correctness proof, which is about complete programs
   too, carries what holds of the Clight program to the machine code that CompCert produces; for
@@ -181,7 +213,9 @@ inverse in variable time.
 
 The constants of the code that functions refer to appear in the specifications as preconditions
 (`modinfo_fe_at gv` for the field; `sc_order_at gv`, `sc_order_c_at gv`, `sc_order_half_at gv`
-for the scalars).
+for the scalars; `fe_one_rep gv`, `fe_const_b_rep gv` for the group). `globals_check.v` compares
+the initializers of the constants of the field and the group with the values of these
+predicates.
 
 ## The program that is verified
 
@@ -232,10 +266,16 @@ the exceptions).
 - Termination, as said above.
 - Constant-time behaviour, and everything else that is not about values and memory safety. In
   particular the specifications of the functions that clear memory (`fe_clear`, `scalar_clear`,
-  `secp256k1_memclear_explicit`) only say that they are memory safe.
+  `ge_clear`, `gej_clear`, `secp256k1_memclear_explicit`) only say that they are memory safe.
 - The `VERIFY` build, the build with native 128-bit integers, and compilers other than CompCert.
 - The configuration of the exhaustive tests (`EXHAUSTIVE_TEST_ORDER`), with its own scalar code
-  (`scalar_low*.h`).
+  (`scalar_low*.h`) and its own curve.
+- What the bytes are that `secp521r1_ge_to_bytes` writes. Its specification says that
+  `secp521r1_ge_from_bytes` reads the coordinates back from them (as an element that is not
+  infinity), and that they are 144 bytes of memory, but code that looks at the individual bytes
+  cannot be verified with it: what Verifiable C knows about an integer in memory does not
+  determine its bytes (in CompCert's memory model a 64-bit integer can also be stored as eight
+  "fragments" that read back as the integer but not as bytes).
 
 ### Where a specification says less, or more, than the header
 
@@ -283,6 +323,38 @@ For the scalars:
   are specified for any limbs, which a `VERIFY` build would reject in `scalar_cmov` and
   `scalar_reduce`.
 
+For the group:
+
+- `gej_add_ge` says what the result is for points on the curve only (the formulas of the code
+  are for those); `gej_eq_var` and `gej_eq_ge_var` determine the return value for points on the
+  curve only.
+- `ge_set_gej` and `ge_set_gej_var` say that the Jacobian argument still stands for the same
+  point afterwards, not what its coordinates are; for infinity the coordinates of the result are
+  not specified.
+- `gej_double_var` does not say what `*rzr` is when the input is infinity.
+- `gej_double`, `gej_double_var`, `gej_add_var` and `gej_add_ge_var` say what the result is only
+  if the first point is not of order 2 (`pt_odd`). Every point of the curve is such a point
+  (`on_curve_odd`).
+- Where a result is infinity, the specifications give the flag and the magnitudes of the
+  coordinates, not their values (the code sets them to 0).
+- `gej_add_var` does not allow `r` to be the same object as `b`, and `ge_storage_cmov` does not
+  allow both arguments to be the same object. No code outside the tests does that.
+- An argument of another type than the result is a separate object: `rzr` (of `gej_double_var`,
+  `gej_add_var`, `gej_add_ge_var`) does not point into `r`, `a` or `b`, and the field elements
+  that `gej_rescale`, `ge_set_xy` and `ge_set_xo_var` read are not part of `r`. The callers in
+  the library pass separate objects.
+- `ge_from_storage`, `ge_from_bytes` and `ge_storage_cmov` need stored values below p, as the
+  functions of the field do.
+- `ge_set_all_gej_var` needs every element of the array to stand for a point (infinity, or Z not
+  0 modulo p), and valid pointers also for a length of 0. For other arrays its specification
+  says nothing, not even memory safety. `ge_set_gej_zinv` has a case for the third argument
+  pointing into the first, which is how `ge_set_all_gej_var` calls it.
+- `ge_set_xo_var` takes the parity argument as 0 or 1.
+- `ge_copy` and `gej_copy` are specified for valid elements only.
+- Stronger than the header, because the code does more than it promises: `ge_set_gej_zinv`,
+  `ge_to_storage` and `ge_to_bytes` accept infinity and `gej_rescale` accepts a factor of 0 (the
+  code has a `VERIFY_CHECK` against each); `ge_is_in_correct_subgroup` needs only a pointer.
+
 ## Files
 
 - `fe_ge.c`: the program, as a file that includes the code of the library.
@@ -292,11 +364,12 @@ For the scalars:
 - `verif_*.v`: one lemma `body_...` per C function. `*_lemmas.v`, `*_model.v`, `*_base.v`,
   `*_tac.v` and the like: what they need. The prefixes: `mi1`..`mi8` modular inverse; `i128`
   128-bit integers; `fe`, `mul`, `sqr`, `norm`, `ops`, `conv`, `inv` field; `cl` clearing; `sc`,
-  `sca`..`sch` scalars.
+  `sca`..`sch` scalars; `gs`, `ga`, `gc`, `gm`, `gb`, `gej`, `by` group.
 - `ctz_lemmas.v`, `verif_ctz.v`: counting trailing zero bits (`secp256k1_ctz64_var` and its
   software emulation).
 - The mathematics that the specifications use: `Word.v`, `Fe.v`, `divstep.v`, `cv_*.v`,
-  `fe_field.v`, `inv_sqrt_theory.v`, `p521_prime.v` (2^521 - 1 is prime), `Sc.v`.
+  `fe_field.v`, `inv_sqrt_theory.v`, `p521_prime.v` (2^521 - 1 is prime), `Sc.v`,
+  `inv_sqrt_facts.v`, `curve.v`, `curve_order2.v`, `cg_*.v`.
 - `gen_all.py`: writes the theorem that combines everything, and the list of the functions
   (`make theorem`), and prints the specifications (`make specs`).
 - `generated/`: the files that tools wrote, and no others. They are not edited by hand.
