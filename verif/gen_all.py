@@ -95,6 +95,8 @@ SPEC_LISTS = [
     ("spec_modinv", "modinv_specs"),
     ("spec_fe", "fe_specs"),
     ("cl_spec", "cl_specs"),
+    ("spec_scalar", "sc_helper_specs"),
+    ("spec_scalar", "scalar_specs"),
 ]
 # The tactics for what the rule for an external function asks about the type of its result:
 # RET_VALUE if it follows from the result that the specification names (an integer), RET_SEP

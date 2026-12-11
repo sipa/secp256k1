@@ -6,9 +6,11 @@ specifications here say:
 - the modular inverse for moduli of up to 521 bits (`secp256k1_modinv64_521` and
   `secp256k1_modinv64_521_var` of `src/modinv64_impl.h`, and what they call);
 - the field of the secp521r1 module (`src/secp521r1/field*.h`);
+- its scalars (`src/secp521r1/scalar.h`, `scalar_impl.h`, `scalar_9x64*.h`);
 - the functions below these that they use: functions of the emulated 128-bit integers
   (`src/int128_struct_impl.h`), and `secp256k1_ctz64_var` with its software emulation
-  `secp256k1_ctz64_var_debruijn` and `secp256k1_memclear_explicit` of `src/util.h`.
+  `secp256k1_ctz64_var_debruijn`, `secp256k1_read_be64`, `secp256k1_write_be64` and
+  `secp256k1_memclear_explicit` of `src/util.h`.
 
 The tools are CompCert's `clightgen`, which translates the C code into a Rocq term, and
 Verifiable C (VST), a program logic for that term which is itself proved sound in Rocq with
@@ -55,7 +57,8 @@ Two properties of the C code are there for the proofs, and differ from the code 
   translation unit, system headers included, so that its name changes with every declaration
   before it.
 - Structures are copied by functions (`secp256k1_modinv64_521_signed62_copy`,
-  `secp521r1_fe_copy`) and not by assignments, for which Verifiable C has no rule.
+  `secp521r1_fe_copy`, `secp521r1_scalar_copy`) and not by assignments, for which Verifiable C
+  has no rule.
 
 ## What is proved
 
@@ -111,6 +114,22 @@ same statement for the functions of one slice of the program (`funs_slice`, `G_s
   magnitude 1 and the product; `fe_inv` gives `finv x` (x^(p-2), which `fe_field.v` proves to be
   the inverse); `fe_sqrt` gives `fsqrt x` (x^((p+1)/4)) and reports whether its square is x
   (`inv_sqrt_theory.v` relates this to "x is a square").
+- Scalars (`spec_scalar.v`). `scalar_rep sh x p`: at `p` there is a `secp521r1_scalar` that
+  holds the integer `x`, with 0 <= x < n for the number n that the standards give as the order
+  of the group (`n521` in `Sc.v`). Its nine limbs of 64 bits are determined by `x` (`sc_limbs`),
+  so the specifications name the integer itself. They follow `scalar.h`: `scalar_add` gives (a +
+  b) mod n and returns whether a + b was n or more; `scalar_mul` gives a b mod n;
+  `scalar_negate` gives (-a) mod n; `scalar_half` gives `sc_half a` (a (n + 1)/2 mod n; twice it
+  is a modulo n: `sc_half_double`). `scalar_set_b66` gives the number that the 66 bytes stand
+  for, modulo n, and whether that number was n or more; `scalar_set_b66_seckey` also returns
+  whether it is in [1, n); `scalar_get_b66` gives the 66 bytes of the scalar.
+  `scalar_get_bits_limb32` and `scalar_get_bits_var` give (x / 2^offset) mod 2^count;
+  `scalar_split_261` gives x mod 2^261 and x / 2^261. The functions that these are made of have
+  specifications about any nine limbs (`sc_at`) or about arrays of limbs: the comparison with n
+  (`scalar_check_overflow`), the conditional subtraction of n (`scalar_reduce`), the product in
+  18 limbs (`scalar_mul_512`), one step of the reduction (`scalar_fold`: (l mod 2^521) + (l /
+  2^521) (2^521 - n), for arrays whose lengths are arguments) and the reduction of a product
+  (`scalar_reduce_512`). `scalar_copy` and `scalar_cmov` are for any limbs too.
 - Modular inverse (`spec_modinv.v`): the result is the inverse modulo the modulus, in [0,
   modulus), and 0 for 0. `spec_modinv_inner.v` and `divstep.v` have the specifications of the
   functions inside it, in terms of the "divsteps" of the safegcd algorithm. The constant-time
@@ -121,8 +140,9 @@ same statement for the functions of one slice of the program (`funs_slice`, `G_s
   inverse counts trailing zero bits with `secp256k1_ctz64_var`, whose result for a nonzero x is
   the n for which 2^n divides x and x / 2^n is odd; `ctz_lemmas.v` has why the table lookup of
   `secp256k1_ctz64_var_debruijn` finds it.
-- 128-bit integers (`spec_modinv_inner.v`, `spec_int128.v`, `i128_spec.v`): the functions of the
-  emulated type compute the unsigned or signed 128-bit operations.
+- 128-bit integers (`spec_modinv_inner.v`, `spec_int128.v`, `i128_spec.v`, and two in
+  `spec_scalar.v`): the functions of the emulated type compute the unsigned or signed 128-bit
+  operations.
 
 ## Assumptions
 
@@ -145,10 +165,10 @@ Beyond these, the result rests on:
   extensionality, excluded middle, extensionality of sets (`Ensembles`), `eq_rect_eq` (of
   `Eqdep`), and two axioms of the real numbers of the standard library. `Print Assumptions
   all_correct_ext` at the end of `generated/all_correct.v` lists them. The mathematics
-  (`cv_converge.v`, `p521_prime.v`, `fe_field.v`, `inv_sqrt_theory.v`) uses no axiom.
+  (`cv_converge.v`, `p521_prime.v`, `fe_field.v`, `inv_sqrt_theory.v`, `Sc.v`) uses no axiom.
 - The specifications themselves, and the definitions that they use (`Word.v`, `divstep.v`,
-  `Fe.v`): the proofs show that the code agrees with them, not that they are what one wants.
-  They are meant to be read.
+  `Fe.v`, `Sc.v`): the proofs show that the code agrees with them, not that they are what one
+  wants. They are meant to be read.
 - CompCert's semantics of C, and `clightgen` (which is not verified: the proofs are about its
   output `generated/fe_ge.v`). CompCert's correctness proof, which is about complete programs
   too, carries what holds of the Clight program to the machine code that CompCert produces; for
@@ -160,7 +180,8 @@ specifications as a precondition, `ctz64_table_at gv`, for every function that r
 inverse in variable time.
 
 The constants of the code that functions refer to appear in the specifications as preconditions
-(`modinfo_fe_at gv` for the field).
+(`modinfo_fe_at gv` for the field; `sc_order_at gv`, `sc_order_c_at gv`, `sc_order_half_at gv`
+for the scalars).
 
 ## The program that is verified
 
@@ -179,8 +200,8 @@ Clang compile the same code:
   compiler where there is one (`__builtin_ctzl` with GCC and Clang), which is not covered:
   Verifiable C has no means to give a specification to a builtin function. Only the inverse in
   variable time counts trailing zero bits;
-- `volatile` is defined away (it is on the local copy of the flag in `fe_cmov` and
-  `fe_storage_cmov`);
+- `volatile` is defined away (it is on the local copy of the flag in `fe_cmov`,
+  `fe_storage_cmov` and `scalar_cmov`);
 - `ASSERT_INT_CONST_AND_DO(expr, stmt)` is just `stmt` (`fe_ge.c` explains why);
 - `restrict` (`SECP256K1_RESTRICT`, on an argument of `fe_mul`, `fe_mul_inner` and `fe_sqrt`)
   has no meaning in CompCert's semantics, so the proofs do not check it as such. The
@@ -210,9 +231,11 @@ the exceptions).
 - A statement about the executions of a complete program (see "What is proved").
 - Termination, as said above.
 - Constant-time behaviour, and everything else that is not about values and memory safety. In
-  particular the specifications of the functions that clear memory (`fe_clear`,
+  particular the specifications of the functions that clear memory (`fe_clear`, `scalar_clear`,
   `secp256k1_memclear_explicit`) only say that they are memory safe.
 - The `VERIFY` build, the build with native 128-bit integers, and compilers other than CompCert.
+- The configuration of the exhaustive tests (`EXHAUSTIVE_TEST_ORDER`), with its own scalar code
+  (`scalar_low*.h`).
 
 ### Where a specification says less, or more, than the header
 
@@ -237,6 +260,29 @@ For the field:
   a normalized result, `fe_set_b66_limit` leaves a valid element also when it fails, and
   `fe_mul` allows `a` and `b` to be the same object when `r` is another one.
 
+For the scalars:
+
+- The functions that only read a scalar (`scalar_is_zero`, `scalar_eq`, the two
+  `scalar_get_bits` functions, `scalar_get_b66`, `scalar_split_261`) and the arguments of the
+  arithmetic are specified for scalars below n, which is what a `VERIFY` build checks. The code
+  of the first group works on any limbs.
+- `scalar_get_bits_limb32` needs the bits to be in one 32-bit part of the scalar, as `scalar.h`
+  says; the code needs only that they are in one 64-bit limb.
+- `scalar_cmov` does not allow both arguments to be the same object, and `scalar_split_261` does
+  not allow `r1` and `r2` to be the same object. No code does that.
+- `scalar_reduce` takes 0 or 1 as `overflow`, and for 1 a number that is n or more; its comment
+  asks for a number below 2n, which is what makes the result a scalar and what its callers have.
+  `scalar_reduce_512` is specified for numbers below 2^1042 (a product of two scalars is), and
+  `scalar_fold` for the arguments that make its result exact: the number in `l` is below 2^(521
+  + 64 `high_limbs`) (the code ignores the upper 55 bits of the last limb), the result fits in
+  `out_limbs` limbs, and `out_limbs` is at least 9 and at least `high_limbs` + 4. The comment of
+  `scalar_fold` in the C code leaves these to its callers.
+- Stronger than `scalar.h`, because the code does more than it promises: `scalar_set_b66_seckey`
+  leaves the number modulo n in `r` also when it returns 0 (the module reads `r` in that case);
+  `scalar_copy`, `scalar_cmov`, `scalar_check_overflow`, `scalar_reduce` and `scalar_mul_512`
+  are specified for any limbs, which a `VERIFY` build would reject in `scalar_cmov` and
+  `scalar_reduce`.
+
 ## Files
 
 - `fe_ge.c`: the program, as a file that includes the code of the library.
@@ -245,11 +291,12 @@ For the field:
   are in the file of their proof; `generated/FUNCTIONS.md` says where each one is).
 - `verif_*.v`: one lemma `body_...` per C function. `*_lemmas.v`, `*_model.v`, `*_base.v`,
   `*_tac.v` and the like: what they need. The prefixes: `mi1`..`mi8` modular inverse; `i128`
-  128-bit integers; `fe`, `mul`, `sqr`, `norm`, `ops`, `conv`, `inv` field; `cl` clearing.
+  128-bit integers; `fe`, `mul`, `sqr`, `norm`, `ops`, `conv`, `inv` field; `cl` clearing; `sc`,
+  `sca`..`sch` scalars.
 - `ctz_lemmas.v`, `verif_ctz.v`: counting trailing zero bits (`secp256k1_ctz64_var` and its
   software emulation).
 - The mathematics that the specifications use: `Word.v`, `Fe.v`, `divstep.v`, `cv_*.v`,
-  `fe_field.v`, `inv_sqrt_theory.v`, `p521_prime.v` (2^521 - 1 is prime).
+  `fe_field.v`, `inv_sqrt_theory.v`, `p521_prime.v` (2^521 - 1 is prime), `Sc.v`.
 - `gen_all.py`: writes the theorem that combines everything, and the list of the functions
   (`make theorem`), and prints the specifications (`make specs`).
 - `generated/`: the files that tools wrote, and no others. They are not edited by hand.

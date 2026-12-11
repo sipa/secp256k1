@@ -33,6 +33,7 @@
 #include "../src/int128_impl.h"
 #include "../src/modinv64_impl.h"
 #include "../src/secp521r1/field_impl.h"
+#include "../src/secp521r1/scalar_impl.h"
 
 /* CompCert leaves out static functions that nothing refers to, and all functions above are static.
  * This table refers to the functions that the proofs are about, so that all of them are
@@ -79,5 +80,23 @@ secp521r1_verif_fn const secp521r1_verif_roots[] = {
     (secp521r1_verif_fn)secp521r1_fe_storage_cmov,
     (secp521r1_verif_fn)secp521r1_fe_to_signed62,
     (secp521r1_verif_fn)secp521r1_fe_verify,
-    (secp521r1_verif_fn)secp521r1_fe_verify_magnitude
+    (secp521r1_verif_fn)secp521r1_fe_verify_magnitude,
+    /* The scalars. */
+    (secp521r1_verif_fn)secp521r1_scalar_clear,
+    (secp521r1_verif_fn)secp521r1_scalar_copy,
+    (secp521r1_verif_fn)secp521r1_scalar_get_bits_limb32,
+    (secp521r1_verif_fn)secp521r1_scalar_get_bits_var,
+    (secp521r1_verif_fn)secp521r1_scalar_set_b66,
+    (secp521r1_verif_fn)secp521r1_scalar_set_b66_seckey,
+    (secp521r1_verif_fn)secp521r1_scalar_set_int,
+    (secp521r1_verif_fn)secp521r1_scalar_get_b66,
+    (secp521r1_verif_fn)secp521r1_scalar_add,
+    (secp521r1_verif_fn)secp521r1_scalar_mul,
+    (secp521r1_verif_fn)secp521r1_scalar_negate,
+    (secp521r1_verif_fn)secp521r1_scalar_half,
+    (secp521r1_verif_fn)secp521r1_scalar_split_261,
+    (secp521r1_verif_fn)secp521r1_scalar_is_zero,
+    (secp521r1_verif_fn)secp521r1_scalar_eq,
+    (secp521r1_verif_fn)secp521r1_scalar_cmov,
+    (secp521r1_verif_fn)secp521r1_scalar_verify
 };

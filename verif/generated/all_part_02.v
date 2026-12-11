@@ -1,5 +1,5 @@
-(** Part 02 of 3 of the proof of all_correct.v: the functions number 78 to 98 of the
-    program, [secp256k1_modinv64_521_update_de_62] to [secp521r1_fe_impl_set_b66_limit].
+(** Part 02 of 4 of the proof of all_correct.v: the functions number 80 to 102 of the
+    program, [secp256k1_modinv64_521_normalize_62] to [secp521r1_fe_impl_set_b66_limit].
     Written by gen_all.py; do not edit. *)
 Require Import fv521.base.
 Require Import VST.floyd.extcall_lemmas.
@@ -9,10 +9,13 @@ Require Import fv521.spec_modinv_inner.
 Require Import fv521.spec_modinv.
 Require Import fv521.spec_fe.
 Require Import fv521.cl_spec.
+Require Import fv521.spec_scalar.
 Require Import fv521.by_memvals.
 Require fv521.i128_spec.
 Require fv521.spec_inv_signed62.
 Require Import fv521.generated.all_defs.
+Require fv521.verif_mi6_normalize.
+Require fv521.verif_mi3_divsteps_61.
 Require fv521.verif_mi5_update_de.
 Require fv521.verif_mi4_update_fg.
 Require fv521.verif_mi4_update_fg_var.
@@ -47,9 +50,11 @@ Hypothesis H_secp256k1_memzero_explicit :
               (snd memzero_explicit_spec).
 
 Lemma part_02 :
-  semax_func Vprog Gfull (Genv.globalenv prog_ext) (funs_slice 78 21) (G_slice 78 21).
+  semax_func Vprog Gfull (Genv.globalenv prog_ext) (funs_slice 80 23) (G_slice 80 23).
 Proof using Espec H_memcpy H_secp256k1_memzero_explicit.
   part_start.
+  (* secp256k1_modinv64_521_normalize_62 *) part_body verif_mi6_normalize.body_normalize_62.
+  (* secp256k1_modinv64_521_divsteps_61 *) part_body verif_mi3_divsteps_61.body_divsteps_61.
   (* secp256k1_modinv64_521_update_de_62 *) part_body verif_mi5_update_de.body_update_de_62.
   (* secp256k1_modinv64_521_update_fg_62 *) part_body verif_mi4_update_fg.body_update_fg_62.
   (* secp256k1_modinv64_521_update_fg_62_var *) part_body verif_mi4_update_fg_var.body_update_fg_62_var.

@@ -9,6 +9,8 @@ the lemmas are in the directory above this one.
 | `secp256k1_memclear_explicit` | proved | `memclear_explicit_spec` (cl_spec.v) | `body_memclear_explicit` (verif_cl_clear.v) |
 | `secp256k1_ctz64_var_debruijn` | proved | `ctz64_var_debruijn_spec` (spec_modinv_inner.v) | `body_ctz64_var_debruijn` (verif_ctz.v) |
 | `secp256k1_ctz64_var` | proved | `ctz64_var_spec` (spec_modinv_inner.v) | `body_ctz64_var` (verif_ctz.v) |
+| `secp256k1_read_be64` | proved | `read_be64_spec` (spec_scalar.v) | `body_read_be64` (verif_sca_read_be64.v) |
+| `secp256k1_write_be64` | proved | `write_be64_spec` (spec_scalar.v) | `body_write_be64` (verif_sca_write_be64.v) |
 | `secp256k1_umul128` | proved | `umul128_spec` (i128_spec.v) | `body_umul128` (verif_i128.v) |
 | `secp256k1_mul128` | proved | `mul128_spec` (spec_modinv_inner.v) | `body_mul128` (verif_mi1_mul128.v) |
 | `secp256k1_u128_mul` | proved | `u128_mul_spec` (spec_int128.v) | `body_u128_mul` (verif_i128.v) |
@@ -16,6 +18,8 @@ the lemmas are in the directory above this one.
 | `secp256k1_u128_accum_u64` | proved | `u128_accum_u64_spec` (spec_int128.v) | `body_u128_accum_u64` (verif_i128.v) |
 | `secp256k1_u128_rshift` | proved | `u128_rshift_spec` (spec_int128.v) | `body_u128_rshift` (verif_i128.v) |
 | `secp256k1_u128_to_u64` | proved | `u128_to_u64_spec` (spec_int128.v) | `body_u128_to_u64` (verif_i128.v) |
+| `secp256k1_u128_hi_u64` | proved | `u128_hi_u64_spec` (spec_scalar.v) | `body_u128_hi_u64` (verif_sca_i128.v) |
+| `secp256k1_u128_from_u64` | proved | `u128_from_u64_spec` (spec_scalar.v) | `body_u128_from_u64` (verif_sca_i128.v) |
 | `secp256k1_i128_mul` | proved | `i128_mul_spec` (spec_modinv_inner.v) | `body_i128_mul` (verif_mi1_mul.v) |
 | `secp256k1_i128_accum_mul` | proved | `i128_accum_mul_spec` (spec_modinv_inner.v) | `body_i128_accum_mul` (verif_mi1_accum.v) |
 | `secp256k1_i128_rshift` | proved | `i128_rshift_spec` (spec_modinv_inner.v) | `body_i128_rshift` (verif_mi1_rshift.v) |
@@ -67,8 +71,30 @@ the lemmas are in the directory above this one.
 | `secp521r1_fe_sqrt` | proved | `fe_sqrt_spec` (spec_fe.v) | `body_fe_sqrt` (verif_inv_sqrt.v) |
 | `secp521r1_fe_verify` | proved | `fe_verify_spec` (spec_fe.v) | `body_fe_verify` (verif_ops_equal.v) |
 | `secp521r1_fe_verify_magnitude` | proved | `fe_verify_magnitude_spec` (spec_fe.v) | `body_fe_verify_magnitude` (verif_ops_equal.v) |
+| `secp521r1_scalar_copy` | proved | `scalar_copy_spec` (spec_scalar.v) | `body_scalar_copy` (verif_sca_copy.v) |
+| `secp521r1_scalar_set_int` | proved | `scalar_set_int_spec` (spec_scalar.v) | `body_scalar_set_int` (verif_sca_basic.v) |
+| `secp521r1_scalar_get_bits_limb32` | proved | `scalar_get_bits_limb32_spec` (spec_scalar.v) | `body_scalar_get_bits_limb32` (verif_scb_get_bits_limb32.v) |
+| `secp521r1_scalar_get_bits_var` | proved | `scalar_get_bits_var_spec` (spec_scalar.v) | `body_scalar_get_bits_var` (verif_scb_get_bits_var.v) |
+| `secp521r1_scalar_check_overflow` | proved | `scalar_check_overflow_spec` (spec_scalar.v) | `body_scalar_check_overflow` (verif_scb_check_overflow.v) |
+| `secp521r1_scalar_reduce` | proved | `scalar_reduce_spec` (spec_scalar.v) | `body_scalar_reduce` (verif_scc_reduce.v) |
+| `secp521r1_scalar_add` | proved | `scalar_add_spec` (spec_scalar.v) | `body_scalar_add` (verif_scc_add.v) |
+| `secp521r1_scalar_set_b66` | proved | `scalar_set_b66_spec` (spec_scalar.v) | `body_scalar_set_b66` (verif_sce_set_b66.v) |
+| `secp521r1_scalar_get_b66` | proved | `scalar_get_b66_spec` (spec_scalar.v) | `body_scalar_get_b66` (verif_sce_get_b66.v) |
+| `secp521r1_scalar_is_zero` | proved | `scalar_is_zero_spec` (spec_scalar.v) | `body_scalar_is_zero` (verif_scb_is_zero.v) |
+| `secp521r1_scalar_negate` | proved | `scalar_negate_spec` (spec_scalar.v) | `body_scalar_negate` (verif_scd_negate.v) |
+| `secp521r1_scalar_half` | proved | `scalar_half_spec` (spec_scalar.v) | `body_scalar_half` (verif_scd_half.v) |
+| `secp521r1_scalar_fold` | proved | `scalar_fold_spec` (spec_scalar.v) | `body_scalar_fold` (verif_scf_fold.v) |
+| `secp521r1_scalar_reduce_512` | proved | `scalar_reduce_512_spec` (spec_scalar.v) | `body_scalar_reduce_512` (verif_scg_reduce_512.v) |
+| `secp521r1_scalar_mul_512` | proved | `scalar_mul_512_spec` (spec_scalar.v) | `body_scalar_mul_512` (verif_scg_mul_512.v) |
+| `secp521r1_scalar_mul` | proved | `scalar_mul_spec` (spec_scalar.v) | `body_scalar_mul` (verif_scg_mul.v) |
+| `secp521r1_scalar_split_261` | proved | `scalar_split_261_spec` (spec_scalar.v) | `body_scalar_split_261` (verif_sch_split_261.v) |
+| `secp521r1_scalar_eq` | proved | `scalar_eq_spec` (spec_scalar.v) | `body_scalar_eq` (verif_scb_eq.v) |
+| `secp521r1_scalar_cmov` | proved | `scalar_cmov_spec` (spec_scalar.v) | `body_scalar_cmov` (verif_sca_cmov.v) |
+| `secp521r1_scalar_clear` | proved | `scalar_clear_spec` (spec_scalar.v) | `body_scalar_clear` (verif_sca_basic.v) |
+| `secp521r1_scalar_set_b66_seckey` | proved | `scalar_set_b66_seckey_spec` (spec_scalar.v) | `body_scalar_set_b66_seckey` (verif_sce_set_b66_seckey.v) |
+| `secp521r1_scalar_verify` | proved | `scalar_verify_spec` (spec_scalar.v) | `body_scalar_verify` (verif_sca_basic.v) |
 
-62 functions: 61 proved, 1 assumed.
+88 functions: 87 proved, 1 assumed.
 
 ## What the theorem assumes
 

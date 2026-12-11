@@ -7,6 +7,7 @@
 #define SECP521R1_TESTUTIL_H
 
 #include "field.h"
+#include "scalar.h"
 #include "../testrand.h"
 #include "../util.h"
 
@@ -54,6 +55,55 @@ static void secp521r1_testutil_random_fe_test(secp521r1_fe *x) {
             return;
         }
     } while(1);
+}
+
+/* group order of the P-521 curve in 66-byte big endian representation */
+static const unsigned char secp521r1_group_order_bytes[66] = {
+    0x01, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xfa, 0x51, 0x86, 0x87, 0x83, 0xbf, 0x2f,
+    0x96, 0x6b, 0x7f, 0xcc, 0x01, 0x48, 0xf7, 0x09,
+    0xa5, 0xd0, 0x3b, 0xb5, 0xc9, 0xb8, 0x89, 0x9c,
+    0x47, 0xae, 0xbb, 0x6f, 0xb7, 0x1e, 0x91, 0x38,
+    0x64, 0x09
+};
+
+static void secp521r1_testutil_random_scalar_order_test(secp521r1_scalar *num) {
+    do {
+        unsigned char b66[66];
+        int overflow = 0;
+        testrand_bytes_test(b66, sizeof(b66));
+        b66[0] &= 1;
+        secp521r1_scalar_set_b66(num, b66, &overflow);
+        if (overflow || secp521r1_scalar_is_zero(num)) {
+            continue;
+        }
+        break;
+    } while(1);
+}
+
+static void secp521r1_testutil_random_scalar_order(secp521r1_scalar *num) {
+    do {
+        unsigned char b66[66];
+        int overflow = 0;
+        b66[0] = testrand_bits(1);
+        b66[1] = testrand_bits(8);
+        testrand256(b66 + 2);
+        testrand256(b66 + 34);
+        secp521r1_scalar_set_b66(num, b66, &overflow);
+        if (overflow || secp521r1_scalar_is_zero(num)) {
+            continue;
+        }
+        break;
+    } while(1);
+}
+
+static void secp521r1_testutil_random_scalar_order_b66(unsigned char *b66) {
+    secp521r1_scalar num;
+    secp521r1_testutil_random_scalar_order(&num);
+    secp521r1_scalar_get_b66(b66, &num);
 }
 
 #endif /* SECP521R1_TESTUTIL_H */

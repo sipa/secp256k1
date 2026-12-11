@@ -16,6 +16,7 @@ Require Import fv521.spec_modinv_inner.
 Require Import fv521.spec_modinv.
 Require Import fv521.spec_fe.
 Require Import fv521.cl_spec.
+Require Import fv521.spec_scalar.
 Require Import fv521.by_memvals.
 Require fv521.i128_spec.
 Require fv521.spec_inv_signed62.
@@ -431,6 +432,8 @@ Definition global_definitions_ext : list (ident * globdef Clight.fundef type) :=
  (_debruijn, Gvar v_debruijn) ::
  (_secp256k1_ctz64_var_debruijn, Gfun(Ctypes.Internal f_secp256k1_ctz64_var_debruijn)) ::
  (_secp256k1_ctz64_var, Gfun(Ctypes.Internal f_secp256k1_ctz64_var)) ::
+ (_secp256k1_read_be64, Gfun(Ctypes.Internal f_secp256k1_read_be64)) ::
+ (_secp256k1_write_be64, Gfun(Ctypes.Internal f_secp256k1_write_be64)) ::
  (_secp256k1_umul128, Gfun(Ctypes.Internal f_secp256k1_umul128)) ::
  (_secp256k1_mul128, Gfun(Ctypes.Internal f_secp256k1_mul128)) ::
  (_secp256k1_u128_mul, Gfun(Ctypes.Internal f_secp256k1_u128_mul)) ::
@@ -438,6 +441,8 @@ Definition global_definitions_ext : list (ident * globdef Clight.fundef type) :=
  (_secp256k1_u128_accum_u64, Gfun(Ctypes.Internal f_secp256k1_u128_accum_u64)) ::
  (_secp256k1_u128_rshift, Gfun(Ctypes.Internal f_secp256k1_u128_rshift)) ::
  (_secp256k1_u128_to_u64, Gfun(Ctypes.Internal f_secp256k1_u128_to_u64)) ::
+ (_secp256k1_u128_hi_u64, Gfun(Ctypes.Internal f_secp256k1_u128_hi_u64)) ::
+ (_secp256k1_u128_from_u64, Gfun(Ctypes.Internal f_secp256k1_u128_from_u64)) ::
  (_secp256k1_i128_mul, Gfun(Ctypes.Internal f_secp256k1_i128_mul)) ::
  (_secp256k1_i128_accum_mul, Gfun(Ctypes.Internal f_secp256k1_i128_accum_mul)) ::
  (_secp256k1_i128_rshift, Gfun(Ctypes.Internal f_secp256k1_i128_rshift)) ::
@@ -490,6 +495,31 @@ Definition global_definitions_ext : list (ident * globdef Clight.fundef type) :=
  (_secp521r1_fe_sqrt, Gfun(Ctypes.Internal f_secp521r1_fe_sqrt)) ::
  (_secp521r1_fe_verify, Gfun(Ctypes.Internal f_secp521r1_fe_verify)) ::
  (_secp521r1_fe_verify_magnitude, Gfun(Ctypes.Internal f_secp521r1_fe_verify_magnitude)) ::
+ (_secp521r1_scalar_order, Gvar v_secp521r1_scalar_order) ::
+ (_secp521r1_scalar_order_c, Gvar v_secp521r1_scalar_order_c) ::
+ (_secp521r1_scalar_order_half, Gvar v_secp521r1_scalar_order_half) ::
+ (_secp521r1_scalar_copy, Gfun(Ctypes.Internal f_secp521r1_scalar_copy)) ::
+ (_secp521r1_scalar_set_int, Gfun(Ctypes.Internal f_secp521r1_scalar_set_int)) ::
+ (_secp521r1_scalar_get_bits_limb32, Gfun(Ctypes.Internal f_secp521r1_scalar_get_bits_limb32)) ::
+ (_secp521r1_scalar_get_bits_var, Gfun(Ctypes.Internal f_secp521r1_scalar_get_bits_var)) ::
+ (_secp521r1_scalar_check_overflow, Gfun(Ctypes.Internal f_secp521r1_scalar_check_overflow)) ::
+ (_secp521r1_scalar_reduce, Gfun(Ctypes.Internal f_secp521r1_scalar_reduce)) ::
+ (_secp521r1_scalar_add, Gfun(Ctypes.Internal f_secp521r1_scalar_add)) ::
+ (_secp521r1_scalar_set_b66, Gfun(Ctypes.Internal f_secp521r1_scalar_set_b66)) ::
+ (_secp521r1_scalar_get_b66, Gfun(Ctypes.Internal f_secp521r1_scalar_get_b66)) ::
+ (_secp521r1_scalar_is_zero, Gfun(Ctypes.Internal f_secp521r1_scalar_is_zero)) ::
+ (_secp521r1_scalar_negate, Gfun(Ctypes.Internal f_secp521r1_scalar_negate)) ::
+ (_secp521r1_scalar_half, Gfun(Ctypes.Internal f_secp521r1_scalar_half)) ::
+ (_secp521r1_scalar_fold, Gfun(Ctypes.Internal f_secp521r1_scalar_fold)) ::
+ (_secp521r1_scalar_reduce_512, Gfun(Ctypes.Internal f_secp521r1_scalar_reduce_512)) ::
+ (_secp521r1_scalar_mul_512, Gfun(Ctypes.Internal f_secp521r1_scalar_mul_512)) ::
+ (_secp521r1_scalar_mul, Gfun(Ctypes.Internal f_secp521r1_scalar_mul)) ::
+ (_secp521r1_scalar_split_261, Gfun(Ctypes.Internal f_secp521r1_scalar_split_261)) ::
+ (_secp521r1_scalar_eq, Gfun(Ctypes.Internal f_secp521r1_scalar_eq)) ::
+ (_secp521r1_scalar_cmov, Gfun(Ctypes.Internal f_secp521r1_scalar_cmov)) ::
+ (_secp521r1_scalar_clear, Gfun(Ctypes.Internal f_secp521r1_scalar_clear)) ::
+ (_secp521r1_scalar_set_b66_seckey, Gfun(Ctypes.Internal f_secp521r1_scalar_set_b66_seckey)) ::
+ (_secp521r1_scalar_verify, Gfun(Ctypes.Internal f_secp521r1_scalar_verify)) ::
  (_secp521r1_verif_roots, Gvar v_secp521r1_verif_roots) :: nil).
 
 Definition prog_ext : Clight.program :=
@@ -547,7 +577,7 @@ Qed.
 
 Definition Gall : funspecs :=
   int128_specs ++ fe_inner_specs ++ i128s_specs ++ modinv_inner_specs ++ modinv_specs ++ fe_specs ++
-  cl_specs ++ [memcpy_memvals_spec] ++
+  cl_specs ++ sc_helper_specs ++ scalar_specs ++ [memcpy_memvals_spec] ++
   [i128_spec.umul128_spec;
    spec_inv_signed62.fe_from_signed62_spec;
    spec_inv_signed62.fe_to_signed62_spec].

@@ -13,6 +13,7 @@ Definition t_signed62 := Tstruct _secp256k1_modinv64_521_signed62 noattr.
 Definition t_modinfo := Tstruct _secp256k1_modinv64_521_modinfo noattr.
 Definition t_fe := Tstruct _secp521r1_fe noattr.
 Definition t_fe_storage := Tstruct _secp521r1_fe_storage noattr.
+Definition t_scalar := Tstruct _secp521r1_scalar noattr.
 
 (** A uint64_t with value [x], and an array of them. *)
 Abbreviation u64 x := (Vlong (Int64.repr x)).

@@ -1,5 +1,5 @@
-(** Part 03 of 3 of the proof of all_correct.v: the functions number 99 to 119 of the
-    program, [secp521r1_fe_impl_get_b66] to [secp521r1_fe_verify_magnitude].
+(** Part 03 of 4 of the proof of all_correct.v: the functions number 103 to 125 of the
+    program, [secp521r1_fe_impl_get_b66] to [secp521r1_scalar_set_int].
     Written by gen_all.py; do not edit. *)
 Require Import fv521.base.
 Require Import VST.floyd.extcall_lemmas.
@@ -9,6 +9,7 @@ Require Import fv521.spec_modinv_inner.
 Require Import fv521.spec_modinv.
 Require Import fv521.spec_fe.
 Require Import fv521.cl_spec.
+Require Import fv521.spec_scalar.
 Require Import fv521.by_memvals.
 Require fv521.i128_spec.
 Require fv521.spec_inv_signed62.
@@ -27,6 +28,8 @@ Require fv521.verif_inv.
 Require fv521.verif_cl_clear.
 Require fv521.verif_ops_equal.
 Require fv521.verif_inv_sqrt.
+Require fv521.verif_sca_copy.
+Require fv521.verif_sca_basic.
 
 Section Part.
 
@@ -43,7 +46,7 @@ Hypothesis H_secp256k1_memzero_explicit :
               (snd memzero_explicit_spec).
 
 Lemma part_03 :
-  semax_func Vprog Gfull (Genv.globalenv prog_ext) (funs_slice 99 21) (G_slice 99 21).
+  semax_func Vprog Gfull (Genv.globalenv prog_ext) (funs_slice 103 23) (G_slice 103 23).
 Proof using Espec H_memcpy H_secp256k1_memzero_explicit.
   part_start.
   (* secp521r1_fe_impl_get_b66 *) part_body verif_conv_b66.body_fe_get_b66.
@@ -67,6 +70,8 @@ Proof using Espec H_memcpy H_secp256k1_memzero_explicit.
   (* secp521r1_fe_sqrt *) part_body verif_inv_sqrt.body_fe_sqrt.
   (* secp521r1_fe_verify *) part_body verif_ops_equal.body_fe_verify.
   (* secp521r1_fe_verify_magnitude *) part_body verif_ops_equal.body_fe_verify_magnitude.
+  (* secp521r1_scalar_copy *) part_body verif_sca_copy.body_scalar_copy.
+  (* secp521r1_scalar_set_int *) part_body verif_sca_basic.body_scalar_set_int.
   apply semax_func_nil.
 Qed.
 
