@@ -72,6 +72,11 @@ import sys
 
 # Functions that are not verified: why, and their types as CompCert writes them.
 ASSUMED = {
+    "secp256k1_memzero_explicit": {
+        "why": "assigns the function memset to a pointer, which has no rule",
+        "params": "(tptr tvoid) :: tulong :: nil", "ret": "tvoid",
+        "sig": "mksignature (AST.Xptr :: AST.Xlong :: nil) AST.Xvoid cc_default",
+    },
 }
 # Lemmas that have a premise, and the hypothesis of the theorem that provides it.
 PREMISES = {
@@ -83,9 +88,13 @@ PROVED_PREMISES = {
 }
 # The files with shared lists of specifications, and the lists.
 SPEC_LISTS = [
+    ("spec_int128", "int128_specs"),
+    ("spec_fe_inner", "fe_inner_specs"),
     ("spec_modinv_inner", "i128s_specs"),
     ("spec_modinv_inner", "modinv_inner_specs"),
     ("spec_modinv", "modinv_specs"),
+    ("spec_fe", "fe_specs"),
+    ("cl_spec", "cl_specs"),
 ]
 # The tactics for what the rule for an external function asks about the type of its result:
 # RET_VALUE if it follows from the result that the specification names (an integer), RET_SEP
@@ -97,6 +106,7 @@ RET_SEP = "ltac:(apply typecheck_return_value_sep; cbn [fold_right_sepcon]; appl
 # External functions with an assumed specification: module, specification, C name, and the
 # tactic for the type of the result. Their types are read from fe_ge.v.
 EXTERNAL_SPECS = [
+    ("by_memvals", "memcpy_memvals_spec", "memcpy", RET_SEP % "memcpy_memvals_ret_ok"),
 ]
 # The number of functions of one part, about: the functions are divided into equal parts of
 # at most this many, not counting the external functions without a specification (they cost

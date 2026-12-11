@@ -5,16 +5,19 @@ specifications here say:
 
 - the modular inverse for moduli of up to 521 bits (`secp256k1_modinv64_521` and
   `secp256k1_modinv64_521_var` of `src/modinv64_impl.h`, and what they call);
+- the field of the secp521r1 module (`src/secp521r1/field*.h`);
 - the functions below these that they use: functions of the emulated 128-bit integers
   (`src/int128_struct_impl.h`), and `secp256k1_ctz64_var` with its software emulation
-  `secp256k1_ctz64_var_debruijn` of `src/util.h`.
+  `secp256k1_ctz64_var_debruijn` and `secp256k1_memclear_explicit` of `src/util.h`.
 
 The tools are CompCert's `clightgen`, which translates the C code into a Rocq term, and
 Verifiable C (VST), a program logic for that term which is itself proved sound in Rocq with
 respect to CompCert's semantics of C.
 
 `generated/FUNCTIONS.md` lists every function of the program that is verified, with its status,
-specification and lemma, and what is assumed.
+specification and lemma, and what is assumed. The functions whose names end in `_verify` or
+`_verify_magnitude` do nothing in a build without `VERIFY`, and their specifications say nothing
+more than that.
 
 ## Is the code still the code of the proofs?
 
@@ -51,8 +54,8 @@ Two properties of the C code are there for the proofs, and differ from the code 
   secp256k1_uint128;`). `clightgen` numbers a structure without a tag by its position in the
   translation unit, system headers included, so that its name changes with every declaration
   before it.
-- Structures are copied by functions (`secp256k1_modinv64_521_signed62_copy`) and not by
-  assignments, for which Verifiable C has no rule.
+- Structures are copied by functions (`secp256k1_modinv64_521_signed62_copy`,
+  `secp521r1_fe_copy`) and not by assignments, for which Verifiable C has no rule.
 
 ## What is proved
 
@@ -61,16 +64,16 @@ Two properties of the C code are there for the proofs, and differ from the code 
     Theorem all_correct :
       semax_func Vprog Gfull (Genv.globalenv prog_ext) (prog_funct prog_ext) Gfull.
 
-`Check @all_correct` at the end of the file prints the statement. Its hypotheses would be
-everything that is assumed about code, one for every function that is taken as an external
-function with a specification, and it has none: nothing is assumed about code ("Assumptions"
-below). `all_correct_ext` is the same statement for the external specification of Verifiable C
-that is made of the specifications of such functions (`Espec_ext`).
+with hypotheses, which are everything that is assumed about code; `Check @all_correct` at the
+end of the file prints the statement with them. `all_correct_ext` is the same statement without
+hypotheses, for the external specification of Verifiable C in which the external functions of
+the hypotheses are, by definition, specified by their specifications (`Espec_ext`). It shows
+that the hypotheses do not contradict each other; it does not show that the real functions
+satisfy them. "Assumptions" below has the hypotheses.
 
 `prog_ext` is the program: `prog` of `generated/fe_ge.v`, in which the functions that are not
 verified are external functions, that is, their definitions are replaced by declarations of the
-same type (`prog_ext_defs` states this, and that nothing else differs). There is no such
-function here, so `prog_ext` has the definitions of `prog`. `Gfull` gives a
+same type (`prog_ext_defs` states this, and that nothing else differs). `Gfull` gives a
 specification to each function: the ones listed in `generated/FUNCTIONS.md`, and one that cannot
 be used (its precondition is false) for the other external functions, which are the builtin
 functions of the compiler. No function of `prog_ext` calls one of those.
@@ -101,6 +104,13 @@ same statement for the functions of one slice of the program (`funs_slice`, `G_s
 
 `make specs` prints the specifications themselves, and nothing else (see "Building"). In short:
 
+- Field (`spec_fe.v`, `spec_fe_inner.v`). `fe_rep sh m n x p`: at `p` there is a `secp521r1_fe`
+  whose limbs stand for an integer congruent to `x` modulo p = 2^521 - 1, within magnitude `m`,
+  and normalized if `n` is true (`Fe.v`: `feval`, `feq`, `fe_mag`, `fe_norm`). The
+  specifications follow `field.h`: for instance `fe_mul` takes magnitudes up to 8 and gives
+  magnitude 1 and the product; `fe_inv` gives `finv x` (x^(p-2), which `fe_field.v` proves to be
+  the inverse); `fe_sqrt` gives `fsqrt x` (x^((p+1)/4)) and reports whether its square is x
+  (`inv_sqrt_theory.v` relates this to "x is a square").
 - Modular inverse (`spec_modinv.v`): the result is the inverse modulo the modulus, in [0,
   modulus), and 0 for 0. `spec_modinv_inner.v` and `divstep.v` have the specifications of the
   functions inside it, in terms of the "divsteps" of the safegcd algorithm. The constant-time
@@ -111,22 +121,34 @@ same statement for the functions of one slice of the program (`funs_slice`, `G_s
   inverse counts trailing zero bits with `secp256k1_ctz64_var`, whose result for a nonzero x is
   the n for which 2^n divides x and x / 2^n is odd; `ctz_lemmas.v` has why the table lookup of
   `secp256k1_ctz64_var_debruijn` finds it.
-- 128-bit integers (`spec_modinv_inner.v`): the functions of the emulated type compute the
-  unsigned or signed 128-bit operations.
+- 128-bit integers (`spec_modinv_inner.v`, `spec_int128.v`, `i128_spec.v`): the functions of the
+  emulated type compute the unsigned or signed 128-bit operations.
 
 ## Assumptions
 
-`all_correct` has no hypotheses: no function of this program is taken as an external function,
-and none calls a function of the C library. The result rests on:
+The hypotheses of `all_correct`, each of the form "this external function satisfies this
+specification":
+
+- `H_memcpy`: `memcpy` copies memory values: after it the destination holds the list of memory
+  values (of CompCert's memory model) that the source holds, whatever they are
+  (`memcpy_memvals_spec` in `by_memvals.v`; the regions do not overlap). It is called in
+  `secp521r1_fe_impl_normalize`; the specification that the calls are verified with
+  (`memcpy_spec` in `spec_libc.v`, for memory that holds 64-bit values) is derived from it.
+- `H_secp256k1_memzero_explicit`: `secp256k1_memzero_explicit` is memory safe
+  (`memzero_explicit_spec` in `cl_spec.v`). Its body assigns the function `memset` to a pointer
+  variable, for which Verifiable C has no rule (`cl_memzero_note.v` has the details). This
+  hypothesis therefore also stands for the call of `memset` inside it.
+
+Beyond these, the result rests on:
 
 - Rocq's kernel, and the axioms that VST and CompCert use: functional and propositional
   extensionality, excluded middle, extensionality of sets (`Ensembles`), `eq_rect_eq` (of
   `Eqdep`), and two axioms of the real numbers of the standard library. `Print Assumptions
   all_correct_ext` at the end of `generated/all_correct.v` lists them. The mathematics
-  (`cv_converge.v`) uses no axiom.
-- The specifications themselves, and the definitions that they use (`Word.v`, `divstep.v`): the
-  proofs show that the code agrees with them, not that they are what one wants. They are meant
-  to be read.
+  (`cv_converge.v`, `p521_prime.v`, `fe_field.v`, `inv_sqrt_theory.v`) uses no axiom.
+- The specifications themselves, and the definitions that they use (`Word.v`, `divstep.v`,
+  `Fe.v`): the proofs show that the code agrees with them, not that they are what one wants.
+  They are meant to be read.
 - CompCert's semantics of C, and `clightgen` (which is not verified: the proofs are about its
   output `generated/fe_ge.v`). CompCert's correctness proof, which is about complete programs
   too, carries what holds of the Clight program to the machine code that CompCert produces; for
@@ -136,6 +158,9 @@ and none calls a function of the C library. The result rests on:
 The table of `secp256k1_ctz64_var_debruijn` (`src/util.h`) is a constant that appears in the
 specifications as a precondition, `ctz64_table_at gv`, for every function that reaches the
 inverse in variable time.
+
+The constants of the code that functions refer to appear in the specifications as preconditions
+(`modinfo_fe_at gv` for the field).
 
 ## The program that is verified
 
@@ -154,8 +179,15 @@ Clang compile the same code:
   compiler where there is one (`__builtin_ctzl` with GCC and Clang), which is not covered:
   Verifiable C has no means to give a specification to a builtin function. Only the inverse in
   variable time counts trailing zero bits;
+- `volatile` is defined away (it is on the local copy of the flag in `fe_cmov` and
+  `fe_storage_cmov`);
 - `ASSERT_INT_CONST_AND_DO(expr, stmt)` is just `stmt` (`fe_ge.c` explains why);
-- CompCert's preprocessor does not define `__GNUC__`, so `util.h` takes its portable variants.
+- `restrict` (`SECP256K1_RESTRICT`, on an argument of `fe_mul`, `fe_mul_inner` and `fe_sqrt`)
+  has no meaning in CompCert's semantics, so the proofs do not check it as such. The
+  specifications of these functions do not allow the object that is written to overlap with that
+  argument;
+- CompCert's preprocessor does not define `__GNUC__`, so `util.h` takes its portable variants
+  (for instance in `secp256k1_memzero_explicit`).
 
 The first two are configurations of the library that its tests can run. To test the code that
 is verified in these respects, build the library with both overrides:
@@ -168,15 +200,18 @@ is verified in these respects, build the library with both overrides:
 (`WIDEMUL: 'int128_struct', CTZ: 'debruijn'` in `.github/workflows/ci.yml`).
 
 The proofs are for 64-bit x86 as CompCert models it (`int` 32 bits, `long` and pointers 64 bits,
-little endian). The checks of a `VERIFY` build (`VERIFY_CHECK`) are not part of the program; the
-rules that they check are in the specifications instead, as preconditions and postconditions
-(the list of differences below has the exceptions).
+little endian). The checks of a `VERIFY` build (`VERIFY_CHECK`, the `magnitude` and `normalized`
+members of `secp521r1_fe`) are not part of the program; the rules that they check are in the
+specifications instead, as preconditions and postconditions (the list of differences below has
+the exceptions).
 
 ## Not covered
 
 - A statement about the executions of a complete program (see "What is proved").
 - Termination, as said above.
-- Constant-time behaviour, and everything else that is not about values and memory safety.
+- Constant-time behaviour, and everything else that is not about values and memory safety. In
+  particular the specifications of the functions that clear memory (`fe_clear`,
+  `secp256k1_memclear_explicit`) only say that they are memory safe.
 - The `VERIFY` build, the build with native 128-bit integers, and compilers other than CompCert.
 
 ### Where a specification says less, or more, than the header
@@ -184,9 +219,23 @@ rules that they check are in the specifications instead, as preconditions and po
 - `secp256k1_modinv64_521_update_fg_62` and `_var`: that the limbs of the result are in range
   has the precondition that the new values of f and g are, which the callers have from the
   bounds on divsteps.
-- `i128_rshift` takes a shift below 128 (the code has a `VERIFY_CHECK` for it; `int128.h` does
-  not say it). `i128_to_i64` accepts any value (the code has a `VERIFY_CHECK` against the
-  others).
+- `i128_rshift` and `u128_rshift` take a shift below 128 (the code has a `VERIFY_CHECK` for it;
+  `int128.h` does not say it). `i128_to_i64` accepts any value (the code has a `VERIFY_CHECK`
+  against the others).
+
+For the field:
+
+- `fe_add`, `fe_cmov` and `fe_storage_cmov` do not allow both arguments to be the same object.
+  No code outside the tests does that.
+- `fe_from_storage` and `fe_storage_cmov` need stored values below p, which is what
+  `fe_to_storage` writes (the code only splits the words into limbs, so for other values the
+  result would not be normalized).
+- `fe_copy` is specified for valid elements of any magnitude up to 32, where `field.h` says that
+  a copy performs no checks.
+- `fe_inv` and `fe_inv_var` give magnitude 1 also for an input of magnitude 0 (the header: 0).
+- Stronger than the header, because the code does more than it promises: `fe_set_b66_mod` gives
+  a normalized result, `fe_set_b66_limit` leaves a valid element also when it fails, and
+  `fe_mul` allows `a` and `b` to be the same object when `r` is another one.
 
 ## Files
 
@@ -195,16 +244,23 @@ rules that they check are in the specifications instead, as preconditions and po
 - `base.v`: the types of the program and tactics. `spec_*.v`, `*_spec.v`: specifications (a few
   are in the file of their proof; `generated/FUNCTIONS.md` says where each one is).
 - `verif_*.v`: one lemma `body_...` per C function. `*_lemmas.v`, `*_model.v`, `*_base.v`,
-  `*_tac.v` and the like: what they need. The prefixes: `mi1`..`mi8` modular inverse.
+  `*_tac.v` and the like: what they need. The prefixes: `mi1`..`mi8` modular inverse; `i128`
+  128-bit integers; `fe`, `mul`, `sqr`, `norm`, `ops`, `conv`, `inv` field; `cl` clearing.
 - `ctz_lemmas.v`, `verif_ctz.v`: counting trailing zero bits (`secp256k1_ctz64_var` and its
   software emulation).
-- The mathematics that the specifications use: `Word.v`, `Fe.v`, `divstep.v`, `cv_*.v`.
+- The mathematics that the specifications use: `Word.v`, `Fe.v`, `divstep.v`, `cv_*.v`,
+  `fe_field.v`, `inv_sqrt_theory.v`, `p521_prime.v` (2^521 - 1 is prime).
 - `gen_all.py`: writes the theorem that combines everything, and the list of the functions
   (`make theorem`), and prints the specifications (`make specs`).
 - `generated/`: the files that tools wrote, and no others. They are not edited by hand.
   `clightgen` wrote the program `fe_ge.v` (`./check.sh --update`), and `gen_all.py` the theorem,
   `all_defs.v`, `all_part_*.v` and `all_correct.v`, and `FUNCTIONS.md`, which has the status of
   every function and the hypotheses of the theorem.
+- One more file of `generated/` only changes if its script is run again, which `make` does not
+  do. `gen_models.py` wrote `mul_model.v`, the multiplication and the squaring of the field as
+  Rocq functions, from the C source (`python3 gen_models.py
+  ../src/secp521r1/field_9x58_int128_impl.h generated/mul_model.v`). Nothing depends on that
+  translation being right: the proofs show that the C functions compute these models.
 
 ## Building
 
@@ -216,7 +272,8 @@ VST 2.17 and Coqprime, for instance from opam: `opam install coq-compcert coq-vs
     make specs      # prints the specifications of the functions; needs only Python
     make clean
 
-The long files: `cv_converge.v` takes 18 minutes (one computation).
+The long files: `cv_converge.v` takes 18 minutes (one computation), `verif_fe_mul_inner.v` 9
+minutes and 10 GB of memory.
 
 `gen_all.py` finds the lemmas `body_...` in the files `verif_*.v` by their text (its first
 comment says which forms it knows). If a function has a specification in one of the shared lists

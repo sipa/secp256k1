@@ -1,12 +1,21 @@
-(** Part 01 of 1 of the proof of all_correct.v: the functions number 0 to 72 of the
-    program, [__compcert_va_int32] to [secp256k1_modinv64_521_var].
+(** Part 01 of 3 of the proof of all_correct.v: the functions number 0 to 77 of the
+    program, [__compcert_va_int32] to [secp256k1_modinv64_521_divsteps_61].
     Written by gen_all.py; do not edit. *)
 Require Import fv521.base.
 Require Import VST.floyd.extcall_lemmas.
+Require Import fv521.spec_int128.
+Require Import fv521.spec_fe_inner.
 Require Import fv521.spec_modinv_inner.
 Require Import fv521.spec_modinv.
+Require Import fv521.spec_fe.
+Require Import fv521.cl_spec.
+Require Import fv521.by_memvals.
+Require fv521.i128_spec.
+Require fv521.spec_inv_signed62.
 Require Import fv521.generated.all_defs.
+Require fv521.verif_cl_clear.
 Require fv521.verif_ctz.
+Require fv521.verif_i128.
 Require fv521.verif_mi1_mul128.
 Require fv521.verif_mi1_mul.
 Require fv521.verif_mi1_accum.
@@ -16,22 +25,24 @@ Require fv521.verif_mi2_divsteps_var.
 Require fv521.verif_mi1_copy.
 Require fv521.verif_mi6_normalize.
 Require fv521.verif_mi3_divsteps_61.
-Require fv521.verif_mi5_update_de.
-Require fv521.verif_mi4_update_fg.
-Require fv521.verif_mi4_update_fg_var.
-Require fv521.verif_mi8_modinv.
-Require fv521.cv_converge.
-Require fv521.verif_mi7_modinv_var.
 
 Section Part.
 
 Context {Espec : OracleKind}.
 
 (** The assumptions. *)
+Hypothesis H_memcpy :
+  external_ok (EF_external "memcpy"
+                 (mksignature (AST.Xptr :: AST.Xptr :: AST.Xlong :: nil) AST.Xptr cc_default))
+              (snd memcpy_memvals_spec).
+Hypothesis H_secp256k1_memzero_explicit :
+  external_ok (EF_external "secp256k1_memzero_explicit"
+                 (mksignature (AST.Xptr :: AST.Xlong :: nil) AST.Xvoid cc_default))
+              (snd memzero_explicit_spec).
 
 Lemma part_01 :
-  semax_func Vprog Gfull (Genv.globalenv prog_ext) (funs_slice 0 73) (G_slice 0 73).
-Proof using Espec.
+  semax_func Vprog Gfull (Genv.globalenv prog_ext) (funs_slice 0 78) (G_slice 0 78).
+Proof using Espec H_memcpy H_secp256k1_memzero_explicit.
   part_start.
   (* __compcert_va_int32 *) part_vacuous_ext.
   (* __compcert_va_int64 *) part_vacuous_ext.
@@ -89,9 +100,20 @@ Proof using Espec.
   (* __builtin_write16_reversed *) part_vacuous_ext.
   (* __builtin_write32_reversed *) part_vacuous_ext.
   (* __builtin_debug *) part_vacuous_ext.
+  (* memcpy *) part_external H_memcpy
+    ltac:(apply typecheck_return_value_sep; cbn [fold_right_sepcon]; apply memcpy_memvals_ret_ok).
+  (* memset *) part_vacuous_ext.
+  (* secp256k1_memzero_explicit *) part_assumed H_secp256k1_memzero_explicit.
+  (* secp256k1_memclear_explicit *) part_body verif_cl_clear.body_memclear_explicit.
   (* secp256k1_ctz64_var_debruijn *) part_body verif_ctz.body_ctz64_var_debruijn.
   (* secp256k1_ctz64_var *) part_body verif_ctz.body_ctz64_var.
+  (* secp256k1_umul128 *) part_body verif_i128.body_umul128.
   (* secp256k1_mul128 *) part_body verif_mi1_mul128.body_mul128.
+  (* secp256k1_u128_mul *) part_body verif_i128.body_u128_mul.
+  (* secp256k1_u128_accum_mul *) part_body verif_i128.body_u128_accum_mul.
+  (* secp256k1_u128_accum_u64 *) part_body verif_i128.body_u128_accum_u64.
+  (* secp256k1_u128_rshift *) part_body verif_i128.body_u128_rshift.
+  (* secp256k1_u128_to_u64 *) part_body verif_i128.body_u128_to_u64.
   (* secp256k1_i128_mul *) part_body verif_mi1_mul.body_i128_mul.
   (* secp256k1_i128_accum_mul *) part_body verif_mi1_accum.body_i128_accum_mul.
   (* secp256k1_i128_rshift *) part_body verif_mi1_rshift.body_i128_rshift.
@@ -101,11 +123,6 @@ Proof using Espec.
   (* secp256k1_modinv64_521_signed62_copy *) part_body verif_mi1_copy.body_signed62_copy.
   (* secp256k1_modinv64_521_normalize_62 *) part_body verif_mi6_normalize.body_normalize_62.
   (* secp256k1_modinv64_521_divsteps_61 *) part_body verif_mi3_divsteps_61.body_divsteps_61.
-  (* secp256k1_modinv64_521_update_de_62 *) part_body verif_mi5_update_de.body_update_de_62.
-  (* secp256k1_modinv64_521_update_fg_62 *) part_body verif_mi4_update_fg.body_update_fg_62.
-  (* secp256k1_modinv64_521_update_fg_62_var *) part_body verif_mi4_update_fg_var.body_update_fg_62_var.
-  (* secp256k1_modinv64_521 *) part_body (verif_mi8_modinv.body_modinv64_521 cv_converge.hdivsteps_converge_holds).
-  (* secp256k1_modinv64_521_var *) part_body verif_mi7_modinv_var.body_modinv64_521_var.
   apply semax_func_nil.
 Qed.
 

@@ -339,3 +339,7 @@ endif
 if ENABLE_MODULE_SILENTPAYMENTS
 include src/modules/silentpayments/Makefile.am.include
 endif
+
+if ENABLE_MODULE_SECP521R1
+include src/modules/secp521r1/Makefile.am.include
+endif

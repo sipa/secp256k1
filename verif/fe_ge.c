@@ -32,6 +32,7 @@
 
 #include "../src/int128_impl.h"
 #include "../src/modinv64_impl.h"
+#include "../src/secp521r1/field_impl.h"
 
 /* CompCert leaves out static functions that nothing refers to, and all functions above are static.
  * This table refers to the functions that the proofs are about, so that all of them are
@@ -40,5 +41,43 @@ typedef void (*secp521r1_verif_fn)(void);
 secp521r1_verif_fn const secp521r1_verif_roots[] = {
     /* The modular inverse. */
     (secp521r1_verif_fn)secp256k1_modinv64_521,
-    (secp521r1_verif_fn)secp256k1_modinv64_521_var
+    (secp521r1_verif_fn)secp256k1_modinv64_521_var,
+    /* The field. */
+    (secp521r1_verif_fn)secp521r1_fe_clear,
+    (secp521r1_verif_fn)secp521r1_fe_copy,
+    (secp521r1_verif_fn)secp521r1_fe_equal,
+    (secp521r1_verif_fn)secp521r1_fe_from_signed62,
+    (secp521r1_verif_fn)secp521r1_fe_impl_add,
+    (secp521r1_verif_fn)secp521r1_fe_impl_cmov,
+    (secp521r1_verif_fn)secp521r1_fe_impl_cmp_var,
+    (secp521r1_verif_fn)secp521r1_fe_impl_from_storage,
+    (secp521r1_verif_fn)secp521r1_fe_impl_get_b66,
+    (secp521r1_verif_fn)secp521r1_fe_impl_get_bounds,
+    (secp521r1_verif_fn)secp521r1_fe_impl_half,
+    (secp521r1_verif_fn)secp521r1_fe_impl_inv,
+    (secp521r1_verif_fn)secp521r1_fe_impl_inv_var,
+    (secp521r1_verif_fn)secp521r1_fe_impl_is_odd,
+    (secp521r1_verif_fn)secp521r1_fe_impl_is_zero,
+    (secp521r1_verif_fn)secp521r1_fe_impl_mul,
+    (secp521r1_verif_fn)secp521r1_fe_impl_mul_int_unchecked,
+    (secp521r1_verif_fn)secp521r1_fe_impl_negate_unchecked,
+    (secp521r1_verif_fn)secp521r1_fe_impl_normalize,
+    (secp521r1_verif_fn)secp521r1_fe_impl_normalize_var,
+    (secp521r1_verif_fn)secp521r1_fe_impl_normalize_weak,
+    (secp521r1_verif_fn)secp521r1_fe_impl_normalizes_to_zero,
+    (secp521r1_verif_fn)secp521r1_fe_impl_normalizes_to_zero_var,
+    (secp521r1_verif_fn)secp521r1_fe_impl_set_b66_limit,
+    (secp521r1_verif_fn)secp521r1_fe_impl_set_b66_mod,
+    (secp521r1_verif_fn)secp521r1_fe_impl_set_int_unchecked,
+    (secp521r1_verif_fn)secp521r1_fe_impl_sqr,
+    (secp521r1_verif_fn)secp521r1_fe_impl_sqrn,
+    (secp521r1_verif_fn)secp521r1_fe_impl_to_storage,
+    (secp521r1_verif_fn)secp521r1_fe_mul_inner,
+    (secp521r1_verif_fn)secp521r1_fe_sqr_inner,
+    (secp521r1_verif_fn)secp521r1_fe_sqrn_inner,
+    (secp521r1_verif_fn)secp521r1_fe_sqrt,
+    (secp521r1_verif_fn)secp521r1_fe_storage_cmov,
+    (secp521r1_verif_fn)secp521r1_fe_to_signed62,
+    (secp521r1_verif_fn)secp521r1_fe_verify,
+    (secp521r1_verif_fn)secp521r1_fe_verify_magnitude
 };

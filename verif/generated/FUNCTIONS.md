@@ -5,9 +5,17 @@ the lemmas are in the directory above this one.
 
 | C function | Status | Specification | Lemma |
 |---|---|---|---|
+| `secp256k1_memzero_explicit` | assumed (taken as an external function) | `memzero_explicit_spec` (cl_spec.v) |  |
+| `secp256k1_memclear_explicit` | proved | `memclear_explicit_spec` (cl_spec.v) | `body_memclear_explicit` (verif_cl_clear.v) |
 | `secp256k1_ctz64_var_debruijn` | proved | `ctz64_var_debruijn_spec` (spec_modinv_inner.v) | `body_ctz64_var_debruijn` (verif_ctz.v) |
 | `secp256k1_ctz64_var` | proved | `ctz64_var_spec` (spec_modinv_inner.v) | `body_ctz64_var` (verif_ctz.v) |
+| `secp256k1_umul128` | proved | `umul128_spec` (i128_spec.v) | `body_umul128` (verif_i128.v) |
 | `secp256k1_mul128` | proved | `mul128_spec` (spec_modinv_inner.v) | `body_mul128` (verif_mi1_mul128.v) |
+| `secp256k1_u128_mul` | proved | `u128_mul_spec` (spec_int128.v) | `body_u128_mul` (verif_i128.v) |
+| `secp256k1_u128_accum_mul` | proved | `u128_accum_mul_spec` (spec_int128.v) | `body_u128_accum_mul` (verif_i128.v) |
+| `secp256k1_u128_accum_u64` | proved | `u128_accum_u64_spec` (spec_int128.v) | `body_u128_accum_u64` (verif_i128.v) |
+| `secp256k1_u128_rshift` | proved | `u128_rshift_spec` (spec_int128.v) | `body_u128_rshift` (verif_i128.v) |
+| `secp256k1_u128_to_u64` | proved | `u128_to_u64_spec` (spec_int128.v) | `body_u128_to_u64` (verif_i128.v) |
 | `secp256k1_i128_mul` | proved | `i128_mul_spec` (spec_modinv_inner.v) | `body_i128_mul` (verif_mi1_mul.v) |
 | `secp256k1_i128_accum_mul` | proved | `i128_accum_mul_spec` (spec_modinv_inner.v) | `body_i128_accum_mul` (verif_mi1_accum.v) |
 | `secp256k1_i128_rshift` | proved | `i128_rshift_spec` (spec_modinv_inner.v) | `body_i128_rshift` (verif_mi1_rshift.v) |
@@ -22,9 +30,49 @@ the lemmas are in the directory above this one.
 | `secp256k1_modinv64_521_update_fg_62_var` | proved | `update_fg_62_var_spec` (spec_modinv_inner.v) | `body_update_fg_62_var` (verif_mi4_update_fg_var.v) |
 | `secp256k1_modinv64_521` | proved | `modinv64_521_spec` (spec_modinv.v) | `body_modinv64_521` (verif_mi8_modinv.v) |
 | `secp256k1_modinv64_521_var` | proved | `modinv64_521_var_spec` (spec_modinv.v) | `body_modinv64_521_var` (verif_mi7_modinv_var.v) |
+| `secp521r1_fe_mul_inner` | proved | `fe_mul_inner_spec` (spec_fe_inner.v) | `body_fe_mul_inner` (verif_fe_mul_inner.v) |
+| `secp521r1_fe_sqr_inner` | proved | `fe_sqr_inner_spec` (spec_fe_inner.v) | `body_fe_sqr_inner` (verif_sqr_inner.v) |
+| `secp521r1_fe_sqrn_inner` | proved | `fe_sqrn_inner_spec` (spec_fe_inner.v) | `body_fe_sqrn_inner` (verif_sqrn_inner.v) |
+| `secp521r1_fe_copy` | proved | `fe_copy_spec` (spec_fe.v) | `body_fe_copy` (verif_ops_copy.v) |
+| `secp521r1_fe_impl_get_bounds` | proved | `fe_get_bounds_spec` (cl_spec.v) | `body_fe_get_bounds` (verif_cl_bounds.v) |
+| `secp521r1_fe_impl_normalize` | proved | `fe_normalize_spec` (spec_fe.v) | `body_fe_normalize` (verif_norm.v) |
+| `secp521r1_fe_impl_normalize_weak` | proved | `fe_normalize_weak_spec` (spec_fe.v) | `body_fe_normalize_weak` (verif_norm_weak.v) |
+| `secp521r1_fe_impl_normalize_var` | proved | `fe_normalize_var_spec` (spec_fe.v) | `body_fe_normalize_var` (verif_norm_var.v) |
+| `secp521r1_fe_impl_normalizes_to_zero` | proved | `fe_normalizes_to_zero_spec` (spec_fe.v) | `body_fe_normalizes_to_zero` (verif_norm_zero.v) |
+| `secp521r1_fe_impl_normalizes_to_zero_var` | proved | `fe_normalizes_to_zero_var_spec` (spec_fe.v) | `body_fe_normalizes_to_zero_var` (verif_norm_zero.v) |
+| `secp521r1_fe_impl_set_int_unchecked` | proved | `fe_set_int_spec` (spec_fe.v) | `body_fe_set_int` (verif_ops_set_int.v) |
+| `secp521r1_fe_impl_is_zero` | proved | `fe_is_zero_spec` (spec_fe.v) | `body_fe_is_zero` (verif_ops_set_int.v) |
+| `secp521r1_fe_impl_is_odd` | proved | `fe_is_odd_spec` (spec_fe.v) | `body_fe_is_odd` (verif_ops_set_int.v) |
+| `secp521r1_fe_impl_cmp_var` | proved | `fe_cmp_var_spec` (spec_fe.v) | `body_fe_cmp_var` (verif_ops_cmp.v) |
+| `secp521r1_fe_impl_set_b66_mod` | proved | `fe_set_b66_mod_spec` (spec_fe.v) | `body_fe_set_b66_mod` (verif_conv_b66.v) |
+| `secp521r1_fe_impl_set_b66_limit` | proved | `fe_set_b66_limit_spec` (spec_fe.v) | `body_fe_set_b66_limit` (verif_conv_b66.v) |
+| `secp521r1_fe_impl_get_b66` | proved | `fe_get_b66_spec` (spec_fe.v) | `body_fe_get_b66` (verif_conv_b66.v) |
+| `secp521r1_fe_impl_negate_unchecked` | proved | `fe_negate_spec` (spec_fe.v) | `body_fe_negate` (verif_ops_negate.v) |
+| `secp521r1_fe_impl_mul_int_unchecked` | proved | `fe_mul_int_spec` (spec_fe.v) | `body_fe_mul_int` (verif_ops_mul_int.v) |
+| `secp521r1_fe_impl_add` | proved | `fe_add_spec` (spec_fe.v) | `body_fe_add` (verif_fe_add.v) |
+| `secp521r1_fe_impl_mul` | proved | `fe_mul_spec` (spec_fe.v) | `body_fe_mul` (verif_fe_mul.v) |
+| `secp521r1_fe_impl_sqr` | proved | `fe_sqr_spec` (spec_fe.v) | `body_fe_sqr` (verif_sqr_wrappers.v) |
+| `secp521r1_fe_impl_sqrn` | proved | `fe_sqrn_spec` (spec_fe.v) | `body_fe_sqrn` (verif_sqr_wrappers.v) |
+| `secp521r1_fe_impl_cmov` | proved | `fe_cmov_spec` (spec_fe.v) | `body_fe_cmov` (verif_ops_cmov.v) |
+| `secp521r1_fe_impl_half` | proved | `fe_half_spec` (spec_fe.v) | `body_fe_half` (verif_ops_half.v) |
+| `secp521r1_fe_storage_cmov` | proved | `fe_storage_cmov_spec` (spec_fe.v) | `body_fe_storage_cmov` (verif_conv_storage.v) |
+| `secp521r1_fe_impl_to_storage` | proved | `fe_to_storage_spec` (spec_fe.v) | `body_fe_to_storage` (verif_conv_storage.v) |
+| `secp521r1_fe_impl_from_storage` | proved | `fe_from_storage_spec` (spec_fe.v) | `body_fe_from_storage` (verif_conv_storage.v) |
+| `secp521r1_fe_from_signed62` | proved | `fe_from_signed62_spec` (spec_inv_signed62.v) | `body_fe_from_signed62` (verif_inv_signed62.v) |
+| `secp521r1_fe_to_signed62` | proved | `fe_to_signed62_spec` (spec_inv_signed62.v) | `body_fe_to_signed62` (verif_inv_signed62.v) |
+| `secp521r1_fe_impl_inv` | proved | `fe_inv_spec` (spec_fe.v) | `body_fe_inv` (verif_inv.v) |
+| `secp521r1_fe_impl_inv_var` | proved | `fe_inv_var_spec` (spec_fe.v) | `body_fe_inv_var` (verif_inv.v) |
+| `secp521r1_fe_clear` | proved | `fe_clear_spec` (cl_spec.v) | `body_fe_clear` (verif_cl_clear.v) |
+| `secp521r1_fe_equal` | proved | `fe_equal_spec` (spec_fe.v) | `body_fe_equal` (verif_ops_equal.v) |
+| `secp521r1_fe_sqrt` | proved | `fe_sqrt_spec` (spec_fe.v) | `body_fe_sqrt` (verif_inv_sqrt.v) |
+| `secp521r1_fe_verify` | proved | `fe_verify_spec` (spec_fe.v) | `body_fe_verify` (verif_ops_equal.v) |
+| `secp521r1_fe_verify_magnitude` | proved | `fe_verify_magnitude_spec` (spec_fe.v) | `body_fe_verify_magnitude` (verif_ops_equal.v) |
 
-17 functions: 17 proved, 0 assumed.
+62 functions: 61 proved, 1 assumed.
 
 ## What the theorem assumes
 
-`all_correct` (all_correct.v) has no hypotheses.
+The hypotheses of `all_correct` (all_correct.v), in their order:
+
+- `H_memcpy`: the function `memcpy` of the C library satisfies `memcpy_memvals_spec` (by_memvals.v).
+- `H_secp256k1_memzero_explicit`: `secp256k1_memzero_explicit`, which is taken as an external function (it assigns the function memset to a pointer, which has no rule), satisfies `memzero_explicit_spec` (cl_spec.v).

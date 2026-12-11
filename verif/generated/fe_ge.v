@@ -19,6 +19,8 @@ Module Info.
   Definition normalized := true.
 End Info.
 
+Definition _M57 : ident := $"M57".
+Definition _M58 : ident := $"M58".
 Definition _M62 : ident := $"M62".
 Definition ___builtin_ais_annot : ident := $"__builtin_ais_annot".
 Definition ___builtin_annot : ident := $"__builtin_annot".
@@ -77,9 +79,12 @@ Definition ___compcert_va_float64 : ident := $"__compcert_va_float64".
 Definition ___compcert_va_int32 : ident := $"__compcert_va_int32".
 Definition ___compcert_va_int64 : ident := $"__compcert_va_int64".
 Definition _a : ident := $"a".
+Definition _all : ident := $"all".
 Definition _b : ident := $"b".
+Definition _c : ident := $"c".
 Definition _c1 : ident := $"c1".
 Definition _c2 : ident := $"c2".
+Definition _c8 : ident := $"c8".
 Definition _cd : ident := $"cd".
 Definition _ce : ident := $"ce".
 Definition _cf : ident := $"cf".
@@ -87,6 +92,14 @@ Definition _cg : ident := $"cg".
 Definition _cond : ident := $"cond".
 Definition _cond_negate : ident := $"cond_negate".
 Definition _d : ident := $"d".
+Definition _d1 : ident := $"d1".
+Definition _d2 : ident := $"d2".
+Definition _d3 : ident := $"d3".
+Definition _d4 : ident := $"d4".
+Definition _d5 : ident := $"d5".
+Definition _d6 : ident := $"d6".
+Definition _d7 : ident := $"d7".
+Definition _d8 : ident := $"d8".
 Definition _debruijn : ident := $"debruijn".
 Definition _di : ident := $"di".
 Definition _e : ident := $"e".
@@ -95,6 +108,7 @@ Definition _eta : ident := $"eta".
 Definition _f : ident := $"f".
 Definition _f0 : ident := $"f0".
 Definition _fi : ident := $"fi".
+Definition _flag : ident := $"flag".
 Definition _fn : ident := $"fn".
 Definition _g : ident := $"g".
 Definition _g0 : ident := $"g0".
@@ -107,22 +121,42 @@ Definition _i : ident := $"i".
 Definition _j : ident := $"j".
 Definition _len : ident := $"len".
 Definition _lh : ident := $"lh".
+Definition _limb : ident := $"limb".
 Definition _limit : ident := $"limit".
 Definition _ll : ident := $"ll".
 Definition _lo : ident := $"lo".
 Definition _m : ident := $"m".
 Definition _main : ident := $"main".
+Definition _mask0 : ident := $"mask0".
 Definition _mask1 : ident := $"mask1".
 Definition _mask2 : ident := $"mask2".
 Definition _md : ident := $"md".
 Definition _me : ident := $"me".
+Definition _memcpy : ident := $"memcpy".
+Definition _memset : ident := $"memset".
 Definition _mid34 : ident := $"mid34".
 Definition _modinfo : ident := $"modinfo".
 Definition _modulus : ident := $"modulus".
 Definition _modulus_inv62 : ident := $"modulus_inv62".
 Definition _n : ident := $"n".
+Definition _na : ident := $"na".
+Definition _odd : ident := $"odd".
+Definition _one : ident := $"one".
+Definition _overflow : ident := $"overflow".
+Definition _ptr : ident := $"ptr".
 Definition _q : ident := $"q".
 Definition _r : ident := $"r".
+Definition _r0 : ident := $"r0".
+Definition _r1 : ident := $"r1".
+Definition _r2 : ident := $"r2".
+Definition _r3 : ident := $"r3".
+Definition _r4 : ident := $"r4".
+Definition _r5 : ident := $"r5".
+Definition _r6 : ident := $"r6".
+Definition _r7 : ident := $"r7".
+Definition _r8 : ident := $"r8".
+Definition _ret : ident := $"ret".
+Definition _s : ident := $"s".
 Definition _sd : ident := $"sd".
 Definition _se : ident := $"se".
 Definition _secp256k1_ctz64_var : ident := $"secp256k1_ctz64_var".
@@ -132,6 +166,8 @@ Definition _secp256k1_i128_mul : ident := $"secp256k1_i128_mul".
 Definition _secp256k1_i128_rshift : ident := $"secp256k1_i128_rshift".
 Definition _secp256k1_i128_to_i64 : ident := $"secp256k1_i128_to_i64".
 Definition _secp256k1_i128_to_u64 : ident := $"secp256k1_i128_to_u64".
+Definition _secp256k1_memclear_explicit : ident := $"secp256k1_memclear_explicit".
+Definition _secp256k1_memzero_explicit : ident := $"secp256k1_memzero_explicit".
 Definition _secp256k1_modinv64_521 : ident := $"secp256k1_modinv64_521".
 Definition _secp256k1_modinv64_521_divsteps_61 : ident := $"secp256k1_modinv64_521_divsteps_61".
 Definition _secp256k1_modinv64_521_modinfo : ident := $"secp256k1_modinv64_521_modinfo".
@@ -145,40 +181,261 @@ Definition _secp256k1_modinv64_521_var : ident := $"secp256k1_modinv64_521_var".
 Definition _secp256k1_modinv64_divsteps_62_var : ident := $"secp256k1_modinv64_divsteps_62_var".
 Definition _secp256k1_modinv64_trans2x2 : ident := $"secp256k1_modinv64_trans2x2".
 Definition _secp256k1_mul128 : ident := $"secp256k1_mul128".
+Definition _secp256k1_u128_accum_mul : ident := $"secp256k1_u128_accum_mul".
+Definition _secp256k1_u128_accum_u64 : ident := $"secp256k1_u128_accum_u64".
+Definition _secp256k1_u128_mul : ident := $"secp256k1_u128_mul".
+Definition _secp256k1_u128_rshift : ident := $"secp256k1_u128_rshift".
+Definition _secp256k1_u128_to_u64 : ident := $"secp256k1_u128_to_u64".
 Definition _secp256k1_uint128 : ident := $"secp256k1_uint128".
+Definition _secp256k1_umul128 : ident := $"secp256k1_umul128".
+Definition _secp521r1_const_modinfo_fe : ident := $"secp521r1_const_modinfo_fe".
+Definition _secp521r1_fe : ident := $"secp521r1_fe".
+Definition _secp521r1_fe_clear : ident := $"secp521r1_fe_clear".
+Definition _secp521r1_fe_copy : ident := $"secp521r1_fe_copy".
+Definition _secp521r1_fe_equal : ident := $"secp521r1_fe_equal".
+Definition _secp521r1_fe_from_signed62 : ident := $"secp521r1_fe_from_signed62".
+Definition _secp521r1_fe_impl_add : ident := $"secp521r1_fe_impl_add".
+Definition _secp521r1_fe_impl_cmov : ident := $"secp521r1_fe_impl_cmov".
+Definition _secp521r1_fe_impl_cmp_var : ident := $"secp521r1_fe_impl_cmp_var".
+Definition _secp521r1_fe_impl_from_storage : ident := $"secp521r1_fe_impl_from_storage".
+Definition _secp521r1_fe_impl_get_b66 : ident := $"secp521r1_fe_impl_get_b66".
+Definition _secp521r1_fe_impl_get_bounds : ident := $"secp521r1_fe_impl_get_bounds".
+Definition _secp521r1_fe_impl_half : ident := $"secp521r1_fe_impl_half".
+Definition _secp521r1_fe_impl_inv : ident := $"secp521r1_fe_impl_inv".
+Definition _secp521r1_fe_impl_inv_var : ident := $"secp521r1_fe_impl_inv_var".
+Definition _secp521r1_fe_impl_is_odd : ident := $"secp521r1_fe_impl_is_odd".
+Definition _secp521r1_fe_impl_is_zero : ident := $"secp521r1_fe_impl_is_zero".
+Definition _secp521r1_fe_impl_mul : ident := $"secp521r1_fe_impl_mul".
+Definition _secp521r1_fe_impl_mul_int_unchecked : ident := $"secp521r1_fe_impl_mul_int_unchecked".
+Definition _secp521r1_fe_impl_negate_unchecked : ident := $"secp521r1_fe_impl_negate_unchecked".
+Definition _secp521r1_fe_impl_normalize : ident := $"secp521r1_fe_impl_normalize".
+Definition _secp521r1_fe_impl_normalize_var : ident := $"secp521r1_fe_impl_normalize_var".
+Definition _secp521r1_fe_impl_normalize_weak : ident := $"secp521r1_fe_impl_normalize_weak".
+Definition _secp521r1_fe_impl_normalizes_to_zero : ident := $"secp521r1_fe_impl_normalizes_to_zero".
+Definition _secp521r1_fe_impl_normalizes_to_zero_var : ident := $"secp521r1_fe_impl_normalizes_to_zero_var".
+Definition _secp521r1_fe_impl_set_b66_limit : ident := $"secp521r1_fe_impl_set_b66_limit".
+Definition _secp521r1_fe_impl_set_b66_mod : ident := $"secp521r1_fe_impl_set_b66_mod".
+Definition _secp521r1_fe_impl_set_int_unchecked : ident := $"secp521r1_fe_impl_set_int_unchecked".
+Definition _secp521r1_fe_impl_sqr : ident := $"secp521r1_fe_impl_sqr".
+Definition _secp521r1_fe_impl_sqrn : ident := $"secp521r1_fe_impl_sqrn".
+Definition _secp521r1_fe_impl_to_storage : ident := $"secp521r1_fe_impl_to_storage".
+Definition _secp521r1_fe_mul_inner : ident := $"secp521r1_fe_mul_inner".
+Definition _secp521r1_fe_sqr_inner : ident := $"secp521r1_fe_sqr_inner".
+Definition _secp521r1_fe_sqrn_inner : ident := $"secp521r1_fe_sqrn_inner".
+Definition _secp521r1_fe_sqrt : ident := $"secp521r1_fe_sqrt".
+Definition _secp521r1_fe_storage : ident := $"secp521r1_fe_storage".
+Definition _secp521r1_fe_storage_cmov : ident := $"secp521r1_fe_storage_cmov".
+Definition _secp521r1_fe_to_signed62 : ident := $"secp521r1_fe_to_signed62".
+Definition _secp521r1_fe_verify : ident := $"secp521r1_fe_verify".
+Definition _secp521r1_fe_verify_magnitude : ident := $"secp521r1_fe_verify_magnitude".
 Definition _secp521r1_verif_roots : ident := $"secp521r1_verif_roots".
+Definition _shift : ident := $"shift".
 Definition _sign : ident := $"sign".
 Definition _t : ident := $"t".
+Definition _t0 : ident := $"t0".
+Definition _t1 : ident := $"t1".
+Definition _t2 : ident := $"t2".
+Definition _t3 : ident := $"t3".
+Definition _t4 : ident := $"t4".
+Definition _t5 : ident := $"t5".
+Definition _t6 : ident := $"t6".
+Definition _t7 : ident := $"t7".
+Definition _t8 : ident := $"t8".
 Definition _tmp : ident := $"tmp".
 Definition _u : ident := $"u".
 Definition _v : ident := $"v".
 Definition _vcond_add : ident := $"vcond_add".
 Definition _vcond_negate : ident := $"vcond_negate".
+Definition _vflag : ident := $"vflag".
+Definition _volatile_memset : ident := $"volatile_memset".
 Definition _w : ident := $"w".
 Definition _x : ident := $"x".
 Definition _y : ident := $"y".
 Definition _z : ident := $"z".
+Definition _z0 : ident := $"z0".
+Definition _z1 : ident := $"z1".
 Definition _zeros : ident := $"zeros".
 Definition _zeta : ident := $"zeta".
 Definition _t'1 : ident := 128%positive.
 Definition _t'10 : ident := 137%positive.
+Definition _t'100 : ident := 227%positive.
+Definition _t'101 : ident := 228%positive.
+Definition _t'102 : ident := 229%positive.
+Definition _t'103 : ident := 230%positive.
+Definition _t'104 : ident := 231%positive.
+Definition _t'105 : ident := 232%positive.
+Definition _t'106 : ident := 233%positive.
+Definition _t'107 : ident := 234%positive.
+Definition _t'108 : ident := 235%positive.
+Definition _t'109 : ident := 236%positive.
 Definition _t'11 : ident := 138%positive.
+Definition _t'110 : ident := 237%positive.
+Definition _t'111 : ident := 238%positive.
+Definition _t'112 : ident := 239%positive.
+Definition _t'113 : ident := 240%positive.
+Definition _t'114 : ident := 241%positive.
+Definition _t'115 : ident := 242%positive.
+Definition _t'116 : ident := 243%positive.
+Definition _t'117 : ident := 244%positive.
+Definition _t'118 : ident := 245%positive.
+Definition _t'119 : ident := 246%positive.
 Definition _t'12 : ident := 139%positive.
+Definition _t'120 : ident := 247%positive.
+Definition _t'121 : ident := 248%positive.
+Definition _t'122 : ident := 249%positive.
+Definition _t'123 : ident := 250%positive.
+Definition _t'124 : ident := 251%positive.
+Definition _t'125 : ident := 252%positive.
+Definition _t'126 : ident := 253%positive.
+Definition _t'127 : ident := 254%positive.
+Definition _t'128 : ident := 255%positive.
+Definition _t'129 : ident := 256%positive.
 Definition _t'13 : ident := 140%positive.
+Definition _t'130 : ident := 257%positive.
+Definition _t'131 : ident := 258%positive.
+Definition _t'132 : ident := 259%positive.
+Definition _t'133 : ident := 260%positive.
+Definition _t'134 : ident := 261%positive.
+Definition _t'135 : ident := 262%positive.
+Definition _t'136 : ident := 263%positive.
+Definition _t'137 : ident := 264%positive.
+Definition _t'138 : ident := 265%positive.
+Definition _t'139 : ident := 266%positive.
 Definition _t'14 : ident := 141%positive.
+Definition _t'140 : ident := 267%positive.
+Definition _t'141 : ident := 268%positive.
+Definition _t'142 : ident := 269%positive.
+Definition _t'143 : ident := 270%positive.
+Definition _t'144 : ident := 271%positive.
+Definition _t'145 : ident := 272%positive.
 Definition _t'15 : ident := 142%positive.
 Definition _t'16 : ident := 143%positive.
 Definition _t'17 : ident := 144%positive.
 Definition _t'18 : ident := 145%positive.
 Definition _t'19 : ident := 146%positive.
 Definition _t'2 : ident := 129%positive.
+Definition _t'20 : ident := 147%positive.
+Definition _t'21 : ident := 148%positive.
+Definition _t'22 : ident := 149%positive.
+Definition _t'23 : ident := 150%positive.
+Definition _t'24 : ident := 151%positive.
+Definition _t'25 : ident := 152%positive.
+Definition _t'26 : ident := 153%positive.
+Definition _t'27 : ident := 154%positive.
+Definition _t'28 : ident := 155%positive.
+Definition _t'29 : ident := 156%positive.
 Definition _t'3 : ident := 130%positive.
+Definition _t'30 : ident := 157%positive.
+Definition _t'31 : ident := 158%positive.
+Definition _t'32 : ident := 159%positive.
+Definition _t'33 : ident := 160%positive.
+Definition _t'34 : ident := 161%positive.
+Definition _t'35 : ident := 162%positive.
+Definition _t'36 : ident := 163%positive.
+Definition _t'37 : ident := 164%positive.
+Definition _t'38 : ident := 165%positive.
+Definition _t'39 : ident := 166%positive.
 Definition _t'4 : ident := 131%positive.
+Definition _t'40 : ident := 167%positive.
+Definition _t'41 : ident := 168%positive.
+Definition _t'42 : ident := 169%positive.
+Definition _t'43 : ident := 170%positive.
+Definition _t'44 : ident := 171%positive.
+Definition _t'45 : ident := 172%positive.
+Definition _t'46 : ident := 173%positive.
+Definition _t'47 : ident := 174%positive.
+Definition _t'48 : ident := 175%positive.
+Definition _t'49 : ident := 176%positive.
 Definition _t'5 : ident := 132%positive.
+Definition _t'50 : ident := 177%positive.
+Definition _t'51 : ident := 178%positive.
+Definition _t'52 : ident := 179%positive.
+Definition _t'53 : ident := 180%positive.
+Definition _t'54 : ident := 181%positive.
+Definition _t'55 : ident := 182%positive.
+Definition _t'56 : ident := 183%positive.
+Definition _t'57 : ident := 184%positive.
+Definition _t'58 : ident := 185%positive.
+Definition _t'59 : ident := 186%positive.
 Definition _t'6 : ident := 133%positive.
+Definition _t'60 : ident := 187%positive.
+Definition _t'61 : ident := 188%positive.
+Definition _t'62 : ident := 189%positive.
+Definition _t'63 : ident := 190%positive.
+Definition _t'64 : ident := 191%positive.
+Definition _t'65 : ident := 192%positive.
+Definition _t'66 : ident := 193%positive.
+Definition _t'67 : ident := 194%positive.
+Definition _t'68 : ident := 195%positive.
+Definition _t'69 : ident := 196%positive.
 Definition _t'7 : ident := 134%positive.
+Definition _t'70 : ident := 197%positive.
+Definition _t'71 : ident := 198%positive.
+Definition _t'72 : ident := 199%positive.
+Definition _t'73 : ident := 200%positive.
+Definition _t'74 : ident := 201%positive.
+Definition _t'75 : ident := 202%positive.
+Definition _t'76 : ident := 203%positive.
+Definition _t'77 : ident := 204%positive.
+Definition _t'78 : ident := 205%positive.
+Definition _t'79 : ident := 206%positive.
 Definition _t'8 : ident := 135%positive.
+Definition _t'80 : ident := 207%positive.
+Definition _t'81 : ident := 208%positive.
+Definition _t'82 : ident := 209%positive.
+Definition _t'83 : ident := 210%positive.
+Definition _t'84 : ident := 211%positive.
+Definition _t'85 : ident := 212%positive.
+Definition _t'86 : ident := 213%positive.
+Definition _t'87 : ident := 214%positive.
+Definition _t'88 : ident := 215%positive.
+Definition _t'89 : ident := 216%positive.
 Definition _t'9 : ident := 136%positive.
+Definition _t'90 : ident := 217%positive.
+Definition _t'91 : ident := 218%positive.
+Definition _t'92 : ident := 219%positive.
+Definition _t'93 : ident := 220%positive.
+Definition _t'94 : ident := 221%positive.
+Definition _t'95 : ident := 222%positive.
+Definition _t'96 : ident := 223%positive.
+Definition _t'97 : ident := 224%positive.
+Definition _t'98 : ident := 225%positive.
+Definition _t'99 : ident := 226%positive.
+
+Definition f_secp256k1_memzero_explicit := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_ptr, (tptr tvoid)) :: (_len, tulong) :: nil);
+  fn_vars := nil;
+  fn_temps := ((_volatile_memset,
+                (tptr (Tfunction ((tptr tvoid) :: tint :: tulong :: nil)
+                        (tptr tvoid) cc_default))) :: nil);
+  fn_body :=
+(Ssequence
+  (Sset _volatile_memset
+    (Evar _memset (Tfunction ((tptr tvoid) :: tint :: tulong :: nil)
+                    (tptr tvoid) cc_default)))
+  (Scall None
+    (Etempvar _volatile_memset (tptr (Tfunction
+                                       ((tptr tvoid) :: tint :: tulong ::
+                                        nil) (tptr tvoid) cc_default)))
+    ((Etempvar _ptr (tptr tvoid)) :: (Econst_int (Int.repr 0) tint) ::
+     (Etempvar _len tulong) :: nil)))
+|}.
+
+Definition f_secp256k1_memclear_explicit := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_ptr, (tptr tvoid)) :: (_len, tulong) :: nil);
+  fn_vars := nil;
+  fn_temps := nil;
+  fn_body :=
+(Scall None
+  (Evar _secp256k1_memzero_explicit (Tfunction
+                                      ((tptr tvoid) :: tulong :: nil) tvoid
+                                      cc_default))
+  ((Etempvar _ptr (tptr tvoid)) :: (Etempvar _len tulong) :: nil))
+|}.
 
 Definition v_debruijn := {|
   gvar_info := (tarray tuchar 64);
@@ -255,6 +512,60 @@ Definition f_secp256k1_ctz64_var := {|
   (Sreturn (Some (Etempvar _t'1 tint))))
 |}.
 
+Definition f_secp256k1_umul128 := {|
+  fn_return := tulong;
+  fn_callconv := cc_default;
+  fn_params := ((_a, tulong) :: (_b, tulong) :: (_hi, (tptr tulong)) :: nil);
+  fn_vars := nil;
+  fn_temps := ((_ll, tulong) :: (_lh, tulong) :: (_hl, tulong) ::
+               (_hh, tulong) :: (_mid34, tulong) :: nil);
+  fn_body :=
+(Ssequence
+  (Sset _ll
+    (Ebinop Omul (Ecast (Ecast (Etempvar _a tulong) tuint) tulong)
+      (Ecast (Etempvar _b tulong) tuint) tulong))
+  (Ssequence
+    (Sset _lh
+      (Ebinop Omul (Ecast (Etempvar _a tulong) tuint)
+        (Ebinop Oshr (Etempvar _b tulong) (Econst_int (Int.repr 32) tint)
+          tulong) tulong))
+    (Ssequence
+      (Sset _hl
+        (Ebinop Omul
+          (Ebinop Oshr (Etempvar _a tulong) (Econst_int (Int.repr 32) tint)
+            tulong) (Ecast (Etempvar _b tulong) tuint) tulong))
+      (Ssequence
+        (Sset _hh
+          (Ebinop Omul
+            (Ebinop Oshr (Etempvar _a tulong) (Econst_int (Int.repr 32) tint)
+              tulong)
+            (Ebinop Oshr (Etempvar _b tulong) (Econst_int (Int.repr 32) tint)
+              tulong) tulong))
+        (Ssequence
+          (Sset _mid34
+            (Ebinop Oadd
+              (Ebinop Oadd
+                (Ebinop Oshr (Etempvar _ll tulong)
+                  (Econst_int (Int.repr 32) tint) tulong)
+                (Ecast (Etempvar _lh tulong) tuint) tulong)
+              (Ecast (Etempvar _hl tulong) tuint) tulong))
+          (Ssequence
+            (Sassign (Ederef (Etempvar _hi (tptr tulong)) tulong)
+              (Ebinop Oadd
+                (Ebinop Oadd
+                  (Ebinop Oadd (Etempvar _hh tulong)
+                    (Ebinop Oshr (Etempvar _lh tulong)
+                      (Econst_int (Int.repr 32) tint) tulong) tulong)
+                  (Ebinop Oshr (Etempvar _hl tulong)
+                    (Econst_int (Int.repr 32) tint) tulong) tulong)
+                (Ebinop Oshr (Etempvar _mid34 tulong)
+                  (Econst_int (Int.repr 32) tint) tulong) tulong))
+            (Sreturn (Some (Ebinop Oadd
+                             (Ebinop Oshl (Etempvar _mid34 tulong)
+                               (Econst_int (Int.repr 32) tint) tulong)
+                             (Ecast (Etempvar _ll tulong) tuint) tulong)))))))))
+|}.
+
 Definition f_secp256k1_mul128 := {|
   fn_return := tlong;
   fn_callconv := cc_default;
@@ -307,6 +618,207 @@ Definition f_secp256k1_mul128 := {|
                              (Ebinop Oshl (Etempvar _mid34 tulong)
                                (Econst_int (Int.repr 32) tint) tulong)
                              (Ecast (Etempvar _ll tulong) tuint) tulong)))))))))
+|}.
+
+Definition f_secp256k1_u128_mul := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                (_a, tulong) :: (_b, tulong) :: nil);
+  fn_vars := nil;
+  fn_temps := ((_t'1, tulong) :: nil);
+  fn_body :=
+(Ssequence
+  (Scall (Some _t'1)
+    (Evar _secp256k1_umul128 (Tfunction
+                               (tulong :: tulong :: (tptr tulong) :: nil)
+                               tulong cc_default))
+    ((Etempvar _a tulong) :: (Etempvar _b tulong) ::
+     (Eaddrof
+       (Efield
+         (Ederef (Etempvar _r (tptr (Tstruct _secp256k1_uint128 noattr)))
+           (Tstruct _secp256k1_uint128 noattr)) _hi tulong) (tptr tulong)) ::
+     nil))
+  (Sassign
+    (Efield
+      (Ederef (Etempvar _r (tptr (Tstruct _secp256k1_uint128 noattr)))
+        (Tstruct _secp256k1_uint128 noattr)) _lo tulong)
+    (Etempvar _t'1 tulong)))
+|}.
+
+Definition f_secp256k1_u128_accum_mul := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                (_a, tulong) :: (_b, tulong) :: nil);
+  fn_vars := ((_hi, tulong) :: nil);
+  fn_temps := ((_lo, tulong) :: (_t'1, tulong) :: (_t'5, tulong) ::
+               (_t'4, tulong) :: (_t'3, tulong) :: (_t'2, tulong) :: nil);
+  fn_body :=
+(Ssequence
+  (Ssequence
+    (Scall (Some _t'1)
+      (Evar _secp256k1_umul128 (Tfunction
+                                 (tulong :: tulong :: (tptr tulong) :: nil)
+                                 tulong cc_default))
+      ((Etempvar _a tulong) :: (Etempvar _b tulong) ::
+       (Eaddrof (Evar _hi tulong) (tptr tulong)) :: nil))
+    (Sset _lo (Etempvar _t'1 tulong)))
+  (Ssequence
+    (Ssequence
+      (Sset _t'5
+        (Efield
+          (Ederef (Etempvar _r (tptr (Tstruct _secp256k1_uint128 noattr)))
+            (Tstruct _secp256k1_uint128 noattr)) _lo tulong))
+      (Sassign
+        (Efield
+          (Ederef (Etempvar _r (tptr (Tstruct _secp256k1_uint128 noattr)))
+            (Tstruct _secp256k1_uint128 noattr)) _lo tulong)
+        (Ebinop Oadd (Etempvar _t'5 tulong) (Etempvar _lo tulong) tulong)))
+    (Ssequence
+      (Sset _t'2
+        (Efield
+          (Ederef (Etempvar _r (tptr (Tstruct _secp256k1_uint128 noattr)))
+            (Tstruct _secp256k1_uint128 noattr)) _hi tulong))
+      (Ssequence
+        (Sset _t'3 (Evar _hi tulong))
+        (Ssequence
+          (Sset _t'4
+            (Efield
+              (Ederef
+                (Etempvar _r (tptr (Tstruct _secp256k1_uint128 noattr)))
+                (Tstruct _secp256k1_uint128 noattr)) _lo tulong))
+          (Sassign
+            (Efield
+              (Ederef
+                (Etempvar _r (tptr (Tstruct _secp256k1_uint128 noattr)))
+                (Tstruct _secp256k1_uint128 noattr)) _hi tulong)
+            (Ebinop Oadd (Etempvar _t'2 tulong)
+              (Ebinop Oadd (Etempvar _t'3 tulong)
+                (Ebinop Olt (Etempvar _t'4 tulong) (Etempvar _lo tulong)
+                  tint) tulong) tulong)))))))
+|}.
+
+Definition f_secp256k1_u128_accum_u64 := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                (_a, tulong) :: nil);
+  fn_vars := nil;
+  fn_temps := ((_t'3, tulong) :: (_t'2, tulong) :: (_t'1, tulong) :: nil);
+  fn_body :=
+(Ssequence
+  (Ssequence
+    (Sset _t'3
+      (Efield
+        (Ederef (Etempvar _r (tptr (Tstruct _secp256k1_uint128 noattr)))
+          (Tstruct _secp256k1_uint128 noattr)) _lo tulong))
+    (Sassign
+      (Efield
+        (Ederef (Etempvar _r (tptr (Tstruct _secp256k1_uint128 noattr)))
+          (Tstruct _secp256k1_uint128 noattr)) _lo tulong)
+      (Ebinop Oadd (Etempvar _t'3 tulong) (Etempvar _a tulong) tulong)))
+  (Ssequence
+    (Sset _t'1
+      (Efield
+        (Ederef (Etempvar _r (tptr (Tstruct _secp256k1_uint128 noattr)))
+          (Tstruct _secp256k1_uint128 noattr)) _hi tulong))
+    (Ssequence
+      (Sset _t'2
+        (Efield
+          (Ederef (Etempvar _r (tptr (Tstruct _secp256k1_uint128 noattr)))
+            (Tstruct _secp256k1_uint128 noattr)) _lo tulong))
+      (Sassign
+        (Efield
+          (Ederef (Etempvar _r (tptr (Tstruct _secp256k1_uint128 noattr)))
+            (Tstruct _secp256k1_uint128 noattr)) _hi tulong)
+        (Ebinop Oadd (Etempvar _t'1 tulong)
+          (Ebinop Olt (Etempvar _t'2 tulong) (Etempvar _a tulong) tint)
+          tulong)))))
+|}.
+
+Definition f_secp256k1_u128_rshift := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                (_n, tuint) :: nil);
+  fn_vars := nil;
+  fn_temps := ((_t'4, tulong) :: (_t'3, tulong) :: (_t'2, tulong) ::
+               (_t'1, tulong) :: nil);
+  fn_body :=
+(Sifthenelse (Ebinop Oge (Etempvar _n tuint) (Econst_int (Int.repr 64) tint)
+               tint)
+  (Ssequence
+    (Ssequence
+      (Sset _t'4
+        (Efield
+          (Ederef (Etempvar _r (tptr (Tstruct _secp256k1_uint128 noattr)))
+            (Tstruct _secp256k1_uint128 noattr)) _hi tulong))
+      (Sassign
+        (Efield
+          (Ederef (Etempvar _r (tptr (Tstruct _secp256k1_uint128 noattr)))
+            (Tstruct _secp256k1_uint128 noattr)) _lo tulong)
+        (Ebinop Oshr (Etempvar _t'4 tulong)
+          (Ebinop Osub (Etempvar _n tuint) (Econst_int (Int.repr 64) tint)
+            tuint) tulong)))
+    (Sassign
+      (Efield
+        (Ederef (Etempvar _r (tptr (Tstruct _secp256k1_uint128 noattr)))
+          (Tstruct _secp256k1_uint128 noattr)) _hi tulong)
+      (Econst_int (Int.repr 0) tint)))
+  (Sifthenelse (Ebinop Ogt (Etempvar _n tuint) (Econst_int (Int.repr 0) tint)
+                 tint)
+    (Ssequence
+      (Ssequence
+        (Sset _t'2
+          (Efield
+            (Ederef (Etempvar _r (tptr (Tstruct _secp256k1_uint128 noattr)))
+              (Tstruct _secp256k1_uint128 noattr)) _hi tulong))
+        (Ssequence
+          (Sset _t'3
+            (Efield
+              (Ederef
+                (Etempvar _r (tptr (Tstruct _secp256k1_uint128 noattr)))
+                (Tstruct _secp256k1_uint128 noattr)) _lo tulong))
+          (Sassign
+            (Efield
+              (Ederef
+                (Etempvar _r (tptr (Tstruct _secp256k1_uint128 noattr)))
+                (Tstruct _secp256k1_uint128 noattr)) _lo tulong)
+            (Ebinop Oor
+              (Ebinop Oshl
+                (Ebinop Omul (Econst_int (Int.repr 1) tuint)
+                  (Etempvar _t'2 tulong) tulong)
+                (Ebinop Osub (Econst_int (Int.repr 64) tint)
+                  (Etempvar _n tuint) tuint) tulong)
+              (Ebinop Oshr (Etempvar _t'3 tulong) (Etempvar _n tuint) tulong)
+              tulong))))
+      (Ssequence
+        (Sset _t'1
+          (Efield
+            (Ederef (Etempvar _r (tptr (Tstruct _secp256k1_uint128 noattr)))
+              (Tstruct _secp256k1_uint128 noattr)) _hi tulong))
+        (Sassign
+          (Efield
+            (Ederef (Etempvar _r (tptr (Tstruct _secp256k1_uint128 noattr)))
+              (Tstruct _secp256k1_uint128 noattr)) _hi tulong)
+          (Ebinop Oshr (Etempvar _t'1 tulong) (Etempvar _n tuint) tulong))))
+    Sskip))
+|}.
+
+Definition f_secp256k1_u128_to_u64 := {|
+  fn_return := tulong;
+  fn_callconv := cc_default;
+  fn_params := ((_a, (tptr (Tstruct _secp256k1_uint128 noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := ((_t'1, tulong) :: nil);
+  fn_body :=
+(Ssequence
+  (Sset _t'1
+    (Efield
+      (Ederef (Etempvar _a (tptr (Tstruct _secp256k1_uint128 noattr)))
+        (Tstruct _secp256k1_uint128 noattr)) _lo tulong))
+  (Sreturn (Some (Etempvar _t'1 tulong))))
 |}.
 
 Definition f_secp256k1_i128_mul := {|
@@ -3759,10 +4271,12243 @@ Definition f_secp256k1_modinv64_521_var := {|
                                                    nil))))))))))))))))))))))))))
 |}.
 
+Definition f_secp521r1_fe_mul_inner := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr tulong)) :: (_a, (tptr tulong)) ::
+                (_b, (tptr tulong)) :: nil);
+  fn_vars := ((_c, (Tstruct _secp256k1_uint128 noattr)) :: nil);
+  fn_temps := ((_M58, tulong) :: (_M57, tulong) :: (_d1, tulong) ::
+               (_d2, tulong) :: (_d3, tulong) :: (_d4, tulong) ::
+               (_d5, tulong) :: (_d6, tulong) :: (_d7, tulong) ::
+               (_d8, tulong) :: (_r0, tulong) :: (_r1, tulong) ::
+               (_r2, tulong) :: (_r3, tulong) :: (_r4, tulong) ::
+               (_r5, tulong) :: (_r6, tulong) :: (_r7, tulong) ::
+               (_r8, tulong) :: (_t'11, tulong) :: (_t'10, tulong) ::
+               (_t'9, tulong) :: (_t'8, tulong) :: (_t'7, tulong) ::
+               (_t'6, tulong) :: (_t'5, tulong) :: (_t'4, tulong) ::
+               (_t'3, tulong) :: (_t'2, tulong) :: (_t'1, tulong) ::
+               (_t'145, tulong) :: (_t'144, tulong) :: (_t'143, tulong) ::
+               (_t'142, tulong) :: (_t'141, tulong) :: (_t'140, tulong) ::
+               (_t'139, tulong) :: (_t'138, tulong) :: (_t'137, tulong) ::
+               (_t'136, tulong) :: (_t'135, tulong) :: (_t'134, tulong) ::
+               (_t'133, tulong) :: (_t'132, tulong) :: (_t'131, tulong) ::
+               (_t'130, tulong) :: (_t'129, tulong) :: (_t'128, tulong) ::
+               (_t'127, tulong) :: (_t'126, tulong) :: (_t'125, tulong) ::
+               (_t'124, tulong) :: (_t'123, tulong) :: (_t'122, tulong) ::
+               (_t'121, tulong) :: (_t'120, tulong) :: (_t'119, tulong) ::
+               (_t'118, tulong) :: (_t'117, tulong) :: (_t'116, tulong) ::
+               (_t'115, tulong) :: (_t'114, tulong) :: (_t'113, tulong) ::
+               (_t'112, tulong) :: (_t'111, tulong) :: (_t'110, tulong) ::
+               (_t'109, tulong) :: (_t'108, tulong) :: (_t'107, tulong) ::
+               (_t'106, tulong) :: (_t'105, tulong) :: (_t'104, tulong) ::
+               (_t'103, tulong) :: (_t'102, tulong) :: (_t'101, tulong) ::
+               (_t'100, tulong) :: (_t'99, tulong) :: (_t'98, tulong) ::
+               (_t'97, tulong) :: (_t'96, tulong) :: (_t'95, tulong) ::
+               (_t'94, tulong) :: (_t'93, tulong) :: (_t'92, tulong) ::
+               (_t'91, tulong) :: (_t'90, tulong) :: (_t'89, tulong) ::
+               (_t'88, tulong) :: (_t'87, tulong) :: (_t'86, tulong) ::
+               (_t'85, tulong) :: (_t'84, tulong) :: (_t'83, tulong) ::
+               (_t'82, tulong) :: (_t'81, tulong) :: (_t'80, tulong) ::
+               (_t'79, tulong) :: (_t'78, tulong) :: (_t'77, tulong) ::
+               (_t'76, tulong) :: (_t'75, tulong) :: (_t'74, tulong) ::
+               (_t'73, tulong) :: (_t'72, tulong) :: (_t'71, tulong) ::
+               (_t'70, tulong) :: (_t'69, tulong) :: (_t'68, tulong) ::
+               (_t'67, tulong) :: (_t'66, tulong) :: (_t'65, tulong) ::
+               (_t'64, tulong) :: (_t'63, tulong) :: (_t'62, tulong) ::
+               (_t'61, tulong) :: (_t'60, tulong) :: (_t'59, tulong) ::
+               (_t'58, tulong) :: (_t'57, tulong) :: (_t'56, tulong) ::
+               (_t'55, tulong) :: (_t'54, tulong) :: (_t'53, tulong) ::
+               (_t'52, tulong) :: (_t'51, tulong) :: (_t'50, tulong) ::
+               (_t'49, tulong) :: (_t'48, tulong) :: (_t'47, tulong) ::
+               (_t'46, tulong) :: (_t'45, tulong) :: (_t'44, tulong) ::
+               (_t'43, tulong) :: (_t'42, tulong) :: (_t'41, tulong) ::
+               (_t'40, tulong) :: (_t'39, tulong) :: (_t'38, tulong) ::
+               (_t'37, tulong) :: (_t'36, tulong) :: (_t'35, tulong) ::
+               (_t'34, tulong) :: (_t'33, tulong) :: (_t'32, tulong) ::
+               (_t'31, tulong) :: (_t'30, tulong) :: (_t'29, tulong) ::
+               (_t'28, tulong) :: (_t'27, tulong) :: (_t'26, tulong) ::
+               (_t'25, tulong) :: (_t'24, tulong) :: (_t'23, tulong) ::
+               (_t'22, tulong) :: (_t'21, tulong) :: (_t'20, tulong) ::
+               (_t'19, tulong) :: (_t'18, tulong) :: (_t'17, tulong) ::
+               (_t'16, tulong) :: (_t'15, tulong) :: (_t'14, tulong) ::
+               (_t'13, tulong) :: (_t'12, tulong) :: nil);
+  fn_body :=
+(Ssequence
+  (Sset _M58 (Econst_long (Int64.repr 288230376151711743) tulong))
+  (Ssequence
+    (Sset _M57 (Econst_long (Int64.repr 144115188075855871) tulong))
+    (Ssequence
+      (Ssequence
+        (Sset _t'145
+          (Ederef
+            (Ebinop Oadd (Etempvar _b (tptr tulong))
+              (Econst_int (Int.repr 1) tint) (tptr tulong)) tulong))
+        (Sset _d1
+          (Ebinop Omul (Etempvar _t'145 tulong)
+            (Econst_int (Int.repr 2) tint) tulong)))
+      (Ssequence
+        (Ssequence
+          (Sset _t'144
+            (Ederef
+              (Ebinop Oadd (Etempvar _b (tptr tulong))
+                (Econst_int (Int.repr 2) tint) (tptr tulong)) tulong))
+          (Sset _d2
+            (Ebinop Omul (Etempvar _t'144 tulong)
+              (Econst_int (Int.repr 2) tint) tulong)))
+        (Ssequence
+          (Ssequence
+            (Sset _t'143
+              (Ederef
+                (Ebinop Oadd (Etempvar _b (tptr tulong))
+                  (Econst_int (Int.repr 3) tint) (tptr tulong)) tulong))
+            (Sset _d3
+              (Ebinop Omul (Etempvar _t'143 tulong)
+                (Econst_int (Int.repr 2) tint) tulong)))
+          (Ssequence
+            (Ssequence
+              (Sset _t'142
+                (Ederef
+                  (Ebinop Oadd (Etempvar _b (tptr tulong))
+                    (Econst_int (Int.repr 4) tint) (tptr tulong)) tulong))
+              (Sset _d4
+                (Ebinop Omul (Etempvar _t'142 tulong)
+                  (Econst_int (Int.repr 2) tint) tulong)))
+            (Ssequence
+              (Ssequence
+                (Sset _t'141
+                  (Ederef
+                    (Ebinop Oadd (Etempvar _b (tptr tulong))
+                      (Econst_int (Int.repr 5) tint) (tptr tulong)) tulong))
+                (Sset _d5
+                  (Ebinop Omul (Etempvar _t'141 tulong)
+                    (Econst_int (Int.repr 2) tint) tulong)))
+              (Ssequence
+                (Ssequence
+                  (Sset _t'140
+                    (Ederef
+                      (Ebinop Oadd (Etempvar _b (tptr tulong))
+                        (Econst_int (Int.repr 6) tint) (tptr tulong)) tulong))
+                  (Sset _d6
+                    (Ebinop Omul (Etempvar _t'140 tulong)
+                      (Econst_int (Int.repr 2) tint) tulong)))
+                (Ssequence
+                  (Ssequence
+                    (Sset _t'139
+                      (Ederef
+                        (Ebinop Oadd (Etempvar _b (tptr tulong))
+                          (Econst_int (Int.repr 7) tint) (tptr tulong))
+                        tulong))
+                    (Sset _d7
+                      (Ebinop Omul (Etempvar _t'139 tulong)
+                        (Econst_int (Int.repr 2) tint) tulong)))
+                  (Ssequence
+                    (Ssequence
+                      (Sset _t'138
+                        (Ederef
+                          (Ebinop Oadd (Etempvar _b (tptr tulong))
+                            (Econst_int (Int.repr 8) tint) (tptr tulong))
+                          tulong))
+                      (Sset _d8
+                        (Ebinop Omul (Etempvar _t'138 tulong)
+                          (Econst_int (Int.repr 2) tint) tulong)))
+                    (Ssequence
+                      (Ssequence
+                        (Sset _t'136
+                          (Ederef
+                            (Ebinop Oadd (Etempvar _a (tptr tulong))
+                              (Econst_int (Int.repr 1) tint) (tptr tulong))
+                            tulong))
+                        (Ssequence
+                          (Sset _t'137
+                            (Ederef
+                              (Ebinop Oadd (Etempvar _b (tptr tulong))
+                                (Econst_int (Int.repr 7) tint) (tptr tulong))
+                              tulong))
+                          (Scall None
+                            (Evar _secp256k1_u128_mul (Tfunction
+                                                        ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                         tulong :: tulong ::
+                                                         nil) tvoid
+                                                        cc_default))
+                            ((Eaddrof
+                               (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                               (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                             (Etempvar _t'136 tulong) ::
+                             (Etempvar _t'137 tulong) :: nil))))
+                      (Ssequence
+                        (Ssequence
+                          (Sset _t'134
+                            (Ederef
+                              (Ebinop Oadd (Etempvar _a (tptr tulong))
+                                (Econst_int (Int.repr 2) tint) (tptr tulong))
+                              tulong))
+                          (Ssequence
+                            (Sset _t'135
+                              (Ederef
+                                (Ebinop Oadd (Etempvar _b (tptr tulong))
+                                  (Econst_int (Int.repr 6) tint)
+                                  (tptr tulong)) tulong))
+                            (Scall None
+                              (Evar _secp256k1_u128_accum_mul (Tfunction
+                                                                ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                 tulong ::
+                                                                 tulong ::
+                                                                 nil) tvoid
+                                                                cc_default))
+                              ((Eaddrof
+                                 (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                 (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                               (Etempvar _t'134 tulong) ::
+                               (Etempvar _t'135 tulong) :: nil))))
+                        (Ssequence
+                          (Ssequence
+                            (Sset _t'132
+                              (Ederef
+                                (Ebinop Oadd (Etempvar _a (tptr tulong))
+                                  (Econst_int (Int.repr 3) tint)
+                                  (tptr tulong)) tulong))
+                            (Ssequence
+                              (Sset _t'133
+                                (Ederef
+                                  (Ebinop Oadd (Etempvar _b (tptr tulong))
+                                    (Econst_int (Int.repr 5) tint)
+                                    (tptr tulong)) tulong))
+                              (Scall None
+                                (Evar _secp256k1_u128_accum_mul (Tfunction
+                                                                  ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                   tulong ::
+                                                                   tulong ::
+                                                                   nil) tvoid
+                                                                  cc_default))
+                                ((Eaddrof
+                                   (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                   (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                 (Etempvar _t'132 tulong) ::
+                                 (Etempvar _t'133 tulong) :: nil))))
+                          (Ssequence
+                            (Ssequence
+                              (Sset _t'130
+                                (Ederef
+                                  (Ebinop Oadd (Etempvar _a (tptr tulong))
+                                    (Econst_int (Int.repr 4) tint)
+                                    (tptr tulong)) tulong))
+                              (Ssequence
+                                (Sset _t'131
+                                  (Ederef
+                                    (Ebinop Oadd (Etempvar _b (tptr tulong))
+                                      (Econst_int (Int.repr 4) tint)
+                                      (tptr tulong)) tulong))
+                                (Scall None
+                                  (Evar _secp256k1_u128_accum_mul (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                  ((Eaddrof
+                                     (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                     (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                   (Etempvar _t'130 tulong) ::
+                                   (Etempvar _t'131 tulong) :: nil))))
+                            (Ssequence
+                              (Ssequence
+                                (Sset _t'128
+                                  (Ederef
+                                    (Ebinop Oadd (Etempvar _a (tptr tulong))
+                                      (Econst_int (Int.repr 5) tint)
+                                      (tptr tulong)) tulong))
+                                (Ssequence
+                                  (Sset _t'129
+                                    (Ederef
+                                      (Ebinop Oadd
+                                        (Etempvar _b (tptr tulong))
+                                        (Econst_int (Int.repr 3) tint)
+                                        (tptr tulong)) tulong))
+                                  (Scall None
+                                    (Evar _secp256k1_u128_accum_mul (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                    ((Eaddrof
+                                       (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                       (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                     (Etempvar _t'128 tulong) ::
+                                     (Etempvar _t'129 tulong) :: nil))))
+                              (Ssequence
+                                (Ssequence
+                                  (Sset _t'126
+                                    (Ederef
+                                      (Ebinop Oadd
+                                        (Etempvar _a (tptr tulong))
+                                        (Econst_int (Int.repr 6) tint)
+                                        (tptr tulong)) tulong))
+                                  (Ssequence
+                                    (Sset _t'127
+                                      (Ederef
+                                        (Ebinop Oadd
+                                          (Etempvar _b (tptr tulong))
+                                          (Econst_int (Int.repr 2) tint)
+                                          (tptr tulong)) tulong))
+                                    (Scall None
+                                      (Evar _secp256k1_u128_accum_mul 
+                                      (Tfunction
+                                        ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                         tulong :: tulong :: nil) tvoid
+                                        cc_default))
+                                      ((Eaddrof
+                                         (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                         (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                       (Etempvar _t'126 tulong) ::
+                                       (Etempvar _t'127 tulong) :: nil))))
+                                (Ssequence
+                                  (Ssequence
+                                    (Sset _t'124
+                                      (Ederef
+                                        (Ebinop Oadd
+                                          (Etempvar _a (tptr tulong))
+                                          (Econst_int (Int.repr 7) tint)
+                                          (tptr tulong)) tulong))
+                                    (Ssequence
+                                      (Sset _t'125
+                                        (Ederef
+                                          (Ebinop Oadd
+                                            (Etempvar _b (tptr tulong))
+                                            (Econst_int (Int.repr 1) tint)
+                                            (tptr tulong)) tulong))
+                                      (Scall None
+                                        (Evar _secp256k1_u128_accum_mul 
+                                        (Tfunction
+                                          ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                           tulong :: tulong :: nil) tvoid
+                                          cc_default))
+                                        ((Eaddrof
+                                           (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                           (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                         (Etempvar _t'124 tulong) ::
+                                         (Etempvar _t'125 tulong) :: nil))))
+                                  (Ssequence
+                                    (Ssequence
+                                      (Sset _t'122
+                                        (Ederef
+                                          (Ebinop Oadd
+                                            (Etempvar _a (tptr tulong))
+                                            (Econst_int (Int.repr 8) tint)
+                                            (tptr tulong)) tulong))
+                                      (Ssequence
+                                        (Sset _t'123
+                                          (Ederef
+                                            (Ebinop Oadd
+                                              (Etempvar _b (tptr tulong))
+                                              (Econst_int (Int.repr 0) tint)
+                                              (tptr tulong)) tulong))
+                                        (Scall None
+                                          (Evar _secp256k1_u128_accum_mul 
+                                          (Tfunction
+                                            ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                             tulong :: tulong :: nil) tvoid
+                                            cc_default))
+                                          ((Eaddrof
+                                             (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                             (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                           (Etempvar _t'122 tulong) ::
+                                           (Etempvar _t'123 tulong) :: nil))))
+                                    (Ssequence
+                                      (Ssequence
+                                        (Sset _t'120
+                                          (Ederef
+                                            (Ebinop Oadd
+                                              (Etempvar _a (tptr tulong))
+                                              (Econst_int (Int.repr 0) tint)
+                                              (tptr tulong)) tulong))
+                                        (Ssequence
+                                          (Sset _t'121
+                                            (Ederef
+                                              (Ebinop Oadd
+                                                (Etempvar _b (tptr tulong))
+                                                (Econst_int (Int.repr 8) tint)
+                                                (tptr tulong)) tulong))
+                                          (Scall None
+                                            (Evar _secp256k1_u128_accum_mul 
+                                            (Tfunction
+                                              ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                               tulong :: tulong :: nil) tvoid
+                                              cc_default))
+                                            ((Eaddrof
+                                               (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                               (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                             (Etempvar _t'120 tulong) ::
+                                             (Etempvar _t'121 tulong) :: nil))))
+                                      (Ssequence
+                                        (Ssequence
+                                          (Scall (Some _t'1)
+                                            (Evar _secp256k1_u128_to_u64 
+                                            (Tfunction
+                                              ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                               nil) tulong cc_default))
+                                            ((Eaddrof
+                                               (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                               (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                             nil))
+                                          (Sset _r8
+                                            (Ebinop Oand
+                                              (Etempvar _t'1 tulong)
+                                              (Etempvar _M57 tulong) tulong)))
+                                        (Ssequence
+                                          (Scall None
+                                            (Evar _secp256k1_u128_rshift 
+                                            (Tfunction
+                                              ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                               tuint :: nil) tvoid
+                                              cc_default))
+                                            ((Eaddrof
+                                               (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                               (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                             (Econst_int (Int.repr 57) tint) ::
+                                             nil))
+                                          (Ssequence
+                                            (Ssequence
+                                              (Sset _t'119
+                                                (Ederef
+                                                  (Ebinop Oadd
+                                                    (Etempvar _a (tptr tulong))
+                                                    (Econst_int (Int.repr 1) tint)
+                                                    (tptr tulong)) tulong))
+                                              (Scall None
+                                                (Evar _secp256k1_u128_accum_mul 
+                                                (Tfunction
+                                                  ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                   tulong :: tulong :: nil)
+                                                  tvoid cc_default))
+                                                ((Eaddrof
+                                                   (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                   (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                 (Etempvar _t'119 tulong) ::
+                                                 (Etempvar _d8 tulong) ::
+                                                 nil)))
+                                            (Ssequence
+                                              (Ssequence
+                                                (Sset _t'118
+                                                  (Ederef
+                                                    (Ebinop Oadd
+                                                      (Etempvar _a (tptr tulong))
+                                                      (Econst_int (Int.repr 2) tint)
+                                                      (tptr tulong)) tulong))
+                                                (Scall None
+                                                  (Evar _secp256k1_u128_accum_mul 
+                                                  (Tfunction
+                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                     tulong :: tulong :: nil)
+                                                    tvoid cc_default))
+                                                  ((Eaddrof
+                                                     (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                     (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                   (Etempvar _t'118 tulong) ::
+                                                   (Etempvar _d7 tulong) ::
+                                                   nil)))
+                                              (Ssequence
+                                                (Ssequence
+                                                  (Sset _t'117
+                                                    (Ederef
+                                                      (Ebinop Oadd
+                                                        (Etempvar _a (tptr tulong))
+                                                        (Econst_int (Int.repr 3) tint)
+                                                        (tptr tulong))
+                                                      tulong))
+                                                  (Scall None
+                                                    (Evar _secp256k1_u128_accum_mul 
+                                                    (Tfunction
+                                                      ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                       tulong :: tulong ::
+                                                       nil) tvoid cc_default))
+                                                    ((Eaddrof
+                                                       (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                       (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                     (Etempvar _t'117 tulong) ::
+                                                     (Etempvar _d6 tulong) ::
+                                                     nil)))
+                                                (Ssequence
+                                                  (Ssequence
+                                                    (Sset _t'116
+                                                      (Ederef
+                                                        (Ebinop Oadd
+                                                          (Etempvar _a (tptr tulong))
+                                                          (Econst_int (Int.repr 4) tint)
+                                                          (tptr tulong))
+                                                        tulong))
+                                                    (Scall None
+                                                      (Evar _secp256k1_u128_accum_mul 
+                                                      (Tfunction
+                                                        ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                         tulong :: tulong ::
+                                                         nil) tvoid
+                                                        cc_default))
+                                                      ((Eaddrof
+                                                         (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                         (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                       (Etempvar _t'116 tulong) ::
+                                                       (Etempvar _d5 tulong) ::
+                                                       nil)))
+                                                  (Ssequence
+                                                    (Ssequence
+                                                      (Sset _t'115
+                                                        (Ederef
+                                                          (Ebinop Oadd
+                                                            (Etempvar _a (tptr tulong))
+                                                            (Econst_int (Int.repr 5) tint)
+                                                            (tptr tulong))
+                                                          tulong))
+                                                      (Scall None
+                                                        (Evar _secp256k1_u128_accum_mul 
+                                                        (Tfunction
+                                                          ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                           tulong ::
+                                                           tulong :: nil)
+                                                          tvoid cc_default))
+                                                        ((Eaddrof
+                                                           (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                           (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                         (Etempvar _t'115 tulong) ::
+                                                         (Etempvar _d4 tulong) ::
+                                                         nil)))
+                                                    (Ssequence
+                                                      (Ssequence
+                                                        (Sset _t'114
+                                                          (Ederef
+                                                            (Ebinop Oadd
+                                                              (Etempvar _a (tptr tulong))
+                                                              (Econst_int (Int.repr 6) tint)
+                                                              (tptr tulong))
+                                                            tulong))
+                                                        (Scall None
+                                                          (Evar _secp256k1_u128_accum_mul 
+                                                          (Tfunction
+                                                            ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                             tulong ::
+                                                             tulong :: nil)
+                                                            tvoid cc_default))
+                                                          ((Eaddrof
+                                                             (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                             (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                           (Etempvar _t'114 tulong) ::
+                                                           (Etempvar _d3 tulong) ::
+                                                           nil)))
+                                                      (Ssequence
+                                                        (Ssequence
+                                                          (Sset _t'113
+                                                            (Ederef
+                                                              (Ebinop Oadd
+                                                                (Etempvar _a (tptr tulong))
+                                                                (Econst_int (Int.repr 7) tint)
+                                                                (tptr tulong))
+                                                              tulong))
+                                                          (Scall None
+                                                            (Evar _secp256k1_u128_accum_mul 
+                                                            (Tfunction
+                                                              ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                               tulong ::
+                                                               tulong :: nil)
+                                                              tvoid
+                                                              cc_default))
+                                                            ((Eaddrof
+                                                               (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                               (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                             (Etempvar _t'113 tulong) ::
+                                                             (Etempvar _d2 tulong) ::
+                                                             nil)))
+                                                        (Ssequence
+                                                          (Ssequence
+                                                            (Sset _t'112
+                                                              (Ederef
+                                                                (Ebinop Oadd
+                                                                  (Etempvar _a (tptr tulong))
+                                                                  (Econst_int (Int.repr 8) tint)
+                                                                  (tptr tulong))
+                                                                tulong))
+                                                            (Scall None
+                                                              (Evar _secp256k1_u128_accum_mul 
+                                                              (Tfunction
+                                                                ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                 tulong ::
+                                                                 tulong ::
+                                                                 nil) tvoid
+                                                                cc_default))
+                                                              ((Eaddrof
+                                                                 (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                 (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                               (Etempvar _t'112 tulong) ::
+                                                               (Etempvar _d1 tulong) ::
+                                                               nil)))
+                                                          (Ssequence
+                                                            (Ssequence
+                                                              (Sset _t'110
+                                                                (Ederef
+                                                                  (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 0) tint)
+                                                                    (tptr tulong))
+                                                                  tulong))
+                                                              (Ssequence
+                                                                (Sset _t'111
+                                                                  (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _b (tptr tulong))
+                                                                    (Econst_int (Int.repr 0) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                (Scall None
+                                                                  (Evar _secp256k1_u128_accum_mul 
+                                                                  (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                  ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                   (Etempvar _t'110 tulong) ::
+                                                                   (Etempvar _t'111 tulong) ::
+                                                                   nil))))
+                                                            (Ssequence
+                                                              (Ssequence
+                                                                (Scall (Some _t'2)
+                                                                  (Evar _secp256k1_u128_to_u64 
+                                                                  (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    nil)
+                                                                    tulong
+                                                                    cc_default))
+                                                                  ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                   nil))
+                                                                (Sset _r0
+                                                                  (Ebinop Oand
+                                                                    (Etempvar _t'2 tulong)
+                                                                    (Etempvar _M58 tulong)
+                                                                    tulong)))
+                                                              (Ssequence
+                                                                (Scall None
+                                                                  (Evar _secp256k1_u128_rshift 
+                                                                  (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tuint ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                  ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                   (Econst_int (Int.repr 58) tint) ::
+                                                                   nil))
+                                                                (Ssequence
+                                                                  (Ssequence
+                                                                    (Sset _t'108
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 1) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t'109
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _b (tptr tulong))
+                                                                    (Econst_int (Int.repr 0) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'108 tulong) ::
+                                                                    (Etempvar _t'109 tulong) ::
+                                                                    nil))))
+                                                                  (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'107
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 2) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'107 tulong) ::
+                                                                    (Etempvar _d8 tulong) ::
+                                                                    nil)))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'106
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 3) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'106 tulong) ::
+                                                                    (Etempvar _d7 tulong) ::
+                                                                    nil)))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'105
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 4) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'105 tulong) ::
+                                                                    (Etempvar _d6 tulong) ::
+                                                                    nil)))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'104
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 5) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'104 tulong) ::
+                                                                    (Etempvar _d5 tulong) ::
+                                                                    nil)))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'103
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 6) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'103 tulong) ::
+                                                                    (Etempvar _d4 tulong) ::
+                                                                    nil)))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'102
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 7) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'102 tulong) ::
+                                                                    (Etempvar _d3 tulong) ::
+                                                                    nil)))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'101
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 8) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'101 tulong) ::
+                                                                    (Etempvar _d2 tulong) ::
+                                                                    nil)))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'99
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 0) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t'100
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _b (tptr tulong))
+                                                                    (Econst_int (Int.repr 1) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'99 tulong) ::
+                                                                    (Etempvar _t'100 tulong) ::
+                                                                    nil))))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Scall (Some _t'3)
+                                                                    (Evar _secp256k1_u128_to_u64 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    nil)
+                                                                    tulong
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    nil))
+                                                                    (Sset _r1
+                                                                    (Ebinop Oand
+                                                                    (Etempvar _t'3 tulong)
+                                                                    (Etempvar _M58 tulong)
+                                                                    tulong)))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_rshift 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tuint ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Econst_int (Int.repr 58) tint) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'97
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 1) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t'98
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _b (tptr tulong))
+                                                                    (Econst_int (Int.repr 1) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'97 tulong) ::
+                                                                    (Etempvar _t'98 tulong) ::
+                                                                    nil))))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'95
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 2) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t'96
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _b (tptr tulong))
+                                                                    (Econst_int (Int.repr 0) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'95 tulong) ::
+                                                                    (Etempvar _t'96 tulong) ::
+                                                                    nil))))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'94
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 3) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'94 tulong) ::
+                                                                    (Etempvar _d8 tulong) ::
+                                                                    nil)))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'93
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 4) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'93 tulong) ::
+                                                                    (Etempvar _d7 tulong) ::
+                                                                    nil)))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'92
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 5) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'92 tulong) ::
+                                                                    (Etempvar _d6 tulong) ::
+                                                                    nil)))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'91
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 6) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'91 tulong) ::
+                                                                    (Etempvar _d5 tulong) ::
+                                                                    nil)))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'90
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 7) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'90 tulong) ::
+                                                                    (Etempvar _d4 tulong) ::
+                                                                    nil)))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'89
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 8) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'89 tulong) ::
+                                                                    (Etempvar _d3 tulong) ::
+                                                                    nil)))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'87
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 0) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t'88
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _b (tptr tulong))
+                                                                    (Econst_int (Int.repr 2) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'87 tulong) ::
+                                                                    (Etempvar _t'88 tulong) ::
+                                                                    nil))))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Scall (Some _t'4)
+                                                                    (Evar _secp256k1_u128_to_u64 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    nil)
+                                                                    tulong
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    nil))
+                                                                    (Sset _r2
+                                                                    (Ebinop Oand
+                                                                    (Etempvar _t'4 tulong)
+                                                                    (Etempvar _M58 tulong)
+                                                                    tulong)))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_rshift 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tuint ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Econst_int (Int.repr 58) tint) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'85
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 1) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t'86
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _b (tptr tulong))
+                                                                    (Econst_int (Int.repr 2) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'85 tulong) ::
+                                                                    (Etempvar _t'86 tulong) ::
+                                                                    nil))))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'83
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 2) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t'84
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _b (tptr tulong))
+                                                                    (Econst_int (Int.repr 1) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'83 tulong) ::
+                                                                    (Etempvar _t'84 tulong) ::
+                                                                    nil))))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'81
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 3) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t'82
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _b (tptr tulong))
+                                                                    (Econst_int (Int.repr 0) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'81 tulong) ::
+                                                                    (Etempvar _t'82 tulong) ::
+                                                                    nil))))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'80
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 4) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'80 tulong) ::
+                                                                    (Etempvar _d8 tulong) ::
+                                                                    nil)))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'79
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 5) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'79 tulong) ::
+                                                                    (Etempvar _d7 tulong) ::
+                                                                    nil)))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'78
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 6) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'78 tulong) ::
+                                                                    (Etempvar _d6 tulong) ::
+                                                                    nil)))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'77
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 7) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'77 tulong) ::
+                                                                    (Etempvar _d5 tulong) ::
+                                                                    nil)))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'76
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 8) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'76 tulong) ::
+                                                                    (Etempvar _d4 tulong) ::
+                                                                    nil)))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'74
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 0) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t'75
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _b (tptr tulong))
+                                                                    (Econst_int (Int.repr 3) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'74 tulong) ::
+                                                                    (Etempvar _t'75 tulong) ::
+                                                                    nil))))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Scall (Some _t'5)
+                                                                    (Evar _secp256k1_u128_to_u64 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    nil)
+                                                                    tulong
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    nil))
+                                                                    (Sset _r3
+                                                                    (Ebinop Oand
+                                                                    (Etempvar _t'5 tulong)
+                                                                    (Etempvar _M58 tulong)
+                                                                    tulong)))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_rshift 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tuint ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Econst_int (Int.repr 58) tint) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'72
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 1) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t'73
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _b (tptr tulong))
+                                                                    (Econst_int (Int.repr 3) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'72 tulong) ::
+                                                                    (Etempvar _t'73 tulong) ::
+                                                                    nil))))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'70
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 2) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t'71
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _b (tptr tulong))
+                                                                    (Econst_int (Int.repr 2) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'70 tulong) ::
+                                                                    (Etempvar _t'71 tulong) ::
+                                                                    nil))))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'68
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 3) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t'69
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _b (tptr tulong))
+                                                                    (Econst_int (Int.repr 1) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'68 tulong) ::
+                                                                    (Etempvar _t'69 tulong) ::
+                                                                    nil))))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'66
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 4) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t'67
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _b (tptr tulong))
+                                                                    (Econst_int (Int.repr 0) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'66 tulong) ::
+                                                                    (Etempvar _t'67 tulong) ::
+                                                                    nil))))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'65
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 5) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'65 tulong) ::
+                                                                    (Etempvar _d8 tulong) ::
+                                                                    nil)))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'64
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 6) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'64 tulong) ::
+                                                                    (Etempvar _d7 tulong) ::
+                                                                    nil)))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'63
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 7) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'63 tulong) ::
+                                                                    (Etempvar _d6 tulong) ::
+                                                                    nil)))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'62
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 8) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'62 tulong) ::
+                                                                    (Etempvar _d5 tulong) ::
+                                                                    nil)))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'60
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 0) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t'61
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _b (tptr tulong))
+                                                                    (Econst_int (Int.repr 4) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'60 tulong) ::
+                                                                    (Etempvar _t'61 tulong) ::
+                                                                    nil))))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Scall (Some _t'6)
+                                                                    (Evar _secp256k1_u128_to_u64 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    nil)
+                                                                    tulong
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    nil))
+                                                                    (Sset _r4
+                                                                    (Ebinop Oand
+                                                                    (Etempvar _t'6 tulong)
+                                                                    (Etempvar _M58 tulong)
+                                                                    tulong)))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_rshift 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tuint ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Econst_int (Int.repr 58) tint) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'58
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 1) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t'59
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _b (tptr tulong))
+                                                                    (Econst_int (Int.repr 4) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'58 tulong) ::
+                                                                    (Etempvar _t'59 tulong) ::
+                                                                    nil))))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'56
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 2) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t'57
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _b (tptr tulong))
+                                                                    (Econst_int (Int.repr 3) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'56 tulong) ::
+                                                                    (Etempvar _t'57 tulong) ::
+                                                                    nil))))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'54
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 3) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t'55
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _b (tptr tulong))
+                                                                    (Econst_int (Int.repr 2) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'54 tulong) ::
+                                                                    (Etempvar _t'55 tulong) ::
+                                                                    nil))))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'52
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 4) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t'53
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _b (tptr tulong))
+                                                                    (Econst_int (Int.repr 1) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'52 tulong) ::
+                                                                    (Etempvar _t'53 tulong) ::
+                                                                    nil))))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'50
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 5) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t'51
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _b (tptr tulong))
+                                                                    (Econst_int (Int.repr 0) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'50 tulong) ::
+                                                                    (Etempvar _t'51 tulong) ::
+                                                                    nil))))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'49
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 6) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'49 tulong) ::
+                                                                    (Etempvar _d8 tulong) ::
+                                                                    nil)))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'48
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 7) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'48 tulong) ::
+                                                                    (Etempvar _d7 tulong) ::
+                                                                    nil)))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'47
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 8) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'47 tulong) ::
+                                                                    (Etempvar _d6 tulong) ::
+                                                                    nil)))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'45
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 0) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t'46
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _b (tptr tulong))
+                                                                    (Econst_int (Int.repr 5) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'45 tulong) ::
+                                                                    (Etempvar _t'46 tulong) ::
+                                                                    nil))))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Scall (Some _t'7)
+                                                                    (Evar _secp256k1_u128_to_u64 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    nil)
+                                                                    tulong
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    nil))
+                                                                    (Sset _r5
+                                                                    (Ebinop Oand
+                                                                    (Etempvar _t'7 tulong)
+                                                                    (Etempvar _M58 tulong)
+                                                                    tulong)))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_rshift 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tuint ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Econst_int (Int.repr 58) tint) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'43
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 1) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t'44
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _b (tptr tulong))
+                                                                    (Econst_int (Int.repr 5) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'43 tulong) ::
+                                                                    (Etempvar _t'44 tulong) ::
+                                                                    nil))))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'41
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 2) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t'42
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _b (tptr tulong))
+                                                                    (Econst_int (Int.repr 4) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'41 tulong) ::
+                                                                    (Etempvar _t'42 tulong) ::
+                                                                    nil))))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'39
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 3) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t'40
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _b (tptr tulong))
+                                                                    (Econst_int (Int.repr 3) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'39 tulong) ::
+                                                                    (Etempvar _t'40 tulong) ::
+                                                                    nil))))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'37
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 4) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t'38
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _b (tptr tulong))
+                                                                    (Econst_int (Int.repr 2) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'37 tulong) ::
+                                                                    (Etempvar _t'38 tulong) ::
+                                                                    nil))))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'35
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 5) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t'36
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _b (tptr tulong))
+                                                                    (Econst_int (Int.repr 1) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'35 tulong) ::
+                                                                    (Etempvar _t'36 tulong) ::
+                                                                    nil))))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'33
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 6) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t'34
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _b (tptr tulong))
+                                                                    (Econst_int (Int.repr 0) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'33 tulong) ::
+                                                                    (Etempvar _t'34 tulong) ::
+                                                                    nil))))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'32
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 7) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'32 tulong) ::
+                                                                    (Etempvar _d8 tulong) ::
+                                                                    nil)))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'31
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 8) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'31 tulong) ::
+                                                                    (Etempvar _d7 tulong) ::
+                                                                    nil)))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'29
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 0) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t'30
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _b (tptr tulong))
+                                                                    (Econst_int (Int.repr 6) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'29 tulong) ::
+                                                                    (Etempvar _t'30 tulong) ::
+                                                                    nil))))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Scall (Some _t'8)
+                                                                    (Evar _secp256k1_u128_to_u64 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    nil)
+                                                                    tulong
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    nil))
+                                                                    (Sset _r6
+                                                                    (Ebinop Oand
+                                                                    (Etempvar _t'8 tulong)
+                                                                    (Etempvar _M58 tulong)
+                                                                    tulong)))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_rshift 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tuint ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Econst_int (Int.repr 58) tint) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'27
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 1) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t'28
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _b (tptr tulong))
+                                                                    (Econst_int (Int.repr 6) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'27 tulong) ::
+                                                                    (Etempvar _t'28 tulong) ::
+                                                                    nil))))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'25
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 2) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t'26
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _b (tptr tulong))
+                                                                    (Econst_int (Int.repr 5) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'25 tulong) ::
+                                                                    (Etempvar _t'26 tulong) ::
+                                                                    nil))))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'23
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 3) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t'24
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _b (tptr tulong))
+                                                                    (Econst_int (Int.repr 4) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'23 tulong) ::
+                                                                    (Etempvar _t'24 tulong) ::
+                                                                    nil))))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'21
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 4) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t'22
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _b (tptr tulong))
+                                                                    (Econst_int (Int.repr 3) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'21 tulong) ::
+                                                                    (Etempvar _t'22 tulong) ::
+                                                                    nil))))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'19
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 5) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t'20
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _b (tptr tulong))
+                                                                    (Econst_int (Int.repr 2) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'19 tulong) ::
+                                                                    (Etempvar _t'20 tulong) ::
+                                                                    nil))))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'17
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 6) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t'18
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _b (tptr tulong))
+                                                                    (Econst_int (Int.repr 1) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'17 tulong) ::
+                                                                    (Etempvar _t'18 tulong) ::
+                                                                    nil))))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'15
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 7) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t'16
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _b (tptr tulong))
+                                                                    (Econst_int (Int.repr 0) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'15 tulong) ::
+                                                                    (Etempvar _t'16 tulong) ::
+                                                                    nil))))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'14
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 8) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'14 tulong) ::
+                                                                    (Etempvar _d8 tulong) ::
+                                                                    nil)))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'12
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 0) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t'13
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _b (tptr tulong))
+                                                                    (Econst_int (Int.repr 7) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'12 tulong) ::
+                                                                    (Etempvar _t'13 tulong) ::
+                                                                    nil))))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Scall (Some _t'9)
+                                                                    (Evar _secp256k1_u128_to_u64 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    nil)
+                                                                    tulong
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    nil))
+                                                                    (Sset _r7
+                                                                    (Ebinop Oand
+                                                                    (Etempvar _t'9 tulong)
+                                                                    (Etempvar _M58 tulong)
+                                                                    tulong)))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_rshift 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tuint ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Econst_int (Int.repr 58) tint) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_u64 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _r8 tulong) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Scall (Some _t'10)
+                                                                    (Evar _secp256k1_u128_to_u64 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    nil)
+                                                                    tulong
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    nil))
+                                                                    (Sset _r8
+                                                                    (Ebinop Oand
+                                                                    (Etempvar _t'10 tulong)
+                                                                    (Etempvar _M57 tulong)
+                                                                    tulong)))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_rshift 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tuint ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Econst_int (Int.repr 57) tint) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Scall (Some _t'11)
+                                                                    (Evar _secp256k1_u128_to_u64 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    nil)
+                                                                    tulong
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    nil))
+                                                                    (Sset _r0
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _r0 tulong)
+                                                                    (Etempvar _t'11 tulong)
+                                                                    tulong)))
+                                                                    (Ssequence
+                                                                    (Sassign
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _r (tptr tulong))
+                                                                    (Econst_int (Int.repr 0) tint)
+                                                                    (tptr tulong))
+                                                                    tulong)
+                                                                    (Etempvar _r0 tulong))
+                                                                    (Ssequence
+                                                                    (Sassign
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _r (tptr tulong))
+                                                                    (Econst_int (Int.repr 1) tint)
+                                                                    (tptr tulong))
+                                                                    tulong)
+                                                                    (Etempvar _r1 tulong))
+                                                                    (Ssequence
+                                                                    (Sassign
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _r (tptr tulong))
+                                                                    (Econst_int (Int.repr 2) tint)
+                                                                    (tptr tulong))
+                                                                    tulong)
+                                                                    (Etempvar _r2 tulong))
+                                                                    (Ssequence
+                                                                    (Sassign
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _r (tptr tulong))
+                                                                    (Econst_int (Int.repr 3) tint)
+                                                                    (tptr tulong))
+                                                                    tulong)
+                                                                    (Etempvar _r3 tulong))
+                                                                    (Ssequence
+                                                                    (Sassign
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _r (tptr tulong))
+                                                                    (Econst_int (Int.repr 4) tint)
+                                                                    (tptr tulong))
+                                                                    tulong)
+                                                                    (Etempvar _r4 tulong))
+                                                                    (Ssequence
+                                                                    (Sassign
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _r (tptr tulong))
+                                                                    (Econst_int (Int.repr 5) tint)
+                                                                    (tptr tulong))
+                                                                    tulong)
+                                                                    (Etempvar _r5 tulong))
+                                                                    (Ssequence
+                                                                    (Sassign
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _r (tptr tulong))
+                                                                    (Econst_int (Int.repr 6) tint)
+                                                                    (tptr tulong))
+                                                                    tulong)
+                                                                    (Etempvar _r6 tulong))
+                                                                    (Ssequence
+                                                                    (Sassign
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _r (tptr tulong))
+                                                                    (Econst_int (Int.repr 7) tint)
+                                                                    (tptr tulong))
+                                                                    tulong)
+                                                                    (Etempvar _r7 tulong))
+                                                                    (Sassign
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _r (tptr tulong))
+                                                                    (Econst_int (Int.repr 8) tint)
+                                                                    (tptr tulong))
+                                                                    tulong)
+                                                                    (Etempvar _r8 tulong)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+|}.
+
+Definition f_secp521r1_fe_sqr_inner := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr tulong)) :: (_a, (tptr tulong)) :: nil);
+  fn_vars := ((_c, (Tstruct _secp256k1_uint128 noattr)) :: nil);
+  fn_temps := ((_M58, tulong) :: (_M57, tulong) :: (_d1, tulong) ::
+               (_d2, tulong) :: (_d3, tulong) :: (_d4, tulong) ::
+               (_d5, tulong) :: (_d6, tulong) :: (_d7, tulong) ::
+               (_d8, tulong) :: (_r0, tulong) :: (_r1, tulong) ::
+               (_r2, tulong) :: (_r3, tulong) :: (_r4, tulong) ::
+               (_r5, tulong) :: (_r6, tulong) :: (_r7, tulong) ::
+               (_r8, tulong) :: (_t'11, tulong) :: (_t'10, tulong) ::
+               (_t'9, tulong) :: (_t'8, tulong) :: (_t'7, tulong) ::
+               (_t'6, tulong) :: (_t'5, tulong) :: (_t'4, tulong) ::
+               (_t'3, tulong) :: (_t'2, tulong) :: (_t'1, tulong) ::
+               (_t'53, tulong) :: (_t'52, tulong) :: (_t'51, tulong) ::
+               (_t'50, tulong) :: (_t'49, tulong) :: (_t'48, tulong) ::
+               (_t'47, tulong) :: (_t'46, tulong) :: (_t'45, tulong) ::
+               (_t'44, tulong) :: (_t'43, tulong) :: (_t'42, tulong) ::
+               (_t'41, tulong) :: (_t'40, tulong) :: (_t'39, tulong) ::
+               (_t'38, tulong) :: (_t'37, tulong) :: (_t'36, tulong) ::
+               (_t'35, tulong) :: (_t'34, tulong) :: (_t'33, tulong) ::
+               (_t'32, tulong) :: (_t'31, tulong) :: (_t'30, tulong) ::
+               (_t'29, tulong) :: (_t'28, tulong) :: (_t'27, tulong) ::
+               (_t'26, tulong) :: (_t'25, tulong) :: (_t'24, tulong) ::
+               (_t'23, tulong) :: (_t'22, tulong) :: (_t'21, tulong) ::
+               (_t'20, tulong) :: (_t'19, tulong) :: (_t'18, tulong) ::
+               (_t'17, tulong) :: (_t'16, tulong) :: (_t'15, tulong) ::
+               (_t'14, tulong) :: (_t'13, tulong) :: (_t'12, tulong) :: nil);
+  fn_body :=
+(Ssequence
+  (Sset _M58 (Econst_long (Int64.repr 288230376151711743) tulong))
+  (Ssequence
+    (Sset _M57 (Econst_long (Int64.repr 144115188075855871) tulong))
+    (Ssequence
+      (Ssequence
+        (Sset _t'53
+          (Ederef
+            (Ebinop Oadd (Etempvar _a (tptr tulong))
+              (Econst_int (Int.repr 1) tint) (tptr tulong)) tulong))
+        (Sset _d1
+          (Ebinop Omul (Etempvar _t'53 tulong) (Econst_int (Int.repr 2) tint)
+            tulong)))
+      (Ssequence
+        (Ssequence
+          (Sset _t'52
+            (Ederef
+              (Ebinop Oadd (Etempvar _a (tptr tulong))
+                (Econst_int (Int.repr 2) tint) (tptr tulong)) tulong))
+          (Sset _d2
+            (Ebinop Omul (Etempvar _t'52 tulong)
+              (Econst_int (Int.repr 2) tint) tulong)))
+        (Ssequence
+          (Ssequence
+            (Sset _t'51
+              (Ederef
+                (Ebinop Oadd (Etempvar _a (tptr tulong))
+                  (Econst_int (Int.repr 3) tint) (tptr tulong)) tulong))
+            (Sset _d3
+              (Ebinop Omul (Etempvar _t'51 tulong)
+                (Econst_int (Int.repr 2) tint) tulong)))
+          (Ssequence
+            (Ssequence
+              (Sset _t'50
+                (Ederef
+                  (Ebinop Oadd (Etempvar _a (tptr tulong))
+                    (Econst_int (Int.repr 4) tint) (tptr tulong)) tulong))
+              (Sset _d4
+                (Ebinop Omul (Etempvar _t'50 tulong)
+                  (Econst_int (Int.repr 2) tint) tulong)))
+            (Ssequence
+              (Ssequence
+                (Sset _t'49
+                  (Ederef
+                    (Ebinop Oadd (Etempvar _a (tptr tulong))
+                      (Econst_int (Int.repr 5) tint) (tptr tulong)) tulong))
+                (Sset _d5
+                  (Ebinop Omul (Etempvar _t'49 tulong)
+                    (Econst_int (Int.repr 2) tint) tulong)))
+              (Ssequence
+                (Ssequence
+                  (Sset _t'48
+                    (Ederef
+                      (Ebinop Oadd (Etempvar _a (tptr tulong))
+                        (Econst_int (Int.repr 6) tint) (tptr tulong)) tulong))
+                  (Sset _d6
+                    (Ebinop Omul (Etempvar _t'48 tulong)
+                      (Econst_int (Int.repr 2) tint) tulong)))
+                (Ssequence
+                  (Ssequence
+                    (Sset _t'47
+                      (Ederef
+                        (Ebinop Oadd (Etempvar _a (tptr tulong))
+                          (Econst_int (Int.repr 7) tint) (tptr tulong))
+                        tulong))
+                    (Sset _d7
+                      (Ebinop Omul (Etempvar _t'47 tulong)
+                        (Econst_int (Int.repr 2) tint) tulong)))
+                  (Ssequence
+                    (Ssequence
+                      (Sset _t'46
+                        (Ederef
+                          (Ebinop Oadd (Etempvar _a (tptr tulong))
+                            (Econst_int (Int.repr 8) tint) (tptr tulong))
+                          tulong))
+                      (Sset _d8
+                        (Ebinop Omul (Etempvar _t'46 tulong)
+                          (Econst_int (Int.repr 2) tint) tulong)))
+                    (Ssequence
+                      (Ssequence
+                        (Sset _t'44
+                          (Ederef
+                            (Ebinop Oadd (Etempvar _a (tptr tulong))
+                              (Econst_int (Int.repr 4) tint) (tptr tulong))
+                            tulong))
+                        (Ssequence
+                          (Sset _t'45
+                            (Ederef
+                              (Ebinop Oadd (Etempvar _a (tptr tulong))
+                                (Econst_int (Int.repr 4) tint) (tptr tulong))
+                              tulong))
+                          (Scall None
+                            (Evar _secp256k1_u128_mul (Tfunction
+                                                        ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                         tulong :: tulong ::
+                                                         nil) tvoid
+                                                        cc_default))
+                            ((Eaddrof
+                               (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                               (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                             (Etempvar _t'44 tulong) ::
+                             (Etempvar _t'45 tulong) :: nil))))
+                      (Ssequence
+                        (Ssequence
+                          (Sset _t'43
+                            (Ederef
+                              (Ebinop Oadd (Etempvar _a (tptr tulong))
+                                (Econst_int (Int.repr 3) tint) (tptr tulong))
+                              tulong))
+                          (Scall None
+                            (Evar _secp256k1_u128_accum_mul (Tfunction
+                                                              ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                               tulong ::
+                                                               tulong :: nil)
+                                                              tvoid
+                                                              cc_default))
+                            ((Eaddrof
+                               (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                               (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                             (Etempvar _t'43 tulong) ::
+                             (Etempvar _d5 tulong) :: nil)))
+                        (Ssequence
+                          (Ssequence
+                            (Sset _t'42
+                              (Ederef
+                                (Ebinop Oadd (Etempvar _a (tptr tulong))
+                                  (Econst_int (Int.repr 2) tint)
+                                  (tptr tulong)) tulong))
+                            (Scall None
+                              (Evar _secp256k1_u128_accum_mul (Tfunction
+                                                                ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                 tulong ::
+                                                                 tulong ::
+                                                                 nil) tvoid
+                                                                cc_default))
+                              ((Eaddrof
+                                 (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                 (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                               (Etempvar _t'42 tulong) ::
+                               (Etempvar _d6 tulong) :: nil)))
+                          (Ssequence
+                            (Ssequence
+                              (Sset _t'41
+                                (Ederef
+                                  (Ebinop Oadd (Etempvar _a (tptr tulong))
+                                    (Econst_int (Int.repr 1) tint)
+                                    (tptr tulong)) tulong))
+                              (Scall None
+                                (Evar _secp256k1_u128_accum_mul (Tfunction
+                                                                  ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                   tulong ::
+                                                                   tulong ::
+                                                                   nil) tvoid
+                                                                  cc_default))
+                                ((Eaddrof
+                                   (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                   (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                 (Etempvar _t'41 tulong) ::
+                                 (Etempvar _d7 tulong) :: nil)))
+                            (Ssequence
+                              (Ssequence
+                                (Sset _t'40
+                                  (Ederef
+                                    (Ebinop Oadd (Etempvar _a (tptr tulong))
+                                      (Econst_int (Int.repr 0) tint)
+                                      (tptr tulong)) tulong))
+                                (Scall None
+                                  (Evar _secp256k1_u128_accum_mul (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                  ((Eaddrof
+                                     (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                     (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                   (Etempvar _t'40 tulong) ::
+                                   (Etempvar _d8 tulong) :: nil)))
+                              (Ssequence
+                                (Ssequence
+                                  (Scall (Some _t'1)
+                                    (Evar _secp256k1_u128_to_u64 (Tfunction
+                                                                   ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    nil)
+                                                                   tulong
+                                                                   cc_default))
+                                    ((Eaddrof
+                                       (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                       (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                     nil))
+                                  (Sset _r8
+                                    (Ebinop Oand (Etempvar _t'1 tulong)
+                                      (Etempvar _M57 tulong) tulong)))
+                                (Ssequence
+                                  (Scall None
+                                    (Evar _secp256k1_u128_rshift (Tfunction
+                                                                   ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tuint ::
+                                                                    nil)
+                                                                   tvoid
+                                                                   cc_default))
+                                    ((Eaddrof
+                                       (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                       (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                     (Econst_int (Int.repr 57) tint) :: nil))
+                                  (Ssequence
+                                    (Scall None
+                                      (Evar _secp256k1_u128_accum_mul 
+                                      (Tfunction
+                                        ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                         tulong :: tulong :: nil) tvoid
+                                        cc_default))
+                                      ((Eaddrof
+                                         (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                         (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                       (Etempvar _d4 tulong) ::
+                                       (Etempvar _d5 tulong) :: nil))
+                                    (Ssequence
+                                      (Scall None
+                                        (Evar _secp256k1_u128_accum_mul 
+                                        (Tfunction
+                                          ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                           tulong :: tulong :: nil) tvoid
+                                          cc_default))
+                                        ((Eaddrof
+                                           (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                           (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                         (Etempvar _d3 tulong) ::
+                                         (Etempvar _d6 tulong) :: nil))
+                                      (Ssequence
+                                        (Scall None
+                                          (Evar _secp256k1_u128_accum_mul 
+                                          (Tfunction
+                                            ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                             tulong :: tulong :: nil) tvoid
+                                            cc_default))
+                                          ((Eaddrof
+                                             (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                             (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                           (Etempvar _d2 tulong) ::
+                                           (Etempvar _d7 tulong) :: nil))
+                                        (Ssequence
+                                          (Scall None
+                                            (Evar _secp256k1_u128_accum_mul 
+                                            (Tfunction
+                                              ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                               tulong :: tulong :: nil) tvoid
+                                              cc_default))
+                                            ((Eaddrof
+                                               (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                               (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                             (Etempvar _d1 tulong) ::
+                                             (Etempvar _d8 tulong) :: nil))
+                                          (Ssequence
+                                            (Ssequence
+                                              (Sset _t'38
+                                                (Ederef
+                                                  (Ebinop Oadd
+                                                    (Etempvar _a (tptr tulong))
+                                                    (Econst_int (Int.repr 0) tint)
+                                                    (tptr tulong)) tulong))
+                                              (Ssequence
+                                                (Sset _t'39
+                                                  (Ederef
+                                                    (Ebinop Oadd
+                                                      (Etempvar _a (tptr tulong))
+                                                      (Econst_int (Int.repr 0) tint)
+                                                      (tptr tulong)) tulong))
+                                                (Scall None
+                                                  (Evar _secp256k1_u128_accum_mul 
+                                                  (Tfunction
+                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                     tulong :: tulong :: nil)
+                                                    tvoid cc_default))
+                                                  ((Eaddrof
+                                                     (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                     (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                   (Etempvar _t'38 tulong) ::
+                                                   (Etempvar _t'39 tulong) ::
+                                                   nil))))
+                                            (Ssequence
+                                              (Ssequence
+                                                (Scall (Some _t'2)
+                                                  (Evar _secp256k1_u128_to_u64 
+                                                  (Tfunction
+                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                     nil) tulong cc_default))
+                                                  ((Eaddrof
+                                                     (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                     (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                   nil))
+                                                (Sset _r0
+                                                  (Ebinop Oand
+                                                    (Etempvar _t'2 tulong)
+                                                    (Etempvar _M58 tulong)
+                                                    tulong)))
+                                              (Ssequence
+                                                (Scall None
+                                                  (Evar _secp256k1_u128_rshift 
+                                                  (Tfunction
+                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                     tuint :: nil) tvoid
+                                                    cc_default))
+                                                  ((Eaddrof
+                                                     (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                     (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                   (Econst_int (Int.repr 58) tint) ::
+                                                   nil))
+                                                (Ssequence
+                                                  (Ssequence
+                                                    (Sset _t'37
+                                                      (Ederef
+                                                        (Ebinop Oadd
+                                                          (Etempvar _a (tptr tulong))
+                                                          (Econst_int (Int.repr 5) tint)
+                                                          (tptr tulong))
+                                                        tulong))
+                                                    (Scall None
+                                                      (Evar _secp256k1_u128_accum_mul 
+                                                      (Tfunction
+                                                        ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                         tulong :: tulong ::
+                                                         nil) tvoid
+                                                        cc_default))
+                                                      ((Eaddrof
+                                                         (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                         (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                       (Etempvar _t'37 tulong) ::
+                                                       (Etempvar _d5 tulong) ::
+                                                       nil)))
+                                                  (Ssequence
+                                                    (Scall None
+                                                      (Evar _secp256k1_u128_accum_mul 
+                                                      (Tfunction
+                                                        ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                         tulong :: tulong ::
+                                                         nil) tvoid
+                                                        cc_default))
+                                                      ((Eaddrof
+                                                         (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                         (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                       (Etempvar _d4 tulong) ::
+                                                       (Etempvar _d6 tulong) ::
+                                                       nil))
+                                                    (Ssequence
+                                                      (Scall None
+                                                        (Evar _secp256k1_u128_accum_mul 
+                                                        (Tfunction
+                                                          ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                           tulong ::
+                                                           tulong :: nil)
+                                                          tvoid cc_default))
+                                                        ((Eaddrof
+                                                           (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                           (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                         (Etempvar _d3 tulong) ::
+                                                         (Etempvar _d7 tulong) ::
+                                                         nil))
+                                                      (Ssequence
+                                                        (Scall None
+                                                          (Evar _secp256k1_u128_accum_mul 
+                                                          (Tfunction
+                                                            ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                             tulong ::
+                                                             tulong :: nil)
+                                                            tvoid cc_default))
+                                                          ((Eaddrof
+                                                             (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                             (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                           (Etempvar _d2 tulong) ::
+                                                           (Etempvar _d8 tulong) ::
+                                                           nil))
+                                                        (Ssequence
+                                                          (Ssequence
+                                                            (Sset _t'36
+                                                              (Ederef
+                                                                (Ebinop Oadd
+                                                                  (Etempvar _a (tptr tulong))
+                                                                  (Econst_int (Int.repr 0) tint)
+                                                                  (tptr tulong))
+                                                                tulong))
+                                                            (Scall None
+                                                              (Evar _secp256k1_u128_accum_mul 
+                                                              (Tfunction
+                                                                ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                 tulong ::
+                                                                 tulong ::
+                                                                 nil) tvoid
+                                                                cc_default))
+                                                              ((Eaddrof
+                                                                 (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                 (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                               (Etempvar _t'36 tulong) ::
+                                                               (Etempvar _d1 tulong) ::
+                                                               nil)))
+                                                          (Ssequence
+                                                            (Ssequence
+                                                              (Scall (Some _t'3)
+                                                                (Evar _secp256k1_u128_to_u64 
+                                                                (Tfunction
+                                                                  ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                   nil)
+                                                                  tulong
+                                                                  cc_default))
+                                                                ((Eaddrof
+                                                                   (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                   (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                 nil))
+                                                              (Sset _r1
+                                                                (Ebinop Oand
+                                                                  (Etempvar _t'3 tulong)
+                                                                  (Etempvar _M58 tulong)
+                                                                  tulong)))
+                                                            (Ssequence
+                                                              (Scall None
+                                                                (Evar _secp256k1_u128_rshift 
+                                                                (Tfunction
+                                                                  ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                   tuint ::
+                                                                   nil) tvoid
+                                                                  cc_default))
+                                                                ((Eaddrof
+                                                                   (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                   (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                 (Econst_int (Int.repr 58) tint) ::
+                                                                 nil))
+                                                              (Ssequence
+                                                                (Scall None
+                                                                  (Evar _secp256k1_u128_accum_mul 
+                                                                  (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                  ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                   (Etempvar _d5 tulong) ::
+                                                                   (Etempvar _d6 tulong) ::
+                                                                   nil))
+                                                                (Ssequence
+                                                                  (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _d4 tulong) ::
+                                                                    (Etempvar _d7 tulong) ::
+                                                                    nil))
+                                                                  (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _d3 tulong) ::
+                                                                    (Etempvar _d8 tulong) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'34
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 1) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t'35
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 1) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'34 tulong) ::
+                                                                    (Etempvar _t'35 tulong) ::
+                                                                    nil))))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'33
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 0) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'33 tulong) ::
+                                                                    (Etempvar _d2 tulong) ::
+                                                                    nil)))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Scall (Some _t'4)
+                                                                    (Evar _secp256k1_u128_to_u64 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    nil)
+                                                                    tulong
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    nil))
+                                                                    (Sset _r2
+                                                                    (Ebinop Oand
+                                                                    (Etempvar _t'4 tulong)
+                                                                    (Etempvar _M58 tulong)
+                                                                    tulong)))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_rshift 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tuint ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Econst_int (Int.repr 58) tint) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'32
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 6) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'32 tulong) ::
+                                                                    (Etempvar _d6 tulong) ::
+                                                                    nil)))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _d5 tulong) ::
+                                                                    (Etempvar _d7 tulong) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _d4 tulong) ::
+                                                                    (Etempvar _d8 tulong) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'31
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 1) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'31 tulong) ::
+                                                                    (Etempvar _d2 tulong) ::
+                                                                    nil)))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'30
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 0) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'30 tulong) ::
+                                                                    (Etempvar _d3 tulong) ::
+                                                                    nil)))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Scall (Some _t'5)
+                                                                    (Evar _secp256k1_u128_to_u64 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    nil)
+                                                                    tulong
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    nil))
+                                                                    (Sset _r3
+                                                                    (Ebinop Oand
+                                                                    (Etempvar _t'5 tulong)
+                                                                    (Etempvar _M58 tulong)
+                                                                    tulong)))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_rshift 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tuint ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Econst_int (Int.repr 58) tint) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _d6 tulong) ::
+                                                                    (Etempvar _d7 tulong) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _d5 tulong) ::
+                                                                    (Etempvar _d8 tulong) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'28
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 2) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t'29
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 2) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'28 tulong) ::
+                                                                    (Etempvar _t'29 tulong) ::
+                                                                    nil))))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'27
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 1) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'27 tulong) ::
+                                                                    (Etempvar _d3 tulong) ::
+                                                                    nil)))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'26
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 0) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'26 tulong) ::
+                                                                    (Etempvar _d4 tulong) ::
+                                                                    nil)))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Scall (Some _t'6)
+                                                                    (Evar _secp256k1_u128_to_u64 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    nil)
+                                                                    tulong
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    nil))
+                                                                    (Sset _r4
+                                                                    (Ebinop Oand
+                                                                    (Etempvar _t'6 tulong)
+                                                                    (Etempvar _M58 tulong)
+                                                                    tulong)))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_rshift 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tuint ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Econst_int (Int.repr 58) tint) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'25
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 7) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'25 tulong) ::
+                                                                    (Etempvar _d7 tulong) ::
+                                                                    nil)))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _d6 tulong) ::
+                                                                    (Etempvar _d8 tulong) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'24
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 2) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'24 tulong) ::
+                                                                    (Etempvar _d3 tulong) ::
+                                                                    nil)))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'23
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 1) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'23 tulong) ::
+                                                                    (Etempvar _d4 tulong) ::
+                                                                    nil)))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'22
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 0) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'22 tulong) ::
+                                                                    (Etempvar _d5 tulong) ::
+                                                                    nil)))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Scall (Some _t'7)
+                                                                    (Evar _secp256k1_u128_to_u64 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    nil)
+                                                                    tulong
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    nil))
+                                                                    (Sset _r5
+                                                                    (Ebinop Oand
+                                                                    (Etempvar _t'7 tulong)
+                                                                    (Etempvar _M58 tulong)
+                                                                    tulong)))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_rshift 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tuint ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Econst_int (Int.repr 58) tint) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _d7 tulong) ::
+                                                                    (Etempvar _d8 tulong) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'20
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 3) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t'21
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 3) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'20 tulong) ::
+                                                                    (Etempvar _t'21 tulong) ::
+                                                                    nil))))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'19
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 2) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'19 tulong) ::
+                                                                    (Etempvar _d4 tulong) ::
+                                                                    nil)))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'18
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 1) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'18 tulong) ::
+                                                                    (Etempvar _d5 tulong) ::
+                                                                    nil)))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'17
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 0) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'17 tulong) ::
+                                                                    (Etempvar _d6 tulong) ::
+                                                                    nil)))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Scall (Some _t'8)
+                                                                    (Evar _secp256k1_u128_to_u64 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    nil)
+                                                                    tulong
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    nil))
+                                                                    (Sset _r6
+                                                                    (Ebinop Oand
+                                                                    (Etempvar _t'8 tulong)
+                                                                    (Etempvar _M58 tulong)
+                                                                    tulong)))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_rshift 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tuint ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Econst_int (Int.repr 58) tint) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'16
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 8) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'16 tulong) ::
+                                                                    (Etempvar _d8 tulong) ::
+                                                                    nil)))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'15
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 3) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'15 tulong) ::
+                                                                    (Etempvar _d4 tulong) ::
+                                                                    nil)))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'14
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 2) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'14 tulong) ::
+                                                                    (Etempvar _d5 tulong) ::
+                                                                    nil)))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'13
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 1) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'13 tulong) ::
+                                                                    (Etempvar _d6 tulong) ::
+                                                                    nil)))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'12
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _a (tptr tulong))
+                                                                    (Econst_int (Int.repr 0) tint)
+                                                                    (tptr tulong))
+                                                                    tulong))
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t'12 tulong) ::
+                                                                    (Etempvar _d7 tulong) ::
+                                                                    nil)))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Scall (Some _t'9)
+                                                                    (Evar _secp256k1_u128_to_u64 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    nil)
+                                                                    tulong
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    nil))
+                                                                    (Sset _r7
+                                                                    (Ebinop Oand
+                                                                    (Etempvar _t'9 tulong)
+                                                                    (Etempvar _M58 tulong)
+                                                                    tulong)))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_rshift 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tuint ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Econst_int (Int.repr 58) tint) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_u64 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _r8 tulong) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Scall (Some _t'10)
+                                                                    (Evar _secp256k1_u128_to_u64 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    nil)
+                                                                    tulong
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    nil))
+                                                                    (Sset _r8
+                                                                    (Ebinop Oand
+                                                                    (Etempvar _t'10 tulong)
+                                                                    (Etempvar _M57 tulong)
+                                                                    tulong)))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_rshift 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tuint ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Econst_int (Int.repr 57) tint) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Scall (Some _t'11)
+                                                                    (Evar _secp256k1_u128_to_u64 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    nil)
+                                                                    tulong
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    nil))
+                                                                    (Sset _r0
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _r0 tulong)
+                                                                    (Etempvar _t'11 tulong)
+                                                                    tulong)))
+                                                                    (Ssequence
+                                                                    (Sassign
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _r (tptr tulong))
+                                                                    (Econst_int (Int.repr 0) tint)
+                                                                    (tptr tulong))
+                                                                    tulong)
+                                                                    (Etempvar _r0 tulong))
+                                                                    (Ssequence
+                                                                    (Sassign
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _r (tptr tulong))
+                                                                    (Econst_int (Int.repr 1) tint)
+                                                                    (tptr tulong))
+                                                                    tulong)
+                                                                    (Etempvar _r1 tulong))
+                                                                    (Ssequence
+                                                                    (Sassign
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _r (tptr tulong))
+                                                                    (Econst_int (Int.repr 2) tint)
+                                                                    (tptr tulong))
+                                                                    tulong)
+                                                                    (Etempvar _r2 tulong))
+                                                                    (Ssequence
+                                                                    (Sassign
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _r (tptr tulong))
+                                                                    (Econst_int (Int.repr 3) tint)
+                                                                    (tptr tulong))
+                                                                    tulong)
+                                                                    (Etempvar _r3 tulong))
+                                                                    (Ssequence
+                                                                    (Sassign
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _r (tptr tulong))
+                                                                    (Econst_int (Int.repr 4) tint)
+                                                                    (tptr tulong))
+                                                                    tulong)
+                                                                    (Etempvar _r4 tulong))
+                                                                    (Ssequence
+                                                                    (Sassign
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _r (tptr tulong))
+                                                                    (Econst_int (Int.repr 5) tint)
+                                                                    (tptr tulong))
+                                                                    tulong)
+                                                                    (Etempvar _r5 tulong))
+                                                                    (Ssequence
+                                                                    (Sassign
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _r (tptr tulong))
+                                                                    (Econst_int (Int.repr 6) tint)
+                                                                    (tptr tulong))
+                                                                    tulong)
+                                                                    (Etempvar _r6 tulong))
+                                                                    (Ssequence
+                                                                    (Sassign
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _r (tptr tulong))
+                                                                    (Econst_int (Int.repr 7) tint)
+                                                                    (tptr tulong))
+                                                                    tulong)
+                                                                    (Etempvar _r7 tulong))
+                                                                    (Sassign
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _r (tptr tulong))
+                                                                    (Econst_int (Int.repr 8) tint)
+                                                                    (tptr tulong))
+                                                                    tulong)
+                                                                    (Etempvar _r8 tulong)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+|}.
+
+Definition f_secp521r1_fe_sqrn_inner := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr tulong)) :: (_a, (tptr tulong)) :: (_n, tint) ::
+                nil);
+  fn_vars := ((_c, (Tstruct _secp256k1_uint128 noattr)) :: nil);
+  fn_temps := ((_M58, tulong) :: (_M57, tulong) :: (_d1, tulong) ::
+               (_d2, tulong) :: (_d3, tulong) :: (_d4, tulong) ::
+               (_d5, tulong) :: (_d6, tulong) :: (_d7, tulong) ::
+               (_d8, tulong) :: (_r0, tulong) :: (_r1, tulong) ::
+               (_r2, tulong) :: (_r3, tulong) :: (_r4, tulong) ::
+               (_r5, tulong) :: (_r6, tulong) :: (_r7, tulong) ::
+               (_r8, tulong) :: (_t0, tulong) :: (_t1, tulong) ::
+               (_t2, tulong) :: (_t3, tulong) :: (_t4, tulong) ::
+               (_t5, tulong) :: (_t6, tulong) :: (_t7, tulong) ::
+               (_t8, tulong) :: (_t'13, tulong) :: (_t'12, tulong) ::
+               (_t'11, tulong) :: (_t'10, tulong) :: (_t'9, tulong) ::
+               (_t'8, tulong) :: (_t'7, tulong) :: (_t'6, tulong) ::
+               (_t'5, tulong) :: (_t'4, tulong) :: (_t'3, tulong) ::
+               (_t'2, tint) :: (_t'1, tint) :: nil);
+  fn_body :=
+(Ssequence
+  (Sset _M58 (Econst_long (Int64.repr 288230376151711743) tulong))
+  (Ssequence
+    (Sset _M57 (Econst_long (Int64.repr 144115188075855871) tulong))
+    (Ssequence
+      (Scall None
+        (Evar _secp521r1_fe_sqr_inner (Tfunction
+                                        ((tptr tulong) :: (tptr tulong) ::
+                                         nil) tvoid cc_default))
+        ((Etempvar _r (tptr tulong)) :: (Etempvar _a (tptr tulong)) :: nil))
+      (Ssequence
+        (Ssequence
+          (Ssequence
+            (Sset _t'1
+              (Ecast
+                (Ebinop Osub (Etempvar _n tint)
+                  (Econst_int (Int.repr 1) tint) tint) tint))
+            (Sset _n (Etempvar _t'1 tint)))
+          (Sifthenelse (Ebinop Oeq (Etempvar _t'1 tint)
+                         (Econst_int (Int.repr 0) tint) tint)
+            (Sreturn None)
+            Sskip))
+        (Ssequence
+          (Sset _t0
+            (Ederef
+              (Ebinop Oadd (Etempvar _r (tptr tulong))
+                (Econst_int (Int.repr 0) tint) (tptr tulong)) tulong))
+          (Ssequence
+            (Sset _t1
+              (Ederef
+                (Ebinop Oadd (Etempvar _r (tptr tulong))
+                  (Econst_int (Int.repr 1) tint) (tptr tulong)) tulong))
+            (Ssequence
+              (Sset _t2
+                (Ederef
+                  (Ebinop Oadd (Etempvar _r (tptr tulong))
+                    (Econst_int (Int.repr 2) tint) (tptr tulong)) tulong))
+              (Ssequence
+                (Sset _t3
+                  (Ederef
+                    (Ebinop Oadd (Etempvar _r (tptr tulong))
+                      (Econst_int (Int.repr 3) tint) (tptr tulong)) tulong))
+                (Ssequence
+                  (Sset _t4
+                    (Ederef
+                      (Ebinop Oadd (Etempvar _r (tptr tulong))
+                        (Econst_int (Int.repr 4) tint) (tptr tulong)) tulong))
+                  (Ssequence
+                    (Sset _t5
+                      (Ederef
+                        (Ebinop Oadd (Etempvar _r (tptr tulong))
+                          (Econst_int (Int.repr 5) tint) (tptr tulong))
+                        tulong))
+                    (Ssequence
+                      (Sset _t6
+                        (Ederef
+                          (Ebinop Oadd (Etempvar _r (tptr tulong))
+                            (Econst_int (Int.repr 6) tint) (tptr tulong))
+                          tulong))
+                      (Ssequence
+                        (Sset _t7
+                          (Ederef
+                            (Ebinop Oadd (Etempvar _r (tptr tulong))
+                              (Econst_int (Int.repr 7) tint) (tptr tulong))
+                            tulong))
+                        (Ssequence
+                          (Sset _t8
+                            (Ederef
+                              (Ebinop Oadd (Etempvar _r (tptr tulong))
+                                (Econst_int (Int.repr 8) tint) (tptr tulong))
+                              tulong))
+                          (Ssequence
+                            (Sloop
+                              (Ssequence
+                                (Sset _d1
+                                  (Ebinop Omul (Etempvar _t1 tulong)
+                                    (Econst_int (Int.repr 2) tint) tulong))
+                                (Ssequence
+                                  (Sset _d2
+                                    (Ebinop Omul (Etempvar _t2 tulong)
+                                      (Econst_int (Int.repr 2) tint) tulong))
+                                  (Ssequence
+                                    (Sset _d3
+                                      (Ebinop Omul (Etempvar _t3 tulong)
+                                        (Econst_int (Int.repr 2) tint)
+                                        tulong))
+                                    (Ssequence
+                                      (Sset _d4
+                                        (Ebinop Omul (Etempvar _t4 tulong)
+                                          (Econst_int (Int.repr 2) tint)
+                                          tulong))
+                                      (Ssequence
+                                        (Sset _d5
+                                          (Ebinop Omul (Etempvar _t5 tulong)
+                                            (Econst_int (Int.repr 2) tint)
+                                            tulong))
+                                        (Ssequence
+                                          (Sset _d6
+                                            (Ebinop Omul
+                                              (Etempvar _t6 tulong)
+                                              (Econst_int (Int.repr 2) tint)
+                                              tulong))
+                                          (Ssequence
+                                            (Sset _d7
+                                              (Ebinop Omul
+                                                (Etempvar _t7 tulong)
+                                                (Econst_int (Int.repr 2) tint)
+                                                tulong))
+                                            (Ssequence
+                                              (Sset _d8
+                                                (Ebinop Omul
+                                                  (Etempvar _t8 tulong)
+                                                  (Econst_int (Int.repr 2) tint)
+                                                  tulong))
+                                              (Ssequence
+                                                (Scall None
+                                                  (Evar _secp256k1_u128_mul 
+                                                  (Tfunction
+                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                     tulong :: tulong :: nil)
+                                                    tvoid cc_default))
+                                                  ((Eaddrof
+                                                     (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                     (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                   (Etempvar _t4 tulong) ::
+                                                   (Etempvar _t4 tulong) ::
+                                                   nil))
+                                                (Ssequence
+                                                  (Scall None
+                                                    (Evar _secp256k1_u128_accum_mul 
+                                                    (Tfunction
+                                                      ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                       tulong :: tulong ::
+                                                       nil) tvoid cc_default))
+                                                    ((Eaddrof
+                                                       (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                       (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                     (Etempvar _t3 tulong) ::
+                                                     (Etempvar _d5 tulong) ::
+                                                     nil))
+                                                  (Ssequence
+                                                    (Scall None
+                                                      (Evar _secp256k1_u128_accum_mul 
+                                                      (Tfunction
+                                                        ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                         tulong :: tulong ::
+                                                         nil) tvoid
+                                                        cc_default))
+                                                      ((Eaddrof
+                                                         (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                         (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                       (Etempvar _t2 tulong) ::
+                                                       (Etempvar _d6 tulong) ::
+                                                       nil))
+                                                    (Ssequence
+                                                      (Scall None
+                                                        (Evar _secp256k1_u128_accum_mul 
+                                                        (Tfunction
+                                                          ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                           tulong ::
+                                                           tulong :: nil)
+                                                          tvoid cc_default))
+                                                        ((Eaddrof
+                                                           (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                           (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                         (Etempvar _t1 tulong) ::
+                                                         (Etempvar _d7 tulong) ::
+                                                         nil))
+                                                      (Ssequence
+                                                        (Scall None
+                                                          (Evar _secp256k1_u128_accum_mul 
+                                                          (Tfunction
+                                                            ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                             tulong ::
+                                                             tulong :: nil)
+                                                            tvoid cc_default))
+                                                          ((Eaddrof
+                                                             (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                             (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                           (Etempvar _t0 tulong) ::
+                                                           (Etempvar _d8 tulong) ::
+                                                           nil))
+                                                        (Ssequence
+                                                          (Ssequence
+                                                            (Scall (Some _t'3)
+                                                              (Evar _secp256k1_u128_to_u64 
+                                                              (Tfunction
+                                                                ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                 nil) tulong
+                                                                cc_default))
+                                                              ((Eaddrof
+                                                                 (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                 (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                               nil))
+                                                            (Sset _r8
+                                                              (Ebinop Oand
+                                                                (Etempvar _t'3 tulong)
+                                                                (Etempvar _M57 tulong)
+                                                                tulong)))
+                                                          (Ssequence
+                                                            (Scall None
+                                                              (Evar _secp256k1_u128_rshift 
+                                                              (Tfunction
+                                                                ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                 tuint ::
+                                                                 nil) tvoid
+                                                                cc_default))
+                                                              ((Eaddrof
+                                                                 (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                 (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                               (Econst_int (Int.repr 57) tint) ::
+                                                               nil))
+                                                            (Ssequence
+                                                              (Scall None
+                                                                (Evar _secp256k1_u128_accum_mul 
+                                                                (Tfunction
+                                                                  ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                   tulong ::
+                                                                   tulong ::
+                                                                   nil) tvoid
+                                                                  cc_default))
+                                                                ((Eaddrof
+                                                                   (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                   (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                 (Etempvar _d4 tulong) ::
+                                                                 (Etempvar _d5 tulong) ::
+                                                                 nil))
+                                                              (Ssequence
+                                                                (Scall None
+                                                                  (Evar _secp256k1_u128_accum_mul 
+                                                                  (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                  ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                   (Etempvar _d3 tulong) ::
+                                                                   (Etempvar _d6 tulong) ::
+                                                                   nil))
+                                                                (Ssequence
+                                                                  (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _d2 tulong) ::
+                                                                    (Etempvar _d7 tulong) ::
+                                                                    nil))
+                                                                  (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _d1 tulong) ::
+                                                                    (Etempvar _d8 tulong) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t0 tulong) ::
+                                                                    (Etempvar _t0 tulong) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Scall (Some _t'4)
+                                                                    (Evar _secp256k1_u128_to_u64 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    nil)
+                                                                    tulong
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    nil))
+                                                                    (Sset _r0
+                                                                    (Ebinop Oand
+                                                                    (Etempvar _t'4 tulong)
+                                                                    (Etempvar _M58 tulong)
+                                                                    tulong)))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_rshift 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tuint ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Econst_int (Int.repr 58) tint) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t5 tulong) ::
+                                                                    (Etempvar _d5 tulong) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _d4 tulong) ::
+                                                                    (Etempvar _d6 tulong) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _d3 tulong) ::
+                                                                    (Etempvar _d7 tulong) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _d2 tulong) ::
+                                                                    (Etempvar _d8 tulong) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t0 tulong) ::
+                                                                    (Etempvar _d1 tulong) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Scall (Some _t'5)
+                                                                    (Evar _secp256k1_u128_to_u64 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    nil)
+                                                                    tulong
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    nil))
+                                                                    (Sset _r1
+                                                                    (Ebinop Oand
+                                                                    (Etempvar _t'5 tulong)
+                                                                    (Etempvar _M58 tulong)
+                                                                    tulong)))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_rshift 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tuint ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Econst_int (Int.repr 58) tint) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _d5 tulong) ::
+                                                                    (Etempvar _d6 tulong) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _d4 tulong) ::
+                                                                    (Etempvar _d7 tulong) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _d3 tulong) ::
+                                                                    (Etempvar _d8 tulong) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t1 tulong) ::
+                                                                    (Etempvar _t1 tulong) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t0 tulong) ::
+                                                                    (Etempvar _d2 tulong) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Scall (Some _t'6)
+                                                                    (Evar _secp256k1_u128_to_u64 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    nil)
+                                                                    tulong
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    nil))
+                                                                    (Sset _r2
+                                                                    (Ebinop Oand
+                                                                    (Etempvar _t'6 tulong)
+                                                                    (Etempvar _M58 tulong)
+                                                                    tulong)))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_rshift 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tuint ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Econst_int (Int.repr 58) tint) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t6 tulong) ::
+                                                                    (Etempvar _d6 tulong) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _d5 tulong) ::
+                                                                    (Etempvar _d7 tulong) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _d4 tulong) ::
+                                                                    (Etempvar _d8 tulong) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t1 tulong) ::
+                                                                    (Etempvar _d2 tulong) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t0 tulong) ::
+                                                                    (Etempvar _d3 tulong) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Scall (Some _t'7)
+                                                                    (Evar _secp256k1_u128_to_u64 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    nil)
+                                                                    tulong
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    nil))
+                                                                    (Sset _r3
+                                                                    (Ebinop Oand
+                                                                    (Etempvar _t'7 tulong)
+                                                                    (Etempvar _M58 tulong)
+                                                                    tulong)))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_rshift 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tuint ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Econst_int (Int.repr 58) tint) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _d6 tulong) ::
+                                                                    (Etempvar _d7 tulong) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _d5 tulong) ::
+                                                                    (Etempvar _d8 tulong) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t2 tulong) ::
+                                                                    (Etempvar _t2 tulong) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t1 tulong) ::
+                                                                    (Etempvar _d3 tulong) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t0 tulong) ::
+                                                                    (Etempvar _d4 tulong) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Scall (Some _t'8)
+                                                                    (Evar _secp256k1_u128_to_u64 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    nil)
+                                                                    tulong
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    nil))
+                                                                    (Sset _r4
+                                                                    (Ebinop Oand
+                                                                    (Etempvar _t'8 tulong)
+                                                                    (Etempvar _M58 tulong)
+                                                                    tulong)))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_rshift 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tuint ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Econst_int (Int.repr 58) tint) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t7 tulong) ::
+                                                                    (Etempvar _d7 tulong) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _d6 tulong) ::
+                                                                    (Etempvar _d8 tulong) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t2 tulong) ::
+                                                                    (Etempvar _d3 tulong) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t1 tulong) ::
+                                                                    (Etempvar _d4 tulong) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t0 tulong) ::
+                                                                    (Etempvar _d5 tulong) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Scall (Some _t'9)
+                                                                    (Evar _secp256k1_u128_to_u64 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    nil)
+                                                                    tulong
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    nil))
+                                                                    (Sset _r5
+                                                                    (Ebinop Oand
+                                                                    (Etempvar _t'9 tulong)
+                                                                    (Etempvar _M58 tulong)
+                                                                    tulong)))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_rshift 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tuint ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Econst_int (Int.repr 58) tint) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _d7 tulong) ::
+                                                                    (Etempvar _d8 tulong) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t3 tulong) ::
+                                                                    (Etempvar _t3 tulong) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t2 tulong) ::
+                                                                    (Etempvar _d4 tulong) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t1 tulong) ::
+                                                                    (Etempvar _d5 tulong) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t0 tulong) ::
+                                                                    (Etempvar _d6 tulong) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Scall (Some _t'10)
+                                                                    (Evar _secp256k1_u128_to_u64 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    nil)
+                                                                    tulong
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    nil))
+                                                                    (Sset _r6
+                                                                    (Ebinop Oand
+                                                                    (Etempvar _t'10 tulong)
+                                                                    (Etempvar _M58 tulong)
+                                                                    tulong)))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_rshift 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tuint ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Econst_int (Int.repr 58) tint) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t8 tulong) ::
+                                                                    (Etempvar _d8 tulong) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t3 tulong) ::
+                                                                    (Etempvar _d4 tulong) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t2 tulong) ::
+                                                                    (Etempvar _d5 tulong) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t1 tulong) ::
+                                                                    (Etempvar _d6 tulong) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_mul 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _t0 tulong) ::
+                                                                    (Etempvar _d7 tulong) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Scall (Some _t'11)
+                                                                    (Evar _secp256k1_u128_to_u64 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    nil)
+                                                                    tulong
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    nil))
+                                                                    (Sset _r7
+                                                                    (Ebinop Oand
+                                                                    (Etempvar _t'11 tulong)
+                                                                    (Etempvar _M58 tulong)
+                                                                    tulong)))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_rshift 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tuint ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Econst_int (Int.repr 58) tint) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_accum_u64 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Etempvar _r8 tulong) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Scall (Some _t'12)
+                                                                    (Evar _secp256k1_u128_to_u64 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    nil)
+                                                                    tulong
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    nil))
+                                                                    (Sset _r8
+                                                                    (Ebinop Oand
+                                                                    (Etempvar _t'12 tulong)
+                                                                    (Etempvar _M57 tulong)
+                                                                    tulong)))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp256k1_u128_rshift 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    tuint ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    (Econst_int (Int.repr 57) tint) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Scall (Some _t'13)
+                                                                    (Evar _secp256k1_u128_to_u64 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp256k1_uint128 noattr)) ::
+                                                                    nil)
+                                                                    tulong
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _c (Tstruct _secp256k1_uint128 noattr))
+                                                                    (tptr (Tstruct _secp256k1_uint128 noattr))) ::
+                                                                    nil))
+                                                                    (Sset _r0
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _r0 tulong)
+                                                                    (Etempvar _t'13 tulong)
+                                                                    tulong)))
+                                                                    (Ssequence
+                                                                    (Sset _t0
+                                                                    (Etempvar _r0 tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t1
+                                                                    (Etempvar _r1 tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t2
+                                                                    (Etempvar _r2 tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t3
+                                                                    (Etempvar _r3 tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t4
+                                                                    (Etempvar _r4 tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t5
+                                                                    (Etempvar _r5 tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t6
+                                                                    (Etempvar _r6 tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t7
+                                                                    (Etempvar _r7 tulong))
+                                                                    (Sset _t8
+                                                                    (Etempvar _r8 tulong)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+                              (Ssequence
+                                (Ssequence
+                                  (Sset _t'2
+                                    (Ecast
+                                      (Ebinop Osub (Etempvar _n tint)
+                                        (Econst_int (Int.repr 1) tint) tint)
+                                      tint))
+                                  (Sset _n (Etempvar _t'2 tint)))
+                                (Sifthenelse (Etempvar _t'2 tint)
+                                  Sskip
+                                  Sbreak)))
+                            (Ssequence
+                              (Sassign
+                                (Ederef
+                                  (Ebinop Oadd (Etempvar _r (tptr tulong))
+                                    (Econst_int (Int.repr 0) tint)
+                                    (tptr tulong)) tulong)
+                                (Etempvar _t0 tulong))
+                              (Ssequence
+                                (Sassign
+                                  (Ederef
+                                    (Ebinop Oadd (Etempvar _r (tptr tulong))
+                                      (Econst_int (Int.repr 1) tint)
+                                      (tptr tulong)) tulong)
+                                  (Etempvar _t1 tulong))
+                                (Ssequence
+                                  (Sassign
+                                    (Ederef
+                                      (Ebinop Oadd
+                                        (Etempvar _r (tptr tulong))
+                                        (Econst_int (Int.repr 2) tint)
+                                        (tptr tulong)) tulong)
+                                    (Etempvar _t2 tulong))
+                                  (Ssequence
+                                    (Sassign
+                                      (Ederef
+                                        (Ebinop Oadd
+                                          (Etempvar _r (tptr tulong))
+                                          (Econst_int (Int.repr 3) tint)
+                                          (tptr tulong)) tulong)
+                                      (Etempvar _t3 tulong))
+                                    (Ssequence
+                                      (Sassign
+                                        (Ederef
+                                          (Ebinop Oadd
+                                            (Etempvar _r (tptr tulong))
+                                            (Econst_int (Int.repr 4) tint)
+                                            (tptr tulong)) tulong)
+                                        (Etempvar _t4 tulong))
+                                      (Ssequence
+                                        (Sassign
+                                          (Ederef
+                                            (Ebinop Oadd
+                                              (Etempvar _r (tptr tulong))
+                                              (Econst_int (Int.repr 5) tint)
+                                              (tptr tulong)) tulong)
+                                          (Etempvar _t5 tulong))
+                                        (Ssequence
+                                          (Sassign
+                                            (Ederef
+                                              (Ebinop Oadd
+                                                (Etempvar _r (tptr tulong))
+                                                (Econst_int (Int.repr 6) tint)
+                                                (tptr tulong)) tulong)
+                                            (Etempvar _t6 tulong))
+                                          (Ssequence
+                                            (Sassign
+                                              (Ederef
+                                                (Ebinop Oadd
+                                                  (Etempvar _r (tptr tulong))
+                                                  (Econst_int (Int.repr 7) tint)
+                                                  (tptr tulong)) tulong)
+                                              (Etempvar _t7 tulong))
+                                            (Sassign
+                                              (Ederef
+                                                (Ebinop Oadd
+                                                  (Etempvar _r (tptr tulong))
+                                                  (Econst_int (Int.repr 8) tint)
+                                                  (tptr tulong)) tulong)
+                                              (Etempvar _t8 tulong))))))))))))))))))))))))
+|}.
+
+Definition f_secp521r1_fe_copy := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_fe noattr))) ::
+                (_a, (tptr (Tstruct _secp521r1_fe noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := ((_t'9, tulong) :: (_t'8, tulong) :: (_t'7, tulong) ::
+               (_t'6, tulong) :: (_t'5, tulong) :: (_t'4, tulong) ::
+               (_t'3, tulong) :: (_t'2, tulong) :: (_t'1, tulong) :: nil);
+  fn_body :=
+(Ssequence
+  (Ssequence
+    (Sset _t'9
+      (Ederef
+        (Ebinop Oadd
+          (Efield
+            (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+              (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+          (Econst_int (Int.repr 0) tint) (tptr tulong)) tulong))
+    (Sassign
+      (Ederef
+        (Ebinop Oadd
+          (Efield
+            (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+              (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+          (Econst_int (Int.repr 0) tint) (tptr tulong)) tulong)
+      (Etempvar _t'9 tulong)))
+  (Ssequence
+    (Ssequence
+      (Sset _t'8
+        (Ederef
+          (Ebinop Oadd
+            (Efield
+              (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+            (Econst_int (Int.repr 1) tint) (tptr tulong)) tulong))
+      (Sassign
+        (Ederef
+          (Ebinop Oadd
+            (Efield
+              (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+            (Econst_int (Int.repr 1) tint) (tptr tulong)) tulong)
+        (Etempvar _t'8 tulong)))
+    (Ssequence
+      (Ssequence
+        (Sset _t'7
+          (Ederef
+            (Ebinop Oadd
+              (Efield
+                (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                  (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+              (Econst_int (Int.repr 2) tint) (tptr tulong)) tulong))
+        (Sassign
+          (Ederef
+            (Ebinop Oadd
+              (Efield
+                (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                  (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+              (Econst_int (Int.repr 2) tint) (tptr tulong)) tulong)
+          (Etempvar _t'7 tulong)))
+      (Ssequence
+        (Ssequence
+          (Sset _t'6
+            (Ederef
+              (Ebinop Oadd
+                (Efield
+                  (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                    (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                (Econst_int (Int.repr 3) tint) (tptr tulong)) tulong))
+          (Sassign
+            (Ederef
+              (Ebinop Oadd
+                (Efield
+                  (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                    (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                (Econst_int (Int.repr 3) tint) (tptr tulong)) tulong)
+            (Etempvar _t'6 tulong)))
+        (Ssequence
+          (Ssequence
+            (Sset _t'5
+              (Ederef
+                (Ebinop Oadd
+                  (Efield
+                    (Ederef
+                      (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                      (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                  (Econst_int (Int.repr 4) tint) (tptr tulong)) tulong))
+            (Sassign
+              (Ederef
+                (Ebinop Oadd
+                  (Efield
+                    (Ederef
+                      (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                      (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                  (Econst_int (Int.repr 4) tint) (tptr tulong)) tulong)
+              (Etempvar _t'5 tulong)))
+          (Ssequence
+            (Ssequence
+              (Sset _t'4
+                (Ederef
+                  (Ebinop Oadd
+                    (Efield
+                      (Ederef
+                        (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                        (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                    (Econst_int (Int.repr 5) tint) (tptr tulong)) tulong))
+              (Sassign
+                (Ederef
+                  (Ebinop Oadd
+                    (Efield
+                      (Ederef
+                        (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                        (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                    (Econst_int (Int.repr 5) tint) (tptr tulong)) tulong)
+                (Etempvar _t'4 tulong)))
+            (Ssequence
+              (Ssequence
+                (Sset _t'3
+                  (Ederef
+                    (Ebinop Oadd
+                      (Efield
+                        (Ederef
+                          (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                          (Tstruct _secp521r1_fe noattr)) _n
+                        (tarray tulong 9)) (Econst_int (Int.repr 6) tint)
+                      (tptr tulong)) tulong))
+                (Sassign
+                  (Ederef
+                    (Ebinop Oadd
+                      (Efield
+                        (Ederef
+                          (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                          (Tstruct _secp521r1_fe noattr)) _n
+                        (tarray tulong 9)) (Econst_int (Int.repr 6) tint)
+                      (tptr tulong)) tulong) (Etempvar _t'3 tulong)))
+              (Ssequence
+                (Ssequence
+                  (Sset _t'2
+                    (Ederef
+                      (Ebinop Oadd
+                        (Efield
+                          (Ederef
+                            (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                            (Tstruct _secp521r1_fe noattr)) _n
+                          (tarray tulong 9)) (Econst_int (Int.repr 7) tint)
+                        (tptr tulong)) tulong))
+                  (Sassign
+                    (Ederef
+                      (Ebinop Oadd
+                        (Efield
+                          (Ederef
+                            (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                            (Tstruct _secp521r1_fe noattr)) _n
+                          (tarray tulong 9)) (Econst_int (Int.repr 7) tint)
+                        (tptr tulong)) tulong) (Etempvar _t'2 tulong)))
+                (Ssequence
+                  (Sset _t'1
+                    (Ederef
+                      (Ebinop Oadd
+                        (Efield
+                          (Ederef
+                            (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                            (Tstruct _secp521r1_fe noattr)) _n
+                          (tarray tulong 9)) (Econst_int (Int.repr 8) tint)
+                        (tptr tulong)) tulong))
+                  (Sassign
+                    (Ederef
+                      (Ebinop Oadd
+                        (Efield
+                          (Ederef
+                            (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                            (Tstruct _secp521r1_fe noattr)) _n
+                          (tarray tulong 9)) (Econst_int (Int.repr 8) tint)
+                        (tptr tulong)) tulong) (Etempvar _t'1 tulong)))))))))))
+|}.
+
+Definition f_secp521r1_fe_impl_get_bounds := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_fe noattr))) :: (_m, tint) ::
+                nil);
+  fn_vars := nil;
+  fn_temps := ((_i, tint) :: nil);
+  fn_body :=
+(Ssequence
+  (Ssequence
+    (Sset _i (Econst_int (Int.repr 0) tint))
+    (Sloop
+      (Ssequence
+        (Sifthenelse (Ebinop Olt (Etempvar _i tint)
+                       (Econst_int (Int.repr 8) tint) tint)
+          Sskip
+          Sbreak)
+        (Sassign
+          (Ederef
+            (Ebinop Oadd
+              (Efield
+                (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                  (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+              (Etempvar _i tint) (tptr tulong)) tulong)
+          (Ebinop Omul
+            (Ebinop Oadd
+              (Ebinop Oshl (Ecast (Econst_int (Int.repr 1) tint) tulong)
+                (Econst_int (Int.repr 58) tint) tulong)
+              (Ebinop Oshl (Ecast (Econst_int (Int.repr 1) tint) tulong)
+                (Econst_int (Int.repr 12) tint) tulong) tulong)
+            (Ecast (Etempvar _m tint) tulong) tulong)))
+      (Sset _i
+        (Ebinop Oadd (Etempvar _i tint) (Econst_int (Int.repr 1) tint) tint))))
+  (Sassign
+    (Ederef
+      (Ebinop Oadd
+        (Efield
+          (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+            (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+        (Econst_int (Int.repr 8) tint) (tptr tulong)) tulong)
+    (Ebinop Omul
+      (Ebinop Oadd
+        (Ebinop Oshl (Ecast (Econst_int (Int.repr 1) tint) tulong)
+          (Econst_int (Int.repr 57) tint) tulong)
+        (Ebinop Oshl (Ecast (Econst_int (Int.repr 1) tint) tulong)
+          (Econst_int (Int.repr 12) tint) tulong) tulong)
+      (Ecast (Etempvar _m tint) tulong) tulong)))
+|}.
+
+Definition f_secp521r1_fe_impl_normalize := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_fe noattr))) :: nil);
+  fn_vars := ((_t, (tarray tulong 9)) :: nil);
+  fn_temps := ((_x, tulong) :: (_all, tulong) :: (_i, tint) ::
+               (_t'14, tulong) :: (_t'13, tulong) :: (_t'12, tulong) ::
+               (_t'11, tulong) :: (_t'10, tulong) :: (_t'9, tulong) ::
+               (_t'8, tulong) :: (_t'7, tulong) :: (_t'6, tulong) ::
+               (_t'5, tulong) :: (_t'4, tulong) :: (_t'3, tulong) ::
+               (_t'2, tulong) :: (_t'1, tulong) :: nil);
+  fn_body :=
+(Ssequence
+  (Sset _all (Econst_long (Int64.repr 288230376151711743) tulong))
+  (Ssequence
+    (Scall None
+      (Evar _memcpy (Tfunction
+                      ((tptr tvoid) :: (tptr tvoid) :: tulong :: nil)
+                      (tptr tvoid) cc_default))
+      ((Evar _t (tarray tulong 9)) ::
+       (Efield
+         (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+           (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9)) ::
+       (Esizeof (tarray tulong 9) tulong) :: nil))
+    (Ssequence
+      (Ssequence
+        (Sset _t'14
+          (Ederef
+            (Ebinop Oadd (Evar _t (tarray tulong 9))
+              (Econst_int (Int.repr 8) tint) (tptr tulong)) tulong))
+        (Sset _x
+          (Ebinop Oshr (Etempvar _t'14 tulong)
+            (Econst_int (Int.repr 57) tint) tulong)))
+      (Ssequence
+        (Ssequence
+          (Sset _t'13
+            (Ederef
+              (Ebinop Oadd (Evar _t (tarray tulong 9))
+                (Econst_int (Int.repr 8) tint) (tptr tulong)) tulong))
+          (Sassign
+            (Ederef
+              (Ebinop Oadd (Evar _t (tarray tulong 9))
+                (Econst_int (Int.repr 8) tint) (tptr tulong)) tulong)
+            (Ebinop Oand (Etempvar _t'13 tulong)
+              (Econst_long (Int64.repr 144115188075855871) tulong) tulong)))
+        (Ssequence
+          (Ssequence
+            (Sset _t'12
+              (Ederef
+                (Ebinop Oadd (Evar _t (tarray tulong 9))
+                  (Econst_int (Int.repr 0) tint) (tptr tulong)) tulong))
+            (Sassign
+              (Ederef
+                (Ebinop Oadd (Evar _t (tarray tulong 9))
+                  (Econst_int (Int.repr 0) tint) (tptr tulong)) tulong)
+              (Ebinop Oadd (Etempvar _t'12 tulong) (Etempvar _x tulong)
+                tulong)))
+          (Ssequence
+            (Ssequence
+              (Sset _i (Econst_int (Int.repr 0) tint))
+              (Sloop
+                (Ssequence
+                  (Sifthenelse (Ebinop Olt (Etempvar _i tint)
+                                 (Econst_int (Int.repr 8) tint) tint)
+                    Sskip
+                    Sbreak)
+                  (Ssequence
+                    (Ssequence
+                      (Sset _t'10
+                        (Ederef
+                          (Ebinop Oadd (Evar _t (tarray tulong 9))
+                            (Ebinop Oadd (Etempvar _i tint)
+                              (Econst_int (Int.repr 1) tint) tint)
+                            (tptr tulong)) tulong))
+                      (Ssequence
+                        (Sset _t'11
+                          (Ederef
+                            (Ebinop Oadd (Evar _t (tarray tulong 9))
+                              (Etempvar _i tint) (tptr tulong)) tulong))
+                        (Sassign
+                          (Ederef
+                            (Ebinop Oadd (Evar _t (tarray tulong 9))
+                              (Ebinop Oadd (Etempvar _i tint)
+                                (Econst_int (Int.repr 1) tint) tint)
+                              (tptr tulong)) tulong)
+                          (Ebinop Oadd (Etempvar _t'10 tulong)
+                            (Ebinop Oshr (Etempvar _t'11 tulong)
+                              (Econst_int (Int.repr 58) tint) tulong) tulong))))
+                    (Ssequence
+                      (Ssequence
+                        (Sset _t'9
+                          (Ederef
+                            (Ebinop Oadd (Evar _t (tarray tulong 9))
+                              (Etempvar _i tint) (tptr tulong)) tulong))
+                        (Sassign
+                          (Ederef
+                            (Ebinop Oadd (Evar _t (tarray tulong 9))
+                              (Etempvar _i tint) (tptr tulong)) tulong)
+                          (Ebinop Oand (Etempvar _t'9 tulong)
+                            (Econst_long (Int64.repr 288230376151711743) tulong)
+                            tulong)))
+                      (Ssequence
+                        (Sset _t'8
+                          (Ederef
+                            (Ebinop Oadd (Evar _t (tarray tulong 9))
+                              (Etempvar _i tint) (tptr tulong)) tulong))
+                        (Sset _all
+                          (Ebinop Oand (Etempvar _all tulong)
+                            (Etempvar _t'8 tulong) tulong))))))
+                (Sset _i
+                  (Ebinop Oadd (Etempvar _i tint)
+                    (Econst_int (Int.repr 1) tint) tint))))
+            (Ssequence
+              (Ssequence
+                (Sset _t'6
+                  (Ederef
+                    (Ebinop Oadd (Evar _t (tarray tulong 9))
+                      (Econst_int (Int.repr 8) tint) (tptr tulong)) tulong))
+                (Ssequence
+                  (Sset _t'7
+                    (Ederef
+                      (Ebinop Oadd (Evar _t (tarray tulong 9))
+                        (Econst_int (Int.repr 8) tint) (tptr tulong)) tulong))
+                  (Sset _x
+                    (Ebinop Oor
+                      (Ebinop Oshr (Etempvar _t'6 tulong)
+                        (Econst_int (Int.repr 57) tint) tulong)
+                      (Ebinop Oand
+                        (Ebinop Oeq (Etempvar _t'7 tulong)
+                          (Econst_long (Int64.repr 144115188075855871) tulong)
+                          tint)
+                        (Ebinop Oeq (Etempvar _all tulong)
+                          (Econst_long (Int64.repr 288230376151711743) tulong)
+                          tint) tint) tulong))))
+              (Ssequence
+                (Ssequence
+                  (Sset _t'5
+                    (Ederef
+                      (Ebinop Oadd (Evar _t (tarray tulong 9))
+                        (Econst_int (Int.repr 0) tint) (tptr tulong)) tulong))
+                  (Sassign
+                    (Ederef
+                      (Ebinop Oadd (Evar _t (tarray tulong 9))
+                        (Econst_int (Int.repr 0) tint) (tptr tulong)) tulong)
+                    (Ebinop Oadd (Etempvar _t'5 tulong) (Etempvar _x tulong)
+                      tulong)))
+                (Ssequence
+                  (Ssequence
+                    (Sset _i (Econst_int (Int.repr 0) tint))
+                    (Sloop
+                      (Ssequence
+                        (Sifthenelse (Ebinop Olt (Etempvar _i tint)
+                                       (Econst_int (Int.repr 8) tint) tint)
+                          Sskip
+                          Sbreak)
+                        (Ssequence
+                          (Ssequence
+                            (Sset _t'3
+                              (Ederef
+                                (Ebinop Oadd (Evar _t (tarray tulong 9))
+                                  (Ebinop Oadd (Etempvar _i tint)
+                                    (Econst_int (Int.repr 1) tint) tint)
+                                  (tptr tulong)) tulong))
+                            (Ssequence
+                              (Sset _t'4
+                                (Ederef
+                                  (Ebinop Oadd (Evar _t (tarray tulong 9))
+                                    (Etempvar _i tint) (tptr tulong)) tulong))
+                              (Sassign
+                                (Ederef
+                                  (Ebinop Oadd (Evar _t (tarray tulong 9))
+                                    (Ebinop Oadd (Etempvar _i tint)
+                                      (Econst_int (Int.repr 1) tint) tint)
+                                    (tptr tulong)) tulong)
+                                (Ebinop Oadd (Etempvar _t'3 tulong)
+                                  (Ebinop Oshr (Etempvar _t'4 tulong)
+                                    (Econst_int (Int.repr 58) tint) tulong)
+                                  tulong))))
+                          (Ssequence
+                            (Sset _t'2
+                              (Ederef
+                                (Ebinop Oadd (Evar _t (tarray tulong 9))
+                                  (Etempvar _i tint) (tptr tulong)) tulong))
+                            (Sassign
+                              (Ederef
+                                (Ebinop Oadd (Evar _t (tarray tulong 9))
+                                  (Etempvar _i tint) (tptr tulong)) tulong)
+                              (Ebinop Oand (Etempvar _t'2 tulong)
+                                (Econst_long (Int64.repr 288230376151711743) tulong)
+                                tulong)))))
+                      (Sset _i
+                        (Ebinop Oadd (Etempvar _i tint)
+                          (Econst_int (Int.repr 1) tint) tint))))
+                  (Ssequence
+                    (Ssequence
+                      (Sset _t'1
+                        (Ederef
+                          (Ebinop Oadd (Evar _t (tarray tulong 9))
+                            (Econst_int (Int.repr 8) tint) (tptr tulong))
+                          tulong))
+                      (Sassign
+                        (Ederef
+                          (Ebinop Oadd (Evar _t (tarray tulong 9))
+                            (Econst_int (Int.repr 8) tint) (tptr tulong))
+                          tulong)
+                        (Ebinop Oand (Etempvar _t'1 tulong)
+                          (Econst_long (Int64.repr 144115188075855871) tulong)
+                          tulong)))
+                    (Scall None
+                      (Evar _memcpy (Tfunction
+                                      ((tptr tvoid) :: (tptr tvoid) ::
+                                       tulong :: nil) (tptr tvoid)
+                                      cc_default))
+                      ((Efield
+                         (Ederef
+                           (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                           (Tstruct _secp521r1_fe noattr)) _n
+                         (tarray tulong 9)) :: (Evar _t (tarray tulong 9)) ::
+                       (Esizeof (tarray tulong 9) tulong) :: nil))))))))))))
+|}.
+
+Definition f_secp521r1_fe_impl_normalize_weak := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_fe noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := ((_t0, tulong) :: (_t1, tulong) :: (_t2, tulong) ::
+               (_t3, tulong) :: (_t4, tulong) :: (_t5, tulong) ::
+               (_t6, tulong) :: (_t7, tulong) :: (_t8, tulong) ::
+               (_x, tulong) :: nil);
+  fn_body :=
+(Ssequence
+  (Sset _t0
+    (Ederef
+      (Ebinop Oadd
+        (Efield
+          (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+            (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+        (Econst_int (Int.repr 0) tint) (tptr tulong)) tulong))
+  (Ssequence
+    (Sset _t1
+      (Ederef
+        (Ebinop Oadd
+          (Efield
+            (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+              (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+          (Econst_int (Int.repr 1) tint) (tptr tulong)) tulong))
+    (Ssequence
+      (Sset _t2
+        (Ederef
+          (Ebinop Oadd
+            (Efield
+              (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+            (Econst_int (Int.repr 2) tint) (tptr tulong)) tulong))
+      (Ssequence
+        (Sset _t3
+          (Ederef
+            (Ebinop Oadd
+              (Efield
+                (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                  (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+              (Econst_int (Int.repr 3) tint) (tptr tulong)) tulong))
+        (Ssequence
+          (Sset _t4
+            (Ederef
+              (Ebinop Oadd
+                (Efield
+                  (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                    (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                (Econst_int (Int.repr 4) tint) (tptr tulong)) tulong))
+          (Ssequence
+            (Sset _t5
+              (Ederef
+                (Ebinop Oadd
+                  (Efield
+                    (Ederef
+                      (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                      (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                  (Econst_int (Int.repr 5) tint) (tptr tulong)) tulong))
+            (Ssequence
+              (Sset _t6
+                (Ederef
+                  (Ebinop Oadd
+                    (Efield
+                      (Ederef
+                        (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                        (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                    (Econst_int (Int.repr 6) tint) (tptr tulong)) tulong))
+              (Ssequence
+                (Sset _t7
+                  (Ederef
+                    (Ebinop Oadd
+                      (Efield
+                        (Ederef
+                          (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                          (Tstruct _secp521r1_fe noattr)) _n
+                        (tarray tulong 9)) (Econst_int (Int.repr 7) tint)
+                      (tptr tulong)) tulong))
+                (Ssequence
+                  (Sset _t8
+                    (Ederef
+                      (Ebinop Oadd
+                        (Efield
+                          (Ederef
+                            (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                            (Tstruct _secp521r1_fe noattr)) _n
+                          (tarray tulong 9)) (Econst_int (Int.repr 8) tint)
+                        (tptr tulong)) tulong))
+                  (Ssequence
+                    (Sset _x
+                      (Ebinop Oshr (Etempvar _t8 tulong)
+                        (Econst_int (Int.repr 57) tint) tulong))
+                    (Ssequence
+                      (Sset _t8
+                        (Ebinop Oand (Etempvar _t8 tulong)
+                          (Econst_long (Int64.repr 144115188075855871) tulong)
+                          tulong))
+                      (Ssequence
+                        (Sset _t0
+                          (Ebinop Oadd (Etempvar _t0 tulong)
+                            (Etempvar _x tulong) tulong))
+                        (Ssequence
+                          (Sset _t1
+                            (Ebinop Oadd (Etempvar _t1 tulong)
+                              (Ebinop Oshr (Etempvar _t0 tulong)
+                                (Econst_int (Int.repr 58) tint) tulong)
+                              tulong))
+                          (Ssequence
+                            (Sset _t0
+                              (Ebinop Oand (Etempvar _t0 tulong)
+                                (Econst_long (Int64.repr 288230376151711743) tulong)
+                                tulong))
+                            (Ssequence
+                              (Sset _t2
+                                (Ebinop Oadd (Etempvar _t2 tulong)
+                                  (Ebinop Oshr (Etempvar _t1 tulong)
+                                    (Econst_int (Int.repr 58) tint) tulong)
+                                  tulong))
+                              (Ssequence
+                                (Sset _t1
+                                  (Ebinop Oand (Etempvar _t1 tulong)
+                                    (Econst_long (Int64.repr 288230376151711743) tulong)
+                                    tulong))
+                                (Ssequence
+                                  (Sset _t3
+                                    (Ebinop Oadd (Etempvar _t3 tulong)
+                                      (Ebinop Oshr (Etempvar _t2 tulong)
+                                        (Econst_int (Int.repr 58) tint)
+                                        tulong) tulong))
+                                  (Ssequence
+                                    (Sset _t2
+                                      (Ebinop Oand (Etempvar _t2 tulong)
+                                        (Econst_long (Int64.repr 288230376151711743) tulong)
+                                        tulong))
+                                    (Ssequence
+                                      (Sset _t4
+                                        (Ebinop Oadd (Etempvar _t4 tulong)
+                                          (Ebinop Oshr (Etempvar _t3 tulong)
+                                            (Econst_int (Int.repr 58) tint)
+                                            tulong) tulong))
+                                      (Ssequence
+                                        (Sset _t3
+                                          (Ebinop Oand (Etempvar _t3 tulong)
+                                            (Econst_long (Int64.repr 288230376151711743) tulong)
+                                            tulong))
+                                        (Ssequence
+                                          (Sset _t5
+                                            (Ebinop Oadd
+                                              (Etempvar _t5 tulong)
+                                              (Ebinop Oshr
+                                                (Etempvar _t4 tulong)
+                                                (Econst_int (Int.repr 58) tint)
+                                                tulong) tulong))
+                                          (Ssequence
+                                            (Sset _t4
+                                              (Ebinop Oand
+                                                (Etempvar _t4 tulong)
+                                                (Econst_long (Int64.repr 288230376151711743) tulong)
+                                                tulong))
+                                            (Ssequence
+                                              (Sset _t6
+                                                (Ebinop Oadd
+                                                  (Etempvar _t6 tulong)
+                                                  (Ebinop Oshr
+                                                    (Etempvar _t5 tulong)
+                                                    (Econst_int (Int.repr 58) tint)
+                                                    tulong) tulong))
+                                              (Ssequence
+                                                (Sset _t5
+                                                  (Ebinop Oand
+                                                    (Etempvar _t5 tulong)
+                                                    (Econst_long (Int64.repr 288230376151711743) tulong)
+                                                    tulong))
+                                                (Ssequence
+                                                  (Sset _t7
+                                                    (Ebinop Oadd
+                                                      (Etempvar _t7 tulong)
+                                                      (Ebinop Oshr
+                                                        (Etempvar _t6 tulong)
+                                                        (Econst_int (Int.repr 58) tint)
+                                                        tulong) tulong))
+                                                  (Ssequence
+                                                    (Sset _t6
+                                                      (Ebinop Oand
+                                                        (Etempvar _t6 tulong)
+                                                        (Econst_long (Int64.repr 288230376151711743) tulong)
+                                                        tulong))
+                                                    (Ssequence
+                                                      (Sset _t8
+                                                        (Ebinop Oadd
+                                                          (Etempvar _t8 tulong)
+                                                          (Ebinop Oshr
+                                                            (Etempvar _t7 tulong)
+                                                            (Econst_int (Int.repr 58) tint)
+                                                            tulong) tulong))
+                                                      (Ssequence
+                                                        (Sset _t7
+                                                          (Ebinop Oand
+                                                            (Etempvar _t7 tulong)
+                                                            (Econst_long (Int64.repr 288230376151711743) tulong)
+                                                            tulong))
+                                                        (Ssequence
+                                                          (Sassign
+                                                            (Ederef
+                                                              (Ebinop Oadd
+                                                                (Efield
+                                                                  (Ederef
+                                                                    (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                                                    (Tstruct _secp521r1_fe noattr))
+                                                                  _n
+                                                                  (tarray tulong 9))
+                                                                (Econst_int (Int.repr 0) tint)
+                                                                (tptr tulong))
+                                                              tulong)
+                                                            (Etempvar _t0 tulong))
+                                                          (Ssequence
+                                                            (Sassign
+                                                              (Ederef
+                                                                (Ebinop Oadd
+                                                                  (Efield
+                                                                    (Ederef
+                                                                    (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                                                    (Tstruct _secp521r1_fe noattr))
+                                                                    _n
+                                                                    (tarray tulong 9))
+                                                                  (Econst_int (Int.repr 1) tint)
+                                                                  (tptr tulong))
+                                                                tulong)
+                                                              (Etempvar _t1 tulong))
+                                                            (Ssequence
+                                                              (Sassign
+                                                                (Ederef
+                                                                  (Ebinop Oadd
+                                                                    (Efield
+                                                                    (Ederef
+                                                                    (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                                                    (Tstruct _secp521r1_fe noattr))
+                                                                    _n
+                                                                    (tarray tulong 9))
+                                                                    (Econst_int (Int.repr 2) tint)
+                                                                    (tptr tulong))
+                                                                  tulong)
+                                                                (Etempvar _t2 tulong))
+                                                              (Ssequence
+                                                                (Sassign
+                                                                  (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Efield
+                                                                    (Ederef
+                                                                    (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                                                    (Tstruct _secp521r1_fe noattr))
+                                                                    _n
+                                                                    (tarray tulong 9))
+                                                                    (Econst_int (Int.repr 3) tint)
+                                                                    (tptr tulong))
+                                                                    tulong)
+                                                                  (Etempvar _t3 tulong))
+                                                                (Ssequence
+                                                                  (Sassign
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Efield
+                                                                    (Ederef
+                                                                    (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                                                    (Tstruct _secp521r1_fe noattr))
+                                                                    _n
+                                                                    (tarray tulong 9))
+                                                                    (Econst_int (Int.repr 4) tint)
+                                                                    (tptr tulong))
+                                                                    tulong)
+                                                                    (Etempvar _t4 tulong))
+                                                                  (Ssequence
+                                                                    (Sassign
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Efield
+                                                                    (Ederef
+                                                                    (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                                                    (Tstruct _secp521r1_fe noattr))
+                                                                    _n
+                                                                    (tarray tulong 9))
+                                                                    (Econst_int (Int.repr 5) tint)
+                                                                    (tptr tulong))
+                                                                    tulong)
+                                                                    (Etempvar _t5 tulong))
+                                                                    (Ssequence
+                                                                    (Sassign
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Efield
+                                                                    (Ederef
+                                                                    (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                                                    (Tstruct _secp521r1_fe noattr))
+                                                                    _n
+                                                                    (tarray tulong 9))
+                                                                    (Econst_int (Int.repr 6) tint)
+                                                                    (tptr tulong))
+                                                                    tulong)
+                                                                    (Etempvar _t6 tulong))
+                                                                    (Ssequence
+                                                                    (Sassign
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Efield
+                                                                    (Ederef
+                                                                    (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                                                    (Tstruct _secp521r1_fe noattr))
+                                                                    _n
+                                                                    (tarray tulong 9))
+                                                                    (Econst_int (Int.repr 7) tint)
+                                                                    (tptr tulong))
+                                                                    tulong)
+                                                                    (Etempvar _t7 tulong))
+                                                                    (Sassign
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Efield
+                                                                    (Ederef
+                                                                    (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                                                    (Tstruct _secp521r1_fe noattr))
+                                                                    _n
+                                                                    (tarray tulong 9))
+                                                                    (Econst_int (Int.repr 8) tint)
+                                                                    (tptr tulong))
+                                                                    tulong)
+                                                                    (Etempvar _t8 tulong))))))))))))))))))))))))))))))))))))))
+|}.
+
+Definition f_secp521r1_fe_impl_normalize_var := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_fe noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := ((_t0, tulong) :: (_t1, tulong) :: (_t2, tulong) ::
+               (_t3, tulong) :: (_t4, tulong) :: (_t5, tulong) ::
+               (_t6, tulong) :: (_t7, tulong) :: (_t8, tulong) ::
+               (_all, tulong) :: (_x, tulong) :: nil);
+  fn_body :=
+(Ssequence
+  (Sset _t0
+    (Ederef
+      (Ebinop Oadd
+        (Efield
+          (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+            (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+        (Econst_int (Int.repr 0) tint) (tptr tulong)) tulong))
+  (Ssequence
+    (Sset _t1
+      (Ederef
+        (Ebinop Oadd
+          (Efield
+            (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+              (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+          (Econst_int (Int.repr 1) tint) (tptr tulong)) tulong))
+    (Ssequence
+      (Sset _t2
+        (Ederef
+          (Ebinop Oadd
+            (Efield
+              (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+            (Econst_int (Int.repr 2) tint) (tptr tulong)) tulong))
+      (Ssequence
+        (Sset _t3
+          (Ederef
+            (Ebinop Oadd
+              (Efield
+                (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                  (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+              (Econst_int (Int.repr 3) tint) (tptr tulong)) tulong))
+        (Ssequence
+          (Sset _t4
+            (Ederef
+              (Ebinop Oadd
+                (Efield
+                  (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                    (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                (Econst_int (Int.repr 4) tint) (tptr tulong)) tulong))
+          (Ssequence
+            (Sset _t5
+              (Ederef
+                (Ebinop Oadd
+                  (Efield
+                    (Ederef
+                      (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                      (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                  (Econst_int (Int.repr 5) tint) (tptr tulong)) tulong))
+            (Ssequence
+              (Sset _t6
+                (Ederef
+                  (Ebinop Oadd
+                    (Efield
+                      (Ederef
+                        (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                        (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                    (Econst_int (Int.repr 6) tint) (tptr tulong)) tulong))
+              (Ssequence
+                (Sset _t7
+                  (Ederef
+                    (Ebinop Oadd
+                      (Efield
+                        (Ederef
+                          (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                          (Tstruct _secp521r1_fe noattr)) _n
+                        (tarray tulong 9)) (Econst_int (Int.repr 7) tint)
+                      (tptr tulong)) tulong))
+                (Ssequence
+                  (Sset _t8
+                    (Ederef
+                      (Ebinop Oadd
+                        (Efield
+                          (Ederef
+                            (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                            (Tstruct _secp521r1_fe noattr)) _n
+                          (tarray tulong 9)) (Econst_int (Int.repr 8) tint)
+                        (tptr tulong)) tulong))
+                  (Ssequence
+                    (Sset _all
+                      (Econst_long (Int64.repr 288230376151711743) tulong))
+                    (Ssequence
+                      (Sset _x
+                        (Ebinop Oshr (Etempvar _t8 tulong)
+                          (Econst_int (Int.repr 57) tint) tulong))
+                      (Ssequence
+                        (Sset _t8
+                          (Ebinop Oand (Etempvar _t8 tulong)
+                            (Econst_long (Int64.repr 144115188075855871) tulong)
+                            tulong))
+                        (Ssequence
+                          (Sset _t0
+                            (Ebinop Oadd (Etempvar _t0 tulong)
+                              (Etempvar _x tulong) tulong))
+                          (Ssequence
+                            (Sset _t1
+                              (Ebinop Oadd (Etempvar _t1 tulong)
+                                (Ebinop Oshr (Etempvar _t0 tulong)
+                                  (Econst_int (Int.repr 58) tint) tulong)
+                                tulong))
+                            (Ssequence
+                              (Sset _t0
+                                (Ebinop Oand (Etempvar _t0 tulong)
+                                  (Econst_long (Int64.repr 288230376151711743) tulong)
+                                  tulong))
+                              (Ssequence
+                                (Sset _all
+                                  (Ebinop Oand (Etempvar _all tulong)
+                                    (Etempvar _t0 tulong) tulong))
+                                (Ssequence
+                                  (Sset _t2
+                                    (Ebinop Oadd (Etempvar _t2 tulong)
+                                      (Ebinop Oshr (Etempvar _t1 tulong)
+                                        (Econst_int (Int.repr 58) tint)
+                                        tulong) tulong))
+                                  (Ssequence
+                                    (Sset _t1
+                                      (Ebinop Oand (Etempvar _t1 tulong)
+                                        (Econst_long (Int64.repr 288230376151711743) tulong)
+                                        tulong))
+                                    (Ssequence
+                                      (Sset _all
+                                        (Ebinop Oand (Etempvar _all tulong)
+                                          (Etempvar _t1 tulong) tulong))
+                                      (Ssequence
+                                        (Sset _t3
+                                          (Ebinop Oadd (Etempvar _t3 tulong)
+                                            (Ebinop Oshr
+                                              (Etempvar _t2 tulong)
+                                              (Econst_int (Int.repr 58) tint)
+                                              tulong) tulong))
+                                        (Ssequence
+                                          (Sset _t2
+                                            (Ebinop Oand
+                                              (Etempvar _t2 tulong)
+                                              (Econst_long (Int64.repr 288230376151711743) tulong)
+                                              tulong))
+                                          (Ssequence
+                                            (Sset _all
+                                              (Ebinop Oand
+                                                (Etempvar _all tulong)
+                                                (Etempvar _t2 tulong) tulong))
+                                            (Ssequence
+                                              (Sset _t4
+                                                (Ebinop Oadd
+                                                  (Etempvar _t4 tulong)
+                                                  (Ebinop Oshr
+                                                    (Etempvar _t3 tulong)
+                                                    (Econst_int (Int.repr 58) tint)
+                                                    tulong) tulong))
+                                              (Ssequence
+                                                (Sset _t3
+                                                  (Ebinop Oand
+                                                    (Etempvar _t3 tulong)
+                                                    (Econst_long (Int64.repr 288230376151711743) tulong)
+                                                    tulong))
+                                                (Ssequence
+                                                  (Sset _all
+                                                    (Ebinop Oand
+                                                      (Etempvar _all tulong)
+                                                      (Etempvar _t3 tulong)
+                                                      tulong))
+                                                  (Ssequence
+                                                    (Sset _t5
+                                                      (Ebinop Oadd
+                                                        (Etempvar _t5 tulong)
+                                                        (Ebinop Oshr
+                                                          (Etempvar _t4 tulong)
+                                                          (Econst_int (Int.repr 58) tint)
+                                                          tulong) tulong))
+                                                    (Ssequence
+                                                      (Sset _t4
+                                                        (Ebinop Oand
+                                                          (Etempvar _t4 tulong)
+                                                          (Econst_long (Int64.repr 288230376151711743) tulong)
+                                                          tulong))
+                                                      (Ssequence
+                                                        (Sset _all
+                                                          (Ebinop Oand
+                                                            (Etempvar _all tulong)
+                                                            (Etempvar _t4 tulong)
+                                                            tulong))
+                                                        (Ssequence
+                                                          (Sset _t6
+                                                            (Ebinop Oadd
+                                                              (Etempvar _t6 tulong)
+                                                              (Ebinop Oshr
+                                                                (Etempvar _t5 tulong)
+                                                                (Econst_int (Int.repr 58) tint)
+                                                                tulong)
+                                                              tulong))
+                                                          (Ssequence
+                                                            (Sset _t5
+                                                              (Ebinop Oand
+                                                                (Etempvar _t5 tulong)
+                                                                (Econst_long (Int64.repr 288230376151711743) tulong)
+                                                                tulong))
+                                                            (Ssequence
+                                                              (Sset _all
+                                                                (Ebinop Oand
+                                                                  (Etempvar _all tulong)
+                                                                  (Etempvar _t5 tulong)
+                                                                  tulong))
+                                                              (Ssequence
+                                                                (Sset _t7
+                                                                  (Ebinop Oadd
+                                                                    (Etempvar _t7 tulong)
+                                                                    (Ebinop Oshr
+                                                                    (Etempvar _t6 tulong)
+                                                                    (Econst_int (Int.repr 58) tint)
+                                                                    tulong)
+                                                                    tulong))
+                                                                (Ssequence
+                                                                  (Sset _t6
+                                                                    (Ebinop Oand
+                                                                    (Etempvar _t6 tulong)
+                                                                    (Econst_long (Int64.repr 288230376151711743) tulong)
+                                                                    tulong))
+                                                                  (Ssequence
+                                                                    (Sset _all
+                                                                    (Ebinop Oand
+                                                                    (Etempvar _all tulong)
+                                                                    (Etempvar _t6 tulong)
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t8
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _t8 tulong)
+                                                                    (Ebinop Oshr
+                                                                    (Etempvar _t7 tulong)
+                                                                    (Econst_int (Int.repr 58) tint)
+                                                                    tulong)
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t7
+                                                                    (Ebinop Oand
+                                                                    (Etempvar _t7 tulong)
+                                                                    (Econst_long (Int64.repr 288230376151711743) tulong)
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _all
+                                                                    (Ebinop Oand
+                                                                    (Etempvar _all tulong)
+                                                                    (Etempvar _t7 tulong)
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _x
+                                                                    (Ebinop Oor
+                                                                    (Ebinop Oshr
+                                                                    (Etempvar _t8 tulong)
+                                                                    (Econst_int (Int.repr 57) tint)
+                                                                    tulong)
+                                                                    (Ebinop Oand
+                                                                    (Ebinop Oeq
+                                                                    (Etempvar _t8 tulong)
+                                                                    (Econst_long (Int64.repr 144115188075855871) tulong)
+                                                                    tint)
+                                                                    (Ebinop Oeq
+                                                                    (Etempvar _all tulong)
+                                                                    (Econst_long (Int64.repr 288230376151711743) tulong)
+                                                                    tint)
+                                                                    tint)
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sifthenelse (Etempvar _x tulong)
+                                                                    (Ssequence
+                                                                    (Sset _t0
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _t0 tulong)
+                                                                    (Econst_int (Int.repr 1) tint)
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t1
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _t1 tulong)
+                                                                    (Ebinop Oshr
+                                                                    (Etempvar _t0 tulong)
+                                                                    (Econst_int (Int.repr 58) tint)
+                                                                    tulong)
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t0
+                                                                    (Ebinop Oand
+                                                                    (Etempvar _t0 tulong)
+                                                                    (Econst_long (Int64.repr 288230376151711743) tulong)
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t2
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _t2 tulong)
+                                                                    (Ebinop Oshr
+                                                                    (Etempvar _t1 tulong)
+                                                                    (Econst_int (Int.repr 58) tint)
+                                                                    tulong)
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t1
+                                                                    (Ebinop Oand
+                                                                    (Etempvar _t1 tulong)
+                                                                    (Econst_long (Int64.repr 288230376151711743) tulong)
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t3
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _t3 tulong)
+                                                                    (Ebinop Oshr
+                                                                    (Etempvar _t2 tulong)
+                                                                    (Econst_int (Int.repr 58) tint)
+                                                                    tulong)
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t2
+                                                                    (Ebinop Oand
+                                                                    (Etempvar _t2 tulong)
+                                                                    (Econst_long (Int64.repr 288230376151711743) tulong)
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t4
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _t4 tulong)
+                                                                    (Ebinop Oshr
+                                                                    (Etempvar _t3 tulong)
+                                                                    (Econst_int (Int.repr 58) tint)
+                                                                    tulong)
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t3
+                                                                    (Ebinop Oand
+                                                                    (Etempvar _t3 tulong)
+                                                                    (Econst_long (Int64.repr 288230376151711743) tulong)
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t5
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _t5 tulong)
+                                                                    (Ebinop Oshr
+                                                                    (Etempvar _t4 tulong)
+                                                                    (Econst_int (Int.repr 58) tint)
+                                                                    tulong)
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t4
+                                                                    (Ebinop Oand
+                                                                    (Etempvar _t4 tulong)
+                                                                    (Econst_long (Int64.repr 288230376151711743) tulong)
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t6
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _t6 tulong)
+                                                                    (Ebinop Oshr
+                                                                    (Etempvar _t5 tulong)
+                                                                    (Econst_int (Int.repr 58) tint)
+                                                                    tulong)
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t5
+                                                                    (Ebinop Oand
+                                                                    (Etempvar _t5 tulong)
+                                                                    (Econst_long (Int64.repr 288230376151711743) tulong)
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t7
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _t7 tulong)
+                                                                    (Ebinop Oshr
+                                                                    (Etempvar _t6 tulong)
+                                                                    (Econst_int (Int.repr 58) tint)
+                                                                    tulong)
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t6
+                                                                    (Ebinop Oand
+                                                                    (Etempvar _t6 tulong)
+                                                                    (Econst_long (Int64.repr 288230376151711743) tulong)
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t8
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _t8 tulong)
+                                                                    (Ebinop Oshr
+                                                                    (Etempvar _t7 tulong)
+                                                                    (Econst_int (Int.repr 58) tint)
+                                                                    tulong)
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t7
+                                                                    (Ebinop Oand
+                                                                    (Etempvar _t7 tulong)
+                                                                    (Econst_long (Int64.repr 288230376151711743) tulong)
+                                                                    tulong))
+                                                                    (Sset _t8
+                                                                    (Ebinop Oand
+                                                                    (Etempvar _t8 tulong)
+                                                                    (Econst_long (Int64.repr 144115188075855871) tulong)
+                                                                    tulong)))))))))))))))))))
+                                                                    Sskip)
+                                                                    (Ssequence
+                                                                    (Sassign
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Efield
+                                                                    (Ederef
+                                                                    (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                                                    (Tstruct _secp521r1_fe noattr))
+                                                                    _n
+                                                                    (tarray tulong 9))
+                                                                    (Econst_int (Int.repr 0) tint)
+                                                                    (tptr tulong))
+                                                                    tulong)
+                                                                    (Etempvar _t0 tulong))
+                                                                    (Ssequence
+                                                                    (Sassign
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Efield
+                                                                    (Ederef
+                                                                    (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                                                    (Tstruct _secp521r1_fe noattr))
+                                                                    _n
+                                                                    (tarray tulong 9))
+                                                                    (Econst_int (Int.repr 1) tint)
+                                                                    (tptr tulong))
+                                                                    tulong)
+                                                                    (Etempvar _t1 tulong))
+                                                                    (Ssequence
+                                                                    (Sassign
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Efield
+                                                                    (Ederef
+                                                                    (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                                                    (Tstruct _secp521r1_fe noattr))
+                                                                    _n
+                                                                    (tarray tulong 9))
+                                                                    (Econst_int (Int.repr 2) tint)
+                                                                    (tptr tulong))
+                                                                    tulong)
+                                                                    (Etempvar _t2 tulong))
+                                                                    (Ssequence
+                                                                    (Sassign
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Efield
+                                                                    (Ederef
+                                                                    (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                                                    (Tstruct _secp521r1_fe noattr))
+                                                                    _n
+                                                                    (tarray tulong 9))
+                                                                    (Econst_int (Int.repr 3) tint)
+                                                                    (tptr tulong))
+                                                                    tulong)
+                                                                    (Etempvar _t3 tulong))
+                                                                    (Ssequence
+                                                                    (Sassign
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Efield
+                                                                    (Ederef
+                                                                    (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                                                    (Tstruct _secp521r1_fe noattr))
+                                                                    _n
+                                                                    (tarray tulong 9))
+                                                                    (Econst_int (Int.repr 4) tint)
+                                                                    (tptr tulong))
+                                                                    tulong)
+                                                                    (Etempvar _t4 tulong))
+                                                                    (Ssequence
+                                                                    (Sassign
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Efield
+                                                                    (Ederef
+                                                                    (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                                                    (Tstruct _secp521r1_fe noattr))
+                                                                    _n
+                                                                    (tarray tulong 9))
+                                                                    (Econst_int (Int.repr 5) tint)
+                                                                    (tptr tulong))
+                                                                    tulong)
+                                                                    (Etempvar _t5 tulong))
+                                                                    (Ssequence
+                                                                    (Sassign
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Efield
+                                                                    (Ederef
+                                                                    (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                                                    (Tstruct _secp521r1_fe noattr))
+                                                                    _n
+                                                                    (tarray tulong 9))
+                                                                    (Econst_int (Int.repr 6) tint)
+                                                                    (tptr tulong))
+                                                                    tulong)
+                                                                    (Etempvar _t6 tulong))
+                                                                    (Ssequence
+                                                                    (Sassign
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Efield
+                                                                    (Ederef
+                                                                    (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                                                    (Tstruct _secp521r1_fe noattr))
+                                                                    _n
+                                                                    (tarray tulong 9))
+                                                                    (Econst_int (Int.repr 7) tint)
+                                                                    (tptr tulong))
+                                                                    tulong)
+                                                                    (Etempvar _t7 tulong))
+                                                                    (Sassign
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Efield
+                                                                    (Ederef
+                                                                    (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                                                    (Tstruct _secp521r1_fe noattr))
+                                                                    _n
+                                                                    (tarray tulong 9))
+                                                                    (Econst_int (Int.repr 8) tint)
+                                                                    (tptr tulong))
+                                                                    tulong)
+                                                                    (Etempvar _t8 tulong)))))))))))))))))))))))))))))))))))))))))))))))))
+|}.
+
+Definition f_secp521r1_fe_impl_normalizes_to_zero := {|
+  fn_return := tint;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_fe noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := ((_t0, tulong) :: (_t1, tulong) :: (_t2, tulong) ::
+               (_t3, tulong) :: (_t4, tulong) :: (_t5, tulong) ::
+               (_t6, tulong) :: (_t7, tulong) :: (_t8, tulong) ::
+               (_z0, tulong) :: (_z1, tulong) :: (_x, tulong) :: nil);
+  fn_body :=
+(Ssequence
+  (Sset _t0
+    (Ederef
+      (Ebinop Oadd
+        (Efield
+          (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+            (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+        (Econst_int (Int.repr 0) tint) (tptr tulong)) tulong))
+  (Ssequence
+    (Sset _t1
+      (Ederef
+        (Ebinop Oadd
+          (Efield
+            (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+              (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+          (Econst_int (Int.repr 1) tint) (tptr tulong)) tulong))
+    (Ssequence
+      (Sset _t2
+        (Ederef
+          (Ebinop Oadd
+            (Efield
+              (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+            (Econst_int (Int.repr 2) tint) (tptr tulong)) tulong))
+      (Ssequence
+        (Sset _t3
+          (Ederef
+            (Ebinop Oadd
+              (Efield
+                (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                  (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+              (Econst_int (Int.repr 3) tint) (tptr tulong)) tulong))
+        (Ssequence
+          (Sset _t4
+            (Ederef
+              (Ebinop Oadd
+                (Efield
+                  (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                    (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                (Econst_int (Int.repr 4) tint) (tptr tulong)) tulong))
+          (Ssequence
+            (Sset _t5
+              (Ederef
+                (Ebinop Oadd
+                  (Efield
+                    (Ederef
+                      (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                      (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                  (Econst_int (Int.repr 5) tint) (tptr tulong)) tulong))
+            (Ssequence
+              (Sset _t6
+                (Ederef
+                  (Ebinop Oadd
+                    (Efield
+                      (Ederef
+                        (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                        (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                    (Econst_int (Int.repr 6) tint) (tptr tulong)) tulong))
+              (Ssequence
+                (Sset _t7
+                  (Ederef
+                    (Ebinop Oadd
+                      (Efield
+                        (Ederef
+                          (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                          (Tstruct _secp521r1_fe noattr)) _n
+                        (tarray tulong 9)) (Econst_int (Int.repr 7) tint)
+                      (tptr tulong)) tulong))
+                (Ssequence
+                  (Sset _t8
+                    (Ederef
+                      (Ebinop Oadd
+                        (Efield
+                          (Ederef
+                            (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                            (Tstruct _secp521r1_fe noattr)) _n
+                          (tarray tulong 9)) (Econst_int (Int.repr 8) tint)
+                        (tptr tulong)) tulong))
+                  (Ssequence
+                    (Sset _x
+                      (Ebinop Oshr (Etempvar _t8 tulong)
+                        (Econst_int (Int.repr 57) tint) tulong))
+                    (Ssequence
+                      (Sset _t8
+                        (Ebinop Oand (Etempvar _t8 tulong)
+                          (Econst_long (Int64.repr 144115188075855871) tulong)
+                          tulong))
+                      (Ssequence
+                        (Sset _t0
+                          (Ebinop Oadd (Etempvar _t0 tulong)
+                            (Etempvar _x tulong) tulong))
+                        (Ssequence
+                          (Sset _t1
+                            (Ebinop Oadd (Etempvar _t1 tulong)
+                              (Ebinop Oshr (Etempvar _t0 tulong)
+                                (Econst_int (Int.repr 58) tint) tulong)
+                              tulong))
+                          (Ssequence
+                            (Sset _t0
+                              (Ebinop Oand (Etempvar _t0 tulong)
+                                (Econst_long (Int64.repr 288230376151711743) tulong)
+                                tulong))
+                            (Ssequence
+                              (Sset _z0 (Etempvar _t0 tulong))
+                              (Ssequence
+                                (Sset _z1 (Etempvar _t0 tulong))
+                                (Ssequence
+                                  (Sset _t2
+                                    (Ebinop Oadd (Etempvar _t2 tulong)
+                                      (Ebinop Oshr (Etempvar _t1 tulong)
+                                        (Econst_int (Int.repr 58) tint)
+                                        tulong) tulong))
+                                  (Ssequence
+                                    (Sset _t1
+                                      (Ebinop Oand (Etempvar _t1 tulong)
+                                        (Econst_long (Int64.repr 288230376151711743) tulong)
+                                        tulong))
+                                    (Ssequence
+                                      (Sset _z0
+                                        (Ebinop Oor (Etempvar _z0 tulong)
+                                          (Etempvar _t1 tulong) tulong))
+                                      (Ssequence
+                                        (Sset _z1
+                                          (Ebinop Oand (Etempvar _z1 tulong)
+                                            (Etempvar _t1 tulong) tulong))
+                                        (Ssequence
+                                          (Sset _t3
+                                            (Ebinop Oadd
+                                              (Etempvar _t3 tulong)
+                                              (Ebinop Oshr
+                                                (Etempvar _t2 tulong)
+                                                (Econst_int (Int.repr 58) tint)
+                                                tulong) tulong))
+                                          (Ssequence
+                                            (Sset _t2
+                                              (Ebinop Oand
+                                                (Etempvar _t2 tulong)
+                                                (Econst_long (Int64.repr 288230376151711743) tulong)
+                                                tulong))
+                                            (Ssequence
+                                              (Sset _z0
+                                                (Ebinop Oor
+                                                  (Etempvar _z0 tulong)
+                                                  (Etempvar _t2 tulong)
+                                                  tulong))
+                                              (Ssequence
+                                                (Sset _z1
+                                                  (Ebinop Oand
+                                                    (Etempvar _z1 tulong)
+                                                    (Etempvar _t2 tulong)
+                                                    tulong))
+                                                (Ssequence
+                                                  (Sset _t4
+                                                    (Ebinop Oadd
+                                                      (Etempvar _t4 tulong)
+                                                      (Ebinop Oshr
+                                                        (Etempvar _t3 tulong)
+                                                        (Econst_int (Int.repr 58) tint)
+                                                        tulong) tulong))
+                                                  (Ssequence
+                                                    (Sset _t3
+                                                      (Ebinop Oand
+                                                        (Etempvar _t3 tulong)
+                                                        (Econst_long (Int64.repr 288230376151711743) tulong)
+                                                        tulong))
+                                                    (Ssequence
+                                                      (Sset _z0
+                                                        (Ebinop Oor
+                                                          (Etempvar _z0 tulong)
+                                                          (Etempvar _t3 tulong)
+                                                          tulong))
+                                                      (Ssequence
+                                                        (Sset _z1
+                                                          (Ebinop Oand
+                                                            (Etempvar _z1 tulong)
+                                                            (Etempvar _t3 tulong)
+                                                            tulong))
+                                                        (Ssequence
+                                                          (Sset _t5
+                                                            (Ebinop Oadd
+                                                              (Etempvar _t5 tulong)
+                                                              (Ebinop Oshr
+                                                                (Etempvar _t4 tulong)
+                                                                (Econst_int (Int.repr 58) tint)
+                                                                tulong)
+                                                              tulong))
+                                                          (Ssequence
+                                                            (Sset _t4
+                                                              (Ebinop Oand
+                                                                (Etempvar _t4 tulong)
+                                                                (Econst_long (Int64.repr 288230376151711743) tulong)
+                                                                tulong))
+                                                            (Ssequence
+                                                              (Sset _z0
+                                                                (Ebinop Oor
+                                                                  (Etempvar _z0 tulong)
+                                                                  (Etempvar _t4 tulong)
+                                                                  tulong))
+                                                              (Ssequence
+                                                                (Sset _z1
+                                                                  (Ebinop Oand
+                                                                    (Etempvar _z1 tulong)
+                                                                    (Etempvar _t4 tulong)
+                                                                    tulong))
+                                                                (Ssequence
+                                                                  (Sset _t6
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _t6 tulong)
+                                                                    (Ebinop Oshr
+                                                                    (Etempvar _t5 tulong)
+                                                                    (Econst_int (Int.repr 58) tint)
+                                                                    tulong)
+                                                                    tulong))
+                                                                  (Ssequence
+                                                                    (Sset _t5
+                                                                    (Ebinop Oand
+                                                                    (Etempvar _t5 tulong)
+                                                                    (Econst_long (Int64.repr 288230376151711743) tulong)
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _z0
+                                                                    (Ebinop Oor
+                                                                    (Etempvar _z0 tulong)
+                                                                    (Etempvar _t5 tulong)
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _z1
+                                                                    (Ebinop Oand
+                                                                    (Etempvar _z1 tulong)
+                                                                    (Etempvar _t5 tulong)
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t7
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _t7 tulong)
+                                                                    (Ebinop Oshr
+                                                                    (Etempvar _t6 tulong)
+                                                                    (Econst_int (Int.repr 58) tint)
+                                                                    tulong)
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t6
+                                                                    (Ebinop Oand
+                                                                    (Etempvar _t6 tulong)
+                                                                    (Econst_long (Int64.repr 288230376151711743) tulong)
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _z0
+                                                                    (Ebinop Oor
+                                                                    (Etempvar _z0 tulong)
+                                                                    (Etempvar _t6 tulong)
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _z1
+                                                                    (Ebinop Oand
+                                                                    (Etempvar _z1 tulong)
+                                                                    (Etempvar _t6 tulong)
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t8
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _t8 tulong)
+                                                                    (Ebinop Oshr
+                                                                    (Etempvar _t7 tulong)
+                                                                    (Econst_int (Int.repr 58) tint)
+                                                                    tulong)
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t7
+                                                                    (Ebinop Oand
+                                                                    (Etempvar _t7 tulong)
+                                                                    (Econst_long (Int64.repr 288230376151711743) tulong)
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _z0
+                                                                    (Ebinop Oor
+                                                                    (Etempvar _z0 tulong)
+                                                                    (Etempvar _t7 tulong)
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _z1
+                                                                    (Ebinop Oand
+                                                                    (Etempvar _z1 tulong)
+                                                                    (Etempvar _t7 tulong)
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _z0
+                                                                    (Ebinop Oor
+                                                                    (Etempvar _z0 tulong)
+                                                                    (Etempvar _t8 tulong)
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _z1
+                                                                    (Ebinop Oand
+                                                                    (Etempvar _z1 tulong)
+                                                                    (Ebinop Oxor
+                                                                    (Etempvar _t8 tulong)
+                                                                    (Econst_long (Int64.repr 144115188075855872) tulong)
+                                                                    tulong)
+                                                                    tulong))
+                                                                    (Sreturn (Some 
+                                                                    (Ebinop Oor
+                                                                    (Ebinop Oeq
+                                                                    (Etempvar _z0 tulong)
+                                                                    (Econst_int (Int.repr 0) tint)
+                                                                    tint)
+                                                                    (Ebinop Oeq
+                                                                    (Etempvar _z1 tulong)
+                                                                    (Econst_long (Int64.repr 288230376151711743) tulong)
+                                                                    tint)
+                                                                    tint)))))))))))))))))))))))))))))))))))))))))))))))))
+|}.
+
+Definition f_secp521r1_fe_impl_normalizes_to_zero_var := {|
+  fn_return := tint;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_fe noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := ((_t0, tulong) :: (_t8, tulong) :: (_t1, tulong) ::
+               (_t2, tulong) :: (_t3, tulong) :: (_t4, tulong) ::
+               (_t5, tulong) :: (_t6, tulong) :: (_t7, tulong) ::
+               (_z0, tulong) :: (_z1, tulong) :: (_x, tulong) :: nil);
+  fn_body :=
+(Ssequence
+  (Sset _t0
+    (Ederef
+      (Ebinop Oadd
+        (Efield
+          (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+            (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+        (Econst_int (Int.repr 0) tint) (tptr tulong)) tulong))
+  (Ssequence
+    (Sset _t8
+      (Ederef
+        (Ebinop Oadd
+          (Efield
+            (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+              (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+          (Econst_int (Int.repr 8) tint) (tptr tulong)) tulong))
+    (Ssequence
+      (Sset _x
+        (Ebinop Oshr (Etempvar _t8 tulong) (Econst_int (Int.repr 57) tint)
+          tulong))
+      (Ssequence
+        (Sset _t0
+          (Ebinop Oadd (Etempvar _t0 tulong) (Etempvar _x tulong) tulong))
+        (Ssequence
+          (Sset _z0
+            (Ebinop Oand (Etempvar _t0 tulong)
+              (Econst_long (Int64.repr 288230376151711743) tulong) tulong))
+          (Ssequence
+            (Sset _z1 (Etempvar _z0 tulong))
+            (Ssequence
+              (Sifthenelse (Ebinop Oand
+                             (Ebinop One (Etempvar _z0 tulong)
+                               (Econst_int (Int.repr 0) tint) tint)
+                             (Ebinop One (Etempvar _z1 tulong)
+                               (Econst_long (Int64.repr 288230376151711743) tulong)
+                               tint) tint)
+                (Sreturn (Some (Econst_int (Int.repr 0) tint)))
+                Sskip)
+              (Ssequence
+                (Sset _t1
+                  (Ederef
+                    (Ebinop Oadd
+                      (Efield
+                        (Ederef
+                          (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                          (Tstruct _secp521r1_fe noattr)) _n
+                        (tarray tulong 9)) (Econst_int (Int.repr 1) tint)
+                      (tptr tulong)) tulong))
+                (Ssequence
+                  (Sset _t2
+                    (Ederef
+                      (Ebinop Oadd
+                        (Efield
+                          (Ederef
+                            (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                            (Tstruct _secp521r1_fe noattr)) _n
+                          (tarray tulong 9)) (Econst_int (Int.repr 2) tint)
+                        (tptr tulong)) tulong))
+                  (Ssequence
+                    (Sset _t3
+                      (Ederef
+                        (Ebinop Oadd
+                          (Efield
+                            (Ederef
+                              (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                              (Tstruct _secp521r1_fe noattr)) _n
+                            (tarray tulong 9)) (Econst_int (Int.repr 3) tint)
+                          (tptr tulong)) tulong))
+                    (Ssequence
+                      (Sset _t4
+                        (Ederef
+                          (Ebinop Oadd
+                            (Efield
+                              (Ederef
+                                (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                (Tstruct _secp521r1_fe noattr)) _n
+                              (tarray tulong 9))
+                            (Econst_int (Int.repr 4) tint) (tptr tulong))
+                          tulong))
+                      (Ssequence
+                        (Sset _t5
+                          (Ederef
+                            (Ebinop Oadd
+                              (Efield
+                                (Ederef
+                                  (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                  (Tstruct _secp521r1_fe noattr)) _n
+                                (tarray tulong 9))
+                              (Econst_int (Int.repr 5) tint) (tptr tulong))
+                            tulong))
+                        (Ssequence
+                          (Sset _t6
+                            (Ederef
+                              (Ebinop Oadd
+                                (Efield
+                                  (Ederef
+                                    (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                    (Tstruct _secp521r1_fe noattr)) _n
+                                  (tarray tulong 9))
+                                (Econst_int (Int.repr 6) tint) (tptr tulong))
+                              tulong))
+                          (Ssequence
+                            (Sset _t7
+                              (Ederef
+                                (Ebinop Oadd
+                                  (Efield
+                                    (Ederef
+                                      (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                      (Tstruct _secp521r1_fe noattr)) _n
+                                    (tarray tulong 9))
+                                  (Econst_int (Int.repr 7) tint)
+                                  (tptr tulong)) tulong))
+                            (Ssequence
+                              (Sset _t8
+                                (Ebinop Oand (Etempvar _t8 tulong)
+                                  (Econst_long (Int64.repr 144115188075855871) tulong)
+                                  tulong))
+                              (Ssequence
+                                (Sset _t1
+                                  (Ebinop Oadd (Etempvar _t1 tulong)
+                                    (Ebinop Oshr (Etempvar _t0 tulong)
+                                      (Econst_int (Int.repr 58) tint) tulong)
+                                    tulong))
+                                (Ssequence
+                                  (Sset _t2
+                                    (Ebinop Oadd (Etempvar _t2 tulong)
+                                      (Ebinop Oshr (Etempvar _t1 tulong)
+                                        (Econst_int (Int.repr 58) tint)
+                                        tulong) tulong))
+                                  (Ssequence
+                                    (Sset _t1
+                                      (Ebinop Oand (Etempvar _t1 tulong)
+                                        (Econst_long (Int64.repr 288230376151711743) tulong)
+                                        tulong))
+                                    (Ssequence
+                                      (Sset _z0
+                                        (Ebinop Oor (Etempvar _z0 tulong)
+                                          (Etempvar _t1 tulong) tulong))
+                                      (Ssequence
+                                        (Sset _z1
+                                          (Ebinop Oand (Etempvar _z1 tulong)
+                                            (Etempvar _t1 tulong) tulong))
+                                        (Ssequence
+                                          (Sset _t3
+                                            (Ebinop Oadd
+                                              (Etempvar _t3 tulong)
+                                              (Ebinop Oshr
+                                                (Etempvar _t2 tulong)
+                                                (Econst_int (Int.repr 58) tint)
+                                                tulong) tulong))
+                                          (Ssequence
+                                            (Sset _t2
+                                              (Ebinop Oand
+                                                (Etempvar _t2 tulong)
+                                                (Econst_long (Int64.repr 288230376151711743) tulong)
+                                                tulong))
+                                            (Ssequence
+                                              (Sset _z0
+                                                (Ebinop Oor
+                                                  (Etempvar _z0 tulong)
+                                                  (Etempvar _t2 tulong)
+                                                  tulong))
+                                              (Ssequence
+                                                (Sset _z1
+                                                  (Ebinop Oand
+                                                    (Etempvar _z1 tulong)
+                                                    (Etempvar _t2 tulong)
+                                                    tulong))
+                                                (Ssequence
+                                                  (Sset _t4
+                                                    (Ebinop Oadd
+                                                      (Etempvar _t4 tulong)
+                                                      (Ebinop Oshr
+                                                        (Etempvar _t3 tulong)
+                                                        (Econst_int (Int.repr 58) tint)
+                                                        tulong) tulong))
+                                                  (Ssequence
+                                                    (Sset _t3
+                                                      (Ebinop Oand
+                                                        (Etempvar _t3 tulong)
+                                                        (Econst_long (Int64.repr 288230376151711743) tulong)
+                                                        tulong))
+                                                    (Ssequence
+                                                      (Sset _z0
+                                                        (Ebinop Oor
+                                                          (Etempvar _z0 tulong)
+                                                          (Etempvar _t3 tulong)
+                                                          tulong))
+                                                      (Ssequence
+                                                        (Sset _z1
+                                                          (Ebinop Oand
+                                                            (Etempvar _z1 tulong)
+                                                            (Etempvar _t3 tulong)
+                                                            tulong))
+                                                        (Ssequence
+                                                          (Sset _t5
+                                                            (Ebinop Oadd
+                                                              (Etempvar _t5 tulong)
+                                                              (Ebinop Oshr
+                                                                (Etempvar _t4 tulong)
+                                                                (Econst_int (Int.repr 58) tint)
+                                                                tulong)
+                                                              tulong))
+                                                          (Ssequence
+                                                            (Sset _t4
+                                                              (Ebinop Oand
+                                                                (Etempvar _t4 tulong)
+                                                                (Econst_long (Int64.repr 288230376151711743) tulong)
+                                                                tulong))
+                                                            (Ssequence
+                                                              (Sset _z0
+                                                                (Ebinop Oor
+                                                                  (Etempvar _z0 tulong)
+                                                                  (Etempvar _t4 tulong)
+                                                                  tulong))
+                                                              (Ssequence
+                                                                (Sset _z1
+                                                                  (Ebinop Oand
+                                                                    (Etempvar _z1 tulong)
+                                                                    (Etempvar _t4 tulong)
+                                                                    tulong))
+                                                                (Ssequence
+                                                                  (Sset _t6
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _t6 tulong)
+                                                                    (Ebinop Oshr
+                                                                    (Etempvar _t5 tulong)
+                                                                    (Econst_int (Int.repr 58) tint)
+                                                                    tulong)
+                                                                    tulong))
+                                                                  (Ssequence
+                                                                    (Sset _t5
+                                                                    (Ebinop Oand
+                                                                    (Etempvar _t5 tulong)
+                                                                    (Econst_long (Int64.repr 288230376151711743) tulong)
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _z0
+                                                                    (Ebinop Oor
+                                                                    (Etempvar _z0 tulong)
+                                                                    (Etempvar _t5 tulong)
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _z1
+                                                                    (Ebinop Oand
+                                                                    (Etempvar _z1 tulong)
+                                                                    (Etempvar _t5 tulong)
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t7
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _t7 tulong)
+                                                                    (Ebinop Oshr
+                                                                    (Etempvar _t6 tulong)
+                                                                    (Econst_int (Int.repr 58) tint)
+                                                                    tulong)
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t6
+                                                                    (Ebinop Oand
+                                                                    (Etempvar _t6 tulong)
+                                                                    (Econst_long (Int64.repr 288230376151711743) tulong)
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _z0
+                                                                    (Ebinop Oor
+                                                                    (Etempvar _z0 tulong)
+                                                                    (Etempvar _t6 tulong)
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _z1
+                                                                    (Ebinop Oand
+                                                                    (Etempvar _z1 tulong)
+                                                                    (Etempvar _t6 tulong)
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t8
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _t8 tulong)
+                                                                    (Ebinop Oshr
+                                                                    (Etempvar _t7 tulong)
+                                                                    (Econst_int (Int.repr 58) tint)
+                                                                    tulong)
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _t7
+                                                                    (Ebinop Oand
+                                                                    (Etempvar _t7 tulong)
+                                                                    (Econst_long (Int64.repr 288230376151711743) tulong)
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _z0
+                                                                    (Ebinop Oor
+                                                                    (Etempvar _z0 tulong)
+                                                                    (Etempvar _t7 tulong)
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _z1
+                                                                    (Ebinop Oand
+                                                                    (Etempvar _z1 tulong)
+                                                                    (Etempvar _t7 tulong)
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _z0
+                                                                    (Ebinop Oor
+                                                                    (Etempvar _z0 tulong)
+                                                                    (Etempvar _t8 tulong)
+                                                                    tulong))
+                                                                    (Ssequence
+                                                                    (Sset _z1
+                                                                    (Ebinop Oand
+                                                                    (Etempvar _z1 tulong)
+                                                                    (Ebinop Oxor
+                                                                    (Etempvar _t8 tulong)
+                                                                    (Econst_long (Int64.repr 144115188075855872) tulong)
+                                                                    tulong)
+                                                                    tulong))
+                                                                    (Sreturn (Some 
+                                                                    (Ebinop Oor
+                                                                    (Ebinop Oeq
+                                                                    (Etempvar _z0 tulong)
+                                                                    (Econst_int (Int.repr 0) tint)
+                                                                    tint)
+                                                                    (Ebinop Oeq
+                                                                    (Etempvar _z1 tulong)
+                                                                    (Econst_long (Int64.repr 288230376151711743) tulong)
+                                                                    tint)
+                                                                    tint)))))))))))))))))))))))))))))))))))))))))))))))))
+|}.
+
+Definition f_secp521r1_fe_impl_set_int_unchecked := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_fe noattr))) :: (_a, tint) ::
+                nil);
+  fn_vars := nil;
+  fn_temps := ((_i, tint) :: nil);
+  fn_body :=
+(Ssequence
+  (Sassign
+    (Ederef
+      (Ebinop Oadd
+        (Efield
+          (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+            (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+        (Econst_int (Int.repr 0) tint) (tptr tulong)) tulong)
+    (Etempvar _a tint))
+  (Ssequence
+    (Sset _i (Econst_int (Int.repr 1) tint))
+    (Sloop
+      (Ssequence
+        (Sifthenelse (Ebinop Olt (Etempvar _i tint)
+                       (Econst_int (Int.repr 9) tint) tint)
+          Sskip
+          Sbreak)
+        (Sassign
+          (Ederef
+            (Ebinop Oadd
+              (Efield
+                (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                  (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+              (Etempvar _i tint) (tptr tulong)) tulong)
+          (Econst_int (Int.repr 0) tint)))
+      (Sset _i
+        (Ebinop Oadd (Etempvar _i tint) (Econst_int (Int.repr 1) tint) tint)))))
+|}.
+
+Definition f_secp521r1_fe_impl_is_zero := {|
+  fn_return := tint;
+  fn_callconv := cc_default;
+  fn_params := ((_a, (tptr (Tstruct _secp521r1_fe noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := ((_z, tulong) :: (_i, tint) :: (_t'1, tulong) :: nil);
+  fn_body :=
+(Ssequence
+  (Sset _z (Ecast (Econst_int (Int.repr 0) tint) tulong))
+  (Ssequence
+    (Ssequence
+      (Sset _i (Econst_int (Int.repr 0) tint))
+      (Sloop
+        (Ssequence
+          (Sifthenelse (Ebinop Olt (Etempvar _i tint)
+                         (Econst_int (Int.repr 9) tint) tint)
+            Sskip
+            Sbreak)
+          (Ssequence
+            (Sset _t'1
+              (Ederef
+                (Ebinop Oadd
+                  (Efield
+                    (Ederef
+                      (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                      (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                  (Etempvar _i tint) (tptr tulong)) tulong))
+            (Sset _z
+              (Ebinop Oor (Etempvar _z tulong) (Etempvar _t'1 tulong) tulong))))
+        (Sset _i
+          (Ebinop Oadd (Etempvar _i tint) (Econst_int (Int.repr 1) tint)
+            tint))))
+    (Sreturn (Some (Ebinop Oeq (Etempvar _z tulong)
+                     (Econst_int (Int.repr 0) tint) tint)))))
+|}.
+
+Definition f_secp521r1_fe_impl_is_odd := {|
+  fn_return := tint;
+  fn_callconv := cc_default;
+  fn_params := ((_a, (tptr (Tstruct _secp521r1_fe noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := ((_t'1, tulong) :: nil);
+  fn_body :=
+(Ssequence
+  (Sset _t'1
+    (Ederef
+      (Ebinop Oadd
+        (Efield
+          (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+            (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+        (Econst_int (Int.repr 0) tint) (tptr tulong)) tulong))
+  (Sreturn (Some (Ebinop Oand (Etempvar _t'1 tulong)
+                   (Econst_int (Int.repr 1) tint) tulong))))
+|}.
+
+Definition f_secp521r1_fe_impl_cmp_var := {|
+  fn_return := tint;
+  fn_callconv := cc_default;
+  fn_params := ((_a, (tptr (Tstruct _secp521r1_fe noattr))) ::
+                (_b, (tptr (Tstruct _secp521r1_fe noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := ((_i, tint) :: (_t'4, tulong) :: (_t'3, tulong) ::
+               (_t'2, tulong) :: (_t'1, tulong) :: nil);
+  fn_body :=
+(Ssequence
+  (Ssequence
+    (Sset _i (Econst_int (Int.repr 8) tint))
+    (Sloop
+      (Ssequence
+        (Sifthenelse (Ebinop Oge (Etempvar _i tint)
+                       (Econst_int (Int.repr 0) tint) tint)
+          Sskip
+          Sbreak)
+        (Ssequence
+          (Ssequence
+            (Sset _t'3
+              (Ederef
+                (Ebinop Oadd
+                  (Efield
+                    (Ederef
+                      (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                      (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                  (Etempvar _i tint) (tptr tulong)) tulong))
+            (Ssequence
+              (Sset _t'4
+                (Ederef
+                  (Ebinop Oadd
+                    (Efield
+                      (Ederef
+                        (Etempvar _b (tptr (Tstruct _secp521r1_fe noattr)))
+                        (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                    (Etempvar _i tint) (tptr tulong)) tulong))
+              (Sifthenelse (Ebinop Ogt (Etempvar _t'3 tulong)
+                             (Etempvar _t'4 tulong) tint)
+                (Sreturn (Some (Econst_int (Int.repr 1) tint)))
+                Sskip)))
+          (Ssequence
+            (Sset _t'1
+              (Ederef
+                (Ebinop Oadd
+                  (Efield
+                    (Ederef
+                      (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                      (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                  (Etempvar _i tint) (tptr tulong)) tulong))
+            (Ssequence
+              (Sset _t'2
+                (Ederef
+                  (Ebinop Oadd
+                    (Efield
+                      (Ederef
+                        (Etempvar _b (tptr (Tstruct _secp521r1_fe noattr)))
+                        (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                    (Etempvar _i tint) (tptr tulong)) tulong))
+              (Sifthenelse (Ebinop Olt (Etempvar _t'1 tulong)
+                             (Etempvar _t'2 tulong) tint)
+                (Sreturn (Some (Eunop Oneg (Econst_int (Int.repr 1) tint)
+                                 tint)))
+                Sskip)))))
+      (Sset _i
+        (Ebinop Osub (Etempvar _i tint) (Econst_int (Int.repr 1) tint) tint))))
+  (Sreturn (Some (Econst_int (Int.repr 0) tint))))
+|}.
+
+Definition f_secp521r1_fe_impl_set_b66_mod := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_fe noattr))) ::
+                (_a, (tptr tuchar)) :: nil);
+  fn_vars := nil;
+  fn_temps := ((_t'75, tuchar) :: (_t'74, tuchar) :: (_t'73, tuchar) ::
+               (_t'72, tuchar) :: (_t'71, tuchar) :: (_t'70, tuchar) ::
+               (_t'69, tuchar) :: (_t'68, tuchar) :: (_t'67, tuchar) ::
+               (_t'66, tuchar) :: (_t'65, tuchar) :: (_t'64, tuchar) ::
+               (_t'63, tuchar) :: (_t'62, tuchar) :: (_t'61, tuchar) ::
+               (_t'60, tuchar) :: (_t'59, tuchar) :: (_t'58, tuchar) ::
+               (_t'57, tuchar) :: (_t'56, tuchar) :: (_t'55, tuchar) ::
+               (_t'54, tuchar) :: (_t'53, tuchar) :: (_t'52, tuchar) ::
+               (_t'51, tuchar) :: (_t'50, tuchar) :: (_t'49, tuchar) ::
+               (_t'48, tuchar) :: (_t'47, tuchar) :: (_t'46, tuchar) ::
+               (_t'45, tuchar) :: (_t'44, tuchar) :: (_t'43, tuchar) ::
+               (_t'42, tuchar) :: (_t'41, tuchar) :: (_t'40, tuchar) ::
+               (_t'39, tuchar) :: (_t'38, tuchar) :: (_t'37, tuchar) ::
+               (_t'36, tuchar) :: (_t'35, tuchar) :: (_t'34, tuchar) ::
+               (_t'33, tuchar) :: (_t'32, tuchar) :: (_t'31, tuchar) ::
+               (_t'30, tuchar) :: (_t'29, tuchar) :: (_t'28, tuchar) ::
+               (_t'27, tuchar) :: (_t'26, tuchar) :: (_t'25, tuchar) ::
+               (_t'24, tuchar) :: (_t'23, tuchar) :: (_t'22, tuchar) ::
+               (_t'21, tuchar) :: (_t'20, tuchar) :: (_t'19, tuchar) ::
+               (_t'18, tuchar) :: (_t'17, tuchar) :: (_t'16, tuchar) ::
+               (_t'15, tuchar) :: (_t'14, tuchar) :: (_t'13, tuchar) ::
+               (_t'12, tuchar) :: (_t'11, tuchar) :: (_t'10, tuchar) ::
+               (_t'9, tuchar) :: (_t'8, tuchar) :: (_t'7, tuchar) ::
+               (_t'6, tuchar) :: (_t'5, tuchar) :: (_t'4, tuchar) ::
+               (_t'3, tulong) :: (_t'2, tulong) :: (_t'1, tulong) :: nil);
+  fn_body :=
+(Ssequence
+  (Ssequence
+    (Sset _t'68
+      (Ederef
+        (Ebinop Oadd (Etempvar _a (tptr tuchar))
+          (Econst_int (Int.repr 65) tint) (tptr tuchar)) tuchar))
+    (Ssequence
+      (Sset _t'69
+        (Ederef
+          (Ebinop Oadd (Etempvar _a (tptr tuchar))
+            (Econst_int (Int.repr 64) tint) (tptr tuchar)) tuchar))
+      (Ssequence
+        (Sset _t'70
+          (Ederef
+            (Ebinop Oadd (Etempvar _a (tptr tuchar))
+              (Econst_int (Int.repr 63) tint) (tptr tuchar)) tuchar))
+        (Ssequence
+          (Sset _t'71
+            (Ederef
+              (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                (Econst_int (Int.repr 62) tint) (tptr tuchar)) tuchar))
+          (Ssequence
+            (Sset _t'72
+              (Ederef
+                (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                  (Econst_int (Int.repr 61) tint) (tptr tuchar)) tuchar))
+            (Ssequence
+              (Sset _t'73
+                (Ederef
+                  (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                    (Econst_int (Int.repr 60) tint) (tptr tuchar)) tuchar))
+              (Ssequence
+                (Sset _t'74
+                  (Ederef
+                    (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                      (Econst_int (Int.repr 59) tint) (tptr tuchar)) tuchar))
+                (Ssequence
+                  (Sset _t'75
+                    (Ederef
+                      (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                        (Econst_int (Int.repr 58) tint) (tptr tuchar))
+                      tuchar))
+                  (Sassign
+                    (Ederef
+                      (Ebinop Oadd
+                        (Efield
+                          (Ederef
+                            (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                            (Tstruct _secp521r1_fe noattr)) _n
+                          (tarray tulong 9)) (Econst_int (Int.repr 0) tint)
+                        (tptr tulong)) tulong)
+                    (Ebinop Oor
+                      (Ebinop Oor
+                        (Ebinop Oor
+                          (Ebinop Oor
+                            (Ebinop Oor
+                              (Ebinop Oor
+                                (Ebinop Oor
+                                  (Ecast (Etempvar _t'68 tuchar) tulong)
+                                  (Ebinop Oshl
+                                    (Ecast (Etempvar _t'69 tuchar) tulong)
+                                    (Econst_int (Int.repr 8) tint) tulong)
+                                  tulong)
+                                (Ebinop Oshl
+                                  (Ecast (Etempvar _t'70 tuchar) tulong)
+                                  (Econst_int (Int.repr 16) tint) tulong)
+                                tulong)
+                              (Ebinop Oshl
+                                (Ecast (Etempvar _t'71 tuchar) tulong)
+                                (Econst_int (Int.repr 24) tint) tulong)
+                              tulong)
+                            (Ebinop Oshl
+                              (Ecast (Etempvar _t'72 tuchar) tulong)
+                              (Econst_int (Int.repr 32) tint) tulong) tulong)
+                          (Ebinop Oshl (Ecast (Etempvar _t'73 tuchar) tulong)
+                            (Econst_int (Int.repr 40) tint) tulong) tulong)
+                        (Ebinop Oshl (Ecast (Etempvar _t'74 tuchar) tulong)
+                          (Econst_int (Int.repr 48) tint) tulong) tulong)
+                      (Ebinop Oshl
+                        (Ebinop Oand (Ecast (Etempvar _t'75 tuchar) tulong)
+                          (Econst_int (Int.repr 3) tint) tulong)
+                        (Econst_int (Int.repr 56) tint) tulong) tulong))))))))))
+  (Ssequence
+    (Ssequence
+      (Sset _t'60
+        (Ederef
+          (Ebinop Oadd (Etempvar _a (tptr tuchar))
+            (Econst_int (Int.repr 58) tint) (tptr tuchar)) tuchar))
+      (Ssequence
+        (Sset _t'61
+          (Ederef
+            (Ebinop Oadd (Etempvar _a (tptr tuchar))
+              (Econst_int (Int.repr 57) tint) (tptr tuchar)) tuchar))
+        (Ssequence
+          (Sset _t'62
+            (Ederef
+              (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                (Econst_int (Int.repr 56) tint) (tptr tuchar)) tuchar))
+          (Ssequence
+            (Sset _t'63
+              (Ederef
+                (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                  (Econst_int (Int.repr 55) tint) (tptr tuchar)) tuchar))
+            (Ssequence
+              (Sset _t'64
+                (Ederef
+                  (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                    (Econst_int (Int.repr 54) tint) (tptr tuchar)) tuchar))
+              (Ssequence
+                (Sset _t'65
+                  (Ederef
+                    (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                      (Econst_int (Int.repr 53) tint) (tptr tuchar)) tuchar))
+                (Ssequence
+                  (Sset _t'66
+                    (Ederef
+                      (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                        (Econst_int (Int.repr 52) tint) (tptr tuchar))
+                      tuchar))
+                  (Ssequence
+                    (Sset _t'67
+                      (Ederef
+                        (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                          (Econst_int (Int.repr 51) tint) (tptr tuchar))
+                        tuchar))
+                    (Sassign
+                      (Ederef
+                        (Ebinop Oadd
+                          (Efield
+                            (Ederef
+                              (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                              (Tstruct _secp521r1_fe noattr)) _n
+                            (tarray tulong 9)) (Econst_int (Int.repr 1) tint)
+                          (tptr tulong)) tulong)
+                      (Ebinop Oor
+                        (Ebinop Oor
+                          (Ebinop Oor
+                            (Ebinop Oor
+                              (Ebinop Oor
+                                (Ebinop Oor
+                                  (Ebinop Oor
+                                    (Ebinop Oand
+                                      (Ebinop Oshr
+                                        (Ecast (Etempvar _t'60 tuchar)
+                                          tulong)
+                                        (Econst_int (Int.repr 2) tint)
+                                        tulong)
+                                      (Econst_int (Int.repr 63) tint) tulong)
+                                    (Ebinop Oshl
+                                      (Ecast (Etempvar _t'61 tuchar) tulong)
+                                      (Econst_int (Int.repr 6) tint) tulong)
+                                    tulong)
+                                  (Ebinop Oshl
+                                    (Ecast (Etempvar _t'62 tuchar) tulong)
+                                    (Econst_int (Int.repr 14) tint) tulong)
+                                  tulong)
+                                (Ebinop Oshl
+                                  (Ecast (Etempvar _t'63 tuchar) tulong)
+                                  (Econst_int (Int.repr 22) tint) tulong)
+                                tulong)
+                              (Ebinop Oshl
+                                (Ecast (Etempvar _t'64 tuchar) tulong)
+                                (Econst_int (Int.repr 30) tint) tulong)
+                              tulong)
+                            (Ebinop Oshl
+                              (Ecast (Etempvar _t'65 tuchar) tulong)
+                              (Econst_int (Int.repr 38) tint) tulong) tulong)
+                          (Ebinop Oshl (Ecast (Etempvar _t'66 tuchar) tulong)
+                            (Econst_int (Int.repr 46) tint) tulong) tulong)
+                        (Ebinop Oshl
+                          (Ebinop Oand (Ecast (Etempvar _t'67 tuchar) tulong)
+                            (Econst_int (Int.repr 15) tint) tulong)
+                          (Econst_int (Int.repr 54) tint) tulong) tulong))))))))))
+    (Ssequence
+      (Ssequence
+        (Sset _t'52
+          (Ederef
+            (Ebinop Oadd (Etempvar _a (tptr tuchar))
+              (Econst_int (Int.repr 51) tint) (tptr tuchar)) tuchar))
+        (Ssequence
+          (Sset _t'53
+            (Ederef
+              (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                (Econst_int (Int.repr 50) tint) (tptr tuchar)) tuchar))
+          (Ssequence
+            (Sset _t'54
+              (Ederef
+                (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                  (Econst_int (Int.repr 49) tint) (tptr tuchar)) tuchar))
+            (Ssequence
+              (Sset _t'55
+                (Ederef
+                  (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                    (Econst_int (Int.repr 48) tint) (tptr tuchar)) tuchar))
+              (Ssequence
+                (Sset _t'56
+                  (Ederef
+                    (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                      (Econst_int (Int.repr 47) tint) (tptr tuchar)) tuchar))
+                (Ssequence
+                  (Sset _t'57
+                    (Ederef
+                      (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                        (Econst_int (Int.repr 46) tint) (tptr tuchar))
+                      tuchar))
+                  (Ssequence
+                    (Sset _t'58
+                      (Ederef
+                        (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                          (Econst_int (Int.repr 45) tint) (tptr tuchar))
+                        tuchar))
+                    (Ssequence
+                      (Sset _t'59
+                        (Ederef
+                          (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                            (Econst_int (Int.repr 44) tint) (tptr tuchar))
+                          tuchar))
+                      (Sassign
+                        (Ederef
+                          (Ebinop Oadd
+                            (Efield
+                              (Ederef
+                                (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                (Tstruct _secp521r1_fe noattr)) _n
+                              (tarray tulong 9))
+                            (Econst_int (Int.repr 2) tint) (tptr tulong))
+                          tulong)
+                        (Ebinop Oor
+                          (Ebinop Oor
+                            (Ebinop Oor
+                              (Ebinop Oor
+                                (Ebinop Oor
+                                  (Ebinop Oor
+                                    (Ebinop Oor
+                                      (Ebinop Oand
+                                        (Ebinop Oshr
+                                          (Ecast (Etempvar _t'52 tuchar)
+                                            tulong)
+                                          (Econst_int (Int.repr 4) tint)
+                                          tulong)
+                                        (Econst_int (Int.repr 15) tint)
+                                        tulong)
+                                      (Ebinop Oshl
+                                        (Ecast (Etempvar _t'53 tuchar)
+                                          tulong)
+                                        (Econst_int (Int.repr 4) tint)
+                                        tulong) tulong)
+                                    (Ebinop Oshl
+                                      (Ecast (Etempvar _t'54 tuchar) tulong)
+                                      (Econst_int (Int.repr 12) tint) tulong)
+                                    tulong)
+                                  (Ebinop Oshl
+                                    (Ecast (Etempvar _t'55 tuchar) tulong)
+                                    (Econst_int (Int.repr 20) tint) tulong)
+                                  tulong)
+                                (Ebinop Oshl
+                                  (Ecast (Etempvar _t'56 tuchar) tulong)
+                                  (Econst_int (Int.repr 28) tint) tulong)
+                                tulong)
+                              (Ebinop Oshl
+                                (Ecast (Etempvar _t'57 tuchar) tulong)
+                                (Econst_int (Int.repr 36) tint) tulong)
+                              tulong)
+                            (Ebinop Oshl
+                              (Ecast (Etempvar _t'58 tuchar) tulong)
+                              (Econst_int (Int.repr 44) tint) tulong) tulong)
+                          (Ebinop Oshl
+                            (Ebinop Oand
+                              (Ecast (Etempvar _t'59 tuchar) tulong)
+                              (Econst_int (Int.repr 63) tint) tulong)
+                            (Econst_int (Int.repr 52) tint) tulong) tulong))))))))))
+      (Ssequence
+        (Ssequence
+          (Sset _t'44
+            (Ederef
+              (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                (Econst_int (Int.repr 44) tint) (tptr tuchar)) tuchar))
+          (Ssequence
+            (Sset _t'45
+              (Ederef
+                (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                  (Econst_int (Int.repr 43) tint) (tptr tuchar)) tuchar))
+            (Ssequence
+              (Sset _t'46
+                (Ederef
+                  (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                    (Econst_int (Int.repr 42) tint) (tptr tuchar)) tuchar))
+              (Ssequence
+                (Sset _t'47
+                  (Ederef
+                    (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                      (Econst_int (Int.repr 41) tint) (tptr tuchar)) tuchar))
+                (Ssequence
+                  (Sset _t'48
+                    (Ederef
+                      (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                        (Econst_int (Int.repr 40) tint) (tptr tuchar))
+                      tuchar))
+                  (Ssequence
+                    (Sset _t'49
+                      (Ederef
+                        (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                          (Econst_int (Int.repr 39) tint) (tptr tuchar))
+                        tuchar))
+                    (Ssequence
+                      (Sset _t'50
+                        (Ederef
+                          (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                            (Econst_int (Int.repr 38) tint) (tptr tuchar))
+                          tuchar))
+                      (Ssequence
+                        (Sset _t'51
+                          (Ederef
+                            (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                              (Econst_int (Int.repr 37) tint) (tptr tuchar))
+                            tuchar))
+                        (Sassign
+                          (Ederef
+                            (Ebinop Oadd
+                              (Efield
+                                (Ederef
+                                  (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                  (Tstruct _secp521r1_fe noattr)) _n
+                                (tarray tulong 9))
+                              (Econst_int (Int.repr 3) tint) (tptr tulong))
+                            tulong)
+                          (Ebinop Oor
+                            (Ebinop Oor
+                              (Ebinop Oor
+                                (Ebinop Oor
+                                  (Ebinop Oor
+                                    (Ebinop Oor
+                                      (Ebinop Oor
+                                        (Ebinop Oand
+                                          (Ebinop Oshr
+                                            (Ecast (Etempvar _t'44 tuchar)
+                                              tulong)
+                                            (Econst_int (Int.repr 6) tint)
+                                            tulong)
+                                          (Econst_int (Int.repr 3) tint)
+                                          tulong)
+                                        (Ebinop Oshl
+                                          (Ecast (Etempvar _t'45 tuchar)
+                                            tulong)
+                                          (Econst_int (Int.repr 2) tint)
+                                          tulong) tulong)
+                                      (Ebinop Oshl
+                                        (Ecast (Etempvar _t'46 tuchar)
+                                          tulong)
+                                        (Econst_int (Int.repr 10) tint)
+                                        tulong) tulong)
+                                    (Ebinop Oshl
+                                      (Ecast (Etempvar _t'47 tuchar) tulong)
+                                      (Econst_int (Int.repr 18) tint) tulong)
+                                    tulong)
+                                  (Ebinop Oshl
+                                    (Ecast (Etempvar _t'48 tuchar) tulong)
+                                    (Econst_int (Int.repr 26) tint) tulong)
+                                  tulong)
+                                (Ebinop Oshl
+                                  (Ecast (Etempvar _t'49 tuchar) tulong)
+                                  (Econst_int (Int.repr 34) tint) tulong)
+                                tulong)
+                              (Ebinop Oshl
+                                (Ecast (Etempvar _t'50 tuchar) tulong)
+                                (Econst_int (Int.repr 42) tint) tulong)
+                              tulong)
+                            (Ebinop Oshl
+                              (Ecast (Etempvar _t'51 tuchar) tulong)
+                              (Econst_int (Int.repr 50) tint) tulong) tulong))))))))))
+        (Ssequence
+          (Ssequence
+            (Sset _t'36
+              (Ederef
+                (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                  (Econst_int (Int.repr 36) tint) (tptr tuchar)) tuchar))
+            (Ssequence
+              (Sset _t'37
+                (Ederef
+                  (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                    (Econst_int (Int.repr 35) tint) (tptr tuchar)) tuchar))
+              (Ssequence
+                (Sset _t'38
+                  (Ederef
+                    (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                      (Econst_int (Int.repr 34) tint) (tptr tuchar)) tuchar))
+                (Ssequence
+                  (Sset _t'39
+                    (Ederef
+                      (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                        (Econst_int (Int.repr 33) tint) (tptr tuchar))
+                      tuchar))
+                  (Ssequence
+                    (Sset _t'40
+                      (Ederef
+                        (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                          (Econst_int (Int.repr 32) tint) (tptr tuchar))
+                        tuchar))
+                    (Ssequence
+                      (Sset _t'41
+                        (Ederef
+                          (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                            (Econst_int (Int.repr 31) tint) (tptr tuchar))
+                          tuchar))
+                      (Ssequence
+                        (Sset _t'42
+                          (Ederef
+                            (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                              (Econst_int (Int.repr 30) tint) (tptr tuchar))
+                            tuchar))
+                        (Ssequence
+                          (Sset _t'43
+                            (Ederef
+                              (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                                (Econst_int (Int.repr 29) tint)
+                                (tptr tuchar)) tuchar))
+                          (Sassign
+                            (Ederef
+                              (Ebinop Oadd
+                                (Efield
+                                  (Ederef
+                                    (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                    (Tstruct _secp521r1_fe noattr)) _n
+                                  (tarray tulong 9))
+                                (Econst_int (Int.repr 4) tint) (tptr tulong))
+                              tulong)
+                            (Ebinop Oor
+                              (Ebinop Oor
+                                (Ebinop Oor
+                                  (Ebinop Oor
+                                    (Ebinop Oor
+                                      (Ebinop Oor
+                                        (Ebinop Oor
+                                          (Ecast (Etempvar _t'36 tuchar)
+                                            tulong)
+                                          (Ebinop Oshl
+                                            (Ecast (Etempvar _t'37 tuchar)
+                                              tulong)
+                                            (Econst_int (Int.repr 8) tint)
+                                            tulong) tulong)
+                                        (Ebinop Oshl
+                                          (Ecast (Etempvar _t'38 tuchar)
+                                            tulong)
+                                          (Econst_int (Int.repr 16) tint)
+                                          tulong) tulong)
+                                      (Ebinop Oshl
+                                        (Ecast (Etempvar _t'39 tuchar)
+                                          tulong)
+                                        (Econst_int (Int.repr 24) tint)
+                                        tulong) tulong)
+                                    (Ebinop Oshl
+                                      (Ecast (Etempvar _t'40 tuchar) tulong)
+                                      (Econst_int (Int.repr 32) tint) tulong)
+                                    tulong)
+                                  (Ebinop Oshl
+                                    (Ecast (Etempvar _t'41 tuchar) tulong)
+                                    (Econst_int (Int.repr 40) tint) tulong)
+                                  tulong)
+                                (Ebinop Oshl
+                                  (Ecast (Etempvar _t'42 tuchar) tulong)
+                                  (Econst_int (Int.repr 48) tint) tulong)
+                                tulong)
+                              (Ebinop Oshl
+                                (Ebinop Oand
+                                  (Ecast (Etempvar _t'43 tuchar) tulong)
+                                  (Econst_int (Int.repr 3) tint) tulong)
+                                (Econst_int (Int.repr 56) tint) tulong)
+                              tulong))))))))))
+          (Ssequence
+            (Ssequence
+              (Sset _t'28
+                (Ederef
+                  (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                    (Econst_int (Int.repr 29) tint) (tptr tuchar)) tuchar))
+              (Ssequence
+                (Sset _t'29
+                  (Ederef
+                    (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                      (Econst_int (Int.repr 28) tint) (tptr tuchar)) tuchar))
+                (Ssequence
+                  (Sset _t'30
+                    (Ederef
+                      (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                        (Econst_int (Int.repr 27) tint) (tptr tuchar))
+                      tuchar))
+                  (Ssequence
+                    (Sset _t'31
+                      (Ederef
+                        (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                          (Econst_int (Int.repr 26) tint) (tptr tuchar))
+                        tuchar))
+                    (Ssequence
+                      (Sset _t'32
+                        (Ederef
+                          (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                            (Econst_int (Int.repr 25) tint) (tptr tuchar))
+                          tuchar))
+                      (Ssequence
+                        (Sset _t'33
+                          (Ederef
+                            (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                              (Econst_int (Int.repr 24) tint) (tptr tuchar))
+                            tuchar))
+                        (Ssequence
+                          (Sset _t'34
+                            (Ederef
+                              (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                                (Econst_int (Int.repr 23) tint)
+                                (tptr tuchar)) tuchar))
+                          (Ssequence
+                            (Sset _t'35
+                              (Ederef
+                                (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                                  (Econst_int (Int.repr 22) tint)
+                                  (tptr tuchar)) tuchar))
+                            (Sassign
+                              (Ederef
+                                (Ebinop Oadd
+                                  (Efield
+                                    (Ederef
+                                      (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                      (Tstruct _secp521r1_fe noattr)) _n
+                                    (tarray tulong 9))
+                                  (Econst_int (Int.repr 5) tint)
+                                  (tptr tulong)) tulong)
+                              (Ebinop Oor
+                                (Ebinop Oor
+                                  (Ebinop Oor
+                                    (Ebinop Oor
+                                      (Ebinop Oor
+                                        (Ebinop Oor
+                                          (Ebinop Oor
+                                            (Ebinop Oand
+                                              (Ebinop Oshr
+                                                (Ecast
+                                                  (Etempvar _t'28 tuchar)
+                                                  tulong)
+                                                (Econst_int (Int.repr 2) tint)
+                                                tulong)
+                                              (Econst_int (Int.repr 63) tint)
+                                              tulong)
+                                            (Ebinop Oshl
+                                              (Ecast (Etempvar _t'29 tuchar)
+                                                tulong)
+                                              (Econst_int (Int.repr 6) tint)
+                                              tulong) tulong)
+                                          (Ebinop Oshl
+                                            (Ecast (Etempvar _t'30 tuchar)
+                                              tulong)
+                                            (Econst_int (Int.repr 14) tint)
+                                            tulong) tulong)
+                                        (Ebinop Oshl
+                                          (Ecast (Etempvar _t'31 tuchar)
+                                            tulong)
+                                          (Econst_int (Int.repr 22) tint)
+                                          tulong) tulong)
+                                      (Ebinop Oshl
+                                        (Ecast (Etempvar _t'32 tuchar)
+                                          tulong)
+                                        (Econst_int (Int.repr 30) tint)
+                                        tulong) tulong)
+                                    (Ebinop Oshl
+                                      (Ecast (Etempvar _t'33 tuchar) tulong)
+                                      (Econst_int (Int.repr 38) tint) tulong)
+                                    tulong)
+                                  (Ebinop Oshl
+                                    (Ecast (Etempvar _t'34 tuchar) tulong)
+                                    (Econst_int (Int.repr 46) tint) tulong)
+                                  tulong)
+                                (Ebinop Oshl
+                                  (Ebinop Oand
+                                    (Ecast (Etempvar _t'35 tuchar) tulong)
+                                    (Econst_int (Int.repr 15) tint) tulong)
+                                  (Econst_int (Int.repr 54) tint) tulong)
+                                tulong))))))))))
+            (Ssequence
+              (Ssequence
+                (Sset _t'20
+                  (Ederef
+                    (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                      (Econst_int (Int.repr 22) tint) (tptr tuchar)) tuchar))
+                (Ssequence
+                  (Sset _t'21
+                    (Ederef
+                      (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                        (Econst_int (Int.repr 21) tint) (tptr tuchar))
+                      tuchar))
+                  (Ssequence
+                    (Sset _t'22
+                      (Ederef
+                        (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                          (Econst_int (Int.repr 20) tint) (tptr tuchar))
+                        tuchar))
+                    (Ssequence
+                      (Sset _t'23
+                        (Ederef
+                          (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                            (Econst_int (Int.repr 19) tint) (tptr tuchar))
+                          tuchar))
+                      (Ssequence
+                        (Sset _t'24
+                          (Ederef
+                            (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                              (Econst_int (Int.repr 18) tint) (tptr tuchar))
+                            tuchar))
+                        (Ssequence
+                          (Sset _t'25
+                            (Ederef
+                              (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                                (Econst_int (Int.repr 17) tint)
+                                (tptr tuchar)) tuchar))
+                          (Ssequence
+                            (Sset _t'26
+                              (Ederef
+                                (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                                  (Econst_int (Int.repr 16) tint)
+                                  (tptr tuchar)) tuchar))
+                            (Ssequence
+                              (Sset _t'27
+                                (Ederef
+                                  (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                                    (Econst_int (Int.repr 15) tint)
+                                    (tptr tuchar)) tuchar))
+                              (Sassign
+                                (Ederef
+                                  (Ebinop Oadd
+                                    (Efield
+                                      (Ederef
+                                        (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                        (Tstruct _secp521r1_fe noattr)) _n
+                                      (tarray tulong 9))
+                                    (Econst_int (Int.repr 6) tint)
+                                    (tptr tulong)) tulong)
+                                (Ebinop Oor
+                                  (Ebinop Oor
+                                    (Ebinop Oor
+                                      (Ebinop Oor
+                                        (Ebinop Oor
+                                          (Ebinop Oor
+                                            (Ebinop Oor
+                                              (Ebinop Oand
+                                                (Ebinop Oshr
+                                                  (Ecast
+                                                    (Etempvar _t'20 tuchar)
+                                                    tulong)
+                                                  (Econst_int (Int.repr 4) tint)
+                                                  tulong)
+                                                (Econst_int (Int.repr 15) tint)
+                                                tulong)
+                                              (Ebinop Oshl
+                                                (Ecast
+                                                  (Etempvar _t'21 tuchar)
+                                                  tulong)
+                                                (Econst_int (Int.repr 4) tint)
+                                                tulong) tulong)
+                                            (Ebinop Oshl
+                                              (Ecast (Etempvar _t'22 tuchar)
+                                                tulong)
+                                              (Econst_int (Int.repr 12) tint)
+                                              tulong) tulong)
+                                          (Ebinop Oshl
+                                            (Ecast (Etempvar _t'23 tuchar)
+                                              tulong)
+                                            (Econst_int (Int.repr 20) tint)
+                                            tulong) tulong)
+                                        (Ebinop Oshl
+                                          (Ecast (Etempvar _t'24 tuchar)
+                                            tulong)
+                                          (Econst_int (Int.repr 28) tint)
+                                          tulong) tulong)
+                                      (Ebinop Oshl
+                                        (Ecast (Etempvar _t'25 tuchar)
+                                          tulong)
+                                        (Econst_int (Int.repr 36) tint)
+                                        tulong) tulong)
+                                    (Ebinop Oshl
+                                      (Ecast (Etempvar _t'26 tuchar) tulong)
+                                      (Econst_int (Int.repr 44) tint) tulong)
+                                    tulong)
+                                  (Ebinop Oshl
+                                    (Ebinop Oand
+                                      (Ecast (Etempvar _t'27 tuchar) tulong)
+                                      (Econst_int (Int.repr 63) tint) tulong)
+                                    (Econst_int (Int.repr 52) tint) tulong)
+                                  tulong))))))))))
+              (Ssequence
+                (Ssequence
+                  (Sset _t'12
+                    (Ederef
+                      (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                        (Econst_int (Int.repr 15) tint) (tptr tuchar))
+                      tuchar))
+                  (Ssequence
+                    (Sset _t'13
+                      (Ederef
+                        (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                          (Econst_int (Int.repr 14) tint) (tptr tuchar))
+                        tuchar))
+                    (Ssequence
+                      (Sset _t'14
+                        (Ederef
+                          (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                            (Econst_int (Int.repr 13) tint) (tptr tuchar))
+                          tuchar))
+                      (Ssequence
+                        (Sset _t'15
+                          (Ederef
+                            (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                              (Econst_int (Int.repr 12) tint) (tptr tuchar))
+                            tuchar))
+                        (Ssequence
+                          (Sset _t'16
+                            (Ederef
+                              (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                                (Econst_int (Int.repr 11) tint)
+                                (tptr tuchar)) tuchar))
+                          (Ssequence
+                            (Sset _t'17
+                              (Ederef
+                                (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                                  (Econst_int (Int.repr 10) tint)
+                                  (tptr tuchar)) tuchar))
+                            (Ssequence
+                              (Sset _t'18
+                                (Ederef
+                                  (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                                    (Econst_int (Int.repr 9) tint)
+                                    (tptr tuchar)) tuchar))
+                              (Ssequence
+                                (Sset _t'19
+                                  (Ederef
+                                    (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                                      (Econst_int (Int.repr 8) tint)
+                                      (tptr tuchar)) tuchar))
+                                (Sassign
+                                  (Ederef
+                                    (Ebinop Oadd
+                                      (Efield
+                                        (Ederef
+                                          (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                          (Tstruct _secp521r1_fe noattr)) _n
+                                        (tarray tulong 9))
+                                      (Econst_int (Int.repr 7) tint)
+                                      (tptr tulong)) tulong)
+                                  (Ebinop Oor
+                                    (Ebinop Oor
+                                      (Ebinop Oor
+                                        (Ebinop Oor
+                                          (Ebinop Oor
+                                            (Ebinop Oor
+                                              (Ebinop Oor
+                                                (Ebinop Oand
+                                                  (Ebinop Oshr
+                                                    (Ecast
+                                                      (Etempvar _t'12 tuchar)
+                                                      tulong)
+                                                    (Econst_int (Int.repr 6) tint)
+                                                    tulong)
+                                                  (Econst_int (Int.repr 3) tint)
+                                                  tulong)
+                                                (Ebinop Oshl
+                                                  (Ecast
+                                                    (Etempvar _t'13 tuchar)
+                                                    tulong)
+                                                  (Econst_int (Int.repr 2) tint)
+                                                  tulong) tulong)
+                                              (Ebinop Oshl
+                                                (Ecast
+                                                  (Etempvar _t'14 tuchar)
+                                                  tulong)
+                                                (Econst_int (Int.repr 10) tint)
+                                                tulong) tulong)
+                                            (Ebinop Oshl
+                                              (Ecast (Etempvar _t'15 tuchar)
+                                                tulong)
+                                              (Econst_int (Int.repr 18) tint)
+                                              tulong) tulong)
+                                          (Ebinop Oshl
+                                            (Ecast (Etempvar _t'16 tuchar)
+                                              tulong)
+                                            (Econst_int (Int.repr 26) tint)
+                                            tulong) tulong)
+                                        (Ebinop Oshl
+                                          (Ecast (Etempvar _t'17 tuchar)
+                                            tulong)
+                                          (Econst_int (Int.repr 34) tint)
+                                          tulong) tulong)
+                                      (Ebinop Oshl
+                                        (Ecast (Etempvar _t'18 tuchar)
+                                          tulong)
+                                        (Econst_int (Int.repr 42) tint)
+                                        tulong) tulong)
+                                    (Ebinop Oshl
+                                      (Ecast (Etempvar _t'19 tuchar) tulong)
+                                      (Econst_int (Int.repr 50) tint) tulong)
+                                    tulong))))))))))
+                (Ssequence
+                  (Ssequence
+                    (Sset _t'4
+                      (Ederef
+                        (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                          (Econst_int (Int.repr 7) tint) (tptr tuchar))
+                        tuchar))
+                    (Ssequence
+                      (Sset _t'5
+                        (Ederef
+                          (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                            (Econst_int (Int.repr 6) tint) (tptr tuchar))
+                          tuchar))
+                      (Ssequence
+                        (Sset _t'6
+                          (Ederef
+                            (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                              (Econst_int (Int.repr 5) tint) (tptr tuchar))
+                            tuchar))
+                        (Ssequence
+                          (Sset _t'7
+                            (Ederef
+                              (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                                (Econst_int (Int.repr 4) tint) (tptr tuchar))
+                              tuchar))
+                          (Ssequence
+                            (Sset _t'8
+                              (Ederef
+                                (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                                  (Econst_int (Int.repr 3) tint)
+                                  (tptr tuchar)) tuchar))
+                            (Ssequence
+                              (Sset _t'9
+                                (Ederef
+                                  (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                                    (Econst_int (Int.repr 2) tint)
+                                    (tptr tuchar)) tuchar))
+                              (Ssequence
+                                (Sset _t'10
+                                  (Ederef
+                                    (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                                      (Econst_int (Int.repr 1) tint)
+                                      (tptr tuchar)) tuchar))
+                                (Ssequence
+                                  (Sset _t'11
+                                    (Ederef
+                                      (Ebinop Oadd
+                                        (Etempvar _a (tptr tuchar))
+                                        (Econst_int (Int.repr 0) tint)
+                                        (tptr tuchar)) tuchar))
+                                  (Sassign
+                                    (Ederef
+                                      (Ebinop Oadd
+                                        (Efield
+                                          (Ederef
+                                            (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                            (Tstruct _secp521r1_fe noattr))
+                                          _n (tarray tulong 9))
+                                        (Econst_int (Int.repr 8) tint)
+                                        (tptr tulong)) tulong)
+                                    (Ebinop Oor
+                                      (Ebinop Oor
+                                        (Ebinop Oor
+                                          (Ebinop Oor
+                                            (Ebinop Oor
+                                              (Ebinop Oor
+                                                (Ebinop Oor
+                                                  (Ecast
+                                                    (Etempvar _t'4 tuchar)
+                                                    tulong)
+                                                  (Ebinop Oshl
+                                                    (Ecast
+                                                      (Etempvar _t'5 tuchar)
+                                                      tulong)
+                                                    (Econst_int (Int.repr 8) tint)
+                                                    tulong) tulong)
+                                                (Ebinop Oshl
+                                                  (Ecast
+                                                    (Etempvar _t'6 tuchar)
+                                                    tulong)
+                                                  (Econst_int (Int.repr 16) tint)
+                                                  tulong) tulong)
+                                              (Ebinop Oshl
+                                                (Ecast (Etempvar _t'7 tuchar)
+                                                  tulong)
+                                                (Econst_int (Int.repr 24) tint)
+                                                tulong) tulong)
+                                            (Ebinop Oshl
+                                              (Ecast (Etempvar _t'8 tuchar)
+                                                tulong)
+                                              (Econst_int (Int.repr 32) tint)
+                                              tulong) tulong)
+                                          (Ebinop Oshl
+                                            (Ecast (Etempvar _t'9 tuchar)
+                                              tulong)
+                                            (Econst_int (Int.repr 40) tint)
+                                            tulong) tulong)
+                                        (Ebinop Oshl
+                                          (Ecast (Etempvar _t'10 tuchar)
+                                            tulong)
+                                          (Econst_int (Int.repr 48) tint)
+                                          tulong) tulong)
+                                      (Ebinop Oshl
+                                        (Ecast (Etempvar _t'11 tuchar)
+                                          tulong)
+                                        (Econst_int (Int.repr 56) tint)
+                                        tulong) tulong))))))))))
+                  (Ssequence
+                    (Ssequence
+                      (Sset _t'2
+                        (Ederef
+                          (Ebinop Oadd
+                            (Efield
+                              (Ederef
+                                (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                (Tstruct _secp521r1_fe noattr)) _n
+                              (tarray tulong 9))
+                            (Econst_int (Int.repr 0) tint) (tptr tulong))
+                          tulong))
+                      (Ssequence
+                        (Sset _t'3
+                          (Ederef
+                            (Ebinop Oadd
+                              (Efield
+                                (Ederef
+                                  (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                  (Tstruct _secp521r1_fe noattr)) _n
+                                (tarray tulong 9))
+                              (Econst_int (Int.repr 8) tint) (tptr tulong))
+                            tulong))
+                        (Sassign
+                          (Ederef
+                            (Ebinop Oadd
+                              (Efield
+                                (Ederef
+                                  (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                  (Tstruct _secp521r1_fe noattr)) _n
+                                (tarray tulong 9))
+                              (Econst_int (Int.repr 0) tint) (tptr tulong))
+                            tulong)
+                          (Ebinop Oadd (Etempvar _t'2 tulong)
+                            (Ebinop Oshr (Etempvar _t'3 tulong)
+                              (Econst_int (Int.repr 57) tint) tulong) tulong))))
+                    (Ssequence
+                      (Ssequence
+                        (Sset _t'1
+                          (Ederef
+                            (Ebinop Oadd
+                              (Efield
+                                (Ederef
+                                  (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                  (Tstruct _secp521r1_fe noattr)) _n
+                                (tarray tulong 9))
+                              (Econst_int (Int.repr 8) tint) (tptr tulong))
+                            tulong))
+                        (Sassign
+                          (Ederef
+                            (Ebinop Oadd
+                              (Efield
+                                (Ederef
+                                  (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                  (Tstruct _secp521r1_fe noattr)) _n
+                                (tarray tulong 9))
+                              (Econst_int (Int.repr 8) tint) (tptr tulong))
+                            tulong)
+                          (Ebinop Oand (Etempvar _t'1 tulong)
+                            (Econst_long (Int64.repr 144115188075855871) tulong)
+                            tulong)))
+                      (Scall None
+                        (Evar _secp521r1_fe_impl_normalize (Tfunction
+                                                             ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                              nil) tvoid
+                                                             cc_default))
+                        ((Etempvar _r (tptr (Tstruct _secp521r1_fe noattr))) ::
+                         nil)))))))))))))
+|}.
+
+Definition f_secp521r1_fe_impl_set_b66_limit := {|
+  fn_return := tint;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_fe noattr))) ::
+                (_a, (tptr tuchar)) :: nil);
+  fn_vars := nil;
+  fn_temps := ((_all, tuint) :: (_i, tint) :: (_overflow, tint) ::
+               (_t'3, tuchar) :: (_t'2, tuchar) :: (_t'1, tuchar) :: nil);
+  fn_body :=
+(Ssequence
+  (Sset _all (Econst_int (Int.repr 255) tint))
+  (Ssequence
+    (Ssequence
+      (Sset _i (Econst_int (Int.repr 1) tint))
+      (Sloop
+        (Ssequence
+          (Sifthenelse (Ebinop Olt (Etempvar _i tint)
+                         (Econst_int (Int.repr 66) tint) tint)
+            Sskip
+            Sbreak)
+          (Ssequence
+            (Sset _t'3
+              (Ederef
+                (Ebinop Oadd (Etempvar _a (tptr tuchar)) (Etempvar _i tint)
+                  (tptr tuchar)) tuchar))
+            (Sset _all
+              (Ebinop Oand (Etempvar _all tuint) (Etempvar _t'3 tuchar)
+                tuint))))
+        (Sset _i
+          (Ebinop Oadd (Etempvar _i tint) (Econst_int (Int.repr 1) tint)
+            tint))))
+    (Ssequence
+      (Ssequence
+        (Sset _t'1
+          (Ederef
+            (Ebinop Oadd (Etempvar _a (tptr tuchar))
+              (Econst_int (Int.repr 0) tint) (tptr tuchar)) tuchar))
+        (Ssequence
+          (Sset _t'2
+            (Ederef
+              (Ebinop Oadd (Etempvar _a (tptr tuchar))
+                (Econst_int (Int.repr 0) tint) (tptr tuchar)) tuchar))
+          (Sset _overflow
+            (Ebinop Oor
+              (Ebinop Ogt (Etempvar _t'1 tuchar)
+                (Econst_int (Int.repr 1) tint) tint)
+              (Ebinop Oand
+                (Ebinop Oeq (Etempvar _t'2 tuchar)
+                  (Econst_int (Int.repr 1) tint) tint)
+                (Ebinop Oeq (Etempvar _all tuint)
+                  (Econst_int (Int.repr 255) tint) tint) tint) tint))))
+      (Ssequence
+        (Scall None
+          (Evar _secp521r1_fe_impl_set_b66_mod (Tfunction
+                                                 ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                  (tptr tuchar) :: nil) tvoid
+                                                 cc_default))
+          ((Etempvar _r (tptr (Tstruct _secp521r1_fe noattr))) ::
+           (Etempvar _a (tptr tuchar)) :: nil))
+        (Sreturn (Some (Eunop Onotbool (Etempvar _overflow tint) tint)))))))
+|}.
+
+Definition f_secp521r1_fe_impl_get_b66 := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr tuchar)) ::
+                (_a, (tptr (Tstruct _secp521r1_fe noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := ((_i, tint) :: (_limb, tint) :: (_shift, tint) ::
+               (_v, tulong) :: (_t'1, tint) :: (_t'3, tulong) ::
+               (_t'2, tulong) :: nil);
+  fn_body :=
+(Ssequence
+  (Sset _i (Econst_int (Int.repr 0) tint))
+  (Sloop
+    (Ssequence
+      (Sifthenelse (Ebinop Olt (Etempvar _i tint)
+                     (Econst_int (Int.repr 66) tint) tint)
+        Sskip
+        Sbreak)
+      (Ssequence
+        (Sset _limb
+          (Ebinop Odiv
+            (Ebinop Omul (Econst_int (Int.repr 8) tint) (Etempvar _i tint)
+              tint) (Econst_int (Int.repr 58) tint) tint))
+        (Ssequence
+          (Sset _shift
+            (Ebinop Omod
+              (Ebinop Omul (Econst_int (Int.repr 8) tint) (Etempvar _i tint)
+                tint) (Econst_int (Int.repr 58) tint) tint))
+          (Ssequence
+            (Ssequence
+              (Sset _t'3
+                (Ederef
+                  (Ebinop Oadd
+                    (Efield
+                      (Ederef
+                        (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                        (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                    (Etempvar _limb tint) (tptr tulong)) tulong))
+              (Sset _v
+                (Ebinop Oshr (Etempvar _t'3 tulong) (Etempvar _shift tint)
+                  tulong)))
+            (Ssequence
+              (Ssequence
+                (Sifthenelse (Ebinop Ogt (Etempvar _shift tint)
+                               (Econst_int (Int.repr 50) tint) tint)
+                  (Sset _t'1
+                    (Ecast
+                      (Ebinop Olt (Etempvar _limb tint)
+                        (Econst_int (Int.repr 8) tint) tint) tbool))
+                  (Sset _t'1 (Econst_int (Int.repr 0) tint)))
+                (Sifthenelse (Etempvar _t'1 tint)
+                  (Ssequence
+                    (Sset _t'2
+                      (Ederef
+                        (Ebinop Oadd
+                          (Efield
+                            (Ederef
+                              (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                              (Tstruct _secp521r1_fe noattr)) _n
+                            (tarray tulong 9))
+                          (Ebinop Oadd (Etempvar _limb tint)
+                            (Econst_int (Int.repr 1) tint) tint)
+                          (tptr tulong)) tulong))
+                    (Sset _v
+                      (Ebinop Oor (Etempvar _v tulong)
+                        (Ebinop Oshl (Etempvar _t'2 tulong)
+                          (Ebinop Osub (Econst_int (Int.repr 58) tint)
+                            (Etempvar _shift tint) tint) tulong) tulong)))
+                  Sskip))
+              (Sassign
+                (Ederef
+                  (Ebinop Oadd (Etempvar _r (tptr tuchar))
+                    (Ebinop Osub (Econst_int (Int.repr 65) tint)
+                      (Etempvar _i tint) tint) (tptr tuchar)) tuchar)
+                (Ebinop Oand (Etempvar _v tulong)
+                  (Econst_int (Int.repr 255) tint) tulong)))))))
+    (Sset _i
+      (Ebinop Oadd (Etempvar _i tint) (Econst_int (Int.repr 1) tint) tint))))
+|}.
+
+Definition f_secp521r1_fe_impl_negate_unchecked := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_fe noattr))) ::
+                (_a, (tptr (Tstruct _secp521r1_fe noattr))) :: (_m, tint) ::
+                nil);
+  fn_vars := nil;
+  fn_temps := ((_c, tulong) :: (_c8, tulong) :: (_t'9, tulong) ::
+               (_t'8, tulong) :: (_t'7, tulong) :: (_t'6, tulong) ::
+               (_t'5, tulong) :: (_t'4, tulong) :: (_t'3, tulong) ::
+               (_t'2, tulong) :: (_t'1, tulong) :: nil);
+  fn_body :=
+(Ssequence
+  (Sset _c
+    (Ebinop Omul (Econst_long (Int64.repr 288230376151711743) tulong)
+      (Ecast
+        (Ebinop Oadd (Etempvar _m tint) (Econst_int (Int.repr 1) tint) tint)
+        tulong) tulong))
+  (Ssequence
+    (Sset _c8
+      (Ebinop Omul (Econst_long (Int64.repr 144115188075855871) tulong)
+        (Ecast
+          (Ebinop Oadd (Etempvar _m tint) (Econst_int (Int.repr 1) tint)
+            tint) tulong) tulong))
+    (Ssequence
+      (Ssequence
+        (Sset _t'9
+          (Ederef
+            (Ebinop Oadd
+              (Efield
+                (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                  (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+              (Econst_int (Int.repr 0) tint) (tptr tulong)) tulong))
+        (Sassign
+          (Ederef
+            (Ebinop Oadd
+              (Efield
+                (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                  (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+              (Econst_int (Int.repr 0) tint) (tptr tulong)) tulong)
+          (Ebinop Osub (Etempvar _c tulong) (Etempvar _t'9 tulong) tulong)))
+      (Ssequence
+        (Ssequence
+          (Sset _t'8
+            (Ederef
+              (Ebinop Oadd
+                (Efield
+                  (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                    (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                (Econst_int (Int.repr 1) tint) (tptr tulong)) tulong))
+          (Sassign
+            (Ederef
+              (Ebinop Oadd
+                (Efield
+                  (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                    (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                (Econst_int (Int.repr 1) tint) (tptr tulong)) tulong)
+            (Ebinop Osub (Etempvar _c tulong) (Etempvar _t'8 tulong) tulong)))
+        (Ssequence
+          (Ssequence
+            (Sset _t'7
+              (Ederef
+                (Ebinop Oadd
+                  (Efield
+                    (Ederef
+                      (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                      (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                  (Econst_int (Int.repr 2) tint) (tptr tulong)) tulong))
+            (Sassign
+              (Ederef
+                (Ebinop Oadd
+                  (Efield
+                    (Ederef
+                      (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                      (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                  (Econst_int (Int.repr 2) tint) (tptr tulong)) tulong)
+              (Ebinop Osub (Etempvar _c tulong) (Etempvar _t'7 tulong)
+                tulong)))
+          (Ssequence
+            (Ssequence
+              (Sset _t'6
+                (Ederef
+                  (Ebinop Oadd
+                    (Efield
+                      (Ederef
+                        (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                        (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                    (Econst_int (Int.repr 3) tint) (tptr tulong)) tulong))
+              (Sassign
+                (Ederef
+                  (Ebinop Oadd
+                    (Efield
+                      (Ederef
+                        (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                        (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                    (Econst_int (Int.repr 3) tint) (tptr tulong)) tulong)
+                (Ebinop Osub (Etempvar _c tulong) (Etempvar _t'6 tulong)
+                  tulong)))
+            (Ssequence
+              (Ssequence
+                (Sset _t'5
+                  (Ederef
+                    (Ebinop Oadd
+                      (Efield
+                        (Ederef
+                          (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                          (Tstruct _secp521r1_fe noattr)) _n
+                        (tarray tulong 9)) (Econst_int (Int.repr 4) tint)
+                      (tptr tulong)) tulong))
+                (Sassign
+                  (Ederef
+                    (Ebinop Oadd
+                      (Efield
+                        (Ederef
+                          (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                          (Tstruct _secp521r1_fe noattr)) _n
+                        (tarray tulong 9)) (Econst_int (Int.repr 4) tint)
+                      (tptr tulong)) tulong)
+                  (Ebinop Osub (Etempvar _c tulong) (Etempvar _t'5 tulong)
+                    tulong)))
+              (Ssequence
+                (Ssequence
+                  (Sset _t'4
+                    (Ederef
+                      (Ebinop Oadd
+                        (Efield
+                          (Ederef
+                            (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                            (Tstruct _secp521r1_fe noattr)) _n
+                          (tarray tulong 9)) (Econst_int (Int.repr 5) tint)
+                        (tptr tulong)) tulong))
+                  (Sassign
+                    (Ederef
+                      (Ebinop Oadd
+                        (Efield
+                          (Ederef
+                            (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                            (Tstruct _secp521r1_fe noattr)) _n
+                          (tarray tulong 9)) (Econst_int (Int.repr 5) tint)
+                        (tptr tulong)) tulong)
+                    (Ebinop Osub (Etempvar _c tulong) (Etempvar _t'4 tulong)
+                      tulong)))
+                (Ssequence
+                  (Ssequence
+                    (Sset _t'3
+                      (Ederef
+                        (Ebinop Oadd
+                          (Efield
+                            (Ederef
+                              (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                              (Tstruct _secp521r1_fe noattr)) _n
+                            (tarray tulong 9)) (Econst_int (Int.repr 6) tint)
+                          (tptr tulong)) tulong))
+                    (Sassign
+                      (Ederef
+                        (Ebinop Oadd
+                          (Efield
+                            (Ederef
+                              (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                              (Tstruct _secp521r1_fe noattr)) _n
+                            (tarray tulong 9)) (Econst_int (Int.repr 6) tint)
+                          (tptr tulong)) tulong)
+                      (Ebinop Osub (Etempvar _c tulong)
+                        (Etempvar _t'3 tulong) tulong)))
+                  (Ssequence
+                    (Ssequence
+                      (Sset _t'2
+                        (Ederef
+                          (Ebinop Oadd
+                            (Efield
+                              (Ederef
+                                (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                                (Tstruct _secp521r1_fe noattr)) _n
+                              (tarray tulong 9))
+                            (Econst_int (Int.repr 7) tint) (tptr tulong))
+                          tulong))
+                      (Sassign
+                        (Ederef
+                          (Ebinop Oadd
+                            (Efield
+                              (Ederef
+                                (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                (Tstruct _secp521r1_fe noattr)) _n
+                              (tarray tulong 9))
+                            (Econst_int (Int.repr 7) tint) (tptr tulong))
+                          tulong)
+                        (Ebinop Osub (Etempvar _c tulong)
+                          (Etempvar _t'2 tulong) tulong)))
+                    (Ssequence
+                      (Sset _t'1
+                        (Ederef
+                          (Ebinop Oadd
+                            (Efield
+                              (Ederef
+                                (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                                (Tstruct _secp521r1_fe noattr)) _n
+                              (tarray tulong 9))
+                            (Econst_int (Int.repr 8) tint) (tptr tulong))
+                          tulong))
+                      (Sassign
+                        (Ederef
+                          (Ebinop Oadd
+                            (Efield
+                              (Ederef
+                                (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                (Tstruct _secp521r1_fe noattr)) _n
+                              (tarray tulong 9))
+                            (Econst_int (Int.repr 8) tint) (tptr tulong))
+                          tulong)
+                        (Ebinop Osub (Etempvar _c8 tulong)
+                          (Etempvar _t'1 tulong) tulong)))))))))))))
+|}.
+
+Definition f_secp521r1_fe_impl_mul_int_unchecked := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_fe noattr))) :: (_a, tint) ::
+                nil);
+  fn_vars := nil;
+  fn_temps := ((_t'9, tulong) :: (_t'8, tulong) :: (_t'7, tulong) ::
+               (_t'6, tulong) :: (_t'5, tulong) :: (_t'4, tulong) ::
+               (_t'3, tulong) :: (_t'2, tulong) :: (_t'1, tulong) :: nil);
+  fn_body :=
+(Ssequence
+  (Ssequence
+    (Sset _t'9
+      (Ederef
+        (Ebinop Oadd
+          (Efield
+            (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+              (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+          (Econst_int (Int.repr 0) tint) (tptr tulong)) tulong))
+    (Sassign
+      (Ederef
+        (Ebinop Oadd
+          (Efield
+            (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+              (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+          (Econst_int (Int.repr 0) tint) (tptr tulong)) tulong)
+      (Ebinop Omul (Etempvar _t'9 tulong) (Etempvar _a tint) tulong)))
+  (Ssequence
+    (Ssequence
+      (Sset _t'8
+        (Ederef
+          (Ebinop Oadd
+            (Efield
+              (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+            (Econst_int (Int.repr 1) tint) (tptr tulong)) tulong))
+      (Sassign
+        (Ederef
+          (Ebinop Oadd
+            (Efield
+              (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+            (Econst_int (Int.repr 1) tint) (tptr tulong)) tulong)
+        (Ebinop Omul (Etempvar _t'8 tulong) (Etempvar _a tint) tulong)))
+    (Ssequence
+      (Ssequence
+        (Sset _t'7
+          (Ederef
+            (Ebinop Oadd
+              (Efield
+                (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                  (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+              (Econst_int (Int.repr 2) tint) (tptr tulong)) tulong))
+        (Sassign
+          (Ederef
+            (Ebinop Oadd
+              (Efield
+                (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                  (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+              (Econst_int (Int.repr 2) tint) (tptr tulong)) tulong)
+          (Ebinop Omul (Etempvar _t'7 tulong) (Etempvar _a tint) tulong)))
+      (Ssequence
+        (Ssequence
+          (Sset _t'6
+            (Ederef
+              (Ebinop Oadd
+                (Efield
+                  (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                    (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                (Econst_int (Int.repr 3) tint) (tptr tulong)) tulong))
+          (Sassign
+            (Ederef
+              (Ebinop Oadd
+                (Efield
+                  (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                    (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                (Econst_int (Int.repr 3) tint) (tptr tulong)) tulong)
+            (Ebinop Omul (Etempvar _t'6 tulong) (Etempvar _a tint) tulong)))
+        (Ssequence
+          (Ssequence
+            (Sset _t'5
+              (Ederef
+                (Ebinop Oadd
+                  (Efield
+                    (Ederef
+                      (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                      (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                  (Econst_int (Int.repr 4) tint) (tptr tulong)) tulong))
+            (Sassign
+              (Ederef
+                (Ebinop Oadd
+                  (Efield
+                    (Ederef
+                      (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                      (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                  (Econst_int (Int.repr 4) tint) (tptr tulong)) tulong)
+              (Ebinop Omul (Etempvar _t'5 tulong) (Etempvar _a tint) tulong)))
+          (Ssequence
+            (Ssequence
+              (Sset _t'4
+                (Ederef
+                  (Ebinop Oadd
+                    (Efield
+                      (Ederef
+                        (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                        (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                    (Econst_int (Int.repr 5) tint) (tptr tulong)) tulong))
+              (Sassign
+                (Ederef
+                  (Ebinop Oadd
+                    (Efield
+                      (Ederef
+                        (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                        (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                    (Econst_int (Int.repr 5) tint) (tptr tulong)) tulong)
+                (Ebinop Omul (Etempvar _t'4 tulong) (Etempvar _a tint)
+                  tulong)))
+            (Ssequence
+              (Ssequence
+                (Sset _t'3
+                  (Ederef
+                    (Ebinop Oadd
+                      (Efield
+                        (Ederef
+                          (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                          (Tstruct _secp521r1_fe noattr)) _n
+                        (tarray tulong 9)) (Econst_int (Int.repr 6) tint)
+                      (tptr tulong)) tulong))
+                (Sassign
+                  (Ederef
+                    (Ebinop Oadd
+                      (Efield
+                        (Ederef
+                          (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                          (Tstruct _secp521r1_fe noattr)) _n
+                        (tarray tulong 9)) (Econst_int (Int.repr 6) tint)
+                      (tptr tulong)) tulong)
+                  (Ebinop Omul (Etempvar _t'3 tulong) (Etempvar _a tint)
+                    tulong)))
+              (Ssequence
+                (Ssequence
+                  (Sset _t'2
+                    (Ederef
+                      (Ebinop Oadd
+                        (Efield
+                          (Ederef
+                            (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                            (Tstruct _secp521r1_fe noattr)) _n
+                          (tarray tulong 9)) (Econst_int (Int.repr 7) tint)
+                        (tptr tulong)) tulong))
+                  (Sassign
+                    (Ederef
+                      (Ebinop Oadd
+                        (Efield
+                          (Ederef
+                            (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                            (Tstruct _secp521r1_fe noattr)) _n
+                          (tarray tulong 9)) (Econst_int (Int.repr 7) tint)
+                        (tptr tulong)) tulong)
+                    (Ebinop Omul (Etempvar _t'2 tulong) (Etempvar _a tint)
+                      tulong)))
+                (Ssequence
+                  (Sset _t'1
+                    (Ederef
+                      (Ebinop Oadd
+                        (Efield
+                          (Ederef
+                            (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                            (Tstruct _secp521r1_fe noattr)) _n
+                          (tarray tulong 9)) (Econst_int (Int.repr 8) tint)
+                        (tptr tulong)) tulong))
+                  (Sassign
+                    (Ederef
+                      (Ebinop Oadd
+                        (Efield
+                          (Ederef
+                            (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                            (Tstruct _secp521r1_fe noattr)) _n
+                          (tarray tulong 9)) (Econst_int (Int.repr 8) tint)
+                        (tptr tulong)) tulong)
+                    (Ebinop Omul (Etempvar _t'1 tulong) (Etempvar _a tint)
+                      tulong)))))))))))
+|}.
+
+Definition f_secp521r1_fe_impl_add := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_fe noattr))) ::
+                (_a, (tptr (Tstruct _secp521r1_fe noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := ((_t'18, tulong) :: (_t'17, tulong) :: (_t'16, tulong) ::
+               (_t'15, tulong) :: (_t'14, tulong) :: (_t'13, tulong) ::
+               (_t'12, tulong) :: (_t'11, tulong) :: (_t'10, tulong) ::
+               (_t'9, tulong) :: (_t'8, tulong) :: (_t'7, tulong) ::
+               (_t'6, tulong) :: (_t'5, tulong) :: (_t'4, tulong) ::
+               (_t'3, tulong) :: (_t'2, tulong) :: (_t'1, tulong) :: nil);
+  fn_body :=
+(Ssequence
+  (Ssequence
+    (Sset _t'17
+      (Ederef
+        (Ebinop Oadd
+          (Efield
+            (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+              (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+          (Econst_int (Int.repr 0) tint) (tptr tulong)) tulong))
+    (Ssequence
+      (Sset _t'18
+        (Ederef
+          (Ebinop Oadd
+            (Efield
+              (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+            (Econst_int (Int.repr 0) tint) (tptr tulong)) tulong))
+      (Sassign
+        (Ederef
+          (Ebinop Oadd
+            (Efield
+              (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+            (Econst_int (Int.repr 0) tint) (tptr tulong)) tulong)
+        (Ebinop Oadd (Etempvar _t'17 tulong) (Etempvar _t'18 tulong) tulong))))
+  (Ssequence
+    (Ssequence
+      (Sset _t'15
+        (Ederef
+          (Ebinop Oadd
+            (Efield
+              (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+            (Econst_int (Int.repr 1) tint) (tptr tulong)) tulong))
+      (Ssequence
+        (Sset _t'16
+          (Ederef
+            (Ebinop Oadd
+              (Efield
+                (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                  (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+              (Econst_int (Int.repr 1) tint) (tptr tulong)) tulong))
+        (Sassign
+          (Ederef
+            (Ebinop Oadd
+              (Efield
+                (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                  (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+              (Econst_int (Int.repr 1) tint) (tptr tulong)) tulong)
+          (Ebinop Oadd (Etempvar _t'15 tulong) (Etempvar _t'16 tulong)
+            tulong))))
+    (Ssequence
+      (Ssequence
+        (Sset _t'13
+          (Ederef
+            (Ebinop Oadd
+              (Efield
+                (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                  (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+              (Econst_int (Int.repr 2) tint) (tptr tulong)) tulong))
+        (Ssequence
+          (Sset _t'14
+            (Ederef
+              (Ebinop Oadd
+                (Efield
+                  (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                    (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                (Econst_int (Int.repr 2) tint) (tptr tulong)) tulong))
+          (Sassign
+            (Ederef
+              (Ebinop Oadd
+                (Efield
+                  (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                    (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                (Econst_int (Int.repr 2) tint) (tptr tulong)) tulong)
+            (Ebinop Oadd (Etempvar _t'13 tulong) (Etempvar _t'14 tulong)
+              tulong))))
+      (Ssequence
+        (Ssequence
+          (Sset _t'11
+            (Ederef
+              (Ebinop Oadd
+                (Efield
+                  (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                    (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                (Econst_int (Int.repr 3) tint) (tptr tulong)) tulong))
+          (Ssequence
+            (Sset _t'12
+              (Ederef
+                (Ebinop Oadd
+                  (Efield
+                    (Ederef
+                      (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                      (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                  (Econst_int (Int.repr 3) tint) (tptr tulong)) tulong))
+            (Sassign
+              (Ederef
+                (Ebinop Oadd
+                  (Efield
+                    (Ederef
+                      (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                      (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                  (Econst_int (Int.repr 3) tint) (tptr tulong)) tulong)
+              (Ebinop Oadd (Etempvar _t'11 tulong) (Etempvar _t'12 tulong)
+                tulong))))
+        (Ssequence
+          (Ssequence
+            (Sset _t'9
+              (Ederef
+                (Ebinop Oadd
+                  (Efield
+                    (Ederef
+                      (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                      (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                  (Econst_int (Int.repr 4) tint) (tptr tulong)) tulong))
+            (Ssequence
+              (Sset _t'10
+                (Ederef
+                  (Ebinop Oadd
+                    (Efield
+                      (Ederef
+                        (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                        (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                    (Econst_int (Int.repr 4) tint) (tptr tulong)) tulong))
+              (Sassign
+                (Ederef
+                  (Ebinop Oadd
+                    (Efield
+                      (Ederef
+                        (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                        (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                    (Econst_int (Int.repr 4) tint) (tptr tulong)) tulong)
+                (Ebinop Oadd (Etempvar _t'9 tulong) (Etempvar _t'10 tulong)
+                  tulong))))
+          (Ssequence
+            (Ssequence
+              (Sset _t'7
+                (Ederef
+                  (Ebinop Oadd
+                    (Efield
+                      (Ederef
+                        (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                        (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                    (Econst_int (Int.repr 5) tint) (tptr tulong)) tulong))
+              (Ssequence
+                (Sset _t'8
+                  (Ederef
+                    (Ebinop Oadd
+                      (Efield
+                        (Ederef
+                          (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                          (Tstruct _secp521r1_fe noattr)) _n
+                        (tarray tulong 9)) (Econst_int (Int.repr 5) tint)
+                      (tptr tulong)) tulong))
+                (Sassign
+                  (Ederef
+                    (Ebinop Oadd
+                      (Efield
+                        (Ederef
+                          (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                          (Tstruct _secp521r1_fe noattr)) _n
+                        (tarray tulong 9)) (Econst_int (Int.repr 5) tint)
+                      (tptr tulong)) tulong)
+                  (Ebinop Oadd (Etempvar _t'7 tulong) (Etempvar _t'8 tulong)
+                    tulong))))
+            (Ssequence
+              (Ssequence
+                (Sset _t'5
+                  (Ederef
+                    (Ebinop Oadd
+                      (Efield
+                        (Ederef
+                          (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                          (Tstruct _secp521r1_fe noattr)) _n
+                        (tarray tulong 9)) (Econst_int (Int.repr 6) tint)
+                      (tptr tulong)) tulong))
+                (Ssequence
+                  (Sset _t'6
+                    (Ederef
+                      (Ebinop Oadd
+                        (Efield
+                          (Ederef
+                            (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                            (Tstruct _secp521r1_fe noattr)) _n
+                          (tarray tulong 9)) (Econst_int (Int.repr 6) tint)
+                        (tptr tulong)) tulong))
+                  (Sassign
+                    (Ederef
+                      (Ebinop Oadd
+                        (Efield
+                          (Ederef
+                            (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                            (Tstruct _secp521r1_fe noattr)) _n
+                          (tarray tulong 9)) (Econst_int (Int.repr 6) tint)
+                        (tptr tulong)) tulong)
+                    (Ebinop Oadd (Etempvar _t'5 tulong)
+                      (Etempvar _t'6 tulong) tulong))))
+              (Ssequence
+                (Ssequence
+                  (Sset _t'3
+                    (Ederef
+                      (Ebinop Oadd
+                        (Efield
+                          (Ederef
+                            (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                            (Tstruct _secp521r1_fe noattr)) _n
+                          (tarray tulong 9)) (Econst_int (Int.repr 7) tint)
+                        (tptr tulong)) tulong))
+                  (Ssequence
+                    (Sset _t'4
+                      (Ederef
+                        (Ebinop Oadd
+                          (Efield
+                            (Ederef
+                              (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                              (Tstruct _secp521r1_fe noattr)) _n
+                            (tarray tulong 9)) (Econst_int (Int.repr 7) tint)
+                          (tptr tulong)) tulong))
+                    (Sassign
+                      (Ederef
+                        (Ebinop Oadd
+                          (Efield
+                            (Ederef
+                              (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                              (Tstruct _secp521r1_fe noattr)) _n
+                            (tarray tulong 9)) (Econst_int (Int.repr 7) tint)
+                          (tptr tulong)) tulong)
+                      (Ebinop Oadd (Etempvar _t'3 tulong)
+                        (Etempvar _t'4 tulong) tulong))))
+                (Ssequence
+                  (Sset _t'1
+                    (Ederef
+                      (Ebinop Oadd
+                        (Efield
+                          (Ederef
+                            (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                            (Tstruct _secp521r1_fe noattr)) _n
+                          (tarray tulong 9)) (Econst_int (Int.repr 8) tint)
+                        (tptr tulong)) tulong))
+                  (Ssequence
+                    (Sset _t'2
+                      (Ederef
+                        (Ebinop Oadd
+                          (Efield
+                            (Ederef
+                              (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                              (Tstruct _secp521r1_fe noattr)) _n
+                            (tarray tulong 9)) (Econst_int (Int.repr 8) tint)
+                          (tptr tulong)) tulong))
+                    (Sassign
+                      (Ederef
+                        (Ebinop Oadd
+                          (Efield
+                            (Ederef
+                              (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                              (Tstruct _secp521r1_fe noattr)) _n
+                            (tarray tulong 9)) (Econst_int (Int.repr 8) tint)
+                          (tptr tulong)) tulong)
+                      (Ebinop Oadd (Etempvar _t'1 tulong)
+                        (Etempvar _t'2 tulong) tulong))))))))))))
+|}.
+
+Definition f_secp521r1_fe_impl_mul := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_fe noattr))) ::
+                (_a, (tptr (Tstruct _secp521r1_fe noattr))) ::
+                (_b, (tptr (Tstruct _secp521r1_fe noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := nil;
+  fn_body :=
+(Scall None
+  (Evar _secp521r1_fe_mul_inner (Tfunction
+                                  ((tptr tulong) :: (tptr tulong) ::
+                                   (tptr tulong) :: nil) tvoid cc_default))
+  ((Efield
+     (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+       (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9)) ::
+   (Efield
+     (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+       (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9)) ::
+   (Efield
+     (Ederef (Etempvar _b (tptr (Tstruct _secp521r1_fe noattr)))
+       (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9)) :: nil))
+|}.
+
+Definition f_secp521r1_fe_impl_sqr := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_fe noattr))) ::
+                (_a, (tptr (Tstruct _secp521r1_fe noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := nil;
+  fn_body :=
+(Scall None
+  (Evar _secp521r1_fe_sqr_inner (Tfunction
+                                  ((tptr tulong) :: (tptr tulong) :: nil)
+                                  tvoid cc_default))
+  ((Efield
+     (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+       (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9)) ::
+   (Efield
+     (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+       (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9)) :: nil))
+|}.
+
+Definition f_secp521r1_fe_impl_sqrn := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_fe noattr))) ::
+                (_a, (tptr (Tstruct _secp521r1_fe noattr))) :: (_n, tint) ::
+                nil);
+  fn_vars := nil;
+  fn_temps := nil;
+  fn_body :=
+(Scall None
+  (Evar _secp521r1_fe_sqrn_inner (Tfunction
+                                   ((tptr tulong) :: (tptr tulong) :: tint ::
+                                    nil) tvoid cc_default))
+  ((Efield
+     (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+       (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9)) ::
+   (Efield
+     (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+       (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9)) ::
+   (Etempvar _n tint) :: nil))
+|}.
+
+Definition f_secp521r1_fe_impl_cmov := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_fe noattr))) ::
+                (_a, (tptr (Tstruct _secp521r1_fe noattr))) ::
+                (_flag, tint) :: nil);
+  fn_vars := nil;
+  fn_temps := ((_mask0, tulong) :: (_mask1, tulong) :: (_vflag, tint) ::
+               (_t'18, tulong) :: (_t'17, tulong) :: (_t'16, tulong) ::
+               (_t'15, tulong) :: (_t'14, tulong) :: (_t'13, tulong) ::
+               (_t'12, tulong) :: (_t'11, tulong) :: (_t'10, tulong) ::
+               (_t'9, tulong) :: (_t'8, tulong) :: (_t'7, tulong) ::
+               (_t'6, tulong) :: (_t'5, tulong) :: (_t'4, tulong) ::
+               (_t'3, tulong) :: (_t'2, tulong) :: (_t'1, tulong) :: nil);
+  fn_body :=
+(Ssequence
+  (Sset _vflag (Etempvar _flag tint))
+  (Ssequence
+    (Sloop Sskip Sbreak)
+    (Ssequence
+      (Sset _mask0
+        (Ebinop Oadd (Etempvar _vflag tint)
+          (Eunop Onotint (Ecast (Econst_int (Int.repr 0) tint) tulong)
+            tulong) tulong))
+      (Ssequence
+        (Sset _mask1 (Eunop Onotint (Etempvar _mask0 tulong) tulong))
+        (Ssequence
+          (Ssequence
+            (Sset _t'17
+              (Ederef
+                (Ebinop Oadd
+                  (Efield
+                    (Ederef
+                      (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                      (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                  (Econst_int (Int.repr 0) tint) (tptr tulong)) tulong))
+            (Ssequence
+              (Sset _t'18
+                (Ederef
+                  (Ebinop Oadd
+                    (Efield
+                      (Ederef
+                        (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                        (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                    (Econst_int (Int.repr 0) tint) (tptr tulong)) tulong))
+              (Sassign
+                (Ederef
+                  (Ebinop Oadd
+                    (Efield
+                      (Ederef
+                        (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                        (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                    (Econst_int (Int.repr 0) tint) (tptr tulong)) tulong)
+                (Ebinop Oor
+                  (Ebinop Oand (Etempvar _t'17 tulong)
+                    (Etempvar _mask0 tulong) tulong)
+                  (Ebinop Oand (Etempvar _t'18 tulong)
+                    (Etempvar _mask1 tulong) tulong) tulong))))
+          (Ssequence
+            (Ssequence
+              (Sset _t'15
+                (Ederef
+                  (Ebinop Oadd
+                    (Efield
+                      (Ederef
+                        (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                        (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                    (Econst_int (Int.repr 1) tint) (tptr tulong)) tulong))
+              (Ssequence
+                (Sset _t'16
+                  (Ederef
+                    (Ebinop Oadd
+                      (Efield
+                        (Ederef
+                          (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                          (Tstruct _secp521r1_fe noattr)) _n
+                        (tarray tulong 9)) (Econst_int (Int.repr 1) tint)
+                      (tptr tulong)) tulong))
+                (Sassign
+                  (Ederef
+                    (Ebinop Oadd
+                      (Efield
+                        (Ederef
+                          (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                          (Tstruct _secp521r1_fe noattr)) _n
+                        (tarray tulong 9)) (Econst_int (Int.repr 1) tint)
+                      (tptr tulong)) tulong)
+                  (Ebinop Oor
+                    (Ebinop Oand (Etempvar _t'15 tulong)
+                      (Etempvar _mask0 tulong) tulong)
+                    (Ebinop Oand (Etempvar _t'16 tulong)
+                      (Etempvar _mask1 tulong) tulong) tulong))))
+            (Ssequence
+              (Ssequence
+                (Sset _t'13
+                  (Ederef
+                    (Ebinop Oadd
+                      (Efield
+                        (Ederef
+                          (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                          (Tstruct _secp521r1_fe noattr)) _n
+                        (tarray tulong 9)) (Econst_int (Int.repr 2) tint)
+                      (tptr tulong)) tulong))
+                (Ssequence
+                  (Sset _t'14
+                    (Ederef
+                      (Ebinop Oadd
+                        (Efield
+                          (Ederef
+                            (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                            (Tstruct _secp521r1_fe noattr)) _n
+                          (tarray tulong 9)) (Econst_int (Int.repr 2) tint)
+                        (tptr tulong)) tulong))
+                  (Sassign
+                    (Ederef
+                      (Ebinop Oadd
+                        (Efield
+                          (Ederef
+                            (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                            (Tstruct _secp521r1_fe noattr)) _n
+                          (tarray tulong 9)) (Econst_int (Int.repr 2) tint)
+                        (tptr tulong)) tulong)
+                    (Ebinop Oor
+                      (Ebinop Oand (Etempvar _t'13 tulong)
+                        (Etempvar _mask0 tulong) tulong)
+                      (Ebinop Oand (Etempvar _t'14 tulong)
+                        (Etempvar _mask1 tulong) tulong) tulong))))
+              (Ssequence
+                (Ssequence
+                  (Sset _t'11
+                    (Ederef
+                      (Ebinop Oadd
+                        (Efield
+                          (Ederef
+                            (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                            (Tstruct _secp521r1_fe noattr)) _n
+                          (tarray tulong 9)) (Econst_int (Int.repr 3) tint)
+                        (tptr tulong)) tulong))
+                  (Ssequence
+                    (Sset _t'12
+                      (Ederef
+                        (Ebinop Oadd
+                          (Efield
+                            (Ederef
+                              (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                              (Tstruct _secp521r1_fe noattr)) _n
+                            (tarray tulong 9)) (Econst_int (Int.repr 3) tint)
+                          (tptr tulong)) tulong))
+                    (Sassign
+                      (Ederef
+                        (Ebinop Oadd
+                          (Efield
+                            (Ederef
+                              (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                              (Tstruct _secp521r1_fe noattr)) _n
+                            (tarray tulong 9)) (Econst_int (Int.repr 3) tint)
+                          (tptr tulong)) tulong)
+                      (Ebinop Oor
+                        (Ebinop Oand (Etempvar _t'11 tulong)
+                          (Etempvar _mask0 tulong) tulong)
+                        (Ebinop Oand (Etempvar _t'12 tulong)
+                          (Etempvar _mask1 tulong) tulong) tulong))))
+                (Ssequence
+                  (Ssequence
+                    (Sset _t'9
+                      (Ederef
+                        (Ebinop Oadd
+                          (Efield
+                            (Ederef
+                              (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                              (Tstruct _secp521r1_fe noattr)) _n
+                            (tarray tulong 9)) (Econst_int (Int.repr 4) tint)
+                          (tptr tulong)) tulong))
+                    (Ssequence
+                      (Sset _t'10
+                        (Ederef
+                          (Ebinop Oadd
+                            (Efield
+                              (Ederef
+                                (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                                (Tstruct _secp521r1_fe noattr)) _n
+                              (tarray tulong 9))
+                            (Econst_int (Int.repr 4) tint) (tptr tulong))
+                          tulong))
+                      (Sassign
+                        (Ederef
+                          (Ebinop Oadd
+                            (Efield
+                              (Ederef
+                                (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                (Tstruct _secp521r1_fe noattr)) _n
+                              (tarray tulong 9))
+                            (Econst_int (Int.repr 4) tint) (tptr tulong))
+                          tulong)
+                        (Ebinop Oor
+                          (Ebinop Oand (Etempvar _t'9 tulong)
+                            (Etempvar _mask0 tulong) tulong)
+                          (Ebinop Oand (Etempvar _t'10 tulong)
+                            (Etempvar _mask1 tulong) tulong) tulong))))
+                  (Ssequence
+                    (Ssequence
+                      (Sset _t'7
+                        (Ederef
+                          (Ebinop Oadd
+                            (Efield
+                              (Ederef
+                                (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                (Tstruct _secp521r1_fe noattr)) _n
+                              (tarray tulong 9))
+                            (Econst_int (Int.repr 5) tint) (tptr tulong))
+                          tulong))
+                      (Ssequence
+                        (Sset _t'8
+                          (Ederef
+                            (Ebinop Oadd
+                              (Efield
+                                (Ederef
+                                  (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                                  (Tstruct _secp521r1_fe noattr)) _n
+                                (tarray tulong 9))
+                              (Econst_int (Int.repr 5) tint) (tptr tulong))
+                            tulong))
+                        (Sassign
+                          (Ederef
+                            (Ebinop Oadd
+                              (Efield
+                                (Ederef
+                                  (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                  (Tstruct _secp521r1_fe noattr)) _n
+                                (tarray tulong 9))
+                              (Econst_int (Int.repr 5) tint) (tptr tulong))
+                            tulong)
+                          (Ebinop Oor
+                            (Ebinop Oand (Etempvar _t'7 tulong)
+                              (Etempvar _mask0 tulong) tulong)
+                            (Ebinop Oand (Etempvar _t'8 tulong)
+                              (Etempvar _mask1 tulong) tulong) tulong))))
+                    (Ssequence
+                      (Ssequence
+                        (Sset _t'5
+                          (Ederef
+                            (Ebinop Oadd
+                              (Efield
+                                (Ederef
+                                  (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                  (Tstruct _secp521r1_fe noattr)) _n
+                                (tarray tulong 9))
+                              (Econst_int (Int.repr 6) tint) (tptr tulong))
+                            tulong))
+                        (Ssequence
+                          (Sset _t'6
+                            (Ederef
+                              (Ebinop Oadd
+                                (Efield
+                                  (Ederef
+                                    (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                                    (Tstruct _secp521r1_fe noattr)) _n
+                                  (tarray tulong 9))
+                                (Econst_int (Int.repr 6) tint) (tptr tulong))
+                              tulong))
+                          (Sassign
+                            (Ederef
+                              (Ebinop Oadd
+                                (Efield
+                                  (Ederef
+                                    (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                    (Tstruct _secp521r1_fe noattr)) _n
+                                  (tarray tulong 9))
+                                (Econst_int (Int.repr 6) tint) (tptr tulong))
+                              tulong)
+                            (Ebinop Oor
+                              (Ebinop Oand (Etempvar _t'5 tulong)
+                                (Etempvar _mask0 tulong) tulong)
+                              (Ebinop Oand (Etempvar _t'6 tulong)
+                                (Etempvar _mask1 tulong) tulong) tulong))))
+                      (Ssequence
+                        (Ssequence
+                          (Sset _t'3
+                            (Ederef
+                              (Ebinop Oadd
+                                (Efield
+                                  (Ederef
+                                    (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                    (Tstruct _secp521r1_fe noattr)) _n
+                                  (tarray tulong 9))
+                                (Econst_int (Int.repr 7) tint) (tptr tulong))
+                              tulong))
+                          (Ssequence
+                            (Sset _t'4
+                              (Ederef
+                                (Ebinop Oadd
+                                  (Efield
+                                    (Ederef
+                                      (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                                      (Tstruct _secp521r1_fe noattr)) _n
+                                    (tarray tulong 9))
+                                  (Econst_int (Int.repr 7) tint)
+                                  (tptr tulong)) tulong))
+                            (Sassign
+                              (Ederef
+                                (Ebinop Oadd
+                                  (Efield
+                                    (Ederef
+                                      (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                      (Tstruct _secp521r1_fe noattr)) _n
+                                    (tarray tulong 9))
+                                  (Econst_int (Int.repr 7) tint)
+                                  (tptr tulong)) tulong)
+                              (Ebinop Oor
+                                (Ebinop Oand (Etempvar _t'3 tulong)
+                                  (Etempvar _mask0 tulong) tulong)
+                                (Ebinop Oand (Etempvar _t'4 tulong)
+                                  (Etempvar _mask1 tulong) tulong) tulong))))
+                        (Ssequence
+                          (Sset _t'1
+                            (Ederef
+                              (Ebinop Oadd
+                                (Efield
+                                  (Ederef
+                                    (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                    (Tstruct _secp521r1_fe noattr)) _n
+                                  (tarray tulong 9))
+                                (Econst_int (Int.repr 8) tint) (tptr tulong))
+                              tulong))
+                          (Ssequence
+                            (Sset _t'2
+                              (Ederef
+                                (Ebinop Oadd
+                                  (Efield
+                                    (Ederef
+                                      (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                                      (Tstruct _secp521r1_fe noattr)) _n
+                                    (tarray tulong 9))
+                                  (Econst_int (Int.repr 8) tint)
+                                  (tptr tulong)) tulong))
+                            (Sassign
+                              (Ederef
+                                (Ebinop Oadd
+                                  (Efield
+                                    (Ederef
+                                      (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                      (Tstruct _secp521r1_fe noattr)) _n
+                                    (tarray tulong 9))
+                                  (Econst_int (Int.repr 8) tint)
+                                  (tptr tulong)) tulong)
+                              (Ebinop Oor
+                                (Ebinop Oand (Etempvar _t'1 tulong)
+                                  (Etempvar _mask0 tulong) tulong)
+                                (Ebinop Oand (Etempvar _t'2 tulong)
+                                  (Etempvar _mask1 tulong) tulong) tulong))))))))))))))))
+|}.
+
+Definition f_secp521r1_fe_impl_half := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_fe noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := ((_lo, tulong) :: (_hi, tulong) :: (_one, tulong) ::
+               (_odd, tulong) :: (_t'2, tulong) :: (_t'1, tulong) :: nil);
+  fn_body :=
+(Ssequence
+  (Sset _one (Ecast (Econst_int (Int.repr 1) tint) tulong))
+  (Ssequence
+    (Ssequence
+      (Sset _t'2
+        (Ederef
+          (Ebinop Oadd
+            (Efield
+              (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+            (Econst_int (Int.repr 0) tint) (tptr tulong)) tulong))
+      (Sset _odd
+        (Ebinop Oand (Etempvar _t'2 tulong) (Etempvar _one tulong) tulong)))
+    (Ssequence
+      (Ssequence
+        (Sset _t'1
+          (Ederef
+            (Ebinop Oadd
+              (Efield
+                (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                  (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+              (Econst_int (Int.repr 0) tint) (tptr tulong)) tulong))
+        (Sset _lo
+          (Ebinop Osub (Etempvar _t'1 tulong) (Etempvar _odd tulong) tulong)))
+      (Ssequence
+        (Sset _hi
+          (Ederef
+            (Ebinop Oadd
+              (Efield
+                (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                  (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+              (Econst_int (Int.repr 1) tint) (tptr tulong)) tulong))
+        (Ssequence
+          (Sassign
+            (Ederef
+              (Ebinop Oadd
+                (Efield
+                  (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                    (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                (Econst_int (Int.repr 0) tint) (tptr tulong)) tulong)
+            (Ebinop Oadd
+              (Ebinop Oshr (Etempvar _lo tulong)
+                (Econst_int (Int.repr 1) tint) tulong)
+              (Ebinop Oshl
+                (Ebinop Oand (Etempvar _hi tulong) (Etempvar _one tulong)
+                  tulong) (Econst_int (Int.repr 57) tint) tulong) tulong))
+          (Ssequence
+            (Sset _lo (Etempvar _hi tulong))
+            (Ssequence
+              (Sset _hi
+                (Ederef
+                  (Ebinop Oadd
+                    (Efield
+                      (Ederef
+                        (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                        (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                    (Econst_int (Int.repr 2) tint) (tptr tulong)) tulong))
+              (Ssequence
+                (Sassign
+                  (Ederef
+                    (Ebinop Oadd
+                      (Efield
+                        (Ederef
+                          (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                          (Tstruct _secp521r1_fe noattr)) _n
+                        (tarray tulong 9)) (Econst_int (Int.repr 1) tint)
+                      (tptr tulong)) tulong)
+                  (Ebinop Oadd
+                    (Ebinop Oshr (Etempvar _lo tulong)
+                      (Econst_int (Int.repr 1) tint) tulong)
+                    (Ebinop Oshl
+                      (Ebinop Oand (Etempvar _hi tulong)
+                        (Etempvar _one tulong) tulong)
+                      (Econst_int (Int.repr 57) tint) tulong) tulong))
+                (Ssequence
+                  (Sset _lo (Etempvar _hi tulong))
+                  (Ssequence
+                    (Sset _hi
+                      (Ederef
+                        (Ebinop Oadd
+                          (Efield
+                            (Ederef
+                              (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                              (Tstruct _secp521r1_fe noattr)) _n
+                            (tarray tulong 9)) (Econst_int (Int.repr 3) tint)
+                          (tptr tulong)) tulong))
+                    (Ssequence
+                      (Sassign
+                        (Ederef
+                          (Ebinop Oadd
+                            (Efield
+                              (Ederef
+                                (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                (Tstruct _secp521r1_fe noattr)) _n
+                              (tarray tulong 9))
+                            (Econst_int (Int.repr 2) tint) (tptr tulong))
+                          tulong)
+                        (Ebinop Oadd
+                          (Ebinop Oshr (Etempvar _lo tulong)
+                            (Econst_int (Int.repr 1) tint) tulong)
+                          (Ebinop Oshl
+                            (Ebinop Oand (Etempvar _hi tulong)
+                              (Etempvar _one tulong) tulong)
+                            (Econst_int (Int.repr 57) tint) tulong) tulong))
+                      (Ssequence
+                        (Sset _lo (Etempvar _hi tulong))
+                        (Ssequence
+                          (Sset _hi
+                            (Ederef
+                              (Ebinop Oadd
+                                (Efield
+                                  (Ederef
+                                    (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                    (Tstruct _secp521r1_fe noattr)) _n
+                                  (tarray tulong 9))
+                                (Econst_int (Int.repr 4) tint) (tptr tulong))
+                              tulong))
+                          (Ssequence
+                            (Sassign
+                              (Ederef
+                                (Ebinop Oadd
+                                  (Efield
+                                    (Ederef
+                                      (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                      (Tstruct _secp521r1_fe noattr)) _n
+                                    (tarray tulong 9))
+                                  (Econst_int (Int.repr 3) tint)
+                                  (tptr tulong)) tulong)
+                              (Ebinop Oadd
+                                (Ebinop Oshr (Etempvar _lo tulong)
+                                  (Econst_int (Int.repr 1) tint) tulong)
+                                (Ebinop Oshl
+                                  (Ebinop Oand (Etempvar _hi tulong)
+                                    (Etempvar _one tulong) tulong)
+                                  (Econst_int (Int.repr 57) tint) tulong)
+                                tulong))
+                            (Ssequence
+                              (Sset _lo (Etempvar _hi tulong))
+                              (Ssequence
+                                (Sset _hi
+                                  (Ederef
+                                    (Ebinop Oadd
+                                      (Efield
+                                        (Ederef
+                                          (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                          (Tstruct _secp521r1_fe noattr)) _n
+                                        (tarray tulong 9))
+                                      (Econst_int (Int.repr 5) tint)
+                                      (tptr tulong)) tulong))
+                                (Ssequence
+                                  (Sassign
+                                    (Ederef
+                                      (Ebinop Oadd
+                                        (Efield
+                                          (Ederef
+                                            (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                            (Tstruct _secp521r1_fe noattr))
+                                          _n (tarray tulong 9))
+                                        (Econst_int (Int.repr 4) tint)
+                                        (tptr tulong)) tulong)
+                                    (Ebinop Oadd
+                                      (Ebinop Oshr (Etempvar _lo tulong)
+                                        (Econst_int (Int.repr 1) tint)
+                                        tulong)
+                                      (Ebinop Oshl
+                                        (Ebinop Oand (Etempvar _hi tulong)
+                                          (Etempvar _one tulong) tulong)
+                                        (Econst_int (Int.repr 57) tint)
+                                        tulong) tulong))
+                                  (Ssequence
+                                    (Sset _lo (Etempvar _hi tulong))
+                                    (Ssequence
+                                      (Sset _hi
+                                        (Ederef
+                                          (Ebinop Oadd
+                                            (Efield
+                                              (Ederef
+                                                (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                                (Tstruct _secp521r1_fe noattr))
+                                              _n (tarray tulong 9))
+                                            (Econst_int (Int.repr 6) tint)
+                                            (tptr tulong)) tulong))
+                                      (Ssequence
+                                        (Sassign
+                                          (Ederef
+                                            (Ebinop Oadd
+                                              (Efield
+                                                (Ederef
+                                                  (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                                  (Tstruct _secp521r1_fe noattr))
+                                                _n (tarray tulong 9))
+                                              (Econst_int (Int.repr 5) tint)
+                                              (tptr tulong)) tulong)
+                                          (Ebinop Oadd
+                                            (Ebinop Oshr
+                                              (Etempvar _lo tulong)
+                                              (Econst_int (Int.repr 1) tint)
+                                              tulong)
+                                            (Ebinop Oshl
+                                              (Ebinop Oand
+                                                (Etempvar _hi tulong)
+                                                (Etempvar _one tulong)
+                                                tulong)
+                                              (Econst_int (Int.repr 57) tint)
+                                              tulong) tulong))
+                                        (Ssequence
+                                          (Sset _lo (Etempvar _hi tulong))
+                                          (Ssequence
+                                            (Sset _hi
+                                              (Ederef
+                                                (Ebinop Oadd
+                                                  (Efield
+                                                    (Ederef
+                                                      (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                                      (Tstruct _secp521r1_fe noattr))
+                                                    _n (tarray tulong 9))
+                                                  (Econst_int (Int.repr 7) tint)
+                                                  (tptr tulong)) tulong))
+                                            (Ssequence
+                                              (Sassign
+                                                (Ederef
+                                                  (Ebinop Oadd
+                                                    (Efield
+                                                      (Ederef
+                                                        (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                                        (Tstruct _secp521r1_fe noattr))
+                                                      _n (tarray tulong 9))
+                                                    (Econst_int (Int.repr 6) tint)
+                                                    (tptr tulong)) tulong)
+                                                (Ebinop Oadd
+                                                  (Ebinop Oshr
+                                                    (Etempvar _lo tulong)
+                                                    (Econst_int (Int.repr 1) tint)
+                                                    tulong)
+                                                  (Ebinop Oshl
+                                                    (Ebinop Oand
+                                                      (Etempvar _hi tulong)
+                                                      (Etempvar _one tulong)
+                                                      tulong)
+                                                    (Econst_int (Int.repr 57) tint)
+                                                    tulong) tulong))
+                                              (Ssequence
+                                                (Sset _lo
+                                                  (Etempvar _hi tulong))
+                                                (Ssequence
+                                                  (Sset _hi
+                                                    (Ederef
+                                                      (Ebinop Oadd
+                                                        (Efield
+                                                          (Ederef
+                                                            (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                                            (Tstruct _secp521r1_fe noattr))
+                                                          _n
+                                                          (tarray tulong 9))
+                                                        (Econst_int (Int.repr 8) tint)
+                                                        (tptr tulong))
+                                                      tulong))
+                                                  (Ssequence
+                                                    (Sassign
+                                                      (Ederef
+                                                        (Ebinop Oadd
+                                                          (Efield
+                                                            (Ederef
+                                                              (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                                              (Tstruct _secp521r1_fe noattr))
+                                                            _n
+                                                            (tarray tulong 9))
+                                                          (Econst_int (Int.repr 7) tint)
+                                                          (tptr tulong))
+                                                        tulong)
+                                                      (Ebinop Oadd
+                                                        (Ebinop Oshr
+                                                          (Etempvar _lo tulong)
+                                                          (Econst_int (Int.repr 1) tint)
+                                                          tulong)
+                                                        (Ebinop Oshl
+                                                          (Ebinop Oand
+                                                            (Etempvar _hi tulong)
+                                                            (Etempvar _one tulong)
+                                                            tulong)
+                                                          (Econst_int (Int.repr 57) tint)
+                                                          tulong) tulong))
+                                                    (Ssequence
+                                                      (Sset _lo
+                                                        (Etempvar _hi tulong))
+                                                      (Sassign
+                                                        (Ederef
+                                                          (Ebinop Oadd
+                                                            (Efield
+                                                              (Ederef
+                                                                (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                                                (Tstruct _secp521r1_fe noattr))
+                                                              _n
+                                                              (tarray tulong 9))
+                                                            (Econst_int (Int.repr 8) tint)
+                                                            (tptr tulong))
+                                                          tulong)
+                                                        (Ebinop Oadd
+                                                          (Ebinop Oshr
+                                                            (Etempvar _lo tulong)
+                                                            (Econst_int (Int.repr 1) tint)
+                                                            tulong)
+                                                          (Ebinop Oshl
+                                                            (Etempvar _odd tulong)
+                                                            (Econst_int (Int.repr 56) tint)
+                                                            tulong) tulong)))))))))))))))))))))))))))))
+|}.
+
+Definition f_secp521r1_fe_storage_cmov := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_fe_storage noattr))) ::
+                (_a, (tptr (Tstruct _secp521r1_fe_storage noattr))) ::
+                (_flag, tint) :: nil);
+  fn_vars := nil;
+  fn_temps := ((_mask0, tulong) :: (_mask1, tulong) :: (_vflag, tint) ::
+               (_t'18, tulong) :: (_t'17, tulong) :: (_t'16, tulong) ::
+               (_t'15, tulong) :: (_t'14, tulong) :: (_t'13, tulong) ::
+               (_t'12, tulong) :: (_t'11, tulong) :: (_t'10, tulong) ::
+               (_t'9, tulong) :: (_t'8, tulong) :: (_t'7, tulong) ::
+               (_t'6, tulong) :: (_t'5, tulong) :: (_t'4, tulong) ::
+               (_t'3, tulong) :: (_t'2, tulong) :: (_t'1, tulong) :: nil);
+  fn_body :=
+(Ssequence
+  (Sset _vflag (Etempvar _flag tint))
+  (Ssequence
+    (Sloop Sskip Sbreak)
+    (Ssequence
+      (Sset _mask0
+        (Ebinop Oadd (Etempvar _vflag tint)
+          (Eunop Onotint (Ecast (Econst_int (Int.repr 0) tint) tulong)
+            tulong) tulong))
+      (Ssequence
+        (Sset _mask1 (Eunop Onotint (Etempvar _mask0 tulong) tulong))
+        (Ssequence
+          (Ssequence
+            (Sset _t'17
+              (Ederef
+                (Ebinop Oadd
+                  (Efield
+                    (Ederef
+                      (Etempvar _r (tptr (Tstruct _secp521r1_fe_storage noattr)))
+                      (Tstruct _secp521r1_fe_storage noattr)) _n
+                    (tarray tulong 9)) (Econst_int (Int.repr 0) tint)
+                  (tptr tulong)) tulong))
+            (Ssequence
+              (Sset _t'18
+                (Ederef
+                  (Ebinop Oadd
+                    (Efield
+                      (Ederef
+                        (Etempvar _a (tptr (Tstruct _secp521r1_fe_storage noattr)))
+                        (Tstruct _secp521r1_fe_storage noattr)) _n
+                      (tarray tulong 9)) (Econst_int (Int.repr 0) tint)
+                    (tptr tulong)) tulong))
+              (Sassign
+                (Ederef
+                  (Ebinop Oadd
+                    (Efield
+                      (Ederef
+                        (Etempvar _r (tptr (Tstruct _secp521r1_fe_storage noattr)))
+                        (Tstruct _secp521r1_fe_storage noattr)) _n
+                      (tarray tulong 9)) (Econst_int (Int.repr 0) tint)
+                    (tptr tulong)) tulong)
+                (Ebinop Oor
+                  (Ebinop Oand (Etempvar _t'17 tulong)
+                    (Etempvar _mask0 tulong) tulong)
+                  (Ebinop Oand (Etempvar _t'18 tulong)
+                    (Etempvar _mask1 tulong) tulong) tulong))))
+          (Ssequence
+            (Ssequence
+              (Sset _t'15
+                (Ederef
+                  (Ebinop Oadd
+                    (Efield
+                      (Ederef
+                        (Etempvar _r (tptr (Tstruct _secp521r1_fe_storage noattr)))
+                        (Tstruct _secp521r1_fe_storage noattr)) _n
+                      (tarray tulong 9)) (Econst_int (Int.repr 1) tint)
+                    (tptr tulong)) tulong))
+              (Ssequence
+                (Sset _t'16
+                  (Ederef
+                    (Ebinop Oadd
+                      (Efield
+                        (Ederef
+                          (Etempvar _a (tptr (Tstruct _secp521r1_fe_storage noattr)))
+                          (Tstruct _secp521r1_fe_storage noattr)) _n
+                        (tarray tulong 9)) (Econst_int (Int.repr 1) tint)
+                      (tptr tulong)) tulong))
+                (Sassign
+                  (Ederef
+                    (Ebinop Oadd
+                      (Efield
+                        (Ederef
+                          (Etempvar _r (tptr (Tstruct _secp521r1_fe_storage noattr)))
+                          (Tstruct _secp521r1_fe_storage noattr)) _n
+                        (tarray tulong 9)) (Econst_int (Int.repr 1) tint)
+                      (tptr tulong)) tulong)
+                  (Ebinop Oor
+                    (Ebinop Oand (Etempvar _t'15 tulong)
+                      (Etempvar _mask0 tulong) tulong)
+                    (Ebinop Oand (Etempvar _t'16 tulong)
+                      (Etempvar _mask1 tulong) tulong) tulong))))
+            (Ssequence
+              (Ssequence
+                (Sset _t'13
+                  (Ederef
+                    (Ebinop Oadd
+                      (Efield
+                        (Ederef
+                          (Etempvar _r (tptr (Tstruct _secp521r1_fe_storage noattr)))
+                          (Tstruct _secp521r1_fe_storage noattr)) _n
+                        (tarray tulong 9)) (Econst_int (Int.repr 2) tint)
+                      (tptr tulong)) tulong))
+                (Ssequence
+                  (Sset _t'14
+                    (Ederef
+                      (Ebinop Oadd
+                        (Efield
+                          (Ederef
+                            (Etempvar _a (tptr (Tstruct _secp521r1_fe_storage noattr)))
+                            (Tstruct _secp521r1_fe_storage noattr)) _n
+                          (tarray tulong 9)) (Econst_int (Int.repr 2) tint)
+                        (tptr tulong)) tulong))
+                  (Sassign
+                    (Ederef
+                      (Ebinop Oadd
+                        (Efield
+                          (Ederef
+                            (Etempvar _r (tptr (Tstruct _secp521r1_fe_storage noattr)))
+                            (Tstruct _secp521r1_fe_storage noattr)) _n
+                          (tarray tulong 9)) (Econst_int (Int.repr 2) tint)
+                        (tptr tulong)) tulong)
+                    (Ebinop Oor
+                      (Ebinop Oand (Etempvar _t'13 tulong)
+                        (Etempvar _mask0 tulong) tulong)
+                      (Ebinop Oand (Etempvar _t'14 tulong)
+                        (Etempvar _mask1 tulong) tulong) tulong))))
+              (Ssequence
+                (Ssequence
+                  (Sset _t'11
+                    (Ederef
+                      (Ebinop Oadd
+                        (Efield
+                          (Ederef
+                            (Etempvar _r (tptr (Tstruct _secp521r1_fe_storage noattr)))
+                            (Tstruct _secp521r1_fe_storage noattr)) _n
+                          (tarray tulong 9)) (Econst_int (Int.repr 3) tint)
+                        (tptr tulong)) tulong))
+                  (Ssequence
+                    (Sset _t'12
+                      (Ederef
+                        (Ebinop Oadd
+                          (Efield
+                            (Ederef
+                              (Etempvar _a (tptr (Tstruct _secp521r1_fe_storage noattr)))
+                              (Tstruct _secp521r1_fe_storage noattr)) _n
+                            (tarray tulong 9)) (Econst_int (Int.repr 3) tint)
+                          (tptr tulong)) tulong))
+                    (Sassign
+                      (Ederef
+                        (Ebinop Oadd
+                          (Efield
+                            (Ederef
+                              (Etempvar _r (tptr (Tstruct _secp521r1_fe_storage noattr)))
+                              (Tstruct _secp521r1_fe_storage noattr)) _n
+                            (tarray tulong 9)) (Econst_int (Int.repr 3) tint)
+                          (tptr tulong)) tulong)
+                      (Ebinop Oor
+                        (Ebinop Oand (Etempvar _t'11 tulong)
+                          (Etempvar _mask0 tulong) tulong)
+                        (Ebinop Oand (Etempvar _t'12 tulong)
+                          (Etempvar _mask1 tulong) tulong) tulong))))
+                (Ssequence
+                  (Ssequence
+                    (Sset _t'9
+                      (Ederef
+                        (Ebinop Oadd
+                          (Efield
+                            (Ederef
+                              (Etempvar _r (tptr (Tstruct _secp521r1_fe_storage noattr)))
+                              (Tstruct _secp521r1_fe_storage noattr)) _n
+                            (tarray tulong 9)) (Econst_int (Int.repr 4) tint)
+                          (tptr tulong)) tulong))
+                    (Ssequence
+                      (Sset _t'10
+                        (Ederef
+                          (Ebinop Oadd
+                            (Efield
+                              (Ederef
+                                (Etempvar _a (tptr (Tstruct _secp521r1_fe_storage noattr)))
+                                (Tstruct _secp521r1_fe_storage noattr)) _n
+                              (tarray tulong 9))
+                            (Econst_int (Int.repr 4) tint) (tptr tulong))
+                          tulong))
+                      (Sassign
+                        (Ederef
+                          (Ebinop Oadd
+                            (Efield
+                              (Ederef
+                                (Etempvar _r (tptr (Tstruct _secp521r1_fe_storage noattr)))
+                                (Tstruct _secp521r1_fe_storage noattr)) _n
+                              (tarray tulong 9))
+                            (Econst_int (Int.repr 4) tint) (tptr tulong))
+                          tulong)
+                        (Ebinop Oor
+                          (Ebinop Oand (Etempvar _t'9 tulong)
+                            (Etempvar _mask0 tulong) tulong)
+                          (Ebinop Oand (Etempvar _t'10 tulong)
+                            (Etempvar _mask1 tulong) tulong) tulong))))
+                  (Ssequence
+                    (Ssequence
+                      (Sset _t'7
+                        (Ederef
+                          (Ebinop Oadd
+                            (Efield
+                              (Ederef
+                                (Etempvar _r (tptr (Tstruct _secp521r1_fe_storage noattr)))
+                                (Tstruct _secp521r1_fe_storage noattr)) _n
+                              (tarray tulong 9))
+                            (Econst_int (Int.repr 5) tint) (tptr tulong))
+                          tulong))
+                      (Ssequence
+                        (Sset _t'8
+                          (Ederef
+                            (Ebinop Oadd
+                              (Efield
+                                (Ederef
+                                  (Etempvar _a (tptr (Tstruct _secp521r1_fe_storage noattr)))
+                                  (Tstruct _secp521r1_fe_storage noattr)) _n
+                                (tarray tulong 9))
+                              (Econst_int (Int.repr 5) tint) (tptr tulong))
+                            tulong))
+                        (Sassign
+                          (Ederef
+                            (Ebinop Oadd
+                              (Efield
+                                (Ederef
+                                  (Etempvar _r (tptr (Tstruct _secp521r1_fe_storage noattr)))
+                                  (Tstruct _secp521r1_fe_storage noattr)) _n
+                                (tarray tulong 9))
+                              (Econst_int (Int.repr 5) tint) (tptr tulong))
+                            tulong)
+                          (Ebinop Oor
+                            (Ebinop Oand (Etempvar _t'7 tulong)
+                              (Etempvar _mask0 tulong) tulong)
+                            (Ebinop Oand (Etempvar _t'8 tulong)
+                              (Etempvar _mask1 tulong) tulong) tulong))))
+                    (Ssequence
+                      (Ssequence
+                        (Sset _t'5
+                          (Ederef
+                            (Ebinop Oadd
+                              (Efield
+                                (Ederef
+                                  (Etempvar _r (tptr (Tstruct _secp521r1_fe_storage noattr)))
+                                  (Tstruct _secp521r1_fe_storage noattr)) _n
+                                (tarray tulong 9))
+                              (Econst_int (Int.repr 6) tint) (tptr tulong))
+                            tulong))
+                        (Ssequence
+                          (Sset _t'6
+                            (Ederef
+                              (Ebinop Oadd
+                                (Efield
+                                  (Ederef
+                                    (Etempvar _a (tptr (Tstruct _secp521r1_fe_storage noattr)))
+                                    (Tstruct _secp521r1_fe_storage noattr))
+                                  _n (tarray tulong 9))
+                                (Econst_int (Int.repr 6) tint) (tptr tulong))
+                              tulong))
+                          (Sassign
+                            (Ederef
+                              (Ebinop Oadd
+                                (Efield
+                                  (Ederef
+                                    (Etempvar _r (tptr (Tstruct _secp521r1_fe_storage noattr)))
+                                    (Tstruct _secp521r1_fe_storage noattr))
+                                  _n (tarray tulong 9))
+                                (Econst_int (Int.repr 6) tint) (tptr tulong))
+                              tulong)
+                            (Ebinop Oor
+                              (Ebinop Oand (Etempvar _t'5 tulong)
+                                (Etempvar _mask0 tulong) tulong)
+                              (Ebinop Oand (Etempvar _t'6 tulong)
+                                (Etempvar _mask1 tulong) tulong) tulong))))
+                      (Ssequence
+                        (Ssequence
+                          (Sset _t'3
+                            (Ederef
+                              (Ebinop Oadd
+                                (Efield
+                                  (Ederef
+                                    (Etempvar _r (tptr (Tstruct _secp521r1_fe_storage noattr)))
+                                    (Tstruct _secp521r1_fe_storage noattr))
+                                  _n (tarray tulong 9))
+                                (Econst_int (Int.repr 7) tint) (tptr tulong))
+                              tulong))
+                          (Ssequence
+                            (Sset _t'4
+                              (Ederef
+                                (Ebinop Oadd
+                                  (Efield
+                                    (Ederef
+                                      (Etempvar _a (tptr (Tstruct _secp521r1_fe_storage noattr)))
+                                      (Tstruct _secp521r1_fe_storage noattr))
+                                    _n (tarray tulong 9))
+                                  (Econst_int (Int.repr 7) tint)
+                                  (tptr tulong)) tulong))
+                            (Sassign
+                              (Ederef
+                                (Ebinop Oadd
+                                  (Efield
+                                    (Ederef
+                                      (Etempvar _r (tptr (Tstruct _secp521r1_fe_storage noattr)))
+                                      (Tstruct _secp521r1_fe_storage noattr))
+                                    _n (tarray tulong 9))
+                                  (Econst_int (Int.repr 7) tint)
+                                  (tptr tulong)) tulong)
+                              (Ebinop Oor
+                                (Ebinop Oand (Etempvar _t'3 tulong)
+                                  (Etempvar _mask0 tulong) tulong)
+                                (Ebinop Oand (Etempvar _t'4 tulong)
+                                  (Etempvar _mask1 tulong) tulong) tulong))))
+                        (Ssequence
+                          (Sset _t'1
+                            (Ederef
+                              (Ebinop Oadd
+                                (Efield
+                                  (Ederef
+                                    (Etempvar _r (tptr (Tstruct _secp521r1_fe_storage noattr)))
+                                    (Tstruct _secp521r1_fe_storage noattr))
+                                  _n (tarray tulong 9))
+                                (Econst_int (Int.repr 8) tint) (tptr tulong))
+                              tulong))
+                          (Ssequence
+                            (Sset _t'2
+                              (Ederef
+                                (Ebinop Oadd
+                                  (Efield
+                                    (Ederef
+                                      (Etempvar _a (tptr (Tstruct _secp521r1_fe_storage noattr)))
+                                      (Tstruct _secp521r1_fe_storage noattr))
+                                    _n (tarray tulong 9))
+                                  (Econst_int (Int.repr 8) tint)
+                                  (tptr tulong)) tulong))
+                            (Sassign
+                              (Ederef
+                                (Ebinop Oadd
+                                  (Efield
+                                    (Ederef
+                                      (Etempvar _r (tptr (Tstruct _secp521r1_fe_storage noattr)))
+                                      (Tstruct _secp521r1_fe_storage noattr))
+                                    _n (tarray tulong 9))
+                                  (Econst_int (Int.repr 8) tint)
+                                  (tptr tulong)) tulong)
+                              (Ebinop Oor
+                                (Ebinop Oand (Etempvar _t'1 tulong)
+                                  (Etempvar _mask0 tulong) tulong)
+                                (Ebinop Oand (Etempvar _t'2 tulong)
+                                  (Etempvar _mask1 tulong) tulong) tulong))))))))))))))))
+|}.
+
+Definition f_secp521r1_fe_impl_to_storage := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_fe_storage noattr))) ::
+                (_a, (tptr (Tstruct _secp521r1_fe noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := ((_t'17, tulong) :: (_t'16, tulong) :: (_t'15, tulong) ::
+               (_t'14, tulong) :: (_t'13, tulong) :: (_t'12, tulong) ::
+               (_t'11, tulong) :: (_t'10, tulong) :: (_t'9, tulong) ::
+               (_t'8, tulong) :: (_t'7, tulong) :: (_t'6, tulong) ::
+               (_t'5, tulong) :: (_t'4, tulong) :: (_t'3, tulong) ::
+               (_t'2, tulong) :: (_t'1, tulong) :: nil);
+  fn_body :=
+(Ssequence
+  (Ssequence
+    (Sset _t'16
+      (Ederef
+        (Ebinop Oadd
+          (Efield
+            (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+              (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+          (Econst_int (Int.repr 0) tint) (tptr tulong)) tulong))
+    (Ssequence
+      (Sset _t'17
+        (Ederef
+          (Ebinop Oadd
+            (Efield
+              (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+            (Econst_int (Int.repr 1) tint) (tptr tulong)) tulong))
+      (Sassign
+        (Ederef
+          (Ebinop Oadd
+            (Efield
+              (Ederef
+                (Etempvar _r (tptr (Tstruct _secp521r1_fe_storage noattr)))
+                (Tstruct _secp521r1_fe_storage noattr)) _n (tarray tulong 9))
+            (Econst_int (Int.repr 0) tint) (tptr tulong)) tulong)
+        (Ebinop Oor (Etempvar _t'16 tulong)
+          (Ebinop Oshl (Etempvar _t'17 tulong)
+            (Econst_int (Int.repr 58) tint) tulong) tulong))))
+  (Ssequence
+    (Ssequence
+      (Sset _t'14
+        (Ederef
+          (Ebinop Oadd
+            (Efield
+              (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+            (Econst_int (Int.repr 1) tint) (tptr tulong)) tulong))
+      (Ssequence
+        (Sset _t'15
+          (Ederef
+            (Ebinop Oadd
+              (Efield
+                (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                  (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+              (Econst_int (Int.repr 2) tint) (tptr tulong)) tulong))
+        (Sassign
+          (Ederef
+            (Ebinop Oadd
+              (Efield
+                (Ederef
+                  (Etempvar _r (tptr (Tstruct _secp521r1_fe_storage noattr)))
+                  (Tstruct _secp521r1_fe_storage noattr)) _n
+                (tarray tulong 9)) (Econst_int (Int.repr 1) tint)
+              (tptr tulong)) tulong)
+          (Ebinop Oor
+            (Ebinop Oshr (Etempvar _t'14 tulong)
+              (Econst_int (Int.repr 6) tint) tulong)
+            (Ebinop Oshl (Etempvar _t'15 tulong)
+              (Econst_int (Int.repr 52) tint) tulong) tulong))))
+    (Ssequence
+      (Ssequence
+        (Sset _t'12
+          (Ederef
+            (Ebinop Oadd
+              (Efield
+                (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                  (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+              (Econst_int (Int.repr 2) tint) (tptr tulong)) tulong))
+        (Ssequence
+          (Sset _t'13
+            (Ederef
+              (Ebinop Oadd
+                (Efield
+                  (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                    (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                (Econst_int (Int.repr 3) tint) (tptr tulong)) tulong))
+          (Sassign
+            (Ederef
+              (Ebinop Oadd
+                (Efield
+                  (Ederef
+                    (Etempvar _r (tptr (Tstruct _secp521r1_fe_storage noattr)))
+                    (Tstruct _secp521r1_fe_storage noattr)) _n
+                  (tarray tulong 9)) (Econst_int (Int.repr 2) tint)
+                (tptr tulong)) tulong)
+            (Ebinop Oor
+              (Ebinop Oshr (Etempvar _t'12 tulong)
+                (Econst_int (Int.repr 12) tint) tulong)
+              (Ebinop Oshl (Etempvar _t'13 tulong)
+                (Econst_int (Int.repr 46) tint) tulong) tulong))))
+      (Ssequence
+        (Ssequence
+          (Sset _t'10
+            (Ederef
+              (Ebinop Oadd
+                (Efield
+                  (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                    (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                (Econst_int (Int.repr 3) tint) (tptr tulong)) tulong))
+          (Ssequence
+            (Sset _t'11
+              (Ederef
+                (Ebinop Oadd
+                  (Efield
+                    (Ederef
+                      (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                      (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                  (Econst_int (Int.repr 4) tint) (tptr tulong)) tulong))
+            (Sassign
+              (Ederef
+                (Ebinop Oadd
+                  (Efield
+                    (Ederef
+                      (Etempvar _r (tptr (Tstruct _secp521r1_fe_storage noattr)))
+                      (Tstruct _secp521r1_fe_storage noattr)) _n
+                    (tarray tulong 9)) (Econst_int (Int.repr 3) tint)
+                  (tptr tulong)) tulong)
+              (Ebinop Oor
+                (Ebinop Oshr (Etempvar _t'10 tulong)
+                  (Econst_int (Int.repr 18) tint) tulong)
+                (Ebinop Oshl (Etempvar _t'11 tulong)
+                  (Econst_int (Int.repr 40) tint) tulong) tulong))))
+        (Ssequence
+          (Ssequence
+            (Sset _t'8
+              (Ederef
+                (Ebinop Oadd
+                  (Efield
+                    (Ederef
+                      (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                      (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                  (Econst_int (Int.repr 4) tint) (tptr tulong)) tulong))
+            (Ssequence
+              (Sset _t'9
+                (Ederef
+                  (Ebinop Oadd
+                    (Efield
+                      (Ederef
+                        (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                        (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                    (Econst_int (Int.repr 5) tint) (tptr tulong)) tulong))
+              (Sassign
+                (Ederef
+                  (Ebinop Oadd
+                    (Efield
+                      (Ederef
+                        (Etempvar _r (tptr (Tstruct _secp521r1_fe_storage noattr)))
+                        (Tstruct _secp521r1_fe_storage noattr)) _n
+                      (tarray tulong 9)) (Econst_int (Int.repr 4) tint)
+                    (tptr tulong)) tulong)
+                (Ebinop Oor
+                  (Ebinop Oshr (Etempvar _t'8 tulong)
+                    (Econst_int (Int.repr 24) tint) tulong)
+                  (Ebinop Oshl (Etempvar _t'9 tulong)
+                    (Econst_int (Int.repr 34) tint) tulong) tulong))))
+          (Ssequence
+            (Ssequence
+              (Sset _t'6
+                (Ederef
+                  (Ebinop Oadd
+                    (Efield
+                      (Ederef
+                        (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                        (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                    (Econst_int (Int.repr 5) tint) (tptr tulong)) tulong))
+              (Ssequence
+                (Sset _t'7
+                  (Ederef
+                    (Ebinop Oadd
+                      (Efield
+                        (Ederef
+                          (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                          (Tstruct _secp521r1_fe noattr)) _n
+                        (tarray tulong 9)) (Econst_int (Int.repr 6) tint)
+                      (tptr tulong)) tulong))
+                (Sassign
+                  (Ederef
+                    (Ebinop Oadd
+                      (Efield
+                        (Ederef
+                          (Etempvar _r (tptr (Tstruct _secp521r1_fe_storage noattr)))
+                          (Tstruct _secp521r1_fe_storage noattr)) _n
+                        (tarray tulong 9)) (Econst_int (Int.repr 5) tint)
+                      (tptr tulong)) tulong)
+                  (Ebinop Oor
+                    (Ebinop Oshr (Etempvar _t'6 tulong)
+                      (Econst_int (Int.repr 30) tint) tulong)
+                    (Ebinop Oshl (Etempvar _t'7 tulong)
+                      (Econst_int (Int.repr 28) tint) tulong) tulong))))
+            (Ssequence
+              (Ssequence
+                (Sset _t'4
+                  (Ederef
+                    (Ebinop Oadd
+                      (Efield
+                        (Ederef
+                          (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                          (Tstruct _secp521r1_fe noattr)) _n
+                        (tarray tulong 9)) (Econst_int (Int.repr 6) tint)
+                      (tptr tulong)) tulong))
+                (Ssequence
+                  (Sset _t'5
+                    (Ederef
+                      (Ebinop Oadd
+                        (Efield
+                          (Ederef
+                            (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                            (Tstruct _secp521r1_fe noattr)) _n
+                          (tarray tulong 9)) (Econst_int (Int.repr 7) tint)
+                        (tptr tulong)) tulong))
+                  (Sassign
+                    (Ederef
+                      (Ebinop Oadd
+                        (Efield
+                          (Ederef
+                            (Etempvar _r (tptr (Tstruct _secp521r1_fe_storage noattr)))
+                            (Tstruct _secp521r1_fe_storage noattr)) _n
+                          (tarray tulong 9)) (Econst_int (Int.repr 6) tint)
+                        (tptr tulong)) tulong)
+                    (Ebinop Oor
+                      (Ebinop Oshr (Etempvar _t'4 tulong)
+                        (Econst_int (Int.repr 36) tint) tulong)
+                      (Ebinop Oshl (Etempvar _t'5 tulong)
+                        (Econst_int (Int.repr 22) tint) tulong) tulong))))
+              (Ssequence
+                (Ssequence
+                  (Sset _t'2
+                    (Ederef
+                      (Ebinop Oadd
+                        (Efield
+                          (Ederef
+                            (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                            (Tstruct _secp521r1_fe noattr)) _n
+                          (tarray tulong 9)) (Econst_int (Int.repr 7) tint)
+                        (tptr tulong)) tulong))
+                  (Ssequence
+                    (Sset _t'3
+                      (Ederef
+                        (Ebinop Oadd
+                          (Efield
+                            (Ederef
+                              (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                              (Tstruct _secp521r1_fe noattr)) _n
+                            (tarray tulong 9)) (Econst_int (Int.repr 8) tint)
+                          (tptr tulong)) tulong))
+                    (Sassign
+                      (Ederef
+                        (Ebinop Oadd
+                          (Efield
+                            (Ederef
+                              (Etempvar _r (tptr (Tstruct _secp521r1_fe_storage noattr)))
+                              (Tstruct _secp521r1_fe_storage noattr)) _n
+                            (tarray tulong 9)) (Econst_int (Int.repr 7) tint)
+                          (tptr tulong)) tulong)
+                      (Ebinop Oor
+                        (Ebinop Oshr (Etempvar _t'2 tulong)
+                          (Econst_int (Int.repr 42) tint) tulong)
+                        (Ebinop Oshl (Etempvar _t'3 tulong)
+                          (Econst_int (Int.repr 16) tint) tulong) tulong))))
+                (Ssequence
+                  (Sset _t'1
+                    (Ederef
+                      (Ebinop Oadd
+                        (Efield
+                          (Ederef
+                            (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                            (Tstruct _secp521r1_fe noattr)) _n
+                          (tarray tulong 9)) (Econst_int (Int.repr 8) tint)
+                        (tptr tulong)) tulong))
+                  (Sassign
+                    (Ederef
+                      (Ebinop Oadd
+                        (Efield
+                          (Ederef
+                            (Etempvar _r (tptr (Tstruct _secp521r1_fe_storage noattr)))
+                            (Tstruct _secp521r1_fe_storage noattr)) _n
+                          (tarray tulong 9)) (Econst_int (Int.repr 8) tint)
+                        (tptr tulong)) tulong)
+                    (Ebinop Oshr (Etempvar _t'1 tulong)
+                      (Econst_int (Int.repr 48) tint) tulong)))))))))))
+|}.
+
+Definition f_secp521r1_fe_impl_from_storage := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_fe noattr))) ::
+                (_a, (tptr (Tstruct _secp521r1_fe_storage noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := ((_t'17, tulong) :: (_t'16, tulong) :: (_t'15, tulong) ::
+               (_t'14, tulong) :: (_t'13, tulong) :: (_t'12, tulong) ::
+               (_t'11, tulong) :: (_t'10, tulong) :: (_t'9, tulong) ::
+               (_t'8, tulong) :: (_t'7, tulong) :: (_t'6, tulong) ::
+               (_t'5, tulong) :: (_t'4, tulong) :: (_t'3, tulong) ::
+               (_t'2, tulong) :: (_t'1, tulong) :: nil);
+  fn_body :=
+(Ssequence
+  (Ssequence
+    (Sset _t'17
+      (Ederef
+        (Ebinop Oadd
+          (Efield
+            (Ederef
+              (Etempvar _a (tptr (Tstruct _secp521r1_fe_storage noattr)))
+              (Tstruct _secp521r1_fe_storage noattr)) _n (tarray tulong 9))
+          (Econst_int (Int.repr 0) tint) (tptr tulong)) tulong))
+    (Sassign
+      (Ederef
+        (Ebinop Oadd
+          (Efield
+            (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+              (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+          (Econst_int (Int.repr 0) tint) (tptr tulong)) tulong)
+      (Ebinop Oand (Etempvar _t'17 tulong)
+        (Econst_long (Int64.repr 288230376151711743) tulong) tulong)))
+  (Ssequence
+    (Ssequence
+      (Sset _t'15
+        (Ederef
+          (Ebinop Oadd
+            (Efield
+              (Ederef
+                (Etempvar _a (tptr (Tstruct _secp521r1_fe_storage noattr)))
+                (Tstruct _secp521r1_fe_storage noattr)) _n (tarray tulong 9))
+            (Econst_int (Int.repr 0) tint) (tptr tulong)) tulong))
+      (Ssequence
+        (Sset _t'16
+          (Ederef
+            (Ebinop Oadd
+              (Efield
+                (Ederef
+                  (Etempvar _a (tptr (Tstruct _secp521r1_fe_storage noattr)))
+                  (Tstruct _secp521r1_fe_storage noattr)) _n
+                (tarray tulong 9)) (Econst_int (Int.repr 1) tint)
+              (tptr tulong)) tulong))
+        (Sassign
+          (Ederef
+            (Ebinop Oadd
+              (Efield
+                (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                  (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+              (Econst_int (Int.repr 1) tint) (tptr tulong)) tulong)
+          (Ebinop Oand
+            (Ebinop Oor
+              (Ebinop Oshr (Etempvar _t'15 tulong)
+                (Econst_int (Int.repr 58) tint) tulong)
+              (Ebinop Oshl (Etempvar _t'16 tulong)
+                (Econst_int (Int.repr 6) tint) tulong) tulong)
+            (Econst_long (Int64.repr 288230376151711743) tulong) tulong))))
+    (Ssequence
+      (Ssequence
+        (Sset _t'13
+          (Ederef
+            (Ebinop Oadd
+              (Efield
+                (Ederef
+                  (Etempvar _a (tptr (Tstruct _secp521r1_fe_storage noattr)))
+                  (Tstruct _secp521r1_fe_storage noattr)) _n
+                (tarray tulong 9)) (Econst_int (Int.repr 1) tint)
+              (tptr tulong)) tulong))
+        (Ssequence
+          (Sset _t'14
+            (Ederef
+              (Ebinop Oadd
+                (Efield
+                  (Ederef
+                    (Etempvar _a (tptr (Tstruct _secp521r1_fe_storage noattr)))
+                    (Tstruct _secp521r1_fe_storage noattr)) _n
+                  (tarray tulong 9)) (Econst_int (Int.repr 2) tint)
+                (tptr tulong)) tulong))
+          (Sassign
+            (Ederef
+              (Ebinop Oadd
+                (Efield
+                  (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                    (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                (Econst_int (Int.repr 2) tint) (tptr tulong)) tulong)
+            (Ebinop Oand
+              (Ebinop Oor
+                (Ebinop Oshr (Etempvar _t'13 tulong)
+                  (Econst_int (Int.repr 52) tint) tulong)
+                (Ebinop Oshl (Etempvar _t'14 tulong)
+                  (Econst_int (Int.repr 12) tint) tulong) tulong)
+              (Econst_long (Int64.repr 288230376151711743) tulong) tulong))))
+      (Ssequence
+        (Ssequence
+          (Sset _t'11
+            (Ederef
+              (Ebinop Oadd
+                (Efield
+                  (Ederef
+                    (Etempvar _a (tptr (Tstruct _secp521r1_fe_storage noattr)))
+                    (Tstruct _secp521r1_fe_storage noattr)) _n
+                  (tarray tulong 9)) (Econst_int (Int.repr 2) tint)
+                (tptr tulong)) tulong))
+          (Ssequence
+            (Sset _t'12
+              (Ederef
+                (Ebinop Oadd
+                  (Efield
+                    (Ederef
+                      (Etempvar _a (tptr (Tstruct _secp521r1_fe_storage noattr)))
+                      (Tstruct _secp521r1_fe_storage noattr)) _n
+                    (tarray tulong 9)) (Econst_int (Int.repr 3) tint)
+                  (tptr tulong)) tulong))
+            (Sassign
+              (Ederef
+                (Ebinop Oadd
+                  (Efield
+                    (Ederef
+                      (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                      (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                  (Econst_int (Int.repr 3) tint) (tptr tulong)) tulong)
+              (Ebinop Oand
+                (Ebinop Oor
+                  (Ebinop Oshr (Etempvar _t'11 tulong)
+                    (Econst_int (Int.repr 46) tint) tulong)
+                  (Ebinop Oshl (Etempvar _t'12 tulong)
+                    (Econst_int (Int.repr 18) tint) tulong) tulong)
+                (Econst_long (Int64.repr 288230376151711743) tulong) tulong))))
+        (Ssequence
+          (Ssequence
+            (Sset _t'9
+              (Ederef
+                (Ebinop Oadd
+                  (Efield
+                    (Ederef
+                      (Etempvar _a (tptr (Tstruct _secp521r1_fe_storage noattr)))
+                      (Tstruct _secp521r1_fe_storage noattr)) _n
+                    (tarray tulong 9)) (Econst_int (Int.repr 3) tint)
+                  (tptr tulong)) tulong))
+            (Ssequence
+              (Sset _t'10
+                (Ederef
+                  (Ebinop Oadd
+                    (Efield
+                      (Ederef
+                        (Etempvar _a (tptr (Tstruct _secp521r1_fe_storage noattr)))
+                        (Tstruct _secp521r1_fe_storage noattr)) _n
+                      (tarray tulong 9)) (Econst_int (Int.repr 4) tint)
+                    (tptr tulong)) tulong))
+              (Sassign
+                (Ederef
+                  (Ebinop Oadd
+                    (Efield
+                      (Ederef
+                        (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                        (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                    (Econst_int (Int.repr 4) tint) (tptr tulong)) tulong)
+                (Ebinop Oand
+                  (Ebinop Oor
+                    (Ebinop Oshr (Etempvar _t'9 tulong)
+                      (Econst_int (Int.repr 40) tint) tulong)
+                    (Ebinop Oshl (Etempvar _t'10 tulong)
+                      (Econst_int (Int.repr 24) tint) tulong) tulong)
+                  (Econst_long (Int64.repr 288230376151711743) tulong)
+                  tulong))))
+          (Ssequence
+            (Ssequence
+              (Sset _t'7
+                (Ederef
+                  (Ebinop Oadd
+                    (Efield
+                      (Ederef
+                        (Etempvar _a (tptr (Tstruct _secp521r1_fe_storage noattr)))
+                        (Tstruct _secp521r1_fe_storage noattr)) _n
+                      (tarray tulong 9)) (Econst_int (Int.repr 4) tint)
+                    (tptr tulong)) tulong))
+              (Ssequence
+                (Sset _t'8
+                  (Ederef
+                    (Ebinop Oadd
+                      (Efield
+                        (Ederef
+                          (Etempvar _a (tptr (Tstruct _secp521r1_fe_storage noattr)))
+                          (Tstruct _secp521r1_fe_storage noattr)) _n
+                        (tarray tulong 9)) (Econst_int (Int.repr 5) tint)
+                      (tptr tulong)) tulong))
+                (Sassign
+                  (Ederef
+                    (Ebinop Oadd
+                      (Efield
+                        (Ederef
+                          (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                          (Tstruct _secp521r1_fe noattr)) _n
+                        (tarray tulong 9)) (Econst_int (Int.repr 5) tint)
+                      (tptr tulong)) tulong)
+                  (Ebinop Oand
+                    (Ebinop Oor
+                      (Ebinop Oshr (Etempvar _t'7 tulong)
+                        (Econst_int (Int.repr 34) tint) tulong)
+                      (Ebinop Oshl (Etempvar _t'8 tulong)
+                        (Econst_int (Int.repr 30) tint) tulong) tulong)
+                    (Econst_long (Int64.repr 288230376151711743) tulong)
+                    tulong))))
+            (Ssequence
+              (Ssequence
+                (Sset _t'5
+                  (Ederef
+                    (Ebinop Oadd
+                      (Efield
+                        (Ederef
+                          (Etempvar _a (tptr (Tstruct _secp521r1_fe_storage noattr)))
+                          (Tstruct _secp521r1_fe_storage noattr)) _n
+                        (tarray tulong 9)) (Econst_int (Int.repr 5) tint)
+                      (tptr tulong)) tulong))
+                (Ssequence
+                  (Sset _t'6
+                    (Ederef
+                      (Ebinop Oadd
+                        (Efield
+                          (Ederef
+                            (Etempvar _a (tptr (Tstruct _secp521r1_fe_storage noattr)))
+                            (Tstruct _secp521r1_fe_storage noattr)) _n
+                          (tarray tulong 9)) (Econst_int (Int.repr 6) tint)
+                        (tptr tulong)) tulong))
+                  (Sassign
+                    (Ederef
+                      (Ebinop Oadd
+                        (Efield
+                          (Ederef
+                            (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                            (Tstruct _secp521r1_fe noattr)) _n
+                          (tarray tulong 9)) (Econst_int (Int.repr 6) tint)
+                        (tptr tulong)) tulong)
+                    (Ebinop Oand
+                      (Ebinop Oor
+                        (Ebinop Oshr (Etempvar _t'5 tulong)
+                          (Econst_int (Int.repr 28) tint) tulong)
+                        (Ebinop Oshl (Etempvar _t'6 tulong)
+                          (Econst_int (Int.repr 36) tint) tulong) tulong)
+                      (Econst_long (Int64.repr 288230376151711743) tulong)
+                      tulong))))
+              (Ssequence
+                (Ssequence
+                  (Sset _t'3
+                    (Ederef
+                      (Ebinop Oadd
+                        (Efield
+                          (Ederef
+                            (Etempvar _a (tptr (Tstruct _secp521r1_fe_storage noattr)))
+                            (Tstruct _secp521r1_fe_storage noattr)) _n
+                          (tarray tulong 9)) (Econst_int (Int.repr 6) tint)
+                        (tptr tulong)) tulong))
+                  (Ssequence
+                    (Sset _t'4
+                      (Ederef
+                        (Ebinop Oadd
+                          (Efield
+                            (Ederef
+                              (Etempvar _a (tptr (Tstruct _secp521r1_fe_storage noattr)))
+                              (Tstruct _secp521r1_fe_storage noattr)) _n
+                            (tarray tulong 9)) (Econst_int (Int.repr 7) tint)
+                          (tptr tulong)) tulong))
+                    (Sassign
+                      (Ederef
+                        (Ebinop Oadd
+                          (Efield
+                            (Ederef
+                              (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                              (Tstruct _secp521r1_fe noattr)) _n
+                            (tarray tulong 9)) (Econst_int (Int.repr 7) tint)
+                          (tptr tulong)) tulong)
+                      (Ebinop Oand
+                        (Ebinop Oor
+                          (Ebinop Oshr (Etempvar _t'3 tulong)
+                            (Econst_int (Int.repr 22) tint) tulong)
+                          (Ebinop Oshl (Etempvar _t'4 tulong)
+                            (Econst_int (Int.repr 42) tint) tulong) tulong)
+                        (Econst_long (Int64.repr 288230376151711743) tulong)
+                        tulong))))
+                (Ssequence
+                  (Sset _t'1
+                    (Ederef
+                      (Ebinop Oadd
+                        (Efield
+                          (Ederef
+                            (Etempvar _a (tptr (Tstruct _secp521r1_fe_storage noattr)))
+                            (Tstruct _secp521r1_fe_storage noattr)) _n
+                          (tarray tulong 9)) (Econst_int (Int.repr 7) tint)
+                        (tptr tulong)) tulong))
+                  (Ssequence
+                    (Sset _t'2
+                      (Ederef
+                        (Ebinop Oadd
+                          (Efield
+                            (Ederef
+                              (Etempvar _a (tptr (Tstruct _secp521r1_fe_storage noattr)))
+                              (Tstruct _secp521r1_fe_storage noattr)) _n
+                            (tarray tulong 9)) (Econst_int (Int.repr 8) tint)
+                          (tptr tulong)) tulong))
+                    (Sassign
+                      (Ederef
+                        (Ebinop Oadd
+                          (Efield
+                            (Ederef
+                              (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                              (Tstruct _secp521r1_fe noattr)) _n
+                            (tarray tulong 9)) (Econst_int (Int.repr 8) tint)
+                          (tptr tulong)) tulong)
+                      (Ebinop Oand
+                        (Ebinop Oor
+                          (Ebinop Oshr (Etempvar _t'1 tulong)
+                            (Econst_int (Int.repr 16) tint) tulong)
+                          (Ebinop Oshl (Etempvar _t'2 tulong)
+                            (Econst_int (Int.repr 48) tint) tulong) tulong)
+                        (Econst_long (Int64.repr 144115188075855871) tulong)
+                        tulong))))))))))))
+|}.
+
+Definition f_secp521r1_fe_from_signed62 := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_fe noattr))) ::
+                (_a,
+                 (tptr (Tstruct _secp256k1_modinv64_521_signed62 noattr))) ::
+                nil);
+  fn_vars := nil;
+  fn_temps := ((_i, tint) :: (_t'17, tlong) :: (_t'16, tlong) ::
+               (_t'15, tlong) :: (_t'14, tlong) :: (_t'13, tlong) ::
+               (_t'12, tlong) :: (_t'11, tlong) :: (_t'10, tlong) ::
+               (_t'9, tlong) :: (_t'8, tlong) :: (_t'7, tlong) ::
+               (_t'6, tlong) :: (_t'5, tlong) :: (_t'4, tlong) ::
+               (_t'3, tlong) :: (_t'2, tlong) :: (_t'1, tlong) :: nil);
+  fn_body :=
+(Ssequence
+  (Ssequence
+    (Sset _i (Econst_int (Int.repr 0) tint))
+    (Sloop
+      (Sifthenelse (Ebinop Olt (Etempvar _i tint)
+                     (Econst_int (Int.repr 8) tint) tint)
+        Sskip
+        Sbreak)
+      (Sset _i
+        (Ebinop Oadd (Etempvar _i tint) (Econst_int (Int.repr 1) tint) tint))))
+  (Ssequence
+    (Ssequence
+      (Sset _t'17
+        (Ederef
+          (Ebinop Oadd
+            (Efield
+              (Ederef
+                (Etempvar _a (tptr (Tstruct _secp256k1_modinv64_521_signed62 noattr)))
+                (Tstruct _secp256k1_modinv64_521_signed62 noattr)) _v
+              (tarray tlong 9)) (Econst_int (Int.repr 0) tint) (tptr tlong))
+          tlong))
+      (Sassign
+        (Ederef
+          (Ebinop Oadd
+            (Efield
+              (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+            (Econst_int (Int.repr 0) tint) (tptr tulong)) tulong)
+        (Ebinop Oand (Ecast (Etempvar _t'17 tlong) tulong)
+          (Econst_long (Int64.repr 288230376151711743) tulong) tulong)))
+    (Ssequence
+      (Ssequence
+        (Sset _t'15
+          (Ederef
+            (Ebinop Oadd
+              (Efield
+                (Ederef
+                  (Etempvar _a (tptr (Tstruct _secp256k1_modinv64_521_signed62 noattr)))
+                  (Tstruct _secp256k1_modinv64_521_signed62 noattr)) _v
+                (tarray tlong 9)) (Econst_int (Int.repr 0) tint)
+              (tptr tlong)) tlong))
+        (Ssequence
+          (Sset _t'16
+            (Ederef
+              (Ebinop Oadd
+                (Efield
+                  (Ederef
+                    (Etempvar _a (tptr (Tstruct _secp256k1_modinv64_521_signed62 noattr)))
+                    (Tstruct _secp256k1_modinv64_521_signed62 noattr)) _v
+                  (tarray tlong 9)) (Econst_int (Int.repr 1) tint)
+                (tptr tlong)) tlong))
+          (Sassign
+            (Ederef
+              (Ebinop Oadd
+                (Efield
+                  (Ederef (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                    (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                (Econst_int (Int.repr 1) tint) (tptr tulong)) tulong)
+            (Ebinop Oand
+              (Ebinop Oor
+                (Ebinop Oshr (Ecast (Etempvar _t'15 tlong) tulong)
+                  (Econst_int (Int.repr 58) tint) tulong)
+                (Ebinop Oshl (Ecast (Etempvar _t'16 tlong) tulong)
+                  (Econst_int (Int.repr 4) tint) tulong) tulong)
+              (Econst_long (Int64.repr 288230376151711743) tulong) tulong))))
+      (Ssequence
+        (Ssequence
+          (Sset _t'13
+            (Ederef
+              (Ebinop Oadd
+                (Efield
+                  (Ederef
+                    (Etempvar _a (tptr (Tstruct _secp256k1_modinv64_521_signed62 noattr)))
+                    (Tstruct _secp256k1_modinv64_521_signed62 noattr)) _v
+                  (tarray tlong 9)) (Econst_int (Int.repr 1) tint)
+                (tptr tlong)) tlong))
+          (Ssequence
+            (Sset _t'14
+              (Ederef
+                (Ebinop Oadd
+                  (Efield
+                    (Ederef
+                      (Etempvar _a (tptr (Tstruct _secp256k1_modinv64_521_signed62 noattr)))
+                      (Tstruct _secp256k1_modinv64_521_signed62 noattr)) _v
+                    (tarray tlong 9)) (Econst_int (Int.repr 2) tint)
+                  (tptr tlong)) tlong))
+            (Sassign
+              (Ederef
+                (Ebinop Oadd
+                  (Efield
+                    (Ederef
+                      (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                      (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                  (Econst_int (Int.repr 2) tint) (tptr tulong)) tulong)
+              (Ebinop Oand
+                (Ebinop Oor
+                  (Ebinop Oshr (Ecast (Etempvar _t'13 tlong) tulong)
+                    (Econst_int (Int.repr 54) tint) tulong)
+                  (Ebinop Oshl (Ecast (Etempvar _t'14 tlong) tulong)
+                    (Econst_int (Int.repr 8) tint) tulong) tulong)
+                (Econst_long (Int64.repr 288230376151711743) tulong) tulong))))
+        (Ssequence
+          (Ssequence
+            (Sset _t'11
+              (Ederef
+                (Ebinop Oadd
+                  (Efield
+                    (Ederef
+                      (Etempvar _a (tptr (Tstruct _secp256k1_modinv64_521_signed62 noattr)))
+                      (Tstruct _secp256k1_modinv64_521_signed62 noattr)) _v
+                    (tarray tlong 9)) (Econst_int (Int.repr 2) tint)
+                  (tptr tlong)) tlong))
+            (Ssequence
+              (Sset _t'12
+                (Ederef
+                  (Ebinop Oadd
+                    (Efield
+                      (Ederef
+                        (Etempvar _a (tptr (Tstruct _secp256k1_modinv64_521_signed62 noattr)))
+                        (Tstruct _secp256k1_modinv64_521_signed62 noattr)) _v
+                      (tarray tlong 9)) (Econst_int (Int.repr 3) tint)
+                    (tptr tlong)) tlong))
+              (Sassign
+                (Ederef
+                  (Ebinop Oadd
+                    (Efield
+                      (Ederef
+                        (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                        (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                    (Econst_int (Int.repr 3) tint) (tptr tulong)) tulong)
+                (Ebinop Oand
+                  (Ebinop Oor
+                    (Ebinop Oshr (Ecast (Etempvar _t'11 tlong) tulong)
+                      (Econst_int (Int.repr 50) tint) tulong)
+                    (Ebinop Oshl (Ecast (Etempvar _t'12 tlong) tulong)
+                      (Econst_int (Int.repr 12) tint) tulong) tulong)
+                  (Econst_long (Int64.repr 288230376151711743) tulong)
+                  tulong))))
+          (Ssequence
+            (Ssequence
+              (Sset _t'9
+                (Ederef
+                  (Ebinop Oadd
+                    (Efield
+                      (Ederef
+                        (Etempvar _a (tptr (Tstruct _secp256k1_modinv64_521_signed62 noattr)))
+                        (Tstruct _secp256k1_modinv64_521_signed62 noattr)) _v
+                      (tarray tlong 9)) (Econst_int (Int.repr 3) tint)
+                    (tptr tlong)) tlong))
+              (Ssequence
+                (Sset _t'10
+                  (Ederef
+                    (Ebinop Oadd
+                      (Efield
+                        (Ederef
+                          (Etempvar _a (tptr (Tstruct _secp256k1_modinv64_521_signed62 noattr)))
+                          (Tstruct _secp256k1_modinv64_521_signed62 noattr))
+                        _v (tarray tlong 9)) (Econst_int (Int.repr 4) tint)
+                      (tptr tlong)) tlong))
+                (Sassign
+                  (Ederef
+                    (Ebinop Oadd
+                      (Efield
+                        (Ederef
+                          (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                          (Tstruct _secp521r1_fe noattr)) _n
+                        (tarray tulong 9)) (Econst_int (Int.repr 4) tint)
+                      (tptr tulong)) tulong)
+                  (Ebinop Oand
+                    (Ebinop Oor
+                      (Ebinop Oshr (Ecast (Etempvar _t'9 tlong) tulong)
+                        (Econst_int (Int.repr 46) tint) tulong)
+                      (Ebinop Oshl (Ecast (Etempvar _t'10 tlong) tulong)
+                        (Econst_int (Int.repr 16) tint) tulong) tulong)
+                    (Econst_long (Int64.repr 288230376151711743) tulong)
+                    tulong))))
+            (Ssequence
+              (Ssequence
+                (Sset _t'7
+                  (Ederef
+                    (Ebinop Oadd
+                      (Efield
+                        (Ederef
+                          (Etempvar _a (tptr (Tstruct _secp256k1_modinv64_521_signed62 noattr)))
+                          (Tstruct _secp256k1_modinv64_521_signed62 noattr))
+                        _v (tarray tlong 9)) (Econst_int (Int.repr 4) tint)
+                      (tptr tlong)) tlong))
+                (Ssequence
+                  (Sset _t'8
+                    (Ederef
+                      (Ebinop Oadd
+                        (Efield
+                          (Ederef
+                            (Etempvar _a (tptr (Tstruct _secp256k1_modinv64_521_signed62 noattr)))
+                            (Tstruct _secp256k1_modinv64_521_signed62 noattr))
+                          _v (tarray tlong 9)) (Econst_int (Int.repr 5) tint)
+                        (tptr tlong)) tlong))
+                  (Sassign
+                    (Ederef
+                      (Ebinop Oadd
+                        (Efield
+                          (Ederef
+                            (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                            (Tstruct _secp521r1_fe noattr)) _n
+                          (tarray tulong 9)) (Econst_int (Int.repr 5) tint)
+                        (tptr tulong)) tulong)
+                    (Ebinop Oand
+                      (Ebinop Oor
+                        (Ebinop Oshr (Ecast (Etempvar _t'7 tlong) tulong)
+                          (Econst_int (Int.repr 42) tint) tulong)
+                        (Ebinop Oshl (Ecast (Etempvar _t'8 tlong) tulong)
+                          (Econst_int (Int.repr 20) tint) tulong) tulong)
+                      (Econst_long (Int64.repr 288230376151711743) tulong)
+                      tulong))))
+              (Ssequence
+                (Ssequence
+                  (Sset _t'5
+                    (Ederef
+                      (Ebinop Oadd
+                        (Efield
+                          (Ederef
+                            (Etempvar _a (tptr (Tstruct _secp256k1_modinv64_521_signed62 noattr)))
+                            (Tstruct _secp256k1_modinv64_521_signed62 noattr))
+                          _v (tarray tlong 9)) (Econst_int (Int.repr 5) tint)
+                        (tptr tlong)) tlong))
+                  (Ssequence
+                    (Sset _t'6
+                      (Ederef
+                        (Ebinop Oadd
+                          (Efield
+                            (Ederef
+                              (Etempvar _a (tptr (Tstruct _secp256k1_modinv64_521_signed62 noattr)))
+                              (Tstruct _secp256k1_modinv64_521_signed62 noattr))
+                            _v (tarray tlong 9))
+                          (Econst_int (Int.repr 6) tint) (tptr tlong)) tlong))
+                    (Sassign
+                      (Ederef
+                        (Ebinop Oadd
+                          (Efield
+                            (Ederef
+                              (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                              (Tstruct _secp521r1_fe noattr)) _n
+                            (tarray tulong 9)) (Econst_int (Int.repr 6) tint)
+                          (tptr tulong)) tulong)
+                      (Ebinop Oand
+                        (Ebinop Oor
+                          (Ebinop Oshr (Ecast (Etempvar _t'5 tlong) tulong)
+                            (Econst_int (Int.repr 38) tint) tulong)
+                          (Ebinop Oshl (Ecast (Etempvar _t'6 tlong) tulong)
+                            (Econst_int (Int.repr 24) tint) tulong) tulong)
+                        (Econst_long (Int64.repr 288230376151711743) tulong)
+                        tulong))))
+                (Ssequence
+                  (Ssequence
+                    (Sset _t'3
+                      (Ederef
+                        (Ebinop Oadd
+                          (Efield
+                            (Ederef
+                              (Etempvar _a (tptr (Tstruct _secp256k1_modinv64_521_signed62 noattr)))
+                              (Tstruct _secp256k1_modinv64_521_signed62 noattr))
+                            _v (tarray tlong 9))
+                          (Econst_int (Int.repr 6) tint) (tptr tlong)) tlong))
+                    (Ssequence
+                      (Sset _t'4
+                        (Ederef
+                          (Ebinop Oadd
+                            (Efield
+                              (Ederef
+                                (Etempvar _a (tptr (Tstruct _secp256k1_modinv64_521_signed62 noattr)))
+                                (Tstruct _secp256k1_modinv64_521_signed62 noattr))
+                              _v (tarray tlong 9))
+                            (Econst_int (Int.repr 7) tint) (tptr tlong))
+                          tlong))
+                      (Sassign
+                        (Ederef
+                          (Ebinop Oadd
+                            (Efield
+                              (Ederef
+                                (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                (Tstruct _secp521r1_fe noattr)) _n
+                              (tarray tulong 9))
+                            (Econst_int (Int.repr 7) tint) (tptr tulong))
+                          tulong)
+                        (Ebinop Oand
+                          (Ebinop Oor
+                            (Ebinop Oshr (Ecast (Etempvar _t'3 tlong) tulong)
+                              (Econst_int (Int.repr 34) tint) tulong)
+                            (Ebinop Oshl (Ecast (Etempvar _t'4 tlong) tulong)
+                              (Econst_int (Int.repr 28) tint) tulong) tulong)
+                          (Econst_long (Int64.repr 288230376151711743) tulong)
+                          tulong))))
+                  (Ssequence
+                    (Sset _t'1
+                      (Ederef
+                        (Ebinop Oadd
+                          (Efield
+                            (Ederef
+                              (Etempvar _a (tptr (Tstruct _secp256k1_modinv64_521_signed62 noattr)))
+                              (Tstruct _secp256k1_modinv64_521_signed62 noattr))
+                            _v (tarray tlong 9))
+                          (Econst_int (Int.repr 7) tint) (tptr tlong)) tlong))
+                    (Ssequence
+                      (Sset _t'2
+                        (Ederef
+                          (Ebinop Oadd
+                            (Efield
+                              (Ederef
+                                (Etempvar _a (tptr (Tstruct _secp256k1_modinv64_521_signed62 noattr)))
+                                (Tstruct _secp256k1_modinv64_521_signed62 noattr))
+                              _v (tarray tlong 9))
+                            (Econst_int (Int.repr 8) tint) (tptr tlong))
+                          tlong))
+                      (Sassign
+                        (Ederef
+                          (Ebinop Oadd
+                            (Efield
+                              (Ederef
+                                (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr)))
+                                (Tstruct _secp521r1_fe noattr)) _n
+                              (tarray tulong 9))
+                            (Econst_int (Int.repr 8) tint) (tptr tulong))
+                          tulong)
+                        (Ebinop Oand
+                          (Ebinop Oor
+                            (Ebinop Oshr (Ecast (Etempvar _t'1 tlong) tulong)
+                              (Econst_int (Int.repr 30) tint) tulong)
+                            (Ebinop Oshl (Ecast (Etempvar _t'2 tlong) tulong)
+                              (Econst_int (Int.repr 32) tint) tulong) tulong)
+                          (Econst_long (Int64.repr 144115188075855871) tulong)
+                          tulong)))))))))))))
+|}.
+
+Definition f_secp521r1_fe_to_signed62 := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r,
+                 (tptr (Tstruct _secp256k1_modinv64_521_signed62 noattr))) ::
+                (_a, (tptr (Tstruct _secp521r1_fe noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := ((_t'17, tulong) :: (_t'16, tulong) :: (_t'15, tulong) ::
+               (_t'14, tulong) :: (_t'13, tulong) :: (_t'12, tulong) ::
+               (_t'11, tulong) :: (_t'10, tulong) :: (_t'9, tulong) ::
+               (_t'8, tulong) :: (_t'7, tulong) :: (_t'6, tulong) ::
+               (_t'5, tulong) :: (_t'4, tulong) :: (_t'3, tulong) ::
+               (_t'2, tulong) :: (_t'1, tulong) :: nil);
+  fn_body :=
+(Ssequence
+  (Scall None
+    (Evar _secp521r1_fe_verify (Tfunction
+                                 ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                  nil) tvoid cc_default))
+    ((Etempvar _a (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+  (Ssequence
+    (Ssequence
+      (Sset _t'16
+        (Ederef
+          (Ebinop Oadd
+            (Efield
+              (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+            (Econst_int (Int.repr 0) tint) (tptr tulong)) tulong))
+      (Ssequence
+        (Sset _t'17
+          (Ederef
+            (Ebinop Oadd
+              (Efield
+                (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                  (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+              (Econst_int (Int.repr 1) tint) (tptr tulong)) tulong))
+        (Sassign
+          (Ederef
+            (Ebinop Oadd
+              (Efield
+                (Ederef
+                  (Etempvar _r (tptr (Tstruct _secp256k1_modinv64_521_signed62 noattr)))
+                  (Tstruct _secp256k1_modinv64_521_signed62 noattr)) _v
+                (tarray tlong 9)) (Econst_int (Int.repr 0) tint)
+              (tptr tlong)) tlong)
+          (Ebinop Oand
+            (Ebinop Oor (Ecast (Etempvar _t'16 tulong) tulong)
+              (Ebinop Oshl (Ecast (Etempvar _t'17 tulong) tulong)
+                (Econst_int (Int.repr 58) tint) tulong) tulong)
+            (Econst_long (Int64.repr 4611686018427387903) tulong) tulong))))
+    (Ssequence
+      (Ssequence
+        (Sset _t'14
+          (Ederef
+            (Ebinop Oadd
+              (Efield
+                (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                  (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+              (Econst_int (Int.repr 1) tint) (tptr tulong)) tulong))
+        (Ssequence
+          (Sset _t'15
+            (Ederef
+              (Ebinop Oadd
+                (Efield
+                  (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                    (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                (Econst_int (Int.repr 2) tint) (tptr tulong)) tulong))
+          (Sassign
+            (Ederef
+              (Ebinop Oadd
+                (Efield
+                  (Ederef
+                    (Etempvar _r (tptr (Tstruct _secp256k1_modinv64_521_signed62 noattr)))
+                    (Tstruct _secp256k1_modinv64_521_signed62 noattr)) _v
+                  (tarray tlong 9)) (Econst_int (Int.repr 1) tint)
+                (tptr tlong)) tlong)
+            (Ebinop Oand
+              (Ebinop Oor
+                (Ebinop Oshr (Ecast (Etempvar _t'14 tulong) tulong)
+                  (Econst_int (Int.repr 4) tint) tulong)
+                (Ebinop Oshl (Ecast (Etempvar _t'15 tulong) tulong)
+                  (Econst_int (Int.repr 54) tint) tulong) tulong)
+              (Econst_long (Int64.repr 4611686018427387903) tulong) tulong))))
+      (Ssequence
+        (Ssequence
+          (Sset _t'12
+            (Ederef
+              (Ebinop Oadd
+                (Efield
+                  (Ederef (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                    (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                (Econst_int (Int.repr 2) tint) (tptr tulong)) tulong))
+          (Ssequence
+            (Sset _t'13
+              (Ederef
+                (Ebinop Oadd
+                  (Efield
+                    (Ederef
+                      (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                      (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                  (Econst_int (Int.repr 3) tint) (tptr tulong)) tulong))
+            (Sassign
+              (Ederef
+                (Ebinop Oadd
+                  (Efield
+                    (Ederef
+                      (Etempvar _r (tptr (Tstruct _secp256k1_modinv64_521_signed62 noattr)))
+                      (Tstruct _secp256k1_modinv64_521_signed62 noattr)) _v
+                    (tarray tlong 9)) (Econst_int (Int.repr 2) tint)
+                  (tptr tlong)) tlong)
+              (Ebinop Oand
+                (Ebinop Oor
+                  (Ebinop Oshr (Ecast (Etempvar _t'12 tulong) tulong)
+                    (Econst_int (Int.repr 8) tint) tulong)
+                  (Ebinop Oshl (Ecast (Etempvar _t'13 tulong) tulong)
+                    (Econst_int (Int.repr 50) tint) tulong) tulong)
+                (Econst_long (Int64.repr 4611686018427387903) tulong) tulong))))
+        (Ssequence
+          (Ssequence
+            (Sset _t'10
+              (Ederef
+                (Ebinop Oadd
+                  (Efield
+                    (Ederef
+                      (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                      (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                  (Econst_int (Int.repr 3) tint) (tptr tulong)) tulong))
+            (Ssequence
+              (Sset _t'11
+                (Ederef
+                  (Ebinop Oadd
+                    (Efield
+                      (Ederef
+                        (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                        (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                    (Econst_int (Int.repr 4) tint) (tptr tulong)) tulong))
+              (Sassign
+                (Ederef
+                  (Ebinop Oadd
+                    (Efield
+                      (Ederef
+                        (Etempvar _r (tptr (Tstruct _secp256k1_modinv64_521_signed62 noattr)))
+                        (Tstruct _secp256k1_modinv64_521_signed62 noattr)) _v
+                      (tarray tlong 9)) (Econst_int (Int.repr 3) tint)
+                    (tptr tlong)) tlong)
+                (Ebinop Oand
+                  (Ebinop Oor
+                    (Ebinop Oshr (Ecast (Etempvar _t'10 tulong) tulong)
+                      (Econst_int (Int.repr 12) tint) tulong)
+                    (Ebinop Oshl (Ecast (Etempvar _t'11 tulong) tulong)
+                      (Econst_int (Int.repr 46) tint) tulong) tulong)
+                  (Econst_long (Int64.repr 4611686018427387903) tulong)
+                  tulong))))
+          (Ssequence
+            (Ssequence
+              (Sset _t'8
+                (Ederef
+                  (Ebinop Oadd
+                    (Efield
+                      (Ederef
+                        (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                        (Tstruct _secp521r1_fe noattr)) _n (tarray tulong 9))
+                    (Econst_int (Int.repr 4) tint) (tptr tulong)) tulong))
+              (Ssequence
+                (Sset _t'9
+                  (Ederef
+                    (Ebinop Oadd
+                      (Efield
+                        (Ederef
+                          (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                          (Tstruct _secp521r1_fe noattr)) _n
+                        (tarray tulong 9)) (Econst_int (Int.repr 5) tint)
+                      (tptr tulong)) tulong))
+                (Sassign
+                  (Ederef
+                    (Ebinop Oadd
+                      (Efield
+                        (Ederef
+                          (Etempvar _r (tptr (Tstruct _secp256k1_modinv64_521_signed62 noattr)))
+                          (Tstruct _secp256k1_modinv64_521_signed62 noattr))
+                        _v (tarray tlong 9)) (Econst_int (Int.repr 4) tint)
+                      (tptr tlong)) tlong)
+                  (Ebinop Oand
+                    (Ebinop Oor
+                      (Ebinop Oshr (Ecast (Etempvar _t'8 tulong) tulong)
+                        (Econst_int (Int.repr 16) tint) tulong)
+                      (Ebinop Oshl (Ecast (Etempvar _t'9 tulong) tulong)
+                        (Econst_int (Int.repr 42) tint) tulong) tulong)
+                    (Econst_long (Int64.repr 4611686018427387903) tulong)
+                    tulong))))
+            (Ssequence
+              (Ssequence
+                (Sset _t'6
+                  (Ederef
+                    (Ebinop Oadd
+                      (Efield
+                        (Ederef
+                          (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                          (Tstruct _secp521r1_fe noattr)) _n
+                        (tarray tulong 9)) (Econst_int (Int.repr 5) tint)
+                      (tptr tulong)) tulong))
+                (Ssequence
+                  (Sset _t'7
+                    (Ederef
+                      (Ebinop Oadd
+                        (Efield
+                          (Ederef
+                            (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                            (Tstruct _secp521r1_fe noattr)) _n
+                          (tarray tulong 9)) (Econst_int (Int.repr 6) tint)
+                        (tptr tulong)) tulong))
+                  (Sassign
+                    (Ederef
+                      (Ebinop Oadd
+                        (Efield
+                          (Ederef
+                            (Etempvar _r (tptr (Tstruct _secp256k1_modinv64_521_signed62 noattr)))
+                            (Tstruct _secp256k1_modinv64_521_signed62 noattr))
+                          _v (tarray tlong 9)) (Econst_int (Int.repr 5) tint)
+                        (tptr tlong)) tlong)
+                    (Ebinop Oand
+                      (Ebinop Oor
+                        (Ebinop Oshr (Ecast (Etempvar _t'6 tulong) tulong)
+                          (Econst_int (Int.repr 20) tint) tulong)
+                        (Ebinop Oshl (Ecast (Etempvar _t'7 tulong) tulong)
+                          (Econst_int (Int.repr 38) tint) tulong) tulong)
+                      (Econst_long (Int64.repr 4611686018427387903) tulong)
+                      tulong))))
+              (Ssequence
+                (Ssequence
+                  (Sset _t'4
+                    (Ederef
+                      (Ebinop Oadd
+                        (Efield
+                          (Ederef
+                            (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                            (Tstruct _secp521r1_fe noattr)) _n
+                          (tarray tulong 9)) (Econst_int (Int.repr 6) tint)
+                        (tptr tulong)) tulong))
+                  (Ssequence
+                    (Sset _t'5
+                      (Ederef
+                        (Ebinop Oadd
+                          (Efield
+                            (Ederef
+                              (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                              (Tstruct _secp521r1_fe noattr)) _n
+                            (tarray tulong 9)) (Econst_int (Int.repr 7) tint)
+                          (tptr tulong)) tulong))
+                    (Sassign
+                      (Ederef
+                        (Ebinop Oadd
+                          (Efield
+                            (Ederef
+                              (Etempvar _r (tptr (Tstruct _secp256k1_modinv64_521_signed62 noattr)))
+                              (Tstruct _secp256k1_modinv64_521_signed62 noattr))
+                            _v (tarray tlong 9))
+                          (Econst_int (Int.repr 6) tint) (tptr tlong)) tlong)
+                      (Ebinop Oand
+                        (Ebinop Oor
+                          (Ebinop Oshr (Ecast (Etempvar _t'4 tulong) tulong)
+                            (Econst_int (Int.repr 24) tint) tulong)
+                          (Ebinop Oshl (Ecast (Etempvar _t'5 tulong) tulong)
+                            (Econst_int (Int.repr 34) tint) tulong) tulong)
+                        (Econst_long (Int64.repr 4611686018427387903) tulong)
+                        tulong))))
+                (Ssequence
+                  (Ssequence
+                    (Sset _t'2
+                      (Ederef
+                        (Ebinop Oadd
+                          (Efield
+                            (Ederef
+                              (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                              (Tstruct _secp521r1_fe noattr)) _n
+                            (tarray tulong 9)) (Econst_int (Int.repr 7) tint)
+                          (tptr tulong)) tulong))
+                    (Ssequence
+                      (Sset _t'3
+                        (Ederef
+                          (Ebinop Oadd
+                            (Efield
+                              (Ederef
+                                (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                                (Tstruct _secp521r1_fe noattr)) _n
+                              (tarray tulong 9))
+                            (Econst_int (Int.repr 8) tint) (tptr tulong))
+                          tulong))
+                      (Sassign
+                        (Ederef
+                          (Ebinop Oadd
+                            (Efield
+                              (Ederef
+                                (Etempvar _r (tptr (Tstruct _secp256k1_modinv64_521_signed62 noattr)))
+                                (Tstruct _secp256k1_modinv64_521_signed62 noattr))
+                              _v (tarray tlong 9))
+                            (Econst_int (Int.repr 7) tint) (tptr tlong))
+                          tlong)
+                        (Ebinop Oand
+                          (Ebinop Oor
+                            (Ebinop Oshr
+                              (Ecast (Etempvar _t'2 tulong) tulong)
+                              (Econst_int (Int.repr 28) tint) tulong)
+                            (Ebinop Oshl
+                              (Ecast (Etempvar _t'3 tulong) tulong)
+                              (Econst_int (Int.repr 30) tint) tulong) tulong)
+                          (Econst_long (Int64.repr 4611686018427387903) tulong)
+                          tulong))))
+                  (Ssequence
+                    (Sset _t'1
+                      (Ederef
+                        (Ebinop Oadd
+                          (Efield
+                            (Ederef
+                              (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr)))
+                              (Tstruct _secp521r1_fe noattr)) _n
+                            (tarray tulong 9)) (Econst_int (Int.repr 8) tint)
+                          (tptr tulong)) tulong))
+                    (Sassign
+                      (Ederef
+                        (Ebinop Oadd
+                          (Efield
+                            (Ederef
+                              (Etempvar _r (tptr (Tstruct _secp256k1_modinv64_521_signed62 noattr)))
+                              (Tstruct _secp256k1_modinv64_521_signed62 noattr))
+                            _v (tarray tlong 9))
+                          (Econst_int (Int.repr 8) tint) (tptr tlong)) tlong)
+                      (Ebinop Oand
+                        (Ebinop Oshr (Ecast (Etempvar _t'1 tulong) tulong)
+                          (Econst_int (Int.repr 32) tint) tulong)
+                        (Econst_long (Int64.repr 33554431) tulong) tulong))))))))))))
+|}.
+
+Definition v_secp521r1_const_modinfo_fe := {|
+  gvar_info := (Tstruct _secp256k1_modinv64_521_modinfo noattr);
+  gvar_init := (Init_int64 (Int64.repr (-1)) :: Init_int64 (Int64.repr 0) ::
+                Init_int64 (Int64.repr 0) :: Init_int64 (Int64.repr 0) ::
+                Init_int64 (Int64.repr 0) :: Init_int64 (Int64.repr 0) ::
+                Init_int64 (Int64.repr 0) :: Init_int64 (Int64.repr 0) ::
+                Init_int64 (Int64.repr 33554432) ::
+                Init_int64 (Int64.repr 4611686018427387903) :: nil);
+  gvar_readonly := true;
+  gvar_volatile := false
+|}.
+
+Definition f_secp521r1_fe_impl_inv := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_fe noattr))) ::
+                (_x, (tptr (Tstruct _secp521r1_fe noattr))) :: nil);
+  fn_vars := ((_tmp, (Tstruct _secp521r1_fe noattr)) ::
+              (_s, (Tstruct _secp256k1_modinv64_521_signed62 noattr)) :: nil);
+  fn_temps := nil;
+  fn_body :=
+(Ssequence
+  (Scall None
+    (Evar _secp521r1_fe_copy (Tfunction
+                               ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                (tptr (Tstruct _secp521r1_fe noattr)) :: nil)
+                               tvoid cc_default))
+    ((Eaddrof (Evar _tmp (Tstruct _secp521r1_fe noattr))
+       (tptr (Tstruct _secp521r1_fe noattr))) ::
+     (Etempvar _x (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+  (Ssequence
+    (Scall None
+      (Evar _secp521r1_fe_impl_normalize (Tfunction
+                                           ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                            nil) tvoid cc_default))
+      ((Eaddrof (Evar _tmp (Tstruct _secp521r1_fe noattr))
+         (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+    (Ssequence
+      (Scall None
+        (Evar _secp521r1_fe_to_signed62 (Tfunction
+                                          ((tptr (Tstruct _secp256k1_modinv64_521_signed62 noattr)) ::
+                                           (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                           nil) tvoid cc_default))
+        ((Eaddrof (Evar _s (Tstruct _secp256k1_modinv64_521_signed62 noattr))
+           (tptr (Tstruct _secp256k1_modinv64_521_signed62 noattr))) ::
+         (Eaddrof (Evar _tmp (Tstruct _secp521r1_fe noattr))
+           (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+      (Ssequence
+        (Scall None
+          (Evar _secp256k1_modinv64_521 (Tfunction
+                                          ((tptr (Tstruct _secp256k1_modinv64_521_signed62 noattr)) ::
+                                           (tptr (Tstruct _secp256k1_modinv64_521_modinfo noattr)) ::
+                                           nil) tvoid cc_default))
+          ((Eaddrof
+             (Evar _s (Tstruct _secp256k1_modinv64_521_signed62 noattr))
+             (tptr (Tstruct _secp256k1_modinv64_521_signed62 noattr))) ::
+           (Eaddrof
+             (Evar _secp521r1_const_modinfo_fe (Tstruct _secp256k1_modinv64_521_modinfo noattr))
+             (tptr (Tstruct _secp256k1_modinv64_521_modinfo noattr))) :: nil))
+        (Scall None
+          (Evar _secp521r1_fe_from_signed62 (Tfunction
+                                              ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                               (tptr (Tstruct _secp256k1_modinv64_521_signed62 noattr)) ::
+                                               nil) tvoid cc_default))
+          ((Etempvar _r (tptr (Tstruct _secp521r1_fe noattr))) ::
+           (Eaddrof
+             (Evar _s (Tstruct _secp256k1_modinv64_521_signed62 noattr))
+             (tptr (Tstruct _secp256k1_modinv64_521_signed62 noattr))) ::
+           nil))))))
+|}.
+
+Definition f_secp521r1_fe_impl_inv_var := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_fe noattr))) ::
+                (_x, (tptr (Tstruct _secp521r1_fe noattr))) :: nil);
+  fn_vars := ((_tmp, (Tstruct _secp521r1_fe noattr)) ::
+              (_s, (Tstruct _secp256k1_modinv64_521_signed62 noattr)) :: nil);
+  fn_temps := nil;
+  fn_body :=
+(Ssequence
+  (Scall None
+    (Evar _secp521r1_fe_copy (Tfunction
+                               ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                (tptr (Tstruct _secp521r1_fe noattr)) :: nil)
+                               tvoid cc_default))
+    ((Eaddrof (Evar _tmp (Tstruct _secp521r1_fe noattr))
+       (tptr (Tstruct _secp521r1_fe noattr))) ::
+     (Etempvar _x (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+  (Ssequence
+    (Scall None
+      (Evar _secp521r1_fe_impl_normalize_var (Tfunction
+                                               ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                nil) tvoid cc_default))
+      ((Eaddrof (Evar _tmp (Tstruct _secp521r1_fe noattr))
+         (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+    (Ssequence
+      (Scall None
+        (Evar _secp521r1_fe_to_signed62 (Tfunction
+                                          ((tptr (Tstruct _secp256k1_modinv64_521_signed62 noattr)) ::
+                                           (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                           nil) tvoid cc_default))
+        ((Eaddrof (Evar _s (Tstruct _secp256k1_modinv64_521_signed62 noattr))
+           (tptr (Tstruct _secp256k1_modinv64_521_signed62 noattr))) ::
+         (Eaddrof (Evar _tmp (Tstruct _secp521r1_fe noattr))
+           (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+      (Ssequence
+        (Scall None
+          (Evar _secp256k1_modinv64_521_var (Tfunction
+                                              ((tptr (Tstruct _secp256k1_modinv64_521_signed62 noattr)) ::
+                                               (tptr (Tstruct _secp256k1_modinv64_521_modinfo noattr)) ::
+                                               nil) tvoid cc_default))
+          ((Eaddrof
+             (Evar _s (Tstruct _secp256k1_modinv64_521_signed62 noattr))
+             (tptr (Tstruct _secp256k1_modinv64_521_signed62 noattr))) ::
+           (Eaddrof
+             (Evar _secp521r1_const_modinfo_fe (Tstruct _secp256k1_modinv64_521_modinfo noattr))
+             (tptr (Tstruct _secp256k1_modinv64_521_modinfo noattr))) :: nil))
+        (Scall None
+          (Evar _secp521r1_fe_from_signed62 (Tfunction
+                                              ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                               (tptr (Tstruct _secp256k1_modinv64_521_signed62 noattr)) ::
+                                               nil) tvoid cc_default))
+          ((Etempvar _r (tptr (Tstruct _secp521r1_fe noattr))) ::
+           (Eaddrof
+             (Evar _s (Tstruct _secp256k1_modinv64_521_signed62 noattr))
+             (tptr (Tstruct _secp256k1_modinv64_521_signed62 noattr))) ::
+           nil))))))
+|}.
+
+Definition f_secp521r1_fe_clear := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_a, (tptr (Tstruct _secp521r1_fe noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := nil;
+  fn_body :=
+(Scall None
+  (Evar _secp256k1_memclear_explicit (Tfunction
+                                       ((tptr tvoid) :: tulong :: nil) tvoid
+                                       cc_default))
+  ((Etempvar _a (tptr (Tstruct _secp521r1_fe noattr))) ::
+   (Esizeof (Tstruct _secp521r1_fe noattr) tulong) :: nil))
+|}.
+
+Definition f_secp521r1_fe_equal := {|
+  fn_return := tint;
+  fn_callconv := cc_default;
+  fn_params := ((_a, (tptr (Tstruct _secp521r1_fe noattr))) ::
+                (_b, (tptr (Tstruct _secp521r1_fe noattr))) :: nil);
+  fn_vars := ((_na, (Tstruct _secp521r1_fe noattr)) :: nil);
+  fn_temps := ((_t'1, tint) :: nil);
+  fn_body :=
+(Ssequence
+  (Scall None
+    (Evar _secp521r1_fe_verify (Tfunction
+                                 ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                  nil) tvoid cc_default))
+    ((Etempvar _a (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+  (Ssequence
+    (Scall None
+      (Evar _secp521r1_fe_verify (Tfunction
+                                   ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                    nil) tvoid cc_default))
+      ((Etempvar _b (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+    (Ssequence
+      (Scall None
+        (Evar _secp521r1_fe_verify_magnitude (Tfunction
+                                               ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                tint :: nil) tvoid
+                                               cc_default))
+        ((Etempvar _a (tptr (Tstruct _secp521r1_fe noattr))) ::
+         (Econst_int (Int.repr 1) tint) :: nil))
+      (Ssequence
+        (Scall None
+          (Evar _secp521r1_fe_verify_magnitude (Tfunction
+                                                 ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                  tint :: nil) tvoid
+                                                 cc_default))
+          ((Etempvar _b (tptr (Tstruct _secp521r1_fe noattr))) ::
+           (Econst_int (Int.repr 30) tint) :: nil))
+        (Ssequence
+          (Scall None
+            (Evar _secp521r1_fe_impl_negate_unchecked (Tfunction
+                                                        ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                         (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                         tint :: nil) tvoid
+                                                        cc_default))
+            ((Eaddrof (Evar _na (Tstruct _secp521r1_fe noattr))
+               (tptr (Tstruct _secp521r1_fe noattr))) ::
+             (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr))) ::
+             (Econst_int (Int.repr 1) tint) :: nil))
+          (Ssequence
+            (Scall None
+              (Evar _secp521r1_fe_impl_add (Tfunction
+                                             ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                              (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                              nil) tvoid cc_default))
+              ((Eaddrof (Evar _na (Tstruct _secp521r1_fe noattr))
+                 (tptr (Tstruct _secp521r1_fe noattr))) ::
+               (Etempvar _b (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+            (Ssequence
+              (Scall (Some _t'1)
+                (Evar _secp521r1_fe_impl_normalizes_to_zero (Tfunction
+                                                              ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                               nil) tint
+                                                              cc_default))
+                ((Eaddrof (Evar _na (Tstruct _secp521r1_fe noattr))
+                   (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+              (Sreturn (Some (Etempvar _t'1 tint))))))))))
+|}.
+
+Definition f_secp521r1_fe_sqrt := {|
+  fn_return := tint;
+  fn_callconv := cc_default;
+  fn_params := ((_r, (tptr (Tstruct _secp521r1_fe noattr))) ::
+                (_a, (tptr (Tstruct _secp521r1_fe noattr))) :: nil);
+  fn_vars := ((_t1, (Tstruct _secp521r1_fe noattr)) :: nil);
+  fn_temps := ((_ret, tint) :: (_t'1, tint) :: nil);
+  fn_body :=
+(Ssequence
+  (Scall None
+    (Evar _secp521r1_fe_verify (Tfunction
+                                 ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                  nil) tvoid cc_default))
+    ((Etempvar _a (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+  (Ssequence
+    (Scall None
+      (Evar _secp521r1_fe_verify_magnitude (Tfunction
+                                             ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                              tint :: nil) tvoid cc_default))
+      ((Etempvar _a (tptr (Tstruct _secp521r1_fe noattr))) ::
+       (Econst_int (Int.repr 8) tint) :: nil))
+    (Ssequence
+      (Scall None
+        (Evar _secp521r1_fe_impl_sqrn (Tfunction
+                                        ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                         (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                         tint :: nil) tvoid cc_default))
+        ((Etempvar _r (tptr (Tstruct _secp521r1_fe noattr))) ::
+         (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr))) ::
+         (Econst_int (Int.repr 519) tint) :: nil))
+      (Ssequence
+        (Scall None
+          (Evar _secp521r1_fe_impl_sqr (Tfunction
+                                         ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                          (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                          nil) tvoid cc_default))
+          ((Eaddrof (Evar _t1 (Tstruct _secp521r1_fe noattr))
+             (tptr (Tstruct _secp521r1_fe noattr))) ::
+           (Etempvar _r (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+        (Ssequence
+          (Ssequence
+            (Scall (Some _t'1)
+              (Evar _secp521r1_fe_equal (Tfunction
+                                          ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                           (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                           nil) tint cc_default))
+              ((Eaddrof (Evar _t1 (Tstruct _secp521r1_fe noattr))
+                 (tptr (Tstruct _secp521r1_fe noattr))) ::
+               (Etempvar _a (tptr (Tstruct _secp521r1_fe noattr))) :: nil))
+            (Sset _ret (Etempvar _t'1 tint)))
+          (Sreturn (Some (Etempvar _ret tint))))))))
+|}.
+
+Definition f_secp521r1_fe_verify := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_a, (tptr (Tstruct _secp521r1_fe noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := nil;
+  fn_body :=
+Sskip
+|}.
+
+Definition f_secp521r1_fe_verify_magnitude := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_a, (tptr (Tstruct _secp521r1_fe noattr))) :: (_m, tint) ::
+                nil);
+  fn_vars := nil;
+  fn_temps := nil;
+  fn_body :=
+Sskip
+|}.
+
 Definition v_secp521r1_verif_roots := {|
-  gvar_info := (tarray (tptr (Tfunction nil tvoid cc_default)) 2);
+  gvar_info := (tarray (tptr (Tfunction nil tvoid cc_default)) 39);
   gvar_init := (Init_addrof _secp256k1_modinv64_521 (Ptrofs.repr 0) ::
                 Init_addrof _secp256k1_modinv64_521_var (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_fe_clear (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_fe_copy (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_fe_equal (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_fe_from_signed62 (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_fe_impl_add (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_fe_impl_cmov (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_fe_impl_cmp_var (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_fe_impl_from_storage (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_fe_impl_get_b66 (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_fe_impl_get_bounds (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_fe_impl_half (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_fe_impl_inv (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_fe_impl_inv_var (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_fe_impl_is_odd (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_fe_impl_is_zero (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_fe_impl_mul (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_fe_impl_mul_int_unchecked (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_fe_impl_negate_unchecked (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_fe_impl_normalize (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_fe_impl_normalize_var (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_fe_impl_normalize_weak (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_fe_impl_normalizes_to_zero (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_fe_impl_normalizes_to_zero_var (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_fe_impl_set_b66_limit (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_fe_impl_set_b66_mod (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_fe_impl_set_int_unchecked (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_fe_impl_sqr (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_fe_impl_sqrn (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_fe_impl_to_storage (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_fe_mul_inner (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_fe_sqr_inner (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_fe_sqrn_inner (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_fe_sqrt (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_fe_storage_cmov (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_fe_to_signed62 (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_fe_verify (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_fe_verify_magnitude (Ptrofs.repr 0) ::
                 nil);
   gvar_readonly := true;
   gvar_volatile := false
@@ -3782,6 +16527,12 @@ Definition composites : list composite_definition :=
  Composite _secp256k1_modinv64_trans2x2 Struct
    (Member_plain _u tlong :: Member_plain _v tlong ::
     Member_plain _q tlong :: Member_plain _r tlong :: nil)
+   noattr ::
+ Composite _secp521r1_fe Struct
+   (Member_plain _n (tarray tulong 9) :: nil)
+   noattr ::
+ Composite _secp521r1_fe_storage Struct
+   (Member_plain _n (tarray tulong 9) :: nil)
    noattr :: nil).
 
 Definition global_definitions : list (ident * globdef fundef type) :=
@@ -4041,10 +16792,29 @@ Definition global_definitions : list (ident * globdef fundef type) :=
                      {|cc_vararg:=(Some 1); cc_unproto:=false; cc_structret:=false|}))
      (tint :: nil) tvoid
      {|cc_vararg:=(Some 1); cc_unproto:=false; cc_structret:=false|})) ::
+ (_memcpy,
+   Gfun(External (EF_external "memcpy"
+                   (mksignature (AST.Xptr :: AST.Xptr :: AST.Xlong :: nil)
+                     AST.Xptr cc_default))
+     ((tptr tvoid) :: (tptr tvoid) :: tulong :: nil) (tptr tvoid)
+     cc_default)) ::
+ (_memset,
+   Gfun(External (EF_external "memset"
+                   (mksignature (AST.Xptr :: AST.Xint :: AST.Xlong :: nil)
+                     AST.Xptr cc_default))
+     ((tptr tvoid) :: tint :: tulong :: nil) (tptr tvoid) cc_default)) ::
+ (_secp256k1_memzero_explicit, Gfun(Internal f_secp256k1_memzero_explicit)) ::
+ (_secp256k1_memclear_explicit, Gfun(Internal f_secp256k1_memclear_explicit)) ::
  (_debruijn, Gvar v_debruijn) ::
  (_secp256k1_ctz64_var_debruijn, Gfun(Internal f_secp256k1_ctz64_var_debruijn)) ::
  (_secp256k1_ctz64_var, Gfun(Internal f_secp256k1_ctz64_var)) ::
+ (_secp256k1_umul128, Gfun(Internal f_secp256k1_umul128)) ::
  (_secp256k1_mul128, Gfun(Internal f_secp256k1_mul128)) ::
+ (_secp256k1_u128_mul, Gfun(Internal f_secp256k1_u128_mul)) ::
+ (_secp256k1_u128_accum_mul, Gfun(Internal f_secp256k1_u128_accum_mul)) ::
+ (_secp256k1_u128_accum_u64, Gfun(Internal f_secp256k1_u128_accum_u64)) ::
+ (_secp256k1_u128_rshift, Gfun(Internal f_secp256k1_u128_rshift)) ::
+ (_secp256k1_u128_to_u64, Gfun(Internal f_secp256k1_u128_to_u64)) ::
  (_secp256k1_i128_mul, Gfun(Internal f_secp256k1_i128_mul)) ::
  (_secp256k1_i128_accum_mul, Gfun(Internal f_secp256k1_i128_accum_mul)) ::
  (_secp256k1_i128_rshift, Gfun(Internal f_secp256k1_i128_rshift)) ::
@@ -4059,27 +16829,66 @@ Definition global_definitions : list (ident * globdef fundef type) :=
  (_secp256k1_modinv64_521_update_fg_62_var, Gfun(Internal f_secp256k1_modinv64_521_update_fg_62_var)) ::
  (_secp256k1_modinv64_521, Gfun(Internal f_secp256k1_modinv64_521)) ::
  (_secp256k1_modinv64_521_var, Gfun(Internal f_secp256k1_modinv64_521_var)) ::
+ (_secp521r1_fe_mul_inner, Gfun(Internal f_secp521r1_fe_mul_inner)) ::
+ (_secp521r1_fe_sqr_inner, Gfun(Internal f_secp521r1_fe_sqr_inner)) ::
+ (_secp521r1_fe_sqrn_inner, Gfun(Internal f_secp521r1_fe_sqrn_inner)) ::
+ (_secp521r1_fe_copy, Gfun(Internal f_secp521r1_fe_copy)) ::
+ (_secp521r1_fe_impl_get_bounds, Gfun(Internal f_secp521r1_fe_impl_get_bounds)) ::
+ (_secp521r1_fe_impl_normalize, Gfun(Internal f_secp521r1_fe_impl_normalize)) ::
+ (_secp521r1_fe_impl_normalize_weak, Gfun(Internal f_secp521r1_fe_impl_normalize_weak)) ::
+ (_secp521r1_fe_impl_normalize_var, Gfun(Internal f_secp521r1_fe_impl_normalize_var)) ::
+ (_secp521r1_fe_impl_normalizes_to_zero, Gfun(Internal f_secp521r1_fe_impl_normalizes_to_zero)) ::
+ (_secp521r1_fe_impl_normalizes_to_zero_var, Gfun(Internal f_secp521r1_fe_impl_normalizes_to_zero_var)) ::
+ (_secp521r1_fe_impl_set_int_unchecked, Gfun(Internal f_secp521r1_fe_impl_set_int_unchecked)) ::
+ (_secp521r1_fe_impl_is_zero, Gfun(Internal f_secp521r1_fe_impl_is_zero)) ::
+ (_secp521r1_fe_impl_is_odd, Gfun(Internal f_secp521r1_fe_impl_is_odd)) ::
+ (_secp521r1_fe_impl_cmp_var, Gfun(Internal f_secp521r1_fe_impl_cmp_var)) ::
+ (_secp521r1_fe_impl_set_b66_mod, Gfun(Internal f_secp521r1_fe_impl_set_b66_mod)) ::
+ (_secp521r1_fe_impl_set_b66_limit, Gfun(Internal f_secp521r1_fe_impl_set_b66_limit)) ::
+ (_secp521r1_fe_impl_get_b66, Gfun(Internal f_secp521r1_fe_impl_get_b66)) ::
+ (_secp521r1_fe_impl_negate_unchecked, Gfun(Internal f_secp521r1_fe_impl_negate_unchecked)) ::
+ (_secp521r1_fe_impl_mul_int_unchecked, Gfun(Internal f_secp521r1_fe_impl_mul_int_unchecked)) ::
+ (_secp521r1_fe_impl_add, Gfun(Internal f_secp521r1_fe_impl_add)) ::
+ (_secp521r1_fe_impl_mul, Gfun(Internal f_secp521r1_fe_impl_mul)) ::
+ (_secp521r1_fe_impl_sqr, Gfun(Internal f_secp521r1_fe_impl_sqr)) ::
+ (_secp521r1_fe_impl_sqrn, Gfun(Internal f_secp521r1_fe_impl_sqrn)) ::
+ (_secp521r1_fe_impl_cmov, Gfun(Internal f_secp521r1_fe_impl_cmov)) ::
+ (_secp521r1_fe_impl_half, Gfun(Internal f_secp521r1_fe_impl_half)) ::
+ (_secp521r1_fe_storage_cmov, Gfun(Internal f_secp521r1_fe_storage_cmov)) ::
+ (_secp521r1_fe_impl_to_storage, Gfun(Internal f_secp521r1_fe_impl_to_storage)) ::
+ (_secp521r1_fe_impl_from_storage, Gfun(Internal f_secp521r1_fe_impl_from_storage)) ::
+ (_secp521r1_fe_from_signed62, Gfun(Internal f_secp521r1_fe_from_signed62)) ::
+ (_secp521r1_fe_to_signed62, Gfun(Internal f_secp521r1_fe_to_signed62)) ::
+ (_secp521r1_const_modinfo_fe, Gvar v_secp521r1_const_modinfo_fe) ::
+ (_secp521r1_fe_impl_inv, Gfun(Internal f_secp521r1_fe_impl_inv)) ::
+ (_secp521r1_fe_impl_inv_var, Gfun(Internal f_secp521r1_fe_impl_inv_var)) ::
+ (_secp521r1_fe_clear, Gfun(Internal f_secp521r1_fe_clear)) ::
+ (_secp521r1_fe_equal, Gfun(Internal f_secp521r1_fe_equal)) ::
+ (_secp521r1_fe_sqrt, Gfun(Internal f_secp521r1_fe_sqrt)) ::
+ (_secp521r1_fe_verify, Gfun(Internal f_secp521r1_fe_verify)) ::
+ (_secp521r1_fe_verify_magnitude, Gfun(Internal f_secp521r1_fe_verify_magnitude)) ::
  (_secp521r1_verif_roots, Gvar v_secp521r1_verif_roots) :: nil).
 
 Definition public_idents : list ident :=
-(_secp521r1_verif_roots :: ___builtin_debug :: ___builtin_write32_reversed ::
- ___builtin_write16_reversed :: ___builtin_read32_reversed ::
- ___builtin_read16_reversed :: ___builtin_fnmsub :: ___builtin_fnmadd ::
- ___builtin_fmsub :: ___builtin_fmadd :: ___builtin_fmin ::
- ___builtin_fmax :: ___builtin_expect :: ___builtin_unreachable ::
- ___builtin_va_end :: ___builtin_va_copy :: ___builtin_va_arg ::
- ___builtin_va_start :: ___builtin_membar :: ___builtin_annot_intval ::
- ___builtin_annot :: ___builtin_sel :: ___builtin_memcpy_aligned ::
- ___builtin_sqrt :: ___builtin_fsqrt :: ___builtin_fabsf ::
- ___builtin_fabs :: ___builtin_ctzll :: ___builtin_ctzl :: ___builtin_ctz ::
- ___builtin_clzll :: ___builtin_clzl :: ___builtin_clz ::
- ___builtin_bswap16 :: ___builtin_bswap32 :: ___builtin_bswap ::
- ___builtin_bswap64 :: ___builtin_ais_annot :: ___compcert_i64_umulh ::
- ___compcert_i64_smulh :: ___compcert_i64_sar :: ___compcert_i64_shr ::
- ___compcert_i64_shl :: ___compcert_i64_umod :: ___compcert_i64_smod ::
- ___compcert_i64_udiv :: ___compcert_i64_sdiv :: ___compcert_i64_utof ::
- ___compcert_i64_stof :: ___compcert_i64_utod :: ___compcert_i64_stod ::
- ___compcert_i64_dtou :: ___compcert_i64_dtos :: ___compcert_va_composite ::
+(_secp521r1_verif_roots :: _memset :: _memcpy :: ___builtin_debug ::
+ ___builtin_write32_reversed :: ___builtin_write16_reversed ::
+ ___builtin_read32_reversed :: ___builtin_read16_reversed ::
+ ___builtin_fnmsub :: ___builtin_fnmadd :: ___builtin_fmsub ::
+ ___builtin_fmadd :: ___builtin_fmin :: ___builtin_fmax ::
+ ___builtin_expect :: ___builtin_unreachable :: ___builtin_va_end ::
+ ___builtin_va_copy :: ___builtin_va_arg :: ___builtin_va_start ::
+ ___builtin_membar :: ___builtin_annot_intval :: ___builtin_annot ::
+ ___builtin_sel :: ___builtin_memcpy_aligned :: ___builtin_sqrt ::
+ ___builtin_fsqrt :: ___builtin_fabsf :: ___builtin_fabs ::
+ ___builtin_ctzll :: ___builtin_ctzl :: ___builtin_ctz :: ___builtin_clzll ::
+ ___builtin_clzl :: ___builtin_clz :: ___builtin_bswap16 ::
+ ___builtin_bswap32 :: ___builtin_bswap :: ___builtin_bswap64 ::
+ ___builtin_ais_annot :: ___compcert_i64_umulh :: ___compcert_i64_smulh ::
+ ___compcert_i64_sar :: ___compcert_i64_shr :: ___compcert_i64_shl ::
+ ___compcert_i64_umod :: ___compcert_i64_smod :: ___compcert_i64_udiv ::
+ ___compcert_i64_sdiv :: ___compcert_i64_utof :: ___compcert_i64_stof ::
+ ___compcert_i64_utod :: ___compcert_i64_stod :: ___compcert_i64_dtou ::
+ ___compcert_i64_dtos :: ___compcert_va_composite ::
  ___compcert_va_float64 :: ___compcert_va_int64 :: ___compcert_va_int32 ::
  nil).
 

@@ -1,0 +1,8 @@
+noinst_HEADERS += src/modules/secp521r1/main_impl.h
+noinst_HEADERS += src/modules/secp521r1/tests_impl.h
+noinst_HEADERS += src/secp521r1/field.h
+noinst_HEADERS += src/secp521r1/field_impl.h
+noinst_HEADERS += src/secp521r1/field_9x58.h
+noinst_HEADERS += src/secp521r1/field_9x58_impl.h
+noinst_HEADERS += src/secp521r1/field_9x58_int128_impl.h
+noinst_HEADERS += src/secp521r1/testutil.h

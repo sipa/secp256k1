@@ -11,6 +11,8 @@ Definition Vprog : varspecs. mk_varspecs prog. Defined.
 Definition t_u128 := Tstruct _secp256k1_uint128 noattr.       (* also secp256k1_int128 *)
 Definition t_signed62 := Tstruct _secp256k1_modinv64_521_signed62 noattr.
 Definition t_modinfo := Tstruct _secp256k1_modinv64_521_modinfo noattr.
+Definition t_fe := Tstruct _secp521r1_fe noattr.
+Definition t_fe_storage := Tstruct _secp521r1_fe_storage noattr.
 
 (** A uint64_t with value [x], and an array of them. *)
 Abbreviation u64 x := (Vlong (Int64.repr x)).
@@ -153,6 +155,69 @@ Lemma u128_at_valid_pointer : forall sh c p,
   sepalg.nonidentity sh -> u128_at sh c p |-- valid_pointer p.
 Proof. intros. unfold u128_at. Intros. auto with valid_pointer. Qed.
 #[export] Hint Resolve u128_at_valid_pointer : valid_pointer.
+
+(** *** Calls of the int128 functions *)
+
+(** The value [v] of a temporary that holds [u64 v]. *)
+Ltac temp_val id :=
+  lazymatch goal with
+  | |- semax _ (PROPx _ (LOCALx ?Q _)) _ _ =>
+      lazymatch Q with context [temp id (Vlong (Int64.repr ?v))] => v end
+  end.
+
+Ltac arg_val e :=
+  lazymatch e with
+  | Etempvar ?id _ => temp_val id
+  | Econst_int (Int.repr ?n) _ => n
+  end.
+
+(** The function and the arguments of the call that comes next. *)
+Ltac next_call :=
+  lazymatch goal with
+  | |- semax _ _ ?stmt _ =>
+      lazymatch stmt with
+      | Ssequence (Scall _ (Evar ?f _) ?args) _ => constr:((f, args))
+      | Ssequence (Ssequence (Scall _ (Evar ?f _) ?args) _) _ => constr:((f, args))
+      | Scall _ (Evar ?f _) ?args => constr:((f, args))
+      end
+  end.
+
+(** Executes a call of a function of int128.h on the secp256k1_uint128 of the precondition. The
+    specifications of spec_int128.v have to be in the function context. *)
+Ltac call128 :=
+  let fa := next_call in
+  lazymatch goal with
+  | |- semax _ (PROPx _ (LOCALx _ (SEPx ?R))) _ _ =>
+    lazymatch fa with
+    | (_secp256k1_u128_mul, [_; ?e1; ?e2]) =>
+        let a := arg_val e1 in let b := arg_val e2 in
+        lazymatch R with context [data_at_ ?sh (Tstruct _secp256k1_uint128 noattr) ?p] =>
+          forward_call (p, sh, a, b); [ solve_u64 .. | ] end
+    | (_secp256k1_u128_accum_mul, [_; ?e1; ?e2]) =>
+        let a := arg_val e1 in let b := arg_val e2 in
+        lazymatch R with context [u128_at ?sh ?c ?p] =>
+          forward_call (p, sh, c, a, b); [ solve_u64 .. | ] end
+    | (_secp256k1_u128_accum_u64, [_; ?e1]) =>
+        let a := arg_val e1 in
+        lazymatch R with context [u128_at ?sh ?c ?p] =>
+          forward_call (p, sh, c, a); [ solve_u64 .. | ] end
+    | (_secp256k1_u128_rshift, [_; ?e1]) =>
+        let n := arg_val e1 in
+        lazymatch R with context [u128_at ?sh ?c ?p] =>
+          forward_call (p, sh, c, n); [ lia .. | ] end
+    | (_secp256k1_u128_to_u64, [_]) =>
+        lazymatch R with context [u128_at ?sh ?c ?p] =>
+          forward_call (p, sh, c) end
+    end
+  end.
+
+(** One step of the symbolic execution of straight-line code with calls of int128 functions.
+    Variables that are not used any more are dropped: every load from an array has its own
+    temporary variable, and the steps get slower with the number of variables. *)
+Ltac step128 :=
+  lazymatch goal with
+  | |- semax _ _ (Ssequence _ _) _ => first [ call128; try deadvars! | fwd ]
+  end.
 
 (** The last statement of a function and its return, which leave the postcondition to prove. *)
 Ltac fwd_last :=

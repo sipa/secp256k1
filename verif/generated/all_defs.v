@@ -5,12 +5,20 @@
     [Gall] with a specification that says nothing ([vacuous_funspec]) for all other
     functions. FUNCTIONS.md says which functions have a proof.
 
-    [prog_ext] is the program [prog] of fe_ge.v: no function is assumed, so no definition
-    is replaced by a declaration. *)
+    [prog_ext] is the program [prog] of fe_ge.v in which the function that is not
+    verified (secp256k1_memzero_explicit) is
+    an external function: its definition is replaced by a declaration. *)
 Require Import fv521.base.
 Require Import VST.floyd.extcall_lemmas.
+Require Import fv521.spec_int128.
+Require Import fv521.spec_fe_inner.
 Require Import fv521.spec_modinv_inner.
 Require Import fv521.spec_modinv.
+Require Import fv521.spec_fe.
+Require Import fv521.cl_spec.
+Require Import fv521.by_memvals.
+Require fv521.i128_spec.
+Require fv521.spec_inv_signed62.
 
 (** * Lemmas that do not depend on the program *)
 
@@ -404,10 +412,32 @@ Definition global_definitions_ext : list (ident * globdef Clight.fundef type) :=
                      {|cc_vararg:=(Some 1); cc_unproto:=false; cc_structret:=false|}))
      (tint :: nil) tvoid
      {|cc_vararg:=(Some 1); cc_unproto:=false; cc_structret:=false|})) ::
+ (_memcpy,
+   Gfun(Ctypes.External (EF_external "memcpy"
+                   (mksignature (AST.Xptr :: AST.Xptr :: AST.Xlong :: nil)
+                     AST.Xptr cc_default))
+     ((tptr tvoid) :: (tptr tvoid) :: tulong :: nil) (tptr tvoid)
+     cc_default)) ::
+ (_memset,
+   Gfun(Ctypes.External (EF_external "memset"
+                   (mksignature (AST.Xptr :: AST.Xint :: AST.Xlong :: nil)
+                     AST.Xptr cc_default))
+     ((tptr tvoid) :: tint :: tulong :: nil) (tptr tvoid) cc_default)) ::
+ (_secp256k1_memzero_explicit,
+   Gfun(Ctypes.External (EF_external "secp256k1_memzero_explicit"
+                   (mksignature (AST.Xptr :: AST.Xlong :: nil) AST.Xvoid cc_default))
+     ((tptr tvoid) :: tulong :: nil) tvoid cc_default)) ::
+ (_secp256k1_memclear_explicit, Gfun(Ctypes.Internal f_secp256k1_memclear_explicit)) ::
  (_debruijn, Gvar v_debruijn) ::
  (_secp256k1_ctz64_var_debruijn, Gfun(Ctypes.Internal f_secp256k1_ctz64_var_debruijn)) ::
  (_secp256k1_ctz64_var, Gfun(Ctypes.Internal f_secp256k1_ctz64_var)) ::
+ (_secp256k1_umul128, Gfun(Ctypes.Internal f_secp256k1_umul128)) ::
  (_secp256k1_mul128, Gfun(Ctypes.Internal f_secp256k1_mul128)) ::
+ (_secp256k1_u128_mul, Gfun(Ctypes.Internal f_secp256k1_u128_mul)) ::
+ (_secp256k1_u128_accum_mul, Gfun(Ctypes.Internal f_secp256k1_u128_accum_mul)) ::
+ (_secp256k1_u128_accum_u64, Gfun(Ctypes.Internal f_secp256k1_u128_accum_u64)) ::
+ (_secp256k1_u128_rshift, Gfun(Ctypes.Internal f_secp256k1_u128_rshift)) ::
+ (_secp256k1_u128_to_u64, Gfun(Ctypes.Internal f_secp256k1_u128_to_u64)) ::
  (_secp256k1_i128_mul, Gfun(Ctypes.Internal f_secp256k1_i128_mul)) ::
  (_secp256k1_i128_accum_mul, Gfun(Ctypes.Internal f_secp256k1_i128_accum_mul)) ::
  (_secp256k1_i128_rshift, Gfun(Ctypes.Internal f_secp256k1_i128_rshift)) ::
@@ -422,6 +452,44 @@ Definition global_definitions_ext : list (ident * globdef Clight.fundef type) :=
  (_secp256k1_modinv64_521_update_fg_62_var, Gfun(Ctypes.Internal f_secp256k1_modinv64_521_update_fg_62_var)) ::
  (_secp256k1_modinv64_521, Gfun(Ctypes.Internal f_secp256k1_modinv64_521)) ::
  (_secp256k1_modinv64_521_var, Gfun(Ctypes.Internal f_secp256k1_modinv64_521_var)) ::
+ (_secp521r1_fe_mul_inner, Gfun(Ctypes.Internal f_secp521r1_fe_mul_inner)) ::
+ (_secp521r1_fe_sqr_inner, Gfun(Ctypes.Internal f_secp521r1_fe_sqr_inner)) ::
+ (_secp521r1_fe_sqrn_inner, Gfun(Ctypes.Internal f_secp521r1_fe_sqrn_inner)) ::
+ (_secp521r1_fe_copy, Gfun(Ctypes.Internal f_secp521r1_fe_copy)) ::
+ (_secp521r1_fe_impl_get_bounds, Gfun(Ctypes.Internal f_secp521r1_fe_impl_get_bounds)) ::
+ (_secp521r1_fe_impl_normalize, Gfun(Ctypes.Internal f_secp521r1_fe_impl_normalize)) ::
+ (_secp521r1_fe_impl_normalize_weak, Gfun(Ctypes.Internal f_secp521r1_fe_impl_normalize_weak)) ::
+ (_secp521r1_fe_impl_normalize_var, Gfun(Ctypes.Internal f_secp521r1_fe_impl_normalize_var)) ::
+ (_secp521r1_fe_impl_normalizes_to_zero, Gfun(Ctypes.Internal f_secp521r1_fe_impl_normalizes_to_zero)) ::
+ (_secp521r1_fe_impl_normalizes_to_zero_var, Gfun(Ctypes.Internal f_secp521r1_fe_impl_normalizes_to_zero_var)) ::
+ (_secp521r1_fe_impl_set_int_unchecked, Gfun(Ctypes.Internal f_secp521r1_fe_impl_set_int_unchecked)) ::
+ (_secp521r1_fe_impl_is_zero, Gfun(Ctypes.Internal f_secp521r1_fe_impl_is_zero)) ::
+ (_secp521r1_fe_impl_is_odd, Gfun(Ctypes.Internal f_secp521r1_fe_impl_is_odd)) ::
+ (_secp521r1_fe_impl_cmp_var, Gfun(Ctypes.Internal f_secp521r1_fe_impl_cmp_var)) ::
+ (_secp521r1_fe_impl_set_b66_mod, Gfun(Ctypes.Internal f_secp521r1_fe_impl_set_b66_mod)) ::
+ (_secp521r1_fe_impl_set_b66_limit, Gfun(Ctypes.Internal f_secp521r1_fe_impl_set_b66_limit)) ::
+ (_secp521r1_fe_impl_get_b66, Gfun(Ctypes.Internal f_secp521r1_fe_impl_get_b66)) ::
+ (_secp521r1_fe_impl_negate_unchecked, Gfun(Ctypes.Internal f_secp521r1_fe_impl_negate_unchecked)) ::
+ (_secp521r1_fe_impl_mul_int_unchecked, Gfun(Ctypes.Internal f_secp521r1_fe_impl_mul_int_unchecked)) ::
+ (_secp521r1_fe_impl_add, Gfun(Ctypes.Internal f_secp521r1_fe_impl_add)) ::
+ (_secp521r1_fe_impl_mul, Gfun(Ctypes.Internal f_secp521r1_fe_impl_mul)) ::
+ (_secp521r1_fe_impl_sqr, Gfun(Ctypes.Internal f_secp521r1_fe_impl_sqr)) ::
+ (_secp521r1_fe_impl_sqrn, Gfun(Ctypes.Internal f_secp521r1_fe_impl_sqrn)) ::
+ (_secp521r1_fe_impl_cmov, Gfun(Ctypes.Internal f_secp521r1_fe_impl_cmov)) ::
+ (_secp521r1_fe_impl_half, Gfun(Ctypes.Internal f_secp521r1_fe_impl_half)) ::
+ (_secp521r1_fe_storage_cmov, Gfun(Ctypes.Internal f_secp521r1_fe_storage_cmov)) ::
+ (_secp521r1_fe_impl_to_storage, Gfun(Ctypes.Internal f_secp521r1_fe_impl_to_storage)) ::
+ (_secp521r1_fe_impl_from_storage, Gfun(Ctypes.Internal f_secp521r1_fe_impl_from_storage)) ::
+ (_secp521r1_fe_from_signed62, Gfun(Ctypes.Internal f_secp521r1_fe_from_signed62)) ::
+ (_secp521r1_fe_to_signed62, Gfun(Ctypes.Internal f_secp521r1_fe_to_signed62)) ::
+ (_secp521r1_const_modinfo_fe, Gvar v_secp521r1_const_modinfo_fe) ::
+ (_secp521r1_fe_impl_inv, Gfun(Ctypes.Internal f_secp521r1_fe_impl_inv)) ::
+ (_secp521r1_fe_impl_inv_var, Gfun(Ctypes.Internal f_secp521r1_fe_impl_inv_var)) ::
+ (_secp521r1_fe_clear, Gfun(Ctypes.Internal f_secp521r1_fe_clear)) ::
+ (_secp521r1_fe_equal, Gfun(Ctypes.Internal f_secp521r1_fe_equal)) ::
+ (_secp521r1_fe_sqrt, Gfun(Ctypes.Internal f_secp521r1_fe_sqrt)) ::
+ (_secp521r1_fe_verify, Gfun(Ctypes.Internal f_secp521r1_fe_verify)) ::
+ (_secp521r1_fe_verify_magnitude, Gfun(Ctypes.Internal f_secp521r1_fe_verify_magnitude)) ::
  (_secp521r1_verif_roots, Gvar v_secp521r1_verif_roots) :: nil).
 
 Definition prog_ext : Clight.program :=
@@ -430,7 +498,7 @@ Definition prog_ext : Clight.program :=
 (** [prog_ext] has the definitions of [prog], in the same order, except those of the
     functions that are not verified; in their place it has external functions of the
     same type. *)
-Definition assumed_ids : list ident := [].
+Definition assumed_ids : list ident := [_secp256k1_memzero_explicit].
 Definition not_assumed (d : ident * globdef Clight.fundef type) : bool :=
   negb (existsb (Pos.eqb (fst d)) assumed_ids).
 Definition is_external (d : ident * globdef Clight.fundef type) : bool :=
@@ -478,7 +546,11 @@ Qed.
 (** * The specifications *)
 
 Definition Gall : funspecs :=
-  i128s_specs ++ modinv_inner_specs ++ modinv_specs ++ [].
+  int128_specs ++ fe_inner_specs ++ i128s_specs ++ modinv_inner_specs ++ modinv_specs ++ fe_specs ++
+  cl_specs ++ [memcpy_memvals_spec] ++
+  [i128_spec.umul128_spec;
+   spec_inv_signed62.fe_from_signed62_spec;
+   spec_inv_signed62.fe_to_signed62_spec].
 
 (** [Gall], with a specification that says nothing for every other function. *)
 Definition Gfull : funspecs := ltac:(old_with_library prog_ext Gall).
