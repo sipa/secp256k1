@@ -9,10 +9,6 @@
 
 #include "util.h"
 
-#ifndef SECP256K1_WIDEMUL_INT128
-#error "modinv64 requires 128-bit wide multiplication support"
-#endif
-
 /* A signed 62-bit limb representation of integers.
  *
  * Its value is sum(v[i] * 2^(62*i), i=0..4). */

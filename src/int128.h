@@ -3,14 +3,13 @@
 
 #include "util.h"
 
-#if defined(SECP256K1_WIDEMUL_INT128)
-#  if defined(SECP256K1_INT128_NATIVE)
-#    include "int128_native.h"
-#  elif defined(SECP256K1_INT128_STRUCT)
-#    include "int128_struct.h"
-#  else
-#    error "Please select int128 implementation"
-#  endif
+#if defined(SECP256K1_INT128_NATIVE)
+#  include "int128_native.h"
+#elif defined(SECP256K1_INT128_STRUCT)
+#  include "int128_struct.h"
+#else
+#  error "Please select int128 implementation"
+#endif
 
 /* Construct an unsigned 128-bit value from a high and a low 64-bit value. */
 static SECP256K1_INLINE void secp256k1_u128_load(secp256k1_uint128 *r, uint64_t hi, uint64_t lo);
@@ -84,7 +83,5 @@ static SECP256K1_INLINE int secp256k1_i128_eq_var(const secp256k1_int128 *a, con
  * n must be strictly less than 127.
  */
 static SECP256K1_INLINE int secp256k1_i128_check_pow2(const secp256k1_int128 *r, unsigned int n, int sign);
-
-#endif
 
 #endif

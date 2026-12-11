@@ -343,6 +343,15 @@ static SECP256K1_INLINE void secp256k1_int_cmov(int *r, const int *a, int flag) 
 # define SECP256K1_WIDEMUL_INT64 1
 #endif
 
+/* The choice above determines which field and scalar implementations are used
+ * for secp256k1. Independently of that, a 128-bit integer type is always made
+ * available through int128.h, for code that only has an implementation based
+ * on 64x64->128 bit multiplications. If no implementation was selected above,
+ * use int128_struct, which works on any platform with a 64-bit integer type. */
+#if !defined(SECP256K1_INT128_NATIVE) && !defined(SECP256K1_INT128_STRUCT)
+# define SECP256K1_INT128_STRUCT 1
+#endif
+
 #ifndef __has_builtin
 #define __has_builtin(x) 0
 #endif

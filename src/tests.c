@@ -33,10 +33,8 @@
 #include "../contrib/lax_der_privatekey_parsing.c"
 
 #include "modinv32_impl.h"
-#ifdef SECP256K1_WIDEMUL_INT128
 #include "modinv64_impl.h"
 #include "int128_impl.h"
-#endif
 
 #if defined(__GNUC__)
 # pragma GCC diagnostic push
@@ -1176,7 +1174,6 @@ static void test_modinv32_uint16(uint16_t* out, const uint16_t* in, const uint16
     }
 }
 
-#ifdef SECP256K1_WIDEMUL_INT128
 /* Convert a 256-bit number represented as 16 uint16_t's to signed62 notation. */
 static void uint16_to_signed62(secp256k1_modinv64_signed62* out, const uint16_t* in) {
     int i;
@@ -1268,7 +1265,6 @@ static void test_modinv64_uint16(uint16_t* out, const uint16_t* in, const uint16
         for (i = 0; i < 16; ++i) CHECK(tmp[i] == in[i]);
     }
 }
-#endif
 
 /* test if a and b are coprime */
 static int coprime(const uint16_t* a, const uint16_t* b) {
@@ -1897,10 +1893,8 @@ static void run_modinv_tests(void) {
         uint16_t out[16];
         test_modinv32_uint16(out, CASES[i][0], CASES[i][1]);
         for (j = 0; j < 16; ++j) CHECK(out[j] == CASES[i][2][j]);
-#ifdef SECP256K1_WIDEMUL_INT128
         test_modinv64_uint16(out, CASES[i][0], CASES[i][1]);
         for (j = 0; j < 16; ++j) CHECK(out[j] == CASES[i][2][j]);
-#endif
     }
 
     for (i = 0; i < 100 * COUNT; ++i) {
@@ -1923,23 +1917,18 @@ static void run_modinv_tests(void) {
         } while (!(ok && coprime(xd, md)));
 
         test_modinv32_uint16(id, xd, md);
-#ifdef SECP256K1_WIDEMUL_INT128
         test_modinv64_uint16(id, xd, md);
-#endif
 
         /* In a few cases, also test with input=0 */
         if (i < COUNT) {
             test_modinv32_uint16(id, ZERO, md);
-#ifdef SECP256K1_WIDEMUL_INT128
             test_modinv64_uint16(id, ZERO, md);
-#endif
         }
     }
 }
 
 /***** INT128 TESTS *****/
 
-#ifdef SECP256K1_WIDEMUL_INT128
 /* Add two 256-bit numbers (represented as 16 uint16_t's in LE order) together mod 2^256. */
 static void add256(uint16_t* out, const uint16_t* a, const uint16_t* b) {
     int i;
@@ -2261,7 +2250,6 @@ static void run_int128_tests(void) {
         for (i = 0; i < 256 * COUNT; ++i) run_int128_test_case();
     }
 }
-#endif
 
 /***** SCALAR TESTS *****/
 
@@ -8243,9 +8231,7 @@ static const struct tf_test_entry tests_general[] = {
 };
 
 static const struct tf_test_entry tests_integer[] = {
-#ifdef SECP256K1_WIDEMUL_INT128
     CASE(int128_tests),
-#endif
     CASE(ctz_tests),
     CASE(modinv_tests),
     CASE(inverse_tests),
