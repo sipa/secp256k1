@@ -667,6 +667,7 @@ jobs:
         run: |
           cd sage
           sage prove_group_implementations.sage
+          sage secp521r1/prove_group_implementations.sage
 
   release:
     runs-on: ubuntu-latest

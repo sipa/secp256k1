@@ -1,5 +1,6 @@
 # Prover implementation for Weierstrass curves of the form
-# y^2 = x^3 + A * x + B, specifically with a = 0 and b = 7, with group laws
+# y^2 = x^3 + A * x + B, such as secp256k1 (a = 0 and b = 7) and secp521r1
+# (a = -3, which unlike secp256k1 has points with x = 0), with group laws
 # operating on affine and Jacobian coordinates, including the point at infinity
 # represented by a 4th variable in coordinates.
 
@@ -59,11 +60,11 @@ def colinear(p1, p2, p3):
 
 
 def good_affine_point(p):
-  return constraints(nonzero={p.x : 'nonzero_x', p.y : 'nonzero_y'})
+  return constraints(nonzero={p.y : 'nonzero_y'})
 
 
 def good_jacobian_point(p):
-  return constraints(nonzero={p.X : 'nonzero_X', p.Y : 'nonzero_Y', p.Z^6 : 'nonzero_Z'})
+  return constraints(nonzero={p.Y : 'nonzero_Y', p.Z^6 : 'nonzero_Z'})
 
 
 def good_point(p):
@@ -225,8 +226,11 @@ def check_symbolic_function(R, assumeAssert, assumeBranch, f, A, B, pa, pb, pA, 
 
 def check_symbolic_jacobian_weierstrass(name, A, B, branches, formula):
   """Verify an implementation of addition of Jacobian points on a Weierstrass curve symbolically"""
-  R.<ax,bx,ay,by,Az,Bz,Ai,Bi> = PolynomialRing(QQ,8,order='invlex')
+  R.<ax,bx,ay,by,Az,Bz,Ai,Bi,curve_b> = PolynomialRing(QQ,9,order='invlex')
   lift = lambda x: fastfrac(R,x)
+  # If no B is given, the formula is verified for every curve with the given A.
+  if B is None:
+    B = lift(curve_b)
   ax = lift(ax)
   ay = lift(ay)
   Az = lift(Az)
