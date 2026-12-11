@@ -79,16 +79,24 @@ Definition ___compcert_va_float64 : ident := $"__compcert_va_float64".
 Definition ___compcert_va_int32 : ident := $"__compcert_va_int32".
 Definition ___compcert_va_int64 : ident := $"__compcert_va_int64".
 Definition _a : ident := $"a".
+Definition _abs : ident := $"abs".
+Definition _add : ident := $"add".
+Definition _adds : ident := $"adds".
 Definition _all : ident := $"all".
 Definition _b : ident := $"b".
 Definition _b66 : ident := $"b66".
 Definition _bin : ident := $"bin".
 Definition _bit : ident := $"bit".
+Definition _bit_pos : ident := $"bit_pos".
+Definition _bitdata : ident := $"bitdata".
 Definition _bits : ident := $"bits".
 Definition _bits_na : ident := $"bits_na".
 Definition _bits_ng_1 : ident := $"bits_ng_1".
 Definition _bits_ng_261 : ident := $"bits_ng_261".
+Definition _block : ident := $"block".
 Definition _buf : ident := $"buf".
+Definition _built : ident := $"built".
+Definition _by : ident := $"by".
 Definition _c : ident := $"c".
 Definition _c1 : ident := $"c1".
 Definition _c2 : ident := $"c2".
@@ -98,6 +106,7 @@ Definition _cd : ident := $"cd".
 Definition _ce : ident := $"ce".
 Definition _cf : ident := $"cf".
 Definition _cg : ident := $"cg".
+Definition _comb_off : ident := $"comb_off".
 Definition _cond : ident := $"cond".
 Definition _cond_negate : ident := $"cond_negate".
 Definition _count : ident := $"count".
@@ -114,16 +123,19 @@ Definition _debruijn : ident := $"debruijn".
 Definition _degenerate : ident := $"degenerate".
 Definition _di : ident := $"di".
 Definition _e : ident := $"e".
+Definition _ecmult_gen_ctx : ident := $"ecmult_gen_ctx".
 Definition _ei : ident := $"ei".
 Definition _eta : ident := $"eta".
 Definition _f : ident := $"f".
 Definition _f0 : ident := $"f0".
 Definition _fi : ident := $"fi".
+Definition _first : ident := $"first".
 Definition _flag : ident := $"flag".
 Definition _fn : ident := $"fn".
 Definition _g : ident := $"g".
 Definition _g0 : ident := $"g0".
 Definition _ge : ident := $"ge".
+Definition _ge_offset : ident := $"ge_offset".
 Definition _gi : ident := $"gi".
 Definition _gn : ident := $"gn".
 Definition _h : ident := $"h".
@@ -135,6 +147,7 @@ Definition _high : ident := $"high".
 Definition _high_limbs : ident := $"high_limbs".
 Definition _hl : ident := $"hl".
 Definition _i : ident := $"i".
+Definition _index : ident := $"index".
 Definition _infinity : ident := $"infinity".
 Definition _j : ident := $"j".
 Definition _k : ident := $"k".
@@ -173,6 +186,7 @@ Definition _modulus : ident := $"modulus".
 Definition _modulus_inv62 : ident := $"modulus_inv62".
 Definition _n : ident := $"n".
 Definition _na : ident := $"na".
+Definition _neg : ident := $"neg".
 Definition _ng : ident := $"ng".
 Definition _ng_1 : ident := $"ng_1".
 Definition _ng_261 : ident := $"ng_261".
@@ -191,6 +205,7 @@ Definition _p : ident := $"p".
 Definition _pre : ident := $"pre".
 Definition _pre_a : ident := $"pre_a".
 Definition _prej : ident := $"prej".
+Definition _proj_blind : ident := $"proj_blind".
 Definition _ps : ident := $"ps".
 Definition _ptr : ident := $"ptr".
 Definition _q : ident := $"q".
@@ -204,13 +219,16 @@ Definition _r5 : ident := $"r5".
 Definition _r6 : ident := $"r6".
 Definition _r7 : ident := $"r7".
 Definition _r8 : ident := $"r8".
+Definition _recoded : ident := $"recoded".
 Definition _ret : ident := $"ret".
+Definition _rj : ident := $"rj".
 Definition _rr : ident := $"rr".
 Definition _rr_alt : ident := $"rr_alt".
 Definition _rzr : ident := $"rzr".
 Definition _s : ident := $"s".
 Definition _s1 : ident := $"s1".
 Definition _s2 : ident := $"s2".
+Definition _scalar_offset : ident := $"scalar_offset".
 Definition _sd : ident := $"sd".
 Definition _se : ident := $"se".
 Definition _secp256k1_ctz64_var : ident := $"secp256k1_ctz64_var".
@@ -236,6 +254,7 @@ Definition _secp256k1_modinv64_divsteps_62_var : ident := $"secp256k1_modinv64_d
 Definition _secp256k1_modinv64_trans2x2 : ident := $"secp256k1_modinv64_trans2x2".
 Definition _secp256k1_mul128 : ident := $"secp256k1_mul128".
 Definition _secp256k1_read_be64 : ident := $"secp256k1_read_be64".
+Definition _secp256k1_rotr32 : ident := $"secp256k1_rotr32".
 Definition _secp256k1_u128_accum_mul : ident := $"secp256k1_u128_accum_mul".
 Definition _secp256k1_u128_accum_u64 : ident := $"secp256k1_u128_accum_u64".
 Definition _secp256k1_u128_from_u64 : ident := $"secp256k1_u128_from_u64".
@@ -248,6 +267,11 @@ Definition _secp256k1_umul128 : ident := $"secp256k1_umul128".
 Definition _secp256k1_write_be64 : ident := $"secp256k1_write_be64".
 Definition _secp521r1_const_modinfo_fe : ident := $"secp521r1_const_modinfo_fe".
 Definition _secp521r1_ecmult : ident := $"secp521r1_ecmult".
+Definition _secp521r1_ecmult_gen_context : ident := $"secp521r1_ecmult_gen_context".
+Definition _secp521r1_ecmult_gen_context_is_built : ident := $"secp521r1_ecmult_gen_context_is_built".
+Definition _secp521r1_ecmult_gen_ge : ident := $"secp521r1_ecmult_gen_ge".
+Definition _secp521r1_ecmult_gen_gej : ident := $"secp521r1_ecmult_gen_gej".
+Definition _secp521r1_ecmult_gen_prec_table : ident := $"secp521r1_ecmult_gen_prec_table".
 Definition _secp521r1_ecmult_odd_multiples_table_gej : ident := $"secp521r1_ecmult_odd_multiples_table_gej".
 Definition _secp521r1_ecmult_strauss_wnaf : ident := $"secp521r1_ecmult_strauss_wnaf".
 Definition _secp521r1_ecmult_table_get_ge : ident := $"secp521r1_ecmult_table_get_ge".
@@ -406,6 +430,7 @@ Definition _t7 : ident := $"t7".
 Definition _t8 : ident := $"t8".
 Definition _tmp : ident := $"tmp".
 Definition _tmpa : ident := $"tmpa".
+Definition _tooth : ident := $"tooth".
 Definition _tt : ident := $"tt".
 Definition _u : ident := $"u".
 Definition _u1 : ident := $"u1".
@@ -414,6 +439,7 @@ Definition _v : ident := $"v".
 Definition _vcond_add : ident := $"vcond_add".
 Definition _vcond_negate : ident := $"vcond_negate".
 Definition _vflag : ident := $"vflag".
+Definition _vmask : ident := $"vmask".
 Definition _volatile_memset : ident := $"volatile_memset".
 Definition _w : ident := $"w".
 Definition _wnaf : ident := $"wnaf".
@@ -850,6 +876,28 @@ Definition f_secp256k1_write_be64 := {|
                     (Econst_int (Int.repr 0) tint) (tptr tuchar)) tuchar)
                 (Ebinop Oshr (Etempvar _x tulong)
                   (Econst_int (Int.repr 56) tint) tulong)))))))))
+|}.
+
+Definition f_secp256k1_rotr32 := {|
+  fn_return := tuint;
+  fn_callconv := cc_default;
+  fn_params := ((_x, tuint) :: (_by, tuint) :: nil);
+  fn_vars := nil;
+  fn_temps := ((_mask, tuint) :: nil);
+  fn_body :=
+(Ssequence
+  (Sset _mask
+    (Ecast
+      (Ebinop Osub
+        (Ebinop Omul (Econst_int (Int.repr 8) tint) (Esizeof tuint tulong)
+          tulong) (Econst_int (Int.repr 1) tint) tulong) tuint))
+  (Sreturn (Some (Ebinop Oor
+                   (Ebinop Oshr (Etempvar _x tuint)
+                     (Ebinop Oand (Etempvar _by tuint) (Etempvar _mask tuint)
+                       tuint) tuint)
+                   (Ebinop Oshl (Etempvar _x tuint)
+                     (Ebinop Oand (Eunop Oneg (Etempvar _by tuint) tuint)
+                       (Etempvar _mask tuint) tuint) tuint) tuint))))
 |}.
 
 Definition f_secp256k1_umul128 := {|
@@ -25574,8 +25622,760 @@ Definition f_secp521r1_ecmult := {|
          (Etempvar _ng (tptr (Tstruct _secp521r1_scalar noattr))) :: nil)))))
 |}.
 
+Definition v_secp521r1_ecmult_gen_prec_table := {|
+  gvar_info := (tarray (tarray (Tstruct _secp521r1_ge_storage noattr) 32) 11);
+  gvar_init := nil;
+  gvar_readonly := true;
+  gvar_volatile := false
+|}.
+
+Definition f_secp521r1_ecmult_gen_context_is_built := {|
+  fn_return := tint;
+  fn_callconv := cc_default;
+  fn_params := ((_ecmult_gen_ctx,
+                 (tptr (Tstruct _secp521r1_ecmult_gen_context noattr))) ::
+                nil);
+  fn_vars := nil;
+  fn_temps := ((_t'1, tint) :: nil);
+  fn_body :=
+(Ssequence
+  (Sset _t'1
+    (Efield
+      (Ederef
+        (Etempvar _ecmult_gen_ctx (tptr (Tstruct _secp521r1_ecmult_gen_context noattr)))
+        (Tstruct _secp521r1_ecmult_gen_context noattr)) _built tint))
+  (Sreturn (Some (Etempvar _t'1 tint))))
+|}.
+
+Definition f_secp521r1_ecmult_gen_gej := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_ecmult_gen_ctx,
+                 (tptr (Tstruct _secp521r1_ecmult_gen_context noattr))) ::
+                (_r, (tptr (Tstruct _secp521r1_gej noattr))) ::
+                (_gn, (tptr (Tstruct _secp521r1_scalar noattr))) :: nil);
+  fn_vars := ((_add, (Tstruct _secp521r1_ge noattr)) ::
+              (_neg, (Tstruct _secp521r1_fe noattr)) ::
+              (_adds, (Tstruct _secp521r1_ge_storage noattr)) ::
+              (_d, (Tstruct _secp521r1_scalar noattr)) ::
+              (_recoded, (tarray tuint 17)) :: nil);
+  fn_temps := ((_comb_off, tuint) :: (_first, tint) :: (_i, tint) ::
+               (_count, tint) :: (_block, tuint) :: (_bit_pos, tuint) ::
+               (_bits, tuint) :: (_sign, tuint) :: (_abs, tuint) ::
+               (_index, tuint) :: (_tooth, tuint) :: (_bitdata, tuint) ::
+               (_vmask, tuint) :: (_t'4, tuint) :: (_t'3, tuint) ::
+               (_t'2, tuint) :: (_t'1, tint) :: (_t'5, tuint) :: nil);
+  fn_body :=
+(Ssequence
+  (Sassign
+    (Ederef
+      (Ebinop Oadd (Evar _recoded (tarray tuint 17))
+        (Econst_int (Int.repr 0) tint) (tptr tuint)) tuint)
+    (Econst_int (Int.repr 0) tint))
+  (Ssequence
+    (Sassign
+      (Ederef
+        (Ebinop Oadd (Evar _recoded (tarray tuint 17))
+          (Econst_int (Int.repr 1) tint) (tptr tuint)) tuint)
+      (Econst_int (Int.repr 0) tint))
+    (Ssequence
+      (Sassign
+        (Ederef
+          (Ebinop Oadd (Evar _recoded (tarray tuint 17))
+            (Econst_int (Int.repr 2) tint) (tptr tuint)) tuint)
+        (Econst_int (Int.repr 0) tint))
+      (Ssequence
+        (Sassign
+          (Ederef
+            (Ebinop Oadd (Evar _recoded (tarray tuint 17))
+              (Econst_int (Int.repr 3) tint) (tptr tuint)) tuint)
+          (Econst_int (Int.repr 0) tint))
+        (Ssequence
+          (Sassign
+            (Ederef
+              (Ebinop Oadd (Evar _recoded (tarray tuint 17))
+                (Econst_int (Int.repr 4) tint) (tptr tuint)) tuint)
+            (Econst_int (Int.repr 0) tint))
+          (Ssequence
+            (Sassign
+              (Ederef
+                (Ebinop Oadd (Evar _recoded (tarray tuint 17))
+                  (Econst_int (Int.repr 5) tint) (tptr tuint)) tuint)
+              (Econst_int (Int.repr 0) tint))
+            (Ssequence
+              (Sassign
+                (Ederef
+                  (Ebinop Oadd (Evar _recoded (tarray tuint 17))
+                    (Econst_int (Int.repr 6) tint) (tptr tuint)) tuint)
+                (Econst_int (Int.repr 0) tint))
+              (Ssequence
+                (Sassign
+                  (Ederef
+                    (Ebinop Oadd (Evar _recoded (tarray tuint 17))
+                      (Econst_int (Int.repr 7) tint) (tptr tuint)) tuint)
+                  (Econst_int (Int.repr 0) tint))
+                (Ssequence
+                  (Sassign
+                    (Ederef
+                      (Ebinop Oadd (Evar _recoded (tarray tuint 17))
+                        (Econst_int (Int.repr 8) tint) (tptr tuint)) tuint)
+                    (Econst_int (Int.repr 0) tint))
+                  (Ssequence
+                    (Sassign
+                      (Ederef
+                        (Ebinop Oadd (Evar _recoded (tarray tuint 17))
+                          (Econst_int (Int.repr 9) tint) (tptr tuint)) tuint)
+                      (Econst_int (Int.repr 0) tint))
+                    (Ssequence
+                      (Sassign
+                        (Ederef
+                          (Ebinop Oadd (Evar _recoded (tarray tuint 17))
+                            (Econst_int (Int.repr 10) tint) (tptr tuint))
+                          tuint) (Econst_int (Int.repr 0) tint))
+                      (Ssequence
+                        (Sassign
+                          (Ederef
+                            (Ebinop Oadd (Evar _recoded (tarray tuint 17))
+                              (Econst_int (Int.repr 11) tint) (tptr tuint))
+                            tuint) (Econst_int (Int.repr 0) tint))
+                        (Ssequence
+                          (Sassign
+                            (Ederef
+                              (Ebinop Oadd (Evar _recoded (tarray tuint 17))
+                                (Econst_int (Int.repr 12) tint) (tptr tuint))
+                              tuint) (Econst_int (Int.repr 0) tint))
+                          (Ssequence
+                            (Sassign
+                              (Ederef
+                                (Ebinop Oadd
+                                  (Evar _recoded (tarray tuint 17))
+                                  (Econst_int (Int.repr 13) tint)
+                                  (tptr tuint)) tuint)
+                              (Econst_int (Int.repr 0) tint))
+                            (Ssequence
+                              (Sassign
+                                (Ederef
+                                  (Ebinop Oadd
+                                    (Evar _recoded (tarray tuint 17))
+                                    (Econst_int (Int.repr 14) tint)
+                                    (tptr tuint)) tuint)
+                                (Econst_int (Int.repr 0) tint))
+                              (Ssequence
+                                (Sassign
+                                  (Ederef
+                                    (Ebinop Oadd
+                                      (Evar _recoded (tarray tuint 17))
+                                      (Econst_int (Int.repr 15) tint)
+                                      (tptr tuint)) tuint)
+                                  (Econst_int (Int.repr 0) tint))
+                                (Ssequence
+                                  (Sassign
+                                    (Ederef
+                                      (Ebinop Oadd
+                                        (Evar _recoded (tarray tuint 17))
+                                        (Econst_int (Int.repr 16) tint)
+                                        (tptr tuint)) tuint)
+                                    (Econst_int (Int.repr 0) tint))
+                                  (Ssequence
+                                    (Sset _first
+                                      (Econst_int (Int.repr 1) tint))
+                                    (Ssequence
+                                      (Scall None
+                                        (Evar _memset (Tfunction
+                                                        ((tptr tvoid) ::
+                                                         tint :: tulong ::
+                                                         nil) (tptr tvoid)
+                                                        cc_default))
+                                        ((Eaddrof
+                                           (Evar _adds (Tstruct _secp521r1_ge_storage noattr))
+                                           (tptr (Tstruct _secp521r1_ge_storage noattr))) ::
+                                         (Econst_int (Int.repr 0) tint) ::
+                                         (Esizeof (Tstruct _secp521r1_ge_storage noattr) tulong) ::
+                                         nil))
+                                      (Ssequence
+                                        (Scall None
+                                          (Evar _secp521r1_scalar_add 
+                                          (Tfunction
+                                            ((tptr (Tstruct _secp521r1_scalar noattr)) ::
+                                             (tptr (Tstruct _secp521r1_scalar noattr)) ::
+                                             (tptr (Tstruct _secp521r1_scalar noattr)) ::
+                                             nil) tint cc_default))
+                                          ((Eaddrof
+                                             (Evar _d (Tstruct _secp521r1_scalar noattr))
+                                             (tptr (Tstruct _secp521r1_scalar noattr))) ::
+                                           (Eaddrof
+                                             (Efield
+                                               (Ederef
+                                                 (Etempvar _ecmult_gen_ctx (tptr (Tstruct _secp521r1_ecmult_gen_context noattr)))
+                                                 (Tstruct _secp521r1_ecmult_gen_context noattr))
+                                               _scalar_offset
+                                               (Tstruct _secp521r1_scalar noattr))
+                                             (tptr (Tstruct _secp521r1_scalar noattr))) ::
+                                           (Etempvar _gn (tptr (Tstruct _secp521r1_scalar noattr))) ::
+                                           nil))
+                                        (Ssequence
+                                          (Ssequence
+                                            (Sset _i
+                                              (Econst_int (Int.repr 0) tint))
+                                            (Sloop
+                                              (Ssequence
+                                                (Ssequence
+                                                  (Sifthenelse (Ebinop Olt
+                                                                 (Etempvar _i tint)
+                                                                 (Ebinop Oshr
+                                                                   (Ebinop Oadd
+                                                                    (Econst_int (Int.repr 521) tint)
+                                                                    (Econst_int (Int.repr 31) tint)
+                                                                    tint)
+                                                                   (Econst_int (Int.repr 5) tint)
+                                                                   tint)
+                                                                 tint)
+                                                    (Sset _t'1
+                                                      (Ecast
+                                                        (Ebinop Olt
+                                                          (Etempvar _i tint)
+                                                          (Ebinop Oshr
+                                                            (Ebinop Oadd
+                                                              (Ebinop Omul
+                                                                (Ebinop Omul
+                                                                  (Econst_int (Int.repr 11) tint)
+                                                                  (Econst_int (Int.repr 6) tint)
+                                                                  tint)
+                                                                (Ebinop Oadd
+                                                                  (Econst_int (Int.repr 1) tint)
+                                                                  (Ebinop Odiv
+                                                                    (Ebinop Osub
+                                                                    (Econst_int (Int.repr 521) tint)
+                                                                    (Econst_int (Int.repr 1) tint)
+                                                                    tint)
+                                                                    (Ebinop Omul
+                                                                    (Econst_int (Int.repr 11) tint)
+                                                                    (Econst_int (Int.repr 6) tint)
+                                                                    tint)
+                                                                    tint)
+                                                                  tint) tint)
+                                                              (Econst_int (Int.repr 31) tint)
+                                                              tint)
+                                                            (Econst_int (Int.repr 5) tint)
+                                                            tint) tint)
+                                                        tbool))
+                                                    (Sset _t'1
+                                                      (Econst_int (Int.repr 0) tint)))
+                                                  (Sifthenelse (Etempvar _t'1 tint)
+                                                    Sskip
+                                                    Sbreak))
+                                                (Ssequence
+                                                  (Sset _count
+                                                    (Ebinop Osub
+                                                      (Econst_int (Int.repr 521) tint)
+                                                      (Ebinop Omul
+                                                        (Econst_int (Int.repr 32) tint)
+                                                        (Etempvar _i tint)
+                                                        tint) tint))
+                                                  (Ssequence
+                                                    (Sifthenelse (Ebinop Ogt
+                                                                   (Etempvar _count tint)
+                                                                   (Econst_int (Int.repr 32) tint)
+                                                                   tint)
+                                                      (Sset _count
+                                                        (Econst_int (Int.repr 32) tint))
+                                                      Sskip)
+                                                    (Ssequence
+                                                      (Scall (Some _t'2)
+                                                        (Evar _secp521r1_scalar_get_bits_limb32 
+                                                        (Tfunction
+                                                          ((tptr (Tstruct _secp521r1_scalar noattr)) ::
+                                                           tuint :: tuint ::
+                                                           nil) tuint
+                                                          cc_default))
+                                                        ((Eaddrof
+                                                           (Evar _d (Tstruct _secp521r1_scalar noattr))
+                                                           (tptr (Tstruct _secp521r1_scalar noattr))) ::
+                                                         (Ebinop Omul
+                                                           (Econst_int (Int.repr 32) tint)
+                                                           (Etempvar _i tint)
+                                                           tint) ::
+                                                         (Etempvar _count tint) ::
+                                                         nil))
+                                                      (Sassign
+                                                        (Ederef
+                                                          (Ebinop Oadd
+                                                            (Evar _recoded (tarray tuint 17))
+                                                            (Etempvar _i tint)
+                                                            (tptr tuint))
+                                                          tuint)
+                                                        (Etempvar _t'2 tuint))))))
+                                              (Sset _i
+                                                (Ebinop Oadd
+                                                  (Etempvar _i tint)
+                                                  (Econst_int (Int.repr 1) tint)
+                                                  tint))))
+                                          (Ssequence
+                                            (Scall None
+                                              (Evar _secp521r1_scalar_clear 
+                                              (Tfunction
+                                                ((tptr (Tstruct _secp521r1_scalar noattr)) ::
+                                                 nil) tvoid cc_default))
+                                              ((Eaddrof
+                                                 (Evar _d (Tstruct _secp521r1_scalar noattr))
+                                                 (tptr (Tstruct _secp521r1_scalar noattr))) ::
+                                               nil))
+                                            (Ssequence
+                                              (Sset _comb_off
+                                                (Ebinop Osub
+                                                  (Ebinop Oadd
+                                                    (Econst_int (Int.repr 1) tint)
+                                                    (Ebinop Odiv
+                                                      (Ebinop Osub
+                                                        (Econst_int (Int.repr 521) tint)
+                                                        (Econst_int (Int.repr 1) tint)
+                                                        tint)
+                                                      (Ebinop Omul
+                                                        (Econst_int (Int.repr 11) tint)
+                                                        (Econst_int (Int.repr 6) tint)
+                                                        tint) tint) tint)
+                                                  (Econst_int (Int.repr 1) tint)
+                                                  tint))
+                                              (Ssequence
+                                                (Sloop
+                                                  (Ssequence
+                                                    Sskip
+                                                    (Ssequence
+                                                      (Sset _bit_pos
+                                                        (Etempvar _comb_off tuint))
+                                                      (Ssequence
+                                                        (Ssequence
+                                                          (Sset _block
+                                                            (Econst_int (Int.repr 0) tint))
+                                                          (Sloop
+                                                            (Ssequence
+                                                              (Sifthenelse 
+                                                                (Ebinop Olt
+                                                                  (Etempvar _block tuint)
+                                                                  (Econst_int (Int.repr 11) tint)
+                                                                  tint)
+                                                                Sskip
+                                                                Sbreak)
+                                                              (Ssequence
+                                                                (Sset _bits
+                                                                  (Econst_int (Int.repr 0) tint))
+                                                                (Ssequence
+                                                                  (Ssequence
+                                                                    (Sset _tooth
+                                                                    (Econst_int (Int.repr 0) tint))
+                                                                    (Sloop
+                                                                    (Ssequence
+                                                                    (Sifthenelse 
+                                                                    (Ebinop Olt
+                                                                    (Etempvar _tooth tuint)
+                                                                    (Econst_int (Int.repr 6) tint)
+                                                                    tint)
+                                                                    Sskip
+                                                                    Sbreak)
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _t'5
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Evar _recoded (tarray tuint 17))
+                                                                    (Ebinop Oshr
+                                                                    (Etempvar _bit_pos tuint)
+                                                                    (Econst_int (Int.repr 5) tint)
+                                                                    tuint)
+                                                                    (tptr tuint))
+                                                                    tuint))
+                                                                    (Scall (Some _t'3)
+                                                                    (Evar _secp256k1_rotr32 
+                                                                    (Tfunction
+                                                                    (tuint ::
+                                                                    tuint ::
+                                                                    nil)
+                                                                    tuint
+                                                                    cc_default))
+                                                                    ((Etempvar _t'5 tuint) ::
+                                                                    (Ebinop Oand
+                                                                    (Etempvar _bit_pos tuint)
+                                                                    (Econst_int (Int.repr 31) tint)
+                                                                    tuint) ::
+                                                                    nil)))
+                                                                    (Sset _bitdata
+                                                                    (Etempvar _t'3 tuint)))
+                                                                    (Ssequence
+                                                                    (Sset _vmask
+                                                                    (Eunop Onotint
+                                                                    (Ebinop Oshl
+                                                                    (Econst_int (Int.repr 1) tint)
+                                                                    (Etempvar _tooth tuint)
+                                                                    tint)
+                                                                    tint))
+                                                                    (Ssequence
+                                                                    (Sset _bits
+                                                                    (Ebinop Oand
+                                                                    (Etempvar _bits tuint)
+                                                                    (Etempvar _vmask tuint)
+                                                                    tuint))
+                                                                    (Ssequence
+                                                                    (Sset _bits
+                                                                    (Ebinop Oxor
+                                                                    (Etempvar _bits tuint)
+                                                                    (Ebinop Oshl
+                                                                    (Etempvar _bitdata tuint)
+                                                                    (Etempvar _tooth tuint)
+                                                                    tuint)
+                                                                    tuint))
+                                                                    (Sset _bit_pos
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _bit_pos tuint)
+                                                                    (Ebinop Oadd
+                                                                    (Econst_int (Int.repr 1) tint)
+                                                                    (Ebinop Odiv
+                                                                    (Ebinop Osub
+                                                                    (Econst_int (Int.repr 521) tint)
+                                                                    (Econst_int (Int.repr 1) tint)
+                                                                    tint)
+                                                                    (Ebinop Omul
+                                                                    (Econst_int (Int.repr 11) tint)
+                                                                    (Econst_int (Int.repr 6) tint)
+                                                                    tint)
+                                                                    tint)
+                                                                    tint)
+                                                                    tuint)))))))
+                                                                    (Sset _tooth
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _tooth tuint)
+                                                                    (Econst_int (Int.repr 1) tint)
+                                                                    tuint))))
+                                                                  (Ssequence
+                                                                    (Sset _sign
+                                                                    (Ebinop Oand
+                                                                    (Ebinop Oshr
+                                                                    (Etempvar _bits tuint)
+                                                                    (Ebinop Osub
+                                                                    (Econst_int (Int.repr 6) tint)
+                                                                    (Econst_int (Int.repr 1) tint)
+                                                                    tint)
+                                                                    tuint)
+                                                                    (Econst_int (Int.repr 1) tint)
+                                                                    tuint))
+                                                                    (Ssequence
+                                                                    (Sset _abs
+                                                                    (Ebinop Oand
+                                                                    (Ebinop Oxor
+                                                                    (Etempvar _bits tuint)
+                                                                    (Eunop Oneg
+                                                                    (Etempvar _sign tuint)
+                                                                    tuint)
+                                                                    tuint)
+                                                                    (Ebinop Osub
+                                                                    (Ebinop Oshl
+                                                                    (Econst_int (Int.repr 1) tint)
+                                                                    (Ebinop Osub
+                                                                    (Econst_int (Int.repr 6) tint)
+                                                                    (Econst_int (Int.repr 1) tint)
+                                                                    tint)
+                                                                    tint)
+                                                                    (Econst_int (Int.repr 1) tint)
+                                                                    tint)
+                                                                    tuint))
+                                                                    (Ssequence
+                                                                    (Ssequence
+                                                                    (Sset _index
+                                                                    (Econst_int (Int.repr 0) tint))
+                                                                    (Sloop
+                                                                    (Ssequence
+                                                                    (Sifthenelse 
+                                                                    (Ebinop Olt
+                                                                    (Etempvar _index tuint)
+                                                                    (Ebinop Oshl
+                                                                    (Econst_int (Int.repr 1) tint)
+                                                                    (Ebinop Osub
+                                                                    (Econst_int (Int.repr 6) tint)
+                                                                    (Econst_int (Int.repr 1) tint)
+                                                                    tint)
+                                                                    tint)
+                                                                    tint)
+                                                                    Sskip
+                                                                    Sbreak)
+                                                                    (Scall None
+                                                                    (Evar _secp521r1_ge_storage_cmov 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp521r1_ge_storage noattr)) ::
+                                                                    (tptr (Tstruct _secp521r1_ge_storage noattr)) ::
+                                                                    tint ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _adds (Tstruct _secp521r1_ge_storage noattr))
+                                                                    (tptr (Tstruct _secp521r1_ge_storage noattr))) ::
+                                                                    (Ebinop Oadd
+                                                                    (Ederef
+                                                                    (Ebinop Oadd
+                                                                    (Evar _secp521r1_ecmult_gen_prec_table (tarray (tarray (Tstruct _secp521r1_ge_storage noattr) 32) 11))
+                                                                    (Etempvar _block tuint)
+                                                                    (tptr (tarray (Tstruct _secp521r1_ge_storage noattr) 32)))
+                                                                    (tarray (Tstruct _secp521r1_ge_storage noattr) 32))
+                                                                    (Etempvar _index tuint)
+                                                                    (tptr (Tstruct _secp521r1_ge_storage noattr))) ::
+                                                                    (Ebinop Oeq
+                                                                    (Etempvar _index tuint)
+                                                                    (Etempvar _abs tuint)
+                                                                    tint) ::
+                                                                    nil)))
+                                                                    (Sset _index
+                                                                    (Ebinop Oadd
+                                                                    (Etempvar _index tuint)
+                                                                    (Econst_int (Int.repr 1) tint)
+                                                                    tuint))))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp521r1_ge_from_storage 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp521r1_ge noattr)) ::
+                                                                    (tptr (Tstruct _secp521r1_ge_storage noattr)) ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _add (Tstruct _secp521r1_ge noattr))
+                                                                    (tptr (Tstruct _secp521r1_ge noattr))) ::
+                                                                    (Eaddrof
+                                                                    (Evar _adds (Tstruct _secp521r1_ge_storage noattr))
+                                                                    (tptr (Tstruct _secp521r1_ge_storage noattr))) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp521r1_fe_impl_negate_unchecked 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                    (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                    tint ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Evar _neg (Tstruct _secp521r1_fe noattr))
+                                                                    (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                                    (Eaddrof
+                                                                    (Efield
+                                                                    (Evar _add (Tstruct _secp521r1_ge noattr))
+                                                                    _y
+                                                                    (Tstruct _secp521r1_fe noattr))
+                                                                    (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                                    (Econst_int (Int.repr 1) tint) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp521r1_fe_impl_cmov 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                    (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                    tint ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Eaddrof
+                                                                    (Efield
+                                                                    (Evar _add (Tstruct _secp521r1_ge noattr))
+                                                                    _y
+                                                                    (Tstruct _secp521r1_fe noattr))
+                                                                    (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                                    (Eaddrof
+                                                                    (Evar _neg (Tstruct _secp521r1_fe noattr))
+                                                                    (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                                    (Etempvar _sign tuint) ::
+                                                                    nil))
+                                                                    (Sifthenelse (Etempvar _first tint)
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp521r1_gej_set_ge 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                                                    (tptr (Tstruct _secp521r1_ge noattr)) ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Etempvar _r (tptr (Tstruct _secp521r1_gej noattr))) ::
+                                                                    (Eaddrof
+                                                                    (Evar _add (Tstruct _secp521r1_ge noattr))
+                                                                    (tptr (Tstruct _secp521r1_ge noattr))) ::
+                                                                    nil))
+                                                                    (Ssequence
+                                                                    (Scall None
+                                                                    (Evar _secp521r1_gej_rescale 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                                                    (tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Etempvar _r (tptr (Tstruct _secp521r1_gej noattr))) ::
+                                                                    (Eaddrof
+                                                                    (Efield
+                                                                    (Ederef
+                                                                    (Etempvar _ecmult_gen_ctx (tptr (Tstruct _secp521r1_ecmult_gen_context noattr)))
+                                                                    (Tstruct _secp521r1_ecmult_gen_context noattr))
+                                                                    _proj_blind
+                                                                    (Tstruct _secp521r1_fe noattr))
+                                                                    (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                                    nil))
+                                                                    (Sset _first
+                                                                    (Econst_int (Int.repr 0) tint))))
+                                                                    (Scall None
+                                                                    (Evar _secp521r1_gej_add_ge 
+                                                                    (Tfunction
+                                                                    ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                                                    (tptr (Tstruct _secp521r1_gej noattr)) ::
+                                                                    (tptr (Tstruct _secp521r1_ge noattr)) ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                                    ((Etempvar _r (tptr (Tstruct _secp521r1_gej noattr))) ::
+                                                                    (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr))) ::
+                                                                    (Eaddrof
+                                                                    (Evar _add (Tstruct _secp521r1_ge noattr))
+                                                                    (tptr (Tstruct _secp521r1_ge noattr))) ::
+                                                                    nil))))))))))))
+                                                            (Sset _block
+                                                              (Ebinop Oadd
+                                                                (Etempvar _block tuint)
+                                                                (Econst_int (Int.repr 1) tint)
+                                                                tuint))))
+                                                        (Ssequence
+                                                          (Ssequence
+                                                            (Ssequence
+                                                              (Sset _t'4
+                                                                (Etempvar _comb_off tuint))
+                                                              (Sset _comb_off
+                                                                (Ebinop Osub
+                                                                  (Etempvar _t'4 tuint)
+                                                                  (Econst_int (Int.repr 1) tint)
+                                                                  tuint)))
+                                                            (Sifthenelse 
+                                                              (Ebinop Oeq
+                                                                (Etempvar _t'4 tuint)
+                                                                (Econst_int (Int.repr 0) tint)
+                                                                tint)
+                                                              Sbreak
+                                                              Sskip))
+                                                          (Scall None
+                                                            (Evar _secp521r1_gej_double 
+                                                            (Tfunction
+                                                              ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                                               (tptr (Tstruct _secp521r1_gej noattr)) ::
+                                                               nil) tvoid
+                                                              cc_default))
+                                                            ((Etempvar _r (tptr (Tstruct _secp521r1_gej noattr))) ::
+                                                             (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr))) ::
+                                                             nil))))))
+                                                  Sskip)
+                                                (Ssequence
+                                                  (Scall None
+                                                    (Evar _secp521r1_gej_add_ge 
+                                                    (Tfunction
+                                                      ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                                       (tptr (Tstruct _secp521r1_gej noattr)) ::
+                                                       (tptr (Tstruct _secp521r1_ge noattr)) ::
+                                                       nil) tvoid cc_default))
+                                                    ((Etempvar _r (tptr (Tstruct _secp521r1_gej noattr))) ::
+                                                     (Etempvar _r (tptr (Tstruct _secp521r1_gej noattr))) ::
+                                                     (Eaddrof
+                                                       (Efield
+                                                         (Ederef
+                                                           (Etempvar _ecmult_gen_ctx (tptr (Tstruct _secp521r1_ecmult_gen_context noattr)))
+                                                           (Tstruct _secp521r1_ecmult_gen_context noattr))
+                                                         _ge_offset
+                                                         (Tstruct _secp521r1_ge noattr))
+                                                       (tptr (Tstruct _secp521r1_ge noattr))) ::
+                                                     nil))
+                                                  (Ssequence
+                                                    (Scall None
+                                                      (Evar _secp521r1_fe_clear 
+                                                      (Tfunction
+                                                        ((tptr (Tstruct _secp521r1_fe noattr)) ::
+                                                         nil) tvoid
+                                                        cc_default))
+                                                      ((Eaddrof
+                                                         (Evar _neg (Tstruct _secp521r1_fe noattr))
+                                                         (tptr (Tstruct _secp521r1_fe noattr))) ::
+                                                       nil))
+                                                    (Ssequence
+                                                      (Scall None
+                                                        (Evar _secp521r1_ge_clear 
+                                                        (Tfunction
+                                                          ((tptr (Tstruct _secp521r1_ge noattr)) ::
+                                                           nil) tvoid
+                                                          cc_default))
+                                                        ((Eaddrof
+                                                           (Evar _add (Tstruct _secp521r1_ge noattr))
+                                                           (tptr (Tstruct _secp521r1_ge noattr))) ::
+                                                         nil))
+                                                      (Ssequence
+                                                        (Scall None
+                                                          (Evar _secp256k1_memclear_explicit 
+                                                          (Tfunction
+                                                            ((tptr tvoid) ::
+                                                             tulong :: nil)
+                                                            tvoid cc_default))
+                                                          ((Eaddrof
+                                                             (Evar _adds (Tstruct _secp521r1_ge_storage noattr))
+                                                             (tptr (Tstruct _secp521r1_ge_storage noattr))) ::
+                                                           (Esizeof (Tstruct _secp521r1_ge_storage noattr) tulong) ::
+                                                           nil))
+                                                        (Scall None
+                                                          (Evar _secp256k1_memclear_explicit 
+                                                          (Tfunction
+                                                            ((tptr tvoid) ::
+                                                             tulong :: nil)
+                                                            tvoid cc_default))
+                                                          ((Eaddrof
+                                                             (Evar _recoded (tarray tuint 17))
+                                                             (tptr (tarray tuint 17))) ::
+                                                           (Esizeof (tarray tuint 17) tulong) ::
+                                                           nil))))))))))))))))))))))))))))))
+|}.
+
+Definition f_secp521r1_ecmult_gen_ge := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_ecmult_gen_ctx,
+                 (tptr (Tstruct _secp521r1_ecmult_gen_context noattr))) ::
+                (_r, (tptr (Tstruct _secp521r1_ge noattr))) ::
+                (_a, (tptr (Tstruct _secp521r1_scalar noattr))) :: nil);
+  fn_vars := ((_rj, (Tstruct _secp521r1_gej noattr)) :: nil);
+  fn_temps := nil;
+  fn_body :=
+(Ssequence
+  (Scall None
+    (Evar _secp521r1_ecmult_gen_gej (Tfunction
+                                      ((tptr (Tstruct _secp521r1_ecmult_gen_context noattr)) ::
+                                       (tptr (Tstruct _secp521r1_gej noattr)) ::
+                                       (tptr (Tstruct _secp521r1_scalar noattr)) ::
+                                       nil) tvoid cc_default))
+    ((Etempvar _ecmult_gen_ctx (tptr (Tstruct _secp521r1_ecmult_gen_context noattr))) ::
+     (Eaddrof (Evar _rj (Tstruct _secp521r1_gej noattr))
+       (tptr (Tstruct _secp521r1_gej noattr))) ::
+     (Etempvar _a (tptr (Tstruct _secp521r1_scalar noattr))) :: nil))
+  (Ssequence
+    (Scall None
+      (Evar _secp521r1_ge_set_gej (Tfunction
+                                    ((tptr (Tstruct _secp521r1_ge noattr)) ::
+                                     (tptr (Tstruct _secp521r1_gej noattr)) ::
+                                     nil) tvoid cc_default))
+      ((Etempvar _r (tptr (Tstruct _secp521r1_ge noattr))) ::
+       (Eaddrof (Evar _rj (Tstruct _secp521r1_gej noattr))
+         (tptr (Tstruct _secp521r1_gej noattr))) :: nil))
+    (Scall None
+      (Evar _secp521r1_gej_clear (Tfunction
+                                   ((tptr (Tstruct _secp521r1_gej noattr)) ::
+                                    nil) tvoid cc_default))
+      ((Eaddrof (Evar _rj (Tstruct _secp521r1_gej noattr))
+         (tptr (Tstruct _secp521r1_gej noattr))) :: nil))))
+|}.
+
 Definition v_secp521r1_verif_roots := {|
-  gvar_info := (tarray (tptr (Tfunction nil tvoid cc_default)) 99);
+  gvar_info := (tarray (tptr (Tfunction nil tvoid cc_default)) 102);
   gvar_init := (Init_addrof _secp256k1_modinv64_521 (Ptrofs.repr 0) ::
                 Init_addrof _secp256k1_modinv64_521_var (Ptrofs.repr 0) ::
                 Init_addrof _secp521r1_fe_clear (Ptrofs.repr 0) ::
@@ -25674,7 +26474,10 @@ Definition v_secp521r1_verif_roots := {|
                 Init_addrof _secp521r1_ecmult_wnaf (Ptrofs.repr 0) ::
                 Init_addrof _secp521r1_ecmult_wnaf_small (Ptrofs.repr 0) ::
                 Init_addrof _secp521r1_ecmult_strauss_wnaf (Ptrofs.repr 0) ::
-                Init_addrof _secp521r1_ecmult (Ptrofs.repr 0) :: nil);
+                Init_addrof _secp521r1_ecmult (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_ecmult_gen_context_is_built (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_ecmult_gen_gej (Ptrofs.repr 0) ::
+                Init_addrof _secp521r1_ecmult_gen_ge (Ptrofs.repr 0) :: nil);
   gvar_readonly := true;
   gvar_volatile := false
 |}.
@@ -25727,6 +26530,12 @@ Definition composites : list composite_definition :=
     Member_plain _pre_a (tptr (Tstruct _secp521r1_ge noattr)) ::
     Member_plain _ps (tptr (Tstruct _secp521r1_strauss_point_state noattr)) ::
     nil)
+   noattr ::
+ Composite _secp521r1_ecmult_gen_context Struct
+   (Member_plain _built tint ::
+    Member_plain _scalar_offset (Tstruct _secp521r1_scalar noattr) ::
+    Member_plain _ge_offset (Tstruct _secp521r1_ge noattr) ::
+    Member_plain _proj_blind (Tstruct _secp521r1_fe noattr) :: nil)
    noattr :: nil).
 
 Definition global_definitions : list (ident * globdef fundef type) :=
@@ -26004,6 +26813,7 @@ Definition global_definitions : list (ident * globdef fundef type) :=
  (_secp256k1_ctz64_var, Gfun(Internal f_secp256k1_ctz64_var)) ::
  (_secp256k1_read_be64, Gfun(Internal f_secp256k1_read_be64)) ::
  (_secp256k1_write_be64, Gfun(Internal f_secp256k1_write_be64)) ::
+ (_secp256k1_rotr32, Gfun(Internal f_secp256k1_rotr32)) ::
  (_secp256k1_umul128, Gfun(Internal f_secp256k1_umul128)) ::
  (_secp256k1_mul128, Gfun(Internal f_secp256k1_mul128)) ::
  (_secp256k1_u128_mul, Gfun(Internal f_secp256k1_u128_mul)) ::
@@ -26162,11 +26972,16 @@ Definition global_definitions : list (ident * globdef fundef type) :=
  (_secp521r1_ecmult_wnaf_small, Gfun(Internal f_secp521r1_ecmult_wnaf_small)) ::
  (_secp521r1_ecmult_strauss_wnaf, Gfun(Internal f_secp521r1_ecmult_strauss_wnaf)) ::
  (_secp521r1_ecmult, Gfun(Internal f_secp521r1_ecmult)) ::
+ (_secp521r1_ecmult_gen_prec_table, Gvar v_secp521r1_ecmult_gen_prec_table) ::
+ (_secp521r1_ecmult_gen_context_is_built, Gfun(Internal f_secp521r1_ecmult_gen_context_is_built)) ::
+ (_secp521r1_ecmult_gen_gej, Gfun(Internal f_secp521r1_ecmult_gen_gej)) ::
+ (_secp521r1_ecmult_gen_ge, Gfun(Internal f_secp521r1_ecmult_gen_ge)) ::
  (_secp521r1_verif_roots, Gvar v_secp521r1_verif_roots) :: nil).
 
 Definition public_idents : list ident :=
-(_secp521r1_verif_roots :: _secp521r1_pre_g_261 :: _secp521r1_pre_g ::
- _memset :: _memcpy :: ___builtin_debug :: ___builtin_write32_reversed ::
+(_secp521r1_verif_roots :: _secp521r1_ecmult_gen_prec_table ::
+ _secp521r1_pre_g_261 :: _secp521r1_pre_g :: _memset :: _memcpy ::
+ ___builtin_debug :: ___builtin_write32_reversed ::
  ___builtin_write16_reversed :: ___builtin_read32_reversed ::
  ___builtin_read16_reversed :: ___builtin_fnmsub :: ___builtin_fnmadd ::
  ___builtin_fmsub :: ___builtin_fmadd :: ___builtin_fmin ::

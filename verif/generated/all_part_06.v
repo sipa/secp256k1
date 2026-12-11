@@ -1,5 +1,5 @@
-(** Part 06 of 7 of the proof of all_correct.v: the functions number 172 to 194 of the
-    program, [secp521r1_gej_impl_eq_var] to [secp521r1_gej_impl_rescale].
+(** Part 06 of 7 of the proof of all_correct.v: the functions number 176 to 199 of the
+    program, [secp521r1_gej_eq_ge_var] to [secp521r1_ge_from_storage].
     Written by gen_all.py; do not edit. *)
 Require Import fv521.base.
 Require Import VST.floyd.extcall_lemmas.
@@ -13,7 +13,10 @@ Require Import fv521.cl_spec.
 Require Import fv521.by_spec.
 Require Import fv521.spec_scalar.
 Require Import fv521.spec_ecmult.
+Require Import fv521.spec_rotr32.
+Require Import fv521.spec_ecmult_gen.
 Require Import fv521.by_memvals.
+Require Import fv521.mem_bytes.
 Require fv521.i128_spec.
 Require fv521.spec_inv_signed62.
 Require fv521.gb_spec.
@@ -31,6 +34,7 @@ Require fv521.verif_ga_add_var.
 Require fv521.verif_ga_add_ge_var.
 Require fv521.verif_gc_add_ge.
 Require fv521.verif_gs_zinv.
+Require fv521.verif_gs_storage.
 
 Section Part.
 
@@ -41,18 +45,19 @@ Hypothesis H_memcpy :
   external_ok (EF_external "memcpy"
                  (mksignature (AST.Xptr :: AST.Xptr :: AST.Xlong :: nil) AST.Xptr cc_default))
               (snd memcpy_memvals_spec).
+Hypothesis H_memset :
+  external_ok (EF_external "memset"
+                 (mksignature (AST.Xptr :: AST.Xint :: AST.Xlong :: nil) AST.Xptr cc_default))
+              (snd mem_bytes.memset_spec).
 Hypothesis H_secp256k1_memzero_explicit :
   external_ok (EF_external "secp256k1_memzero_explicit"
                  (mksignature (AST.Xptr :: AST.Xlong :: nil) AST.Xvoid cc_default))
               (snd memzero_explicit_spec).
 
 Lemma part_06 :
-  semax_func Vprog Gfull (Genv.globalenv prog_ext) (funs_slice 172 23) (G_slice 172 23).
-Proof using Espec H_memcpy H_secp256k1_memzero_explicit.
+  semax_func Vprog Gfull (Genv.globalenv prog_ext) (funs_slice 176 24) (G_slice 176 24).
+Proof using Espec H_memcpy H_memset H_secp256k1_memzero_explicit.
   part_start.
-  (* secp521r1_gej_impl_eq_var *) part_body verif_gm_gej_eq.body_gej_eq_var_impl.
-  (* secp521r1_gej_eq_var *) part_body verif_gm_gej_eq.body_gej_eq_var.
-  (* secp521r1_gej_impl_eq_ge_var *) part_body verif_gm_gej_eq.body_gej_eq_ge_var_impl.
   (* secp521r1_gej_eq_ge_var *) part_body verif_gm_gej_eq.body_gej_eq_ge_var.
   (* secp521r1_ge_impl_eq_var *) part_body verif_gm_eq.body_ge_eq_var_impl.
   (* secp521r1_ge_eq_var *) part_body verif_gm_eq.body_ge_eq_var.
@@ -73,6 +78,10 @@ Proof using Espec H_memcpy H_secp256k1_memzero_explicit.
   (* secp521r1_gej_impl_add_ge *) part_body verif_gc_add_ge.body_gej_add_ge_impl.
   (* secp521r1_gej_add_ge *) part_body verif_gc_add_ge.body_gej_add_ge.
   (* secp521r1_gej_impl_rescale *) part_body verif_gs_zinv.body_gej_rescale_impl.
+  (* secp521r1_gej_rescale *) part_body verif_gs_zinv.body_gej_rescale.
+  (* secp521r1_ge_impl_to_storage *) part_body verif_gs_storage.body_ge_to_storage_impl.
+  (* secp521r1_ge_to_storage *) part_body verif_gs_storage.body_ge_to_storage.
+  (* secp521r1_ge_from_storage *) part_body verif_gs_storage.body_ge_from_storage.
   apply semax_func_nil.
 Qed.
 

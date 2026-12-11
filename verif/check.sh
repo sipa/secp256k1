@@ -2,12 +2,13 @@
 # Checks that the proofs of this directory are about the C code of this tree.
 #
 #   ./check.sh             translates the C code again with clightgen and compares the result
-#                          with the programs that the proofs are about, generated/fe_ge.v
-#                          and generated/pre_g.v. This takes a few seconds, and it is all
-#                          that a change of the C code needs if it says that nothing differs.
-#   ./check.sh --update    writes generated/fe_ge.v and generated/pre_g.v again from the C
-#                          code. A file whose text stays the same is not touched, so that
-#                          "make" does not compile what depends on it again.
+#                          with the programs that the proofs are about, generated/fe_ge.v,
+#                          generated/pre_g.v and generated/pre_gen.v. This takes a few seconds,
+#                          and it is all that a change of the C code needs if it says that
+#                          nothing differs.
+#   ./check.sh --update    writes generated/fe_ge.v, generated/pre_g.v and generated/pre_gen.v
+#                          again from the C code. A file whose text stays the same is not
+#                          touched, so that "make" does not compile what depends on it again.
 #   ./check.sh --proofs    the comparison, and then all proofs are compiled ("make", with the
 #                          number of jobs of the second argument, or one for each processor).
 #
@@ -32,7 +33,7 @@ esac
 command -v clightgen > /dev/null || { echo "check.sh: clightgen is not found" >&2; exit 2; }
 
 programs=
-for p in fe_ge pre_g; do
+for p in fe_ge pre_g pre_gen; do
     if [ -f "$p.c" ]; then programs="$programs $p"; fi
 done
 if [ -z "$programs" ]; then

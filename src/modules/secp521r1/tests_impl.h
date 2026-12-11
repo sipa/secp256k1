@@ -2619,6 +2619,28 @@ static void run_secp521r1_scalar_cmov(void) {
 
 /***** GROUP TESTS *****/
 
+/* This compares jacobian points including their Z, not just their geometric meaning. */
+static int secp521r1_test_gej_xyz_equals_gej(const secp521r1_gej *a, const secp521r1_gej *b) {
+    secp521r1_gej a2;
+    secp521r1_gej b2;
+    int ret = 1;
+    ret &= a->infinity == b->infinity;
+    if (ret && !a->infinity) {
+        a2 = *a;
+        b2 = *b;
+        secp521r1_fe_normalize(&a2.x);
+        secp521r1_fe_normalize(&a2.y);
+        secp521r1_fe_normalize(&a2.z);
+        secp521r1_fe_normalize(&b2.x);
+        secp521r1_fe_normalize(&b2.y);
+        secp521r1_fe_normalize(&b2.z);
+        ret &= secp521r1_fe_cmp_var(&a2.x, &b2.x) == 0;
+        ret &= secp521r1_fe_cmp_var(&a2.y, &b2.y) == 0;
+        ret &= secp521r1_fe_cmp_var(&a2.z, &b2.z) == 0;
+    }
+    return ret;
+}
+
 static void secp521r1_test_ge(void) {
     int i, i1;
     int runs = 4;
@@ -3180,14 +3202,16 @@ static void run_secp521r1_ecmult_chain(void) {
 }
 
 static void secp521r1_test_ecmult_g_split(const secp521r1_scalar *x) {
-    /* Compute x*G with the tables for G and 2^261*G, and with G as a variable point (which does
-     * not split x). */
-    secp521r1_gej gj, infj, res1, res2;
+    /* Compute x*G with the tables for G and 2^261*G, with G as a variable point (which does not
+     * split x), and with secp521r1_ecmult_gen. */
+    secp521r1_gej gj, infj, res1, res2, res3;
     secp521r1_gej_set_ge(&gj, &secp521r1_ge_const_g);
     secp521r1_gej_set_infinity(&infj);
     secp521r1_ecmult(&res1, &infj, &secp521r1_scalar_zero, x);
     secp521r1_ecmult(&res2, &gj, x, NULL);
+    secp521r1_ecmult_gen_gej(&CTX->secp521r1_ecmult_gen_ctx, &res3, x);
     CHECK(secp521r1_gej_eq_var(&res1, &res2));
+    CHECK(secp521r1_gej_eq_var(&res1, &res3));
 }
 
 static void run_secp521r1_ecmult_g_split(void) {
@@ -3349,6 +3373,241 @@ static void run_secp521r1_wnaf(void) {
     }
 }
 
+/***** ECMULT_GEN TESTS *****/
+
+static void secp521r1_test_ecmult_accumulate(secp256k1_sha256* acc, const secp521r1_scalar* x) {
+    /* Compute x*G in many different ways, serialize it uncompressed, and feed it into acc. */
+    secp521r1_gej gj, infj;
+    secp521r1_ge r;
+    secp521r1_gej rj[4];
+    unsigned char bytes[133];
+    size_t i;
+    secp521r1_gej_set_ge(&gj, &secp521r1_ge_const_g);
+    secp521r1_gej_set_infinity(&infj);
+    secp521r1_ecmult_gen_gej(&CTX->secp521r1_ecmult_gen_ctx, &rj[0], x);
+    secp521r1_ecmult(&rj[1], &gj, x, NULL);
+    secp521r1_ecmult(&rj[2], &gj, x, &secp521r1_scalar_zero);
+    secp521r1_ecmult(&rj[3], &infj, &secp521r1_scalar_zero, x);
+    secp521r1_ge_set_gej_var(&r, &rj[0]);
+    for (i = 0; i < ARRAY_SIZE(rj); i++) {
+        CHECK(secp521r1_gej_eq_ge_var(&rj[i], &r));
+    }
+    if (secp521r1_ge_is_infinity(&r)) {
+        /* Store infinity as 0x00 */
+        const unsigned char zerobyte[1] = {0};
+        secp256k1_sha256_write(&CTX->hash_ctx, acc, zerobyte, 1);
+    } else {
+        /* Store other points using their uncompressed serialization. */
+        secp521r1_fe_normalize_var(&r.x);
+        secp521r1_fe_normalize_var(&r.y);
+        bytes[0] = SECP256K1_TAG_PUBKEY_UNCOMPRESSED;
+        secp521r1_fe_get_b66(&bytes[1], &r.x);
+        secp521r1_fe_get_b66(&bytes[67], &r.y);
+        secp256k1_sha256_write(&CTX->hash_ctx, acc, bytes, sizeof(bytes));
+    }
+}
+
+static void secp521r1_test_ecmult_constants_2bit(void) {
+    /* Using secp521r1_test_ecmult_accumulate, test ecmult for:
+     * - For i in 0..36:
+     *   - Key i
+     *   - Key -i
+     * - For i in 0..520:
+     *   - For j in 1..255 (only odd values):
+     *     - Key (j*2^i) mod order
+     */
+    secp521r1_scalar x;
+    secp256k1_sha256 acc;
+    unsigned char b32[32];
+    int i, j;
+
+    /* Expected hash of all the computed points; created with an independent
+     * implementation. */
+    static const unsigned char expected32[32] = {
+        0xa5, 0x67, 0x5d, 0x09, 0x79, 0x17, 0xf4, 0x06,
+        0x7f, 0x45, 0x5c, 0xe4, 0x6b, 0x95, 0x9c, 0xde,
+        0x21, 0x3e, 0x19, 0x07, 0x34, 0xb0, 0x5a, 0x9c,
+        0x3d, 0x1f, 0x51, 0xa4, 0x6e, 0x68, 0x30, 0x30
+    };
+    secp256k1_sha256_initialize(&acc);
+    for (i = 0; i <= 36; ++i) {
+        secp521r1_scalar_set_int(&x, i);
+        secp521r1_test_ecmult_accumulate(&acc, &x);
+        secp521r1_scalar_negate(&x, &x);
+        secp521r1_test_ecmult_accumulate(&acc, &x);
+    };
+    for (i = 0; i < 521; ++i) {
+        for (j = 1; j < 256; j += 2) {
+            int k;
+            secp521r1_scalar_set_int(&x, j);
+            for (k = 0; k < i; ++k) secp521r1_scalar_add(&x, &x, &x);
+            secp521r1_test_ecmult_accumulate(&acc, &x);
+        }
+    }
+    secp256k1_sha256_finalize(&CTX->hash_ctx, &acc, b32);
+    CHECK(memcmp(b32, expected32, 32) == 0);
+
+}
+
+static void secp521r1_test_ecmult_constants_sha(uint32_t prefix, size_t iter, const unsigned char* expected32) {
+    /* Using secp521r1_test_ecmult_accumulate, test ecmult for:
+     * - Key 0
+     * - Key 1
+     * - Key -1
+     * - For i in range(iter):
+     *   - Key SHA256(LE32(prefix) || LE16(i))
+     */
+    secp521r1_scalar x;
+    secp256k1_sha256 acc;
+    unsigned char b32[32];
+    unsigned char inp[6];
+    unsigned char scalar66[66] = {0};
+    size_t i;
+    const secp256k1_hash_ctx *hash_ctx = &CTX->hash_ctx;
+
+    inp[0] = prefix & 0xFF;
+    inp[1] = (prefix >> 8) & 0xFF;
+    inp[2] = (prefix >> 16) & 0xFF;
+    inp[3] = (prefix >> 24) & 0xFF;
+    secp256k1_sha256_initialize(&acc);
+    secp521r1_scalar_set_int(&x, 0);
+    secp521r1_test_ecmult_accumulate(&acc, &x);
+    secp521r1_scalar_set_int(&x, 1);
+    secp521r1_test_ecmult_accumulate(&acc, &x);
+    secp521r1_scalar_negate(&x, &x);
+    secp521r1_test_ecmult_accumulate(&acc, &x);
+
+    for (i = 0; i < iter; ++i) {
+        secp256k1_sha256 gen;
+        inp[4] = i & 0xff;
+        inp[5] = (i >> 8) & 0xff;
+        secp256k1_sha256_initialize(&gen);
+        secp256k1_sha256_write(hash_ctx, &gen, inp, sizeof(inp));
+        secp256k1_sha256_finalize(hash_ctx, &gen, b32);
+        memcpy(scalar66 + 34, b32, 32);
+        secp521r1_scalar_set_b66(&x, scalar66, NULL);
+        secp521r1_test_ecmult_accumulate(&acc, &x);
+    }
+    secp256k1_sha256_finalize(hash_ctx, &acc, b32);
+    CHECK(memcmp(b32, expected32, 32) == 0);
+
+}
+
+static void run_secp521r1_ecmult_constants(void) {
+    /* Expected hashes of all points in the tests below. Computed using an
+     * independent implementation. */
+    static const unsigned char expected32_6bit20[32] = {
+        0xb4, 0x7d, 0x55, 0x68, 0xeb, 0xf6, 0x7b, 0x42,
+        0x1b, 0xd6, 0x8c, 0xf2, 0x9c, 0xac, 0x1b, 0x4b,
+        0x08, 0xed, 0x75, 0x52, 0x3b, 0xe9, 0x88, 0x26,
+        0xdd, 0x3e, 0x6a, 0xf4, 0x6f, 0x7a, 0x4c, 0x06
+    };
+    static const unsigned char expected32_8bit8[32] = {
+        0x6f, 0x19, 0xfa, 0x54, 0x25, 0xb2, 0x25, 0xed,
+        0x98, 0xbc, 0x0d, 0x82, 0xd8, 0xd1, 0x09, 0xa0,
+        0x43, 0xb6, 0xe8, 0xb8, 0x57, 0x51, 0x8a, 0xde,
+        0xb3, 0x61, 0x29, 0xfc, 0x26, 0x25, 0xa8, 0xbc
+    };
+    /* For every combination of 6 bit positions in the low 256 bits, restricted to
+     * 20-bit windows (i.e., the first and last bit position are no more than
+     * 19 bits apart), all 64 bit patterns occur in the input scalars used in
+     * this test. */
+    CONDITIONAL_TEST(1, "secp521r1_test_ecmult_constants_sha 1024") {
+        secp521r1_test_ecmult_constants_sha(4808378u, 1024, expected32_6bit20);
+    }
+
+    /* For every combination of 8 consecutive bit positions in the low 256 bits, all 256 bit
+     * patterns occur in the input scalars used in this test. */
+    CONDITIONAL_TEST(3, "secp521r1_test_ecmult_constants_sha 2048") {
+        secp521r1_test_ecmult_constants_sha(1607366309u, 2048, expected32_8bit8);
+    }
+
+    CONDITIONAL_TEST(16, "secp521r1_test_ecmult_constants_2bit") {
+        secp521r1_test_ecmult_constants_2bit();
+    }
+}
+
+static void run_secp521r1_ecmult_gen_ge(void) {
+    /* Test that secp521r1_ecmult_gen_ge result matches secp521r1_ecmult_gen_gej with
+     * manual Jacobian-to-affine conversion (secp521r1_ge_set_gej) over random scalars */
+    int i;
+
+    for (i = 0; i < COUNT; i++) {
+        secp521r1_scalar scalar;
+        secp521r1_gej result_gej;
+        secp521r1_ge result_ge, expected_ge;
+
+        secp521r1_testutil_random_scalar_order_test(&scalar);
+        secp521r1_ecmult_gen_gej(&CTX->secp521r1_ecmult_gen_ctx, &result_gej, &scalar);
+        secp521r1_ge_set_gej(&expected_ge, &result_gej);
+        secp521r1_ecmult_gen_ge(&CTX->secp521r1_ecmult_gen_ctx, &result_ge, &scalar);
+
+        CHECK(secp521r1_ge_eq_var(&result_ge, &expected_ge));
+    }
+}
+
+static void secp521r1_test_ecmult_gen_blind(void) {
+    /* Test ecmult_gen() blinding and confirm that the blinding changes, the affine points match, and the z's don't match. */
+    secp521r1_scalar key;
+    secp521r1_scalar b;
+    unsigned char seed32[32];
+    secp521r1_gej pgej;
+    secp521r1_gej pgej2;
+    secp521r1_ge p;
+    secp521r1_ge pge;
+    secp521r1_testutil_random_scalar_order_test(&key);
+    secp521r1_ecmult_gen_gej(&CTX->secp521r1_ecmult_gen_ctx, &pgej, &key);
+    testrand256(seed32);
+    b = CTX->secp521r1_ecmult_gen_ctx.scalar_offset;
+    p = CTX->secp521r1_ecmult_gen_ctx.ge_offset;
+    secp521r1_ecmult_gen_blind(&CTX->secp521r1_ecmult_gen_ctx, &CTX->hash_ctx, seed32);
+    CHECK(!secp521r1_scalar_eq(&b, &CTX->secp521r1_ecmult_gen_ctx.scalar_offset));
+    secp521r1_ecmult_gen_gej(&CTX->secp521r1_ecmult_gen_ctx, &pgej2, &key);
+    CHECK(!secp521r1_test_gej_xyz_equals_gej(&pgej, &pgej2));
+    CHECK(!secp521r1_ge_eq_var(&p, &CTX->secp521r1_ecmult_gen_ctx.ge_offset));
+    secp521r1_ge_set_gej(&pge, &pgej);
+    CHECK(secp521r1_gej_eq_ge_var(&pgej2, &pge));
+}
+
+static void secp521r1_test_ecmult_gen_blind_reset(void) {
+    /* Test ecmult_gen() blinding reset and confirm that the blinding is consistent. */
+    secp521r1_scalar b;
+    secp521r1_ge p1, p2;
+    secp521r1_ecmult_gen_blind(&CTX->secp521r1_ecmult_gen_ctx, &CTX->hash_ctx, 0);
+    b = CTX->secp521r1_ecmult_gen_ctx.scalar_offset;
+    p1 = CTX->secp521r1_ecmult_gen_ctx.ge_offset;
+    secp521r1_ecmult_gen_blind(&CTX->secp521r1_ecmult_gen_ctx, &CTX->hash_ctx, 0);
+    CHECK(secp521r1_scalar_eq(&b, &CTX->secp521r1_ecmult_gen_ctx.scalar_offset));
+    p2 = CTX->secp521r1_ecmult_gen_ctx.ge_offset;
+    CHECK(secp521r1_ge_eq_var(&p1, &p2));
+}
+
+/* Verify that ecmult_gen for scalars gn for which gn + scalar_offset = {-1,0,1}. */
+static void secp521r1_test_ecmult_gen_edge_cases(void) {
+    int i;
+    secp521r1_gej res1, res2;
+    secp521r1_scalar gn = secp521r1_scalar_one; /* gn = 1 */
+    secp521r1_scalar_add(&gn, &gn, &CTX->secp521r1_ecmult_gen_ctx.scalar_offset); /* gn = 1 + scalar_offset */
+    secp521r1_scalar_negate(&gn, &gn); /* gn = -1 - scalar_offset */
+
+    for (i = -1; i < 2; ++i) {
+        /* Run test with gn = i - scalar_offset (so that the ecmult_gen recoded value represents i). */
+        secp521r1_ecmult_gen_gej(&CTX->secp521r1_ecmult_gen_ctx, &res1, &gn);
+        secp521r1_ecmult(&res2, NULL, &secp521r1_scalar_zero, &gn);
+        CHECK(secp521r1_gej_eq_var(&res1, &res2));
+        secp521r1_scalar_add(&gn, &gn, &secp521r1_scalar_one);
+    }
+}
+
+static void run_secp521r1_ecmult_gen_blind(void) {
+    int i;
+    secp521r1_test_ecmult_gen_blind_reset();
+    secp521r1_test_ecmult_gen_edge_cases();
+    for (i = 0; i < 10; i++) {
+        secp521r1_test_ecmult_gen_blind();
+    }
+}
+
 /* --- Test registry --- */
 static const struct tf_test_entry tests_secp521r1[] = {
     /* Field tests */
@@ -3379,6 +3638,10 @@ static const struct tf_test_entry tests_secp521r1[] = {
     CASE(secp521r1_ecmult_g_split),
     CASE(secp521r1_point_times_order),
     CASE(secp521r1_ecmult_chain),
+    /* Ecmult_gen tests */
+    CASE(secp521r1_ecmult_constants),
+    CASE(secp521r1_ecmult_gen_ge),
+    CASE(secp521r1_ecmult_gen_blind),
 };
 
 #endif /* SECP256K1_MODULE_SECP521R1_TESTS_H */

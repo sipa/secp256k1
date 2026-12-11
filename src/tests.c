@@ -133,9 +133,21 @@ static int ecmult_gen_context_eq(const secp256k1_ecmult_gen_context *a, const se
             && secp256k1_fe_equal(&a->proj_blind, &b->proj_blind);
 }
 
+#ifdef ENABLE_MODULE_SECP521R1
+static int secp521r1_ecmult_gen_context_eq(const secp521r1_ecmult_gen_context *a, const secp521r1_ecmult_gen_context *b) {
+    return a->built == b->built
+            && secp521r1_scalar_eq(&a->scalar_offset, &b->scalar_offset)
+            && secp521r1_ge_eq_var(&a->ge_offset, &b->ge_offset)
+            && secp521r1_fe_equal(&a->proj_blind, &b->proj_blind);
+}
+#endif
+
 static int context_eq(const secp256k1_context *a, const secp256k1_context *b) {
     return a->declassify == b->declassify
             && ecmult_gen_context_eq(&a->ecmult_gen_ctx, &b->ecmult_gen_ctx)
+#ifdef ENABLE_MODULE_SECP521R1
+            && secp521r1_ecmult_gen_context_eq(&a->secp521r1_ecmult_gen_ctx, &b->secp521r1_ecmult_gen_ctx)
+#endif
             && a->hash_ctx.fn_sha256_compression == b->hash_ctx.fn_sha256_compression
             && a->illegal_callback.fn == b->illegal_callback.fn
             && a->illegal_callback.data == b->illegal_callback.data

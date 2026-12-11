@@ -1,5 +1,5 @@
-(** Part 02 of 7 of the proof of all_correct.v: the functions number 80 to 102 of the
-    program, [secp256k1_modinv64_521_normalize_62] to [secp521r1_fe_impl_set_b66_limit].
+(** Part 02 of 7 of the proof of all_correct.v: the functions number 80 to 103 of the
+    program, [secp256k1_modinv64_521_signed62_copy] to [secp521r1_fe_impl_set_b66_limit].
     Written by gen_all.py; do not edit. *)
 Require Import fv521.base.
 Require Import VST.floyd.extcall_lemmas.
@@ -13,13 +13,17 @@ Require Import fv521.cl_spec.
 Require Import fv521.by_spec.
 Require Import fv521.spec_scalar.
 Require Import fv521.spec_ecmult.
+Require Import fv521.spec_rotr32.
+Require Import fv521.spec_ecmult_gen.
 Require Import fv521.by_memvals.
+Require Import fv521.mem_bytes.
 Require fv521.i128_spec.
 Require fv521.spec_inv_signed62.
 Require fv521.gb_spec.
 Require fv521.verif_gs_clear.
 Require fv521.verif_gs_storage.
 Require Import fv521.generated.all_defs.
+Require fv521.verif_mi1_copy.
 Require fv521.verif_mi6_normalize.
 Require fv521.verif_mi3_divsteps_61.
 Require fv521.verif_mi5_update_de.
@@ -50,15 +54,20 @@ Hypothesis H_memcpy :
   external_ok (EF_external "memcpy"
                  (mksignature (AST.Xptr :: AST.Xptr :: AST.Xlong :: nil) AST.Xptr cc_default))
               (snd memcpy_memvals_spec).
+Hypothesis H_memset :
+  external_ok (EF_external "memset"
+                 (mksignature (AST.Xptr :: AST.Xint :: AST.Xlong :: nil) AST.Xptr cc_default))
+              (snd mem_bytes.memset_spec).
 Hypothesis H_secp256k1_memzero_explicit :
   external_ok (EF_external "secp256k1_memzero_explicit"
                  (mksignature (AST.Xptr :: AST.Xlong :: nil) AST.Xvoid cc_default))
               (snd memzero_explicit_spec).
 
 Lemma part_02 :
-  semax_func Vprog Gfull (Genv.globalenv prog_ext) (funs_slice 80 23) (G_slice 80 23).
-Proof using Espec H_memcpy H_secp256k1_memzero_explicit.
+  semax_func Vprog Gfull (Genv.globalenv prog_ext) (funs_slice 80 24) (G_slice 80 24).
+Proof using Espec H_memcpy H_memset H_secp256k1_memzero_explicit.
   part_start.
+  (* secp256k1_modinv64_521_signed62_copy *) part_body verif_mi1_copy.body_signed62_copy.
   (* secp256k1_modinv64_521_normalize_62 *) part_body verif_mi6_normalize.body_normalize_62.
   (* secp256k1_modinv64_521_divsteps_61 *) part_body verif_mi3_divsteps_61.body_divsteps_61.
   (* secp256k1_modinv64_521_update_de_62 *) part_body verif_mi5_update_de.body_update_de_62.

@@ -100,6 +100,8 @@ SPEC_LISTS = [
     ("spec_scalar", "sc_helper_specs"),
     ("spec_scalar", "scalar_specs"),
     ("spec_ecmult", "ecmult_specs"),
+    ("spec_rotr32", "rotr32_specs"),
+    ("spec_ecmult_gen", "ecmult_gen_specs"),
 ]
 # The tactics for what the rule for an external function asks about the type of its result:
 # RET_VALUE if it follows from the result that the specification names (an integer), RET_SEP
@@ -112,6 +114,7 @@ RET_SEP = "ltac:(apply typecheck_return_value_sep; cbn [fold_right_sepcon]; appl
 # tactic for the type of the result. Their types are read from fe_ge.v.
 EXTERNAL_SPECS = [
     ("by_memvals", "memcpy_memvals_spec", "memcpy", RET_SEP % "memcpy_memvals_ret_ok"),
+    ("mem_bytes", "memset_spec", "memset", RET_SEP % "memset_ret_ok"),
 ]
 # The number of functions of one part, about: the functions are divided into equal parts of
 # at most this many, not counting the external functions without a specification (they cost

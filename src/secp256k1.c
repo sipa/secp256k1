@@ -38,6 +38,11 @@
 #include "selftest.h"
 #include "hsort_impl.h"
 
+#ifdef ENABLE_MODULE_SECP521R1
+/* The context holds the state for secp521r1 base point multiplication. */
+# include "secp521r1/ecmult_gen.h"
+#endif
+
 #ifdef SECP256K1_NO_BUILD
 # error "secp256k1.h processed without SECP256K1_BUILD defined while building secp256k1.c"
 #endif
@@ -64,6 +69,9 @@ struct secp256k1_context_struct {
     secp256k1_callback illegal_callback;
     secp256k1_callback error_callback;
     int declassify;
+#ifdef ENABLE_MODULE_SECP521R1
+    secp521r1_ecmult_gen_context secp521r1_ecmult_gen_ctx;
+#endif
 };
 
 static const secp256k1_context secp256k1_context_static_ = {
@@ -72,6 +80,9 @@ static const secp256k1_context secp256k1_context_static_ = {
     { secp256k1_default_illegal_callback_fn, 0 },
     { secp256k1_default_error_callback_fn, 0 },
     0
+#ifdef ENABLE_MODULE_SECP521R1
+    , { 0 }
+#endif
 };
 const secp256k1_context * const secp256k1_context_static = &secp256k1_context_static_;
 
@@ -135,6 +146,9 @@ secp256k1_context* secp256k1_context_preallocated_create(void* prealloc, unsigne
     /* Flags have been checked by secp256k1_context_preallocated_size. */
     VERIFY_CHECK((flags & SECP256K1_FLAGS_TYPE_MASK) == SECP256K1_FLAGS_TYPE_CONTEXT);
     secp256k1_ecmult_gen_context_build(&ret->ecmult_gen_ctx, &ret->hash_ctx);
+#ifdef ENABLE_MODULE_SECP521R1
+    secp521r1_ecmult_gen_context_build(&ret->secp521r1_ecmult_gen_ctx, &ret->hash_ctx);
+#endif
     ret->declassify = !!(flags & SECP256K1_FLAGS_BIT_CONTEXT_DECLASSIFY);
 
     return ret;
@@ -184,6 +198,9 @@ void secp256k1_context_preallocated_destroy(secp256k1_context* ctx) {
     }
 
     secp256k1_ecmult_gen_context_clear(&ctx->ecmult_gen_ctx);
+#ifdef ENABLE_MODULE_SECP521R1
+    secp521r1_ecmult_gen_context_clear(&ctx->secp521r1_ecmult_gen_ctx);
+#endif
 }
 
 void secp256k1_context_destroy(secp256k1_context* ctx) {
@@ -785,6 +802,11 @@ int secp256k1_context_randomize(secp256k1_context* ctx, const unsigned char *see
     if (secp256k1_ecmult_gen_context_is_built(&ctx->ecmult_gen_ctx)) {
         secp256k1_ecmult_gen_blind(&ctx->ecmult_gen_ctx, &ctx->hash_ctx, seed32);
     }
+#ifdef ENABLE_MODULE_SECP521R1
+    if (secp521r1_ecmult_gen_context_is_built(&ctx->secp521r1_ecmult_gen_ctx)) {
+        secp521r1_ecmult_gen_blind(&ctx->secp521r1_ecmult_gen_ctx, &ctx->hash_ctx, seed32);
+    }
+#endif
     return 1;
 }
 

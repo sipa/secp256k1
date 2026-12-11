@@ -11,6 +11,7 @@ the lemmas are in the directory above this one.
 | `secp256k1_ctz64_var` | proved | `ctz64_var_spec` (spec_modinv_inner.v) | `body_ctz64_var` (verif_ctz.v) |
 | `secp256k1_read_be64` | proved | `read_be64_spec` (spec_scalar.v) | `body_read_be64` (verif_sca_read_be64.v) |
 | `secp256k1_write_be64` | proved | `write_be64_spec` (spec_scalar.v) | `body_write_be64` (verif_sca_write_be64.v) |
+| `secp256k1_rotr32` | proved | `rotr32_spec` (spec_rotr32.v) | `body_rotr32` (verif_eg_rotr32.v) |
 | `secp256k1_umul128` | proved | `umul128_spec` (i128_spec.v) | `body_umul128` (verif_i128.v) |
 | `secp256k1_mul128` | proved | `mul128_spec` (spec_modinv_inner.v) | `body_mul128` (verif_mi1_mul128.v) |
 | `secp256k1_u128_mul` | proved | `u128_mul_spec` (spec_int128.v) | `body_u128_mul` (verif_i128.v) |
@@ -161,12 +162,16 @@ the lemmas are in the directory above this one.
 | `secp521r1_ecmult_wnaf_small` | proved | `ecmult_wnaf_small_spec` (spec_ecmult.v) | `body_ecmult_wnaf_small` (verif_eb_wnaf_small.v) |
 | `secp521r1_ecmult_strauss_wnaf` | proved | `ecmult_strauss_wnaf_spec` (spec_ecmult.v) | `body_ecmult_strauss_wnaf` (verif_ec_strauss.v) |
 | `secp521r1_ecmult` | proved | `ecmult_spec` (spec_ecmult.v) | `body_ecmult` (verif_ec_ecmult.v) |
+| `secp521r1_ecmult_gen_context_is_built` | proved | `ecmult_gen_context_is_built_spec` (spec_ecmult_gen.v) | `body_ecmult_gen_context_is_built` (verif_eg_built.v) |
+| `secp521r1_ecmult_gen_gej` | proved | `ecmult_gen_gej_spec` (spec_ecmult_gen.v) | `body_ecmult_gen_gej` (verif_eg_gej.v) |
+| `secp521r1_ecmult_gen_ge` | proved | `ecmult_gen_ge_spec` (spec_ecmult_gen.v) | `body_ecmult_gen_ge` (verif_eg_ge.v) |
 
-156 functions: 155 proved, 1 assumed.
+160 functions: 159 proved, 1 assumed.
 
 ## What the theorem assumes
 
 The hypotheses of `all_correct` (all_correct.v), in their order:
 
 - `H_memcpy`: the function `memcpy` of the C library satisfies `memcpy_memvals_spec` (by_memvals.v).
+- `H_memset`: the function `memset` of the C library satisfies `memset_spec` (mem_bytes.v).
 - `H_secp256k1_memzero_explicit`: `secp256k1_memzero_explicit`, which is taken as an external function (it assigns the function memset to a pointer, which has no rule), satisfies `memzero_explicit_spec` (cl_spec.v).

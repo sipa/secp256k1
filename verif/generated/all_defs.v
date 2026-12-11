@@ -20,7 +20,10 @@ Require Import fv521.cl_spec.
 Require Import fv521.by_spec.
 Require Import fv521.spec_scalar.
 Require Import fv521.spec_ecmult.
+Require Import fv521.spec_rotr32.
+Require Import fv521.spec_ecmult_gen.
 Require Import fv521.by_memvals.
+Require Import fv521.mem_bytes.
 Require fv521.i128_spec.
 Require fv521.spec_inv_signed62.
 Require fv521.gb_spec.
@@ -440,6 +443,7 @@ Definition global_definitions_ext : list (ident * globdef Clight.fundef type) :=
  (_secp256k1_ctz64_var, Gfun(Ctypes.Internal f_secp256k1_ctz64_var)) ::
  (_secp256k1_read_be64, Gfun(Ctypes.Internal f_secp256k1_read_be64)) ::
  (_secp256k1_write_be64, Gfun(Ctypes.Internal f_secp256k1_write_be64)) ::
+ (_secp256k1_rotr32, Gfun(Ctypes.Internal f_secp256k1_rotr32)) ::
  (_secp256k1_umul128, Gfun(Ctypes.Internal f_secp256k1_umul128)) ::
  (_secp256k1_mul128, Gfun(Ctypes.Internal f_secp256k1_mul128)) ::
  (_secp256k1_u128_mul, Gfun(Ctypes.Internal f_secp256k1_u128_mul)) ::
@@ -598,6 +602,10 @@ Definition global_definitions_ext : list (ident * globdef Clight.fundef type) :=
  (_secp521r1_ecmult_wnaf_small, Gfun(Ctypes.Internal f_secp521r1_ecmult_wnaf_small)) ::
  (_secp521r1_ecmult_strauss_wnaf, Gfun(Ctypes.Internal f_secp521r1_ecmult_strauss_wnaf)) ::
  (_secp521r1_ecmult, Gfun(Ctypes.Internal f_secp521r1_ecmult)) ::
+ (_secp521r1_ecmult_gen_prec_table, Gvar v_secp521r1_ecmult_gen_prec_table) ::
+ (_secp521r1_ecmult_gen_context_is_built, Gfun(Ctypes.Internal f_secp521r1_ecmult_gen_context_is_built)) ::
+ (_secp521r1_ecmult_gen_gej, Gfun(Ctypes.Internal f_secp521r1_ecmult_gen_gej)) ::
+ (_secp521r1_ecmult_gen_ge, Gfun(Ctypes.Internal f_secp521r1_ecmult_gen_ge)) ::
  (_secp521r1_verif_roots, Gvar v_secp521r1_verif_roots) :: nil).
 
 Definition prog_ext : Clight.program :=
@@ -656,7 +664,7 @@ Qed.
 Definition Gall : funspecs :=
   int128_specs ++ fe_inner_specs ++ i128s_specs ++ modinv_inner_specs ++ modinv_specs ++ fe_specs ++
   group_specs ++ cl_specs ++ by_specs ++ sc_helper_specs ++ scalar_specs ++ ecmult_specs ++
-  [memcpy_memvals_spec] ++
+  rotr32_specs ++ ecmult_gen_specs ++ [memcpy_memvals_spec; mem_bytes.memset_spec] ++
   [i128_spec.umul128_spec;
    spec_inv_signed62.fe_from_signed62_spec;
    spec_inv_signed62.fe_to_signed62_spec;

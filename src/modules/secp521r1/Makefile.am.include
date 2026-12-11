@@ -18,6 +18,11 @@ noinst_HEADERS += src/secp521r1/ecmult_impl.h
 noinst_HEADERS += src/secp521r1/ecmult_compute_table.h
 noinst_HEADERS += src/secp521r1/ecmult_compute_table_impl.h
 noinst_HEADERS += src/secp521r1/precomputed_ecmult.h
+noinst_HEADERS += src/secp521r1/ecmult_gen.h
+noinst_HEADERS += src/secp521r1/ecmult_gen_impl.h
+noinst_HEADERS += src/secp521r1/ecmult_gen_compute_table.h
+noinst_HEADERS += src/secp521r1/ecmult_gen_compute_table_impl.h
+noinst_HEADERS += src/secp521r1/precomputed_ecmult_gen.h
 noinst_HEADERS += src/secp521r1/testutil.h
 
 ### Precomputed tables
@@ -25,16 +30,24 @@ noinst_HEADERS += src/secp521r1/testutil.h
 # The files below include their headers as "../secp521r1/<name>.h". The directory below is where
 # these names are found in VPATH builds in which the files have been recreated in the build tree.
 libsecp256k1_precomputed_la_CPPFLAGS += -I$(top_srcdir)/src/secp521r1
-libsecp256k1_precomputed_la_SOURCES += src/secp521r1/precomputed_ecmult.c
+libsecp256k1_precomputed_la_SOURCES += src/secp521r1/precomputed_ecmult.c src/secp521r1/precomputed_ecmult_gen.c
 
-EXTRA_PROGRAMS += secp521r1_precompute_ecmult
+EXTRA_PROGRAMS += secp521r1_precompute_ecmult secp521r1_precompute_ecmult_gen
 
 secp521r1_precompute_ecmult_SOURCES = src/secp521r1/precompute_ecmult.c
 secp521r1_precompute_ecmult_CPPFLAGS = $(SECP_CONFIG_DEFINES) -DVERIFY
 secp521r1_precompute_ecmult_LDADD = $(COMMON_LIB)
 
+secp521r1_precompute_ecmult_gen_SOURCES = src/secp521r1/precompute_ecmult_gen.c
+secp521r1_precompute_ecmult_gen_CPPFLAGS = $(SECP_CONFIG_DEFINES) -DVERIFY
+secp521r1_precompute_ecmult_gen_LDADD = $(COMMON_LIB)
+
 src/secp521r1/precomputed_ecmult.c:
 	$(MAKE) $(AM_MAKEFLAGS) secp521r1_precompute_ecmult$(EXEEXT)
 	./secp521r1_precompute_ecmult$(EXEEXT)
 
-PRECOMP += src/secp521r1/precomputed_ecmult.c
+src/secp521r1/precomputed_ecmult_gen.c:
+	$(MAKE) $(AM_MAKEFLAGS) secp521r1_precompute_ecmult_gen$(EXEEXT)
+	./secp521r1_precompute_ecmult_gen$(EXEEXT)
+
+PRECOMP += src/secp521r1/precomputed_ecmult.c src/secp521r1/precomputed_ecmult_gen.c

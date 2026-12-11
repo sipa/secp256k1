@@ -17,8 +17,8 @@
 #                   which can have * and ?
 #   make clean
 #
-# check.sh compares the programs generated/fe_ge.v and generated/pre_g.v with the C code, and
-# writes them again.
+# check.sh compares the programs generated/fe_ge.v, generated/pre_g.v and generated/pre_gen.v
+# with the C code, and writes them again.
 #
 # The stack limit is raised for the build: pre_g.v, the tables of precomputed_ecmult.c as a
 # term, needs more than the usual 8 MB.

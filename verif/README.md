@@ -9,21 +9,26 @@ specifications here say:
 - its scalars (`src/secp521r1/scalar.h`, `scalar_impl.h`, `scalar_9x64*.h`);
 - its group (`src/secp521r1/group*.h`);
 - its multiplication of points (`src/secp521r1/ecmult.h`, `ecmult_impl.h`);
+- its multiplication of the generator in constant time (`secp521r1_ecmult_gen_gej` and
+  `secp521r1_ecmult_gen_ge` of `src/secp521r1/ecmult_gen_impl.h`);
 - the functions below these that they use: functions of the emulated 128-bit integers
   (`src/int128_struct_impl.h`), and `secp256k1_ctz64_var` with its software emulation
-  `secp256k1_ctz64_var_debruijn`, `secp256k1_read_be64`, `secp256k1_write_be64` and
-  `secp256k1_memclear_explicit` of `src/util.h`.
+  `secp256k1_ctz64_var_debruijn`, `secp256k1_read_be64`, `secp256k1_write_be64`,
+  `secp256k1_rotr32` and `secp256k1_memclear_explicit` of `src/util.h`.
 
 The tools are CompCert's `clightgen`, which translates the C code into a Rocq term, and
 Verifiable C (VST), a program logic for that term which is itself proved sound in Rocq with
 respect to CompCert's semantics of C.
 
 The main statement is that of `secp521r1_ecmult`: for a point A of the curve and scalars na and
-ng, the result stands for na A + ng G, where G is the base point of the standards. Two theorems
-that are not about code belong to it: the curve has exactly n points, so n times every point is
-infinity (`curve_order.v`), and the two tables of `src/secp521r1/precomputed_ecmult.c`, 4096
-entries each, hold the odd multiples of G and of 2^261 G that the code takes them for
-(`pre_g_table.v`). The multiplication with the generator alone (`ecmult_gen`) is not covered.
+ng, the result stands for na A + ng G, where G is the base point of the standards.
+`secp521r1_ecmult_gen_gej`: for a scalar gn, the result stands for gn G, whatever the blinding
+of the context is. Three theorems that are not about code belong to them: the curve has exactly
+n points, so n times every point is infinity (`curve_order.v`); the two tables of
+`src/secp521r1/precomputed_ecmult.c`, 4096 entries each, hold the odd multiples of G and of
+2^261 G that the code takes them for (`pre_g_table.v`); and the table of
+`src/secp521r1/precomputed_ecmult_gen.c`, 352 entries, holds the sums of multiples of G that the
+comb of `ecmult_gen` takes them for (`pre_gen_table.v`).
 
 `generated/FUNCTIONS.md` lists every function of the program that is verified, with its status,
 specification and lemma, and what is assumed. The functions whose names end in `_verify` or
@@ -36,12 +41,12 @@ more than that.
 
 answers this in a few seconds. The proofs are about the program `generated/fe_ge.v`, which
 `clightgen` wrote for `fe_ge.c`, a file that includes the code of the library (and about
-`generated/pre_g.v`, the same for the tables). The script translates the C code again and
-compares, ignoring white space. If it says that nothing differs, the proofs are proofs about the
-code as it is now, and nothing has to be compiled. That is so after every change that the
-translation does not see: comments, white space, the names of macros, `VERIFY_CHECK`s, and code
-that the verified functions do not use (other modules, tests, functions that are not in the list
-of `generated/FUNCTIONS.md`).
+`generated/pre_g.v` and `generated/pre_gen.v`, the same for the tables). The script translates
+the C code again and compares, ignoring white space. If it says that nothing differs, the proofs
+are proofs about the code as it is now, and nothing has to be compiled. That is so after every
+change that the translation does not see: comments, white space, the names of macros,
+`VERIFY_CHECK`s, and code that the verified functions do not use (other modules, tests,
+functions that are not in the list of `generated/FUNCTIONS.md`).
 
 Otherwise the script lists the functions, variables and types whose translation changed, with
 the files of the lemmas about them, and fails. Then:
@@ -221,6 +226,35 @@ same statement for the functions of one slice of the program (`funs_slice`, `G_s
   before plus twice the first. `pre_g_init_at` and `pre_g_261_init_at` say that the initial
   memory of the two variables gives the predicates `pre_g_at` and `pre_g_261_at`, which the
   specifications of the multiplication have as preconditions.
+- Multiplication of the generator (`spec_ecmult_gen.v`, with the definitions of `eg_model.v` and
+  `eg_comb.v`). `ecmult_gen_ctx_at sh p`: at `p` there is a `secp521r1_ecmult_gen_context` that
+  is built, with some blinding: there is a number b for which the member `scalar_offset` is
+  (2^528 - 1)/2 - b modulo n and `ge_offset` is the point b G, which is not infinity, and
+  `proj_blind` is a field element that is not 0. The predicate does not say which values these
+  are, so what is proved holds for every blinding. `secp521r1_ecmult_gen_gej`: for such a
+  context and a scalar gn, the result stands for gn G. `secp521r1_ecmult_gen_ge`: the same point
+  in affine coordinates; it is infinity for gn = 0 only. The code is the signed-digit multi-comb
+  that `ecmult_gen.h` describes, and the proofs are for the configuration of the table in the
+  tree: 11 blocks of 6 teeth with spacing 8. `eg_model.v` has the comb as integers: the entries
+  that the loops add for the scalar d = gn + scalar_offset are multiples of G/2 whose factors
+  add up to 2d - (2^528 - 1) (`eg_acc_final`). `eg_comb.v` has it on points: that multiple of
+  G/2, plus the point b G of the context, is gn G (`eg_comb_correct`). The table is a
+  precondition (`ecmult_gen_table_at gv`: entry idx of block blk is the multiple `eg_entry blk
+  idx` of G/2).
+- The table of the generator multiplication (`pre_gen_table.v`; not about the program of the
+  other proofs either). `precomputed_ecmult_gen.c` is a translation unit of its own as well:
+  `generated/pre_gen.v` is what `clightgen` writes for it (`pre_gen.c` includes nothing else),
+  for the default configuration, which is the one of `fe_ge.c`. The 352 entries, 11 rows of 32,
+  are computed from the initializer of the variable in that program (`pre_gen_list`), and
+  `pre_gen_table_ok` says that the entry idx of the row blk is `eg_table_pt blk idx`: the sum
+  over the six teeth t of 2^(48 blk + 8 t) G/2, with the sign + where bit t of idx is set and -
+  elsewhere. Rocq checks for each row that the first entry is a point of the curve, that each of
+  the 31 others is an earlier entry plus 2^(48 blk + 8 t) G for a tooth t < 5 (as
+  `secp521r1_ecmult_gen_compute_table` fills the row), and that the last entry plus the first is
+  -2^(48 blk + 40) G; the powers of two times G are computed from G by doublings. This
+  determines the first entry, because a point of the curve whose double is k G is k times G/2:
+  n, the number of points, is odd (`pgn_comb.v`). `pre_gen_init_at` says that the initial memory
+  of the variable gives the predicate `ecmult_gen_table_at`.
 
 ## Assumptions
 
@@ -233,6 +267,10 @@ specification":
   `secp521r1_fe_impl_normalize`, `secp521r1_ge_impl_to_bytes` and
   `secp521r1_ge_impl_from_bytes`; the specification that the calls are verified with
   (`memcpy_spec` in `spec_libc.v`, for memory that holds 64-bit values) is derived from it.
+- `H_memset`: `memset(p, c, n)`, for a byte c and n > 0, writes c to each of the n bytes at `p`
+  and returns `p`: afterwards the memory is an array of n unsigned char with the value c
+  (`memset_spec` in `mem_bytes.v`). It is called in `secp521r1_ecmult_gen_gej`, for the
+  `secp521r1_ge_storage` that the entries of the table are moved into.
 - `H_secp256k1_memzero_explicit`: `secp256k1_memzero_explicit` is memory safe
   (`memzero_explicit_spec` in `cl_spec.v`). Its body assigns the function `memset` to a pointer
   variable, for which Verifiable C has no rule (`cl_memzero_note.v` has the details). This
@@ -246,9 +284,9 @@ Beyond these, the result rests on:
   all_correct_ext` at the end of `generated/all_correct.v` lists them. The mathematics
   (`cv_converge.v`, `p521_prime.v`, `fe_field.v`, `inv_sqrt_theory.v`, `Sc.v`,
   `inv_sqrt_facts.v`, `curve_order2.v`, `cg_group.v`, `generated/n521_prime.v`, `Ecm.v`,
-  `curve_order.v`, and the statements about the entries of the tables, `pre_g_table_ok` and
-  `pre_g_261_table_ok`) uses no axiom (`cg_assumptions.v` prints this for the group law,
-  `co_assumptions.v` for the order of the group).
+  `curve_order.v`, and the statements about the entries of the tables, `pre_g_table_ok`,
+  `pre_g_261_table_ok` and `pre_gen_table_ok`) uses no axiom (`cg_assumptions.v` prints this for
+  the group law, `co_assumptions.v` for the order of the group).
 - The specifications themselves, and the definitions that they use (`Word.v`, `divstep.v`,
   `Fe.v`, `Sc.v`, `curve.v`, `Ecm.v`): the proofs show that the code agrees with them, not that
   they are what one wants. They are meant to be read.
@@ -272,12 +310,19 @@ memory gives all of them (`globals_init`; it is stated for `prog`, which has the
 as `prog_ext`). `gl_main_example.v` shows how a caller gets them, with a `main` function that is
 written there for this purpose and is not part of the program.
 
-The two tables are not variables of the program: `precomputed_ecmult.c` is another translation
-unit, and `generated/fe_ge.v` only declares them. Their predicates (`pre_g_at gv`, `pre_g_261_at
-gv`, in `ecmult_consts gv`) are preconditions that no theorem here discharges for the program of
-the other proofs. `pre_g_table.v` proves them for the initial memory of the program
-`generated/pre_g.v`. That the two programs are linked into one, in which the declaration and the
-definition are the same variable, is what a linker does, and is not formalized here.
+The three tables are not variables of the program: `precomputed_ecmult.c` and
+`precomputed_ecmult_gen.c` are other translation units, and `generated/fe_ge.v` only declares
+them. Their predicates (`pre_g_at gv`, `pre_g_261_at gv`, in `ecmult_consts gv`;
+`ecmult_gen_table_at gv`, in `ecmult_gen_consts gv`) are preconditions that no theorem here
+discharges for the program of the other proofs. `pre_g_table.v` and `pre_gen_table.v` prove them
+for the initial memory of the programs `generated/pre_g.v` and `generated/pre_gen.v`. That these
+programs are linked with the program of the other proofs into one, in which a declaration and
+its definition are the same variable, is what a linker does, and is not formalized here (for the
+table of the generator multiplication, `pre_gen_ident` and `pre_gen_decl` say that the
+declaration has the name, the type and the attributes of the definition). That table is the one
+of the default configuration: a build that selects another one (`COMB_BLOCKS`, `COMB_TEETH`)
+compiles another table, and `secp521r1_ecmult_gen_gej` with other constants, and neither is
+covered.
 
 ## The program that is verified
 
@@ -297,7 +342,7 @@ Clang compile the same code:
   Verifiable C has no means to give a specification to a builtin function. Only the inverse in
   variable time counts trailing zero bits;
 - `volatile` is defined away (it is on the local copy of the flag in `fe_cmov`,
-  `fe_storage_cmov` and `scalar_cmov`);
+  `fe_storage_cmov` and `scalar_cmov`, and on the mask of a tooth in `ecmult_gen_gej`);
 - `ASSERT_INT_CONST_AND_DO(expr, stmt)` is just `stmt` (`fe_ge.c` explains why);
 - `restrict` (`SECP256K1_RESTRICT`, on an argument of `fe_mul`, `fe_mul_inner` and `fe_sqrt`)
   has no meaning in CompCert's semantics, so the proofs do not check it as such. The
@@ -338,27 +383,23 @@ the exceptions).
   cannot be verified with it: what Verifiable C knows about an integer in memory does not
   determine its bytes (in CompCert's memory model a 64-bit integer can also be stored as eight
   "fragments" that read back as the integer but not as bytes).
-- The code above the multiplication of points and next to it: the multiplication with the
-  generator (`ecmult_gen*.h`), the programs that compute the tables, and the module with the
-  keys and the signatures.
+- The code above the two multiplications and next to them: the functions that build and blind
+  the context of the multiplication of the generator, the programs that compute the tables, and
+  the module with the keys and the signatures.
 
 ### How the code above uses these functions
 
-By reading, not by proof: in the code above (`ecmult_gen_impl.h`, the two
-`*_compute_table_impl.h`, `src/modules/secp521r1/main_impl.h`) the calls of field and group
-functions have aliased arguments only where the specification has a case for it (`r` the same
-object as `a`), and `rzr` is `NULL` in all of them. A proof of that code would need the
-following beyond what is here:
+By reading, not by proof: in the code above (the functions of `ecmult_gen_impl.h` that build and
+blind the context, the two `*_compute_table_impl.h`, `src/modules/secp521r1/main_impl.h`) the
+calls of field and group functions have aliased arguments only where the specification has a
+case for it (`r` the same object as `a`), and `rzr` is `NULL` in all of them. A proof of that
+code would need the following beyond what is here:
 
-- a specification of `memset` that gives zero bytes (`ecmult_gen_impl.h` clears a
-  `secp521r1_ge_storage` with it before `ge_storage_cmov` reads it, and the module clears public
-  key objects with it that `ge_from_bytes` reads later; for the second, `by_uchars.v` has the
-  lemma that takes zero bytes to `ge_bytes_rep`);
-- predicates for the constants and tables of that code (`secp521r1_ge_const_g`, which no
-  function here uses, and the table of `ecmult_gen`), as `gl_globals.v` and `pre_g_table.v` have
-  them for the constants and tables here;
-- that points are not infinity where `gej_add_ge` needs it, which there comes from the order of
-  the generator (`G521_mul_Inf` in `curve_order.v`);
+- that `secp521r1_ecmult_gen_context_build` and `secp521r1_ecmult_gen_blind` leave a context as
+  `ecmult_gen_ctx_at` describes it, which the specifications of the multiplication of the
+  generator take as given;
+- predicates for the constants of that code (`secp521r1_ge_const_g` and `secp521r1_scalar_one`,
+  which no function here uses, so that they are not part of the program);
 - that the points given to `ge_set_all_gej_var` are points of the curve, or a second
   specification of that function for arbitrary coordinates;
 - that the point given to `secp521r1_ecmult` is a point of the curve, which its specification
@@ -370,18 +411,10 @@ following beyond what is here:
   reads them one by one, which the specification of `ge_to_bytes` does not support.
 
 The same for the scalars, again by reading: the calls of scalar functions in those files are
-within the specifications. The result is the same object as an argument in the calls of
-`scalar_negate`, and in calls of `scalar_add` and `scalar_mul` (`r` is `a`, and in one call of
-`scalar_add` in `ecmult_gen_impl.h` all three); the specifications have these cases. The bit
-positions given to `scalar_get_bits_limb32` are in range, the flags are 0 or 1, and every scalar
-that is read comes from `scalar_set_b66`, `scalar_set_b66_seckey`, a copy, arithmetic or the
-constant below, so it is below n. A proof would need, beyond what is here:
-
-- a predicate for the constant `secp521r1_scalar_one` (`scalar_impl.h`). No function here refers
-  to it, so it is not part of the program; a scalar with the value 1 is all that the
-  specifications ask for;
-- that the scalar in a generator context (`scalar_offset`) is valid, as an invariant of that
-  context.
+within the specifications. The result is the same object as an argument in calls of
+`scalar_negate`, `scalar_add` and `scalar_mul` (`r` is `a`); the specifications have these
+cases. The flags are 0 or 1, and every scalar that is read comes from `scalar_set_b66`,
+`scalar_set_b66_seckey`, a copy, arithmetic or a constant, so it is below n.
 
 ### Where a specification says less, or more, than the header
 
@@ -480,10 +513,23 @@ For the multiplication of points:
 - The two `ecmult_table_get_ge` functions need an odd digit whose entry is in the table (the
   code has a `VERIFY_CHECK` for both).
 
+For the multiplication of the generator:
+
+- `ecmult_gen_gej` and `ecmult_gen_ge` are for a context that is built (the code has a
+  `VERIFY_CHECK` for it), and `ecmult_gen_context_is_built` is specified for such a context
+  only, where it returns 1.
+- A result is given as the point that it stands for (`gej_is`; affine coordinates of that point
+  for `ecmult_gen_ge`). Nothing is said about the values that the function leaves in its local
+  variables before it clears them: clearing is specified as memory safe, as everywhere.
+- The result of `ecmult_gen_ge` is not part of the context. `secp521r1_ecmult_gen_blind`, which
+  is not verified, calls it with the member `ge_offset` of the context as the result.
+- `memset` is specified for a length that is not 0, which every call has.
+
 ## Files
 
-- `fe_ge.c`: the program, as a file that includes the code of the library. `pre_g.c`: the same
-  for the translation unit with the two tables.
+- `fe_ge.c`: the program, as a file that includes the code of the library. `pre_g.c` and
+  `pre_gen.c`: the same for the translation units with the tables (`precomputed_ecmult.c` and
+  `precomputed_ecmult_gen.c`).
 - `check.sh`: compares the C code with its translation in `generated/` (see above).
 - `base.v`: the types of the program and tactics. `spec_*.v`, `*_spec.v`: specifications (a few
   are in the file of their proof; `generated/FUNCTIONS.md` says where each one is).
@@ -492,22 +538,28 @@ For the multiplication of points:
   128-bit integers; `fe`, `mul`, `sqr`, `norm`, `ops`, `conv`, `inv` field; `cl` clearing; `sc`,
   `sca`..`sch` scalars; `gs`, `ga`, `gc`, `gm`, `gb`, `gej`, `by` group; `ea`..`ec`
   multiplication of points (`ea` tables of odd multiples, `eb` digits, `ec` Strauss' algorithm
-  and `secp521r1_ecmult`; `ecm_lemmas.v` has lemmas for several of them); `gl` constants.
+  and `secp521r1_ecmult`; `ecm_lemmas.v` has lemmas for several of them); `gl` constants; `eg`
+  multiplication of the generator; `mem` `memcpy` and `memset` on bytes.
 - `ctz_lemmas.v`, `verif_ctz.v`: counting trailing zero bits (`secp256k1_ctz64_var` and its
   software emulation).
 - The mathematics that the specifications and the proof about the number of points use:
   `Word.v`, `Fe.v`, `divstep.v`, `cv_*.v`, `fe_field.v`, `inv_sqrt_theory.v`, `p521_prime.v`
   (2^521 - 1 is prime), `Sc.v`, `inv_sqrt_facts.v`, `curve.v`, `curve_order2.v`, `cg_*.v`,
   `Ecm.v`, `curve_order.v`, `co_*.v` (n is the number of points of the curve),
-  `generated/n521_prime*.v`, `ecpp_check.v` (n is prime).
+  `generated/n521_prime*.v`, `ecpp_check.v` (n is prime), `eg_model.v`, `eg_comb.v` (the comb of
+  the multiplication of the generator).
 - `pre_g_table.v`, `pg_*.v`: the tables. `pg_decode.v` and `pg_lists.v` compute the entries from
   the initializers in `generated/pre_g.v`, `pg_check_g.v` and `pg_check_g_261.v` check them, and
   `pg_init.v` is about the initial memory.
+- `pre_gen_table.v`, `pgn_*.v`: the table of the multiplication of the generator. `pgn_lists.v`
+  computes the entries from the initializer in `generated/pre_gen.v`, `pgn_comb.v` has the test
+  of such a table and the proof of what it implies, and `pgn_check.v` runs it; `pg_curve.v`,
+  `pg_decode.v` and `pg_init.v` are used for this table too.
 - `gen_all.py`: writes the theorem that combines everything, and the list of the functions
   (`make theorem`), and prints the specifications (`make specs`).
 - `generated/`: the files that tools wrote, and no others. They are not edited by hand.
-  `clightgen` wrote the programs `fe_ge.v` and `pre_g.v` (`./check.sh --update`), and
-  `gen_all.py` the theorem, `all_defs.v`, `all_part_*.v` and `all_correct.v`, and
+  `clightgen` wrote the programs `fe_ge.v`, `pre_g.v` and `pre_gen.v` (`./check.sh --update`),
+  and `gen_all.py` the theorem, `all_defs.v`, `all_part_*.v` and `all_correct.v`, and
   `FUNCTIONS.md`, which has the status of every function and the hypotheses of the theorem.
 - More files of `generated/` only change if their script is run again, which `make` does not do.
   `gen_models.py` wrote `mul_model.v`, the multiplication and the squaring of the field as Rocq

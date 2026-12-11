@@ -1,5 +1,5 @@
-(** Part 04 of 7 of the proof of all_correct.v: the functions number 126 to 148 of the
-    program, [secp521r1_scalar_get_bits_limb32] to [secp521r1_ge_impl_set_gej_zinv].
+(** Part 04 of 7 of the proof of all_correct.v: the functions number 128 to 151 of the
+    program, [secp521r1_scalar_get_bits_var] to [secp521r1_ge_impl_set_xy].
     Written by gen_all.py; do not edit. *)
 Require Import fv521.base.
 Require Import VST.floyd.extcall_lemmas.
@@ -13,14 +13,16 @@ Require Import fv521.cl_spec.
 Require Import fv521.by_spec.
 Require Import fv521.spec_scalar.
 Require Import fv521.spec_ecmult.
+Require Import fv521.spec_rotr32.
+Require Import fv521.spec_ecmult_gen.
 Require Import fv521.by_memvals.
+Require Import fv521.mem_bytes.
 Require fv521.i128_spec.
 Require fv521.spec_inv_signed62.
 Require fv521.gb_spec.
 Require fv521.verif_gs_clear.
 Require fv521.verif_gs_storage.
 Require Import fv521.generated.all_defs.
-Require fv521.verif_scb_get_bits_limb32.
 Require fv521.verif_scb_get_bits_var.
 Require fv521.verif_scb_check_overflow.
 Require fv521.verif_scc_reduce.
@@ -41,6 +43,7 @@ Require fv521.verif_sca_basic.
 Require fv521.verif_sce_set_b66_seckey.
 Require fv521.verif_gs_basic.
 Require fv521.verif_gs_zinv.
+Require fv521.verif_gs_set.
 
 Section Part.
 
@@ -51,16 +54,19 @@ Hypothesis H_memcpy :
   external_ok (EF_external "memcpy"
                  (mksignature (AST.Xptr :: AST.Xptr :: AST.Xlong :: nil) AST.Xptr cc_default))
               (snd memcpy_memvals_spec).
+Hypothesis H_memset :
+  external_ok (EF_external "memset"
+                 (mksignature (AST.Xptr :: AST.Xint :: AST.Xlong :: nil) AST.Xptr cc_default))
+              (snd mem_bytes.memset_spec).
 Hypothesis H_secp256k1_memzero_explicit :
   external_ok (EF_external "secp256k1_memzero_explicit"
                  (mksignature (AST.Xptr :: AST.Xlong :: nil) AST.Xvoid cc_default))
               (snd memzero_explicit_spec).
 
 Lemma part_04 :
-  semax_func Vprog Gfull (Genv.globalenv prog_ext) (funs_slice 126 23) (G_slice 126 23).
-Proof using Espec H_memcpy H_secp256k1_memzero_explicit.
+  semax_func Vprog Gfull (Genv.globalenv prog_ext) (funs_slice 128 24) (G_slice 128 24).
+Proof using Espec H_memcpy H_memset H_secp256k1_memzero_explicit.
   part_start.
-  (* secp521r1_scalar_get_bits_limb32 *) part_body verif_scb_get_bits_limb32.body_scalar_get_bits_limb32.
   (* secp521r1_scalar_get_bits_var *) part_body verif_scb_get_bits_var.body_scalar_get_bits_var.
   (* secp521r1_scalar_check_overflow *) part_body verif_scb_check_overflow.body_scalar_check_overflow.
   (* secp521r1_scalar_reduce *) part_body verif_scc_reduce.body_scalar_reduce.
@@ -83,6 +89,8 @@ Proof using Espec H_memcpy H_secp256k1_memzero_explicit.
   (* secp521r1_ge_verify *) part_body verif_gs_basic.body_ge_verify.
   (* secp521r1_gej_verify *) part_body verif_gs_basic.body_gej_verify.
   (* secp521r1_ge_impl_set_gej_zinv *) part_body verif_gs_zinv.body_ge_set_gej_zinv_impl.
+  (* secp521r1_ge_set_gej_zinv *) part_body verif_gs_zinv.body_ge_set_gej_zinv.
+  (* secp521r1_ge_impl_set_xy *) part_body verif_gs_set.body_ge_set_xy_impl.
   apply semax_func_nil.
 Qed.
 

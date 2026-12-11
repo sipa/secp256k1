@@ -1,4 +1,5 @@
 src/precomputed_ecmult.c linguist-generated
 src/precomputed_ecmult_gen.c linguist-generated
 src/secp521r1/precomputed_ecmult.c linguist-generated
+src/secp521r1/precomputed_ecmult_gen.c linguist-generated
 verif/generated/*.v linguist-generated -whitespace
