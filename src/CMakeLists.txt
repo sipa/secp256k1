@@ -14,6 +14,12 @@ set_property(TARGET secp256k1 PROPERTY PUBLIC_HEADER
 
 # Processing must be done in a topological sorting of the dependency graph
 # (dependent module first).
+if(SECP256K1_ENABLE_MODULE_SECP521R1)
+  target_compile_definitions(secp256k1_modules INTERFACE
+    ENABLE_MODULE_SECP521R1=1
+  )
+endif()
+
 if(SECP256K1_ENABLE_MODULE_ELLSWIFT)
   target_compile_definitions(secp256k1_modules INTERFACE
     ENABLE_MODULE_ELLSWIFT=1

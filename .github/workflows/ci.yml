@@ -41,6 +41,7 @@ env:
   MUSIG: 'yes'
   ELLSWIFT: 'yes'
   SILENTPAYMENTS: 'yes'
+  SECP521R1: 'yes'
   ### test options
   SECP256K1_TEST_ITERS: 64
   BENCH: 'yes'
@@ -119,6 +120,7 @@ jobs:
           - env_vars: { MUSIG: 'no' }
           - env_vars: { ELLSWIFT: 'no' }
           - env_vars: { SILENTPAYMENTS: 'no' }
+          - env_vars: { SECP521R1: 'no' }
         cc:
           - 'gcc'
           - 'clang'
