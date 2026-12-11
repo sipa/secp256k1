@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+#### Added
+ - New module `secp521r1` implements Schnorr signatures over the NIST P-521 curve (secp521r1), using field, scalar and group arithmetic that is separate from the secp256k1 code. The module is enabled by default. The signature scheme is the one of the BIP draft "Schnorr Signatures for secp521r1", and uses a fixed-size 131-byte signature encoding. See:
+   - Header file `include/secp256k1_secp521r1.h` which defines the new API. All of its functions and types have names that start with `secp521r1_`.
+   - Usage example `examples/secp521r1.c`.
+   - Configure option `--with-secp521r1-ecmult-window` (`SECP256K1_SECP521R1_ECMULT_WINDOW_SIZE` in CMake) which sets the window size of the module's precomputed tables for verification. It defaults to 14 and is separate from `--with-ecmult-window`, which only applies to the secp256k1 tables.
+
+#### Changed
+ - When the `secp521r1` module is enabled, context objects are larger (see `secp256k1_context_preallocated_size`), and `secp256k1_context_randomize` also randomizes the blinding of secp521r1 secret key operations.
+
 #### Fixed
  - Module `silentpayments`: `secp256k1_silentpayments_sender_create_outputs` and `secp256k1_silentpayments_recipient_prevouts_summary_create` no longer require empty key arrays to be passed as `NULL`. If the corresponding size argument is 0, the array pointer is ignored. This matches the API documentation, which only states that unused arrays *can* be `NULL`, and spares callers from special-casing empty arrays.
  - Module `silentpayments`: `secp256k1_silentpayments_recipient_prevouts_summary_create` and `secp256k1_silentpayments_recipient_scan_outputs` now return 0 when called with no input public keys or no taproot outputs, respectively, instead of treating this as an illegal argument (which by default calls `abort()`). In addition, `secp256k1_silentpayments_recipient_scan_outputs` no longer requires `tx_outputs` and `found_outputs` to be non-`NULL` if `n_tx_outputs` is 0. This matches the API documentation, which states that 0 is returned if the transaction is not a Silent Payments transaction, and allows callers to pass transactions without eligible inputs or without taproot outputs as is.

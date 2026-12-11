@@ -23,6 +23,7 @@ Features:
 * Optional module for ElligatorSwift key exchange according to [BIP-324](https://github.com/bitcoin/bips/blob/master/bip-0324.mediawiki).
 * Optional module for MuSig2 Schnorr multi-signatures according to [BIP-327](https://github.com/bitcoin/bips/blob/master/bip-0327.mediawiki).
 * Optional module for Silent Payments sending and receiving according to [BIP-352](https://github.com/bitcoin/bips/blob/master/bip-0352.mediawiki).
+* Optional module for Schnorr signatures on the NIST P-521 (secp521r1) curve, with 131-byte signatures as specified in the BIP draft "Schnorr Signatures for secp521r1". The field, scalar and group arithmetic of the module and its variable-time multiplication of points have machine-checked proofs, see [verif/README.md](verif/README.md).
 
 Implementation details
 ----------------------
