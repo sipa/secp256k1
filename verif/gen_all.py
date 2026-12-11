@@ -75,12 +75,17 @@ ASSUMED = {
 }
 # Lemmas that have a premise, and the hypothesis of the theorem that provides it.
 PREMISES = {
+    "secp256k1_modinv64_521": "hdivsteps_converge",
 }
 # Premises that are theorems: premise -> (module, theorem). Used if the module exists.
 PROVED_PREMISES = {
+    "hdivsteps_converge": ("cv_converge", "hdivsteps_converge_holds"),
 }
 # The files with shared lists of specifications, and the lists.
 SPEC_LISTS = [
+    ("spec_modinv_inner", "i128s_specs"),
+    ("spec_modinv_inner", "modinv_inner_specs"),
+    ("spec_modinv", "modinv_specs"),
 ]
 # The tactics for what the rule for an external function asks about the type of its result:
 # RET_VALUE if it follows from the result that the specification names (an integer), RET_SEP

@@ -209,6 +209,12 @@ AC_ARG_ENABLE(external_default_callbacks,
 #  *  and auto (the default).
 AC_ARG_WITH([test-override-wide-multiply], [] ,[set_widemul=$withval], [set_widemul=auto])
 
+# Test-only override of the (autodetected by the C code) "ctz" setting.
+# Legal values are:
+#  * debruijn (for the software emulation of counting trailing zero bits),
+#  *  and auto (the default).
+AC_ARG_WITH([test-override-ctz], [] ,[set_ctz=$withval], [set_ctz=auto])
+
 AC_ARG_WITH([asm], [AS_HELP_STRING([--with-asm=x86_64|arm32|no|auto],
 [assembly to use (experimental: arm32) [default=auto]])],[req_asm=$withval], [req_asm=auto])
 
@@ -355,6 +361,18 @@ auto)
   ;;
 *)
   AC_MSG_ERROR([invalid wide multiplication implementation])
+  ;;
+esac
+
+# Select implementation of counting trailing zero bits
+case $set_ctz in
+debruijn)
+  SECP_CONFIG_DEFINES="$SECP_CONFIG_DEFINES -DUSE_FORCE_CTZ_DEBRUIJN=1"
+  ;;
+auto)
+  ;;
+*)
+  AC_MSG_ERROR([invalid implementation of counting trailing zero bits])
   ;;
 esac
 
@@ -517,6 +535,9 @@ echo "  ecmult gen table size   = $set_ecmult_gen_kb KiB"
 # Hide test-only options unless they're used.
 if test x"$set_widemul" != xauto; then
 echo "  wide multiplication     = $set_widemul"
+fi
+if test x"$set_ctz" != xauto; then
+echo "  count trailing zeros    = $set_ctz"
 fi
 echo
 echo "  valgrind                = $enable_valgrind"

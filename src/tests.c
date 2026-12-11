@@ -1297,6 +1297,296 @@ static int coprime(const uint16_t* a, const uint16_t* b) {
     return 1;
 }
 
+/* Compute out = (a*b) mod m; if b=NULL, treat b=1. All numbers are 528 bits wide, represented
+ * as 33 uint16_t's in LE order. m must be nonzero. */
+static void mulmod528(uint16_t* out, const uint16_t* a, const uint16_t* b, const uint16_t* m) {
+    uint16_t mul[66] = {0};
+    uint16_t rem[34] = {0};
+    int i, j;
+
+    if (b) {
+        /* Compute the product of a and b. */
+        for (i = 0; i < 33; ++i) {
+            uint32_t c = 0;
+            for (j = 0; j < 33; ++j) {
+                /* (2^16-1) + (2^16-1) + (2^16-1)^2 = 2^32-1, so this cannot overflow. */
+                c += mul[i + j];
+                c += (uint32_t)a[i] * b[j];
+                mul[i + j] = c & 0xFFFF;
+                c >>= 16;
+            }
+            mul[i + 33] = c;
+        }
+    } else {
+        memcpy(mul, a, 66);
+    }
+
+    /* Long division, one bit at a time: shift the bits of mul into rem from the top, and
+     * subtract m from rem whenever that does not make it negative. */
+    for (i = 66 * 16 - 1; i >= 0; --i) {
+        uint16_t sub[34];
+        uint32_t c = (mul[i >> 4] >> (i & 15)) & 1;
+        int32_t cs = 0;
+        for (j = 0; j < 34; ++j) {
+            c += (uint32_t)rem[j] << 1;
+            rem[j] = c & 0xFFFF;
+            c >>= 16;
+        }
+        for (j = 0; j < 34; ++j) {
+            cs += rem[j];
+            if (j < 33) cs -= m[j];
+            sub[j] = cs & 0xFFFF;
+            cs >>= 16;
+        }
+        if (cs == 0) memcpy(rem, sub, sizeof(rem));
+    }
+    CHECK(rem[33] == 0);
+    memcpy(out, rem, 66);
+}
+
+/* Convert a 528-bit number represented as 33 uint16_t's to 9-limb signed62 notation. */
+static void uint16_to_signed62_521(secp256k1_modinv64_521_signed62* out, const uint16_t* in) {
+    int i;
+    memset(out->v, 0, sizeof(out->v));
+    for (i = 0; i < 528; ++i) {
+        out->v[i / 62] |= (int64_t)(((in[i >> 4]) >> (i & 15)) & 1) << (i % 62);
+    }
+}
+
+/* Convert a 528-bit number in 9-limb signed62 notation to a representation as 33 uint16_t's. */
+static void signed62_521_to_uint16(uint16_t* out, const secp256k1_modinv64_521_signed62* in) {
+    int i;
+    memset(out, 0, 66);
+    for (i = 0; i < 528; ++i) {
+        out[i >> 4] |= (((in->v[i / 62]) >> (i % 62)) & 1) << (i & 15);
+    }
+}
+
+/* Randomly mutate the sign of limbs in 9-limb signed62 representation, without changing the value. */
+static void mutate_sign_signed62_521(secp256k1_modinv64_521_signed62* x) {
+    static const int64_t M62 = (int64_t)(UINT64_MAX >> 2);
+    int i;
+    for (i = 0; i < 16; ++i) {
+        int pos = testrand_bits(3);
+        if (x->v[pos] > 0 && x->v[pos + 1] < M62) {
+            x->v[pos] -= (M62 + 1);
+            x->v[pos + 1] += 1;
+        } else if (x->v[pos] < 0 && x->v[pos + 1] > -M62) {
+            x->v[pos] += (M62 + 1);
+            x->v[pos + 1] -= 1;
+        }
+    }
+}
+
+/* Test secp256k1_modinv64_521{_var}, using inputs in 16-bit limb format, and returning inverse. */
+static void test_modinv64_521_uint16(uint16_t* out, const uint16_t* in, const uint16_t* mod) {
+    static const int64_t M62 = (int64_t)(UINT64_MAX >> 2);
+    uint16_t tmp[33];
+    secp256k1_modinv64_521_signed62 x, x0;
+    secp256k1_modinv64_521_modinfo m;
+    int i, vartime, nonzero = 0;
+
+    uint16_to_signed62_521(&x0, in);
+    for (i = 0; i < 9; ++i) nonzero |= x0.v[i] != 0;
+    uint16_to_signed62_521(&m.modulus, mod);
+
+    /* compute 1/modulus mod 2^62 */
+    m.modulus_inv62 = modinv2p64(m.modulus.v[0]) & M62;
+    CHECK(((m.modulus_inv62 * m.modulus.v[0]) & M62) == 1);
+
+    mutate_sign_signed62_521(&m.modulus);
+    for (vartime = 0; vartime < 2; ++vartime) {
+        /* compute inverse, starting from a representation with randomly mutated limb signs */
+        x = x0;
+        mutate_sign_signed62_521(&x);
+        (vartime ? secp256k1_modinv64_521_var : secp256k1_modinv64_521)(&x, &m);
+
+        /* produce output */
+        for (i = 0; i < 9; ++i) CHECK(x.v[i] >= 0 && x.v[i] <= M62);
+        signed62_521_to_uint16(out, &x);
+
+        /* check if the inverse times the input is 1 (mod m), unless x is 0. */
+        mulmod528(tmp, out, in, mod);
+        CHECK(tmp[0] == nonzero);
+        for (i = 1; i < 33; ++i) CHECK(tmp[i] == 0);
+
+        /* invert again */
+        (vartime ? secp256k1_modinv64_521_var : secp256k1_modinv64_521)(&x, &m);
+
+        /* check if the result is equal to the input */
+        signed62_521_to_uint16(tmp, &x);
+        for (i = 0; i < 33; ++i) CHECK(tmp[i] == in[i]);
+    }
+}
+
+/* test if 528-bit a and b are coprime; b must be odd */
+static int coprime528(const uint16_t* a, const uint16_t* b) {
+    uint16_t x[33], y[33];
+    int i;
+    memcpy(x, a, 66);
+    memcpy(y, b, 66);
+    CHECK(y[0] & 1);
+
+    /* binary gcd loop: y is always odd; while x!=0, make x odd and replace (x,y) by
+     * (|x-y|, min(x,y)), which makes x even again. */
+    while (1) {
+        int iszero = 1, cmp = 0;
+        int32_t cs = 0;
+        for (i = 0; i < 33; ++i) iszero &= x[i] == 0;
+        if (iszero) break;
+        while (!(x[0] & 1)) {
+            for (i = 0; i < 33; ++i) {
+                x[i] = (x[i] >> 1) | (i < 32 ? (x[i + 1] & 1) << 15 : 0);
+            }
+        }
+        for (i = 32; i >= 0 && cmp == 0; --i) {
+            cmp = (x[i] > y[i]) - (x[i] < y[i]);
+        }
+        if (cmp < 0) {
+            uint16_t t[33];
+            memcpy(t, x, 66);
+            memcpy(x, y, 66);
+            memcpy(y, t, 66);
+        }
+        for (i = 0; i < 33; ++i) {
+            cs += x[i];
+            cs -= y[i];
+            x[i] = cs & 0xFFFF;
+            cs >>= 16;
+        }
+        CHECK(cs == 0);
+    }
+
+    /* return whether y=1 */
+    if (y[0] != 1) return 0;
+    for (i = 1; i < 33; ++i) {
+        if (y[i] != 0) return 0;
+    }
+    return 1;
+}
+
+/* Subtract 528-bit b from 528-bit a; a must not be smaller than b. */
+static void sub528(uint16_t* out, const uint16_t* a, const uint16_t* b) {
+    int32_t cs = 0;
+    int i;
+    for (i = 0; i < 33; ++i) {
+        cs += a[i];
+        cs -= b[i];
+        out[i] = cs & 0xFFFF;
+        cs >>= 16;
+    }
+    CHECK(cs == 0);
+}
+
+static void run_modinv64_521_tests(void) {
+    /* Two 521-bit primes: the field size and the group order of secp521r1. */
+    static const uint16_t PRIMES[2][33] = {
+        {0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff,
+         0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff,
+         0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff,
+         0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff,
+         0x01ff},
+        {0x6409, 0x9138, 0xb71e, 0xbb6f, 0x47ae, 0x899c, 0xc9b8, 0x3bb5,
+         0xa5d0, 0xf709, 0x0148, 0x7fcc, 0x966b, 0xbf2f, 0x8783, 0x5186,
+         0xfffa, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff,
+         0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff,
+         0x01ff}
+    };
+    /* A known inverse modulo the first prime: 1/3 = (2^522 - 1)/3. */
+    static const uint16_t INV3[33] = {
+        0x5555, 0x5555, 0x5555, 0x5555, 0x5555, 0x5555, 0x5555, 0x5555,
+        0x5555, 0x5555, 0x5555, 0x5555, 0x5555, 0x5555, 0x5555, 0x5555,
+        0x5555, 0x5555, 0x5555, 0x5555, 0x5555, 0x5555, 0x5555, 0x5555,
+        0x5555, 0x5555, 0x5555, 0x5555, 0x5555, 0x5555, 0x5555, 0x5555,
+        0x0155
+    };
+    /* A modulus and an input that need 1192 divsteps starting with delta=1/2. This is more than
+     * 19*61, so all 20 batches of secp256k1_modinv64_521 are needed. */
+    static const uint16_t HARD[2][33] = {
+        {0x7da3, 0x753d, 0x30ec, 0x6a61, 0xe7a0, 0x6239, 0x672e, 0x88ca,
+         0x3c20, 0x1fc1, 0xa72f, 0x40fb, 0xfe19, 0x9f5f, 0x5239, 0x86dc,
+         0x4211, 0x3f81, 0x77eb, 0x74d6, 0x2415, 0x1515, 0xf910, 0x13f2,
+         0xfa03, 0xb8b7, 0xd52e, 0x967d, 0xc921, 0xf4f6, 0x95b7, 0x26f1,
+         0x01fd},
+        {0xeaae, 0x7a27, 0x8aaa, 0x80e8, 0xffe9, 0x90c6, 0x7a75, 0xb74e,
+         0x23b6, 0x25e6, 0xc1f0, 0x5921, 0x464c, 0xb38c, 0x6e21, 0x922e,
+         0x97f2, 0xb3e9, 0xc319, 0x5ccb, 0xd456, 0xab92, 0x0373, 0xcecd,
+         0x8027, 0xb8c7, 0x32ae, 0x923f, 0x0c15, 0x496c, 0xbb5d, 0xab56,
+         0x01ea}
+    };
+    static const uint16_t ZERO[33] = {0};
+    uint16_t xd[33];  /* the number to be inverted */
+    uint16_t md[33];  /* the modulus (odd, in range [3,2^521)) */
+    uint16_t id[33];  /* the inverse of xd mod md */
+    uint16_t pow[33], one[33] = {1};
+    int i, j, k, ok;
+
+    /* Test a known input/output */
+    memset(xd, 0, sizeof(xd));
+    xd[0] = 3;
+    test_modinv64_521_uint16(id, xd, PRIMES[0]);
+    for (j = 0; j < 33; ++j) CHECK(id[j] == INV3[j]);
+    test_modinv64_521_uint16(id, INV3, PRIMES[0]);
+    for (j = 0; j < 33; ++j) CHECK(id[j] == xd[j]);
+
+    /* Test an input that needs close to the maximum number of divsteps. */
+    test_modinv64_521_uint16(id, HARD[1], HARD[0]);
+
+    /* Test edge cases for the two prime moduli. */
+    for (i = 0; i < 2; ++i) {
+        const uint16_t* prime = PRIMES[i];
+        /* 0, 1, 2, p-1, p-2, (p+1)/2 */
+        test_modinv64_521_uint16(id, ZERO, prime);
+        for (j = 0; j < 33; ++j) CHECK(id[j] == 0);
+        test_modinv64_521_uint16(id, one, prime);
+        for (j = 0; j < 33; ++j) CHECK(id[j] == one[j]);
+        memset(xd, 0, sizeof(xd));
+        xd[0] = 2;
+        test_modinv64_521_uint16(id, xd, prime);
+        test_modinv64_521_uint16(xd, id, prime);
+        CHECK(xd[0] == 2);
+        sub528(xd, prime, one);
+        test_modinv64_521_uint16(id, xd, prime);
+        for (j = 0; j < 33; ++j) CHECK(id[j] == xd[j]);
+        sub528(xd, xd, one);
+        test_modinv64_521_uint16(id, xd, prime);
+        /* 2^k, 2^k-1, p-2^k */
+        for (k = 1; k <= 520; ++k) {
+            memset(pow, 0, sizeof(pow));
+            pow[k >> 4] = 1 << (k & 15);
+            test_modinv64_521_uint16(id, pow, prime);
+            sub528(xd, pow, one);
+            test_modinv64_521_uint16(id, xd, prime);
+            sub528(xd, prime, pow);
+            test_modinv64_521_uint16(id, xd, prime);
+        }
+    }
+
+    for (i = 0; i < 25 * COUNT; ++i) {
+        /* generate random xd and md, so that md is odd, 2<md<2^521, xd<md, and gcd(xd,md)=1 */
+        do {
+            /* generate random xd and md (with many subsequent 0s and 1s) */
+            testrand_bytes_test((unsigned char*)xd, sizeof(xd));
+            testrand_bytes_test((unsigned char*)md, sizeof(md));
+            /* In half of the cases, use one of the primes above as modulus. */
+            if (testrand_bits(1)) memcpy(md, PRIMES[testrand_bits(1)], sizeof(md));
+            md[0] |= 1; /* modulus must be odd */
+            md[32] &= 0x1ff; /* modulus must be below 2^521 */
+            /* If modulus is 1, find another one. */
+            ok = md[0] != 1;
+            for (j = 1; j < 33; ++j) ok |= md[j] != 0;
+            if (ok) mulmod528(xd, xd, NULL, md); /* Make xd = xd mod md */
+        } while (!(ok && coprime528(xd, md)));
+
+        test_modinv64_521_uint16(id, xd, md);
+
+        /* In a few cases, also test with input=0 */
+        if (i < COUNT) {
+            test_modinv64_521_uint16(id, ZERO, md);
+        }
+    }
+}
+
 static void run_modinv_tests(void) {
     /* Fixed test cases. Each tuple is (input, modulus, output), each as 16x16 bits in LE order. */
     static const uint16_t CASES[][3][16] = {
@@ -8234,6 +8524,7 @@ static const struct tf_test_entry tests_integer[] = {
     CASE(int128_tests),
     CASE(ctz_tests),
     CASE(modinv_tests),
+    CASE(modinv64_521_tests),
     CASE(inverse_tests),
 };
 

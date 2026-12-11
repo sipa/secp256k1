@@ -1,13 +1,20 @@
 # Machine-checked proofs
 
-This directory is for proofs, checked by Rocq, that C functions of this library do what their
-specifications say. It has no proofs yet, only the scripts that build and check them. What
-follows says how they work: the file `fe_ge.c` and the directory `generated` that it names do
-not exist yet.
+This directory has proofs, checked by Rocq, that C functions of this library do what their
+specifications here say:
+
+- the modular inverse for moduli of up to 521 bits (`secp256k1_modinv64_521` and
+  `secp256k1_modinv64_521_var` of `src/modinv64_impl.h`, and what they call);
+- the functions below these that they use: functions of the emulated 128-bit integers
+  (`src/int128_struct_impl.h`), and `secp256k1_ctz64_var` with its software emulation
+  `secp256k1_ctz64_var_debruijn` of `src/util.h`.
 
 The tools are CompCert's `clightgen`, which translates the C code into a Rocq term, and
 Verifiable C (VST), a program logic for that term which is itself proved sound in Rocq with
 respect to CompCert's semantics of C.
+
+`generated/FUNCTIONS.md` lists every function of the program that is verified, with its status,
+specification and lemma, and what is assumed.
 
 ## Is the code still the code of the proofs?
 
@@ -38,6 +45,15 @@ call. The script then lists it as new, and it needs a specification and a lemma:
 them, `generated/FUNCTIONS.md` says "no specification" for it, and the proof of a function that
 calls it fails.
 
+Two properties of the C code are there for the proofs, and differ from the code for secp256k1:
+
+- The structures that the proofs name have tags (`typedef struct secp256k1_uint128 { ... }
+  secp256k1_uint128;`). `clightgen` numbers a structure without a tag by its position in the
+  translation unit, system headers included, so that its name changes with every declaration
+  before it.
+- Structures are copied by functions (`secp256k1_modinv64_521_signed62_copy`) and not by
+  assignments, for which Verifiable C has no rule.
+
 ## What is proved
 
 `generated/all_correct.v` (written by `gen_all.py`) ends in
@@ -45,16 +61,16 @@ calls it fails.
     Theorem all_correct :
       semax_func Vprog Gfull (Genv.globalenv prog_ext) (prog_funct prog_ext) Gfull.
 
-with hypotheses, which are everything that is assumed about code; `Check @all_correct` at the
-end of the file prints the statement with them. `all_correct_ext` is the same statement without
-hypotheses, for the external specification of Verifiable C in which the external functions of
-the hypotheses are, by definition, specified by their specifications (`Espec_ext`). It shows
-that the hypotheses do not contradict each other; it does not show that the real functions
-satisfy them.
+`Check @all_correct` at the end of the file prints the statement. Its hypotheses would be
+everything that is assumed about code, one for every function that is taken as an external
+function with a specification, and it has none: nothing is assumed about code ("Assumptions"
+below). `all_correct_ext` is the same statement for the external specification of Verifiable C
+that is made of the specifications of such functions (`Espec_ext`).
 
 `prog_ext` is the program: `prog` of `generated/fe_ge.v`, in which the functions that are not
 verified are external functions, that is, their definitions are replaced by declarations of the
-same type (`prog_ext_defs` states this, and that nothing else differs). `Gfull` gives a
+same type (`prog_ext_defs` states this, and that nothing else differs). There is no such
+function here, so `prog_ext` has the definitions of `prog`. `Gfull` gives a
 specification to each function: the ones listed in `generated/FUNCTIONS.md`, and one that cannot
 be used (its precondition is false) for the other external functions, which are the builtin
 functions of the compiler. No function of `prog_ext` calls one of those.
@@ -81,9 +97,108 @@ proved against. It does so in parts, which are compiled at the same time, all in
 same statement for the functions of one slice of the program (`funs_slice`, `G_slice`), and
 `all_correct.v` joins the slices with the rule `semax_func_app` of Verifiable C.
 
+### What the specifications say
+
+`make specs` prints the specifications themselves, and nothing else (see "Building"). In short:
+
+- Modular inverse (`spec_modinv.v`): the result is the inverse modulo the modulus, in [0,
+  modulus), and 0 for 0. `spec_modinv_inner.v` and `divstep.v` have the specifications of the
+  functions inside it, in terms of the "divsteps" of the safegcd algorithm. The constant-time
+  inverse does a fixed number of divsteps, 1220. That this suffices for 521 bits
+  (`hdivsteps_converge` in `divstep.v`) is proved in `cv_converge.v`, by a computation inside
+  Rocq that follows an over-approximation of all reachable (f, g) by convex polygons
+  (`cv_hull.v`, `cv_check.v`). The proof of the variable-time inverse needs no such bound. That
+  inverse counts trailing zero bits with `secp256k1_ctz64_var`, whose result for a nonzero x is
+  the n for which 2^n divides x and x / 2^n is odd; `ctz_lemmas.v` has why the table lookup of
+  `secp256k1_ctz64_var_debruijn` finds it.
+- 128-bit integers (`spec_modinv_inner.v`): the functions of the emulated type compute the
+  unsigned or signed 128-bit operations.
+
+## Assumptions
+
+`all_correct` has no hypotheses: no function of this program is taken as an external function,
+and none calls a function of the C library. The result rests on:
+
+- Rocq's kernel, and the axioms that VST and CompCert use: functional and propositional
+  extensionality, excluded middle, extensionality of sets (`Ensembles`), `eq_rect_eq` (of
+  `Eqdep`), and two axioms of the real numbers of the standard library. `Print Assumptions
+  all_correct_ext` at the end of `generated/all_correct.v` lists them. The mathematics
+  (`cv_converge.v`) uses no axiom.
+- The specifications themselves, and the definitions that they use (`Word.v`, `divstep.v`): the
+  proofs show that the code agrees with them, not that they are what one wants. They are meant
+  to be read.
+- CompCert's semantics of C, and `clightgen` (which is not verified: the proofs are about its
+  output `generated/fe_ge.v`). CompCert's correctness proof, which is about complete programs
+  too, carries what holds of the Clight program to the machine code that CompCert produces; for
+  any other compiler it is an assumption that the compiler implements a semantics that agrees
+  with CompCert's on this code.
+
+The table of `secp256k1_ctz64_var_debruijn` (`src/util.h`) is a constant that appears in the
+specifications as a precondition, `ctz64_table_at gv`, for every function that reaches the
+inverse in variable time.
+
+## The program that is verified
+
+`fe_ge.c` includes the headers of the library as a build without `VERIFY` does, and
+`generated/fe_ge.v` is the output of `clightgen -normalize` for it. What differs from how GCC or
+Clang compile the same code:
+
+- the 128-bit integers are the emulated ones (`fe_ge.c` defines
+  `USE_FORCE_WIDEMUL_INT128_STRUCT`, as the option
+  `--with-test-override-wide-multiply=int128_struct` of `configure` does). A build for a
+  compiler that has `__int128` takes the functions of `src/int128_native_impl.h` instead, which
+  are not covered: the proofs are about the library in the configuration with the emulated type;
+- trailing zero bits are counted by the software emulation, `secp256k1_ctz64_var_debruijn`
+  (`fe_ge.c` defines `USE_FORCE_CTZ_DEBRUIJN`, as the option `--with-test-override-ctz=debruijn`
+  of `configure` does). Without it `secp256k1_ctz64_var` calls a builtin function of the
+  compiler where there is one (`__builtin_ctzl` with GCC and Clang), which is not covered:
+  Verifiable C has no means to give a specification to a builtin function. Only the inverse in
+  variable time counts trailing zero bits;
+- `ASSERT_INT_CONST_AND_DO(expr, stmt)` is just `stmt` (`fe_ge.c` explains why);
+- CompCert's preprocessor does not define `__GNUC__`, so `util.h` takes its portable variants.
+
+The first two are configurations of the library that its tests can run. To test the code that
+is verified in these respects, build the library with both overrides:
+
+    ./configure --with-test-override-wide-multiply=int128_struct --with-test-override-ctz=debruijn
+    make check
+
+(with CMake: `-DSECP256K1_TEST_OVERRIDE_WIDE_MULTIPLY=int128_struct` and
+`-DSECP256K1_TEST_OVERRIDE_CTZ=debruijn`). The CI has jobs with both overrides
+(`WIDEMUL: 'int128_struct', CTZ: 'debruijn'` in `.github/workflows/ci.yml`).
+
+The proofs are for 64-bit x86 as CompCert models it (`int` 32 bits, `long` and pointers 64 bits,
+little endian). The checks of a `VERIFY` build (`VERIFY_CHECK`) are not part of the program; the
+rules that they check are in the specifications instead, as preconditions and postconditions
+(the list of differences below has the exceptions).
+
+## Not covered
+
+- A statement about the executions of a complete program (see "What is proved").
+- Termination, as said above.
+- Constant-time behaviour, and everything else that is not about values and memory safety.
+- The `VERIFY` build, the build with native 128-bit integers, and compilers other than CompCert.
+
+### Where a specification says less, or more, than the header
+
+- `secp256k1_modinv64_521_update_fg_62` and `_var`: that the limbs of the result are in range
+  has the precondition that the new values of f and g are, which the callers have from the
+  bounds on divsteps.
+- `i128_rshift` takes a shift below 128 (the code has a `VERIFY_CHECK` for it; `int128.h` does
+  not say it). `i128_to_i64` accepts any value (the code has a `VERIFY_CHECK` against the
+  others).
+
 ## Files
 
+- `fe_ge.c`: the program, as a file that includes the code of the library.
 - `check.sh`: compares the C code with its translation in `generated/` (see above).
+- `base.v`: the types of the program and tactics. `spec_*.v`, `*_spec.v`: specifications (a few
+  are in the file of their proof; `generated/FUNCTIONS.md` says where each one is).
+- `verif_*.v`: one lemma `body_...` per C function. `*_lemmas.v`, `*_model.v`, `*_base.v`,
+  `*_tac.v` and the like: what they need. The prefixes: `mi1`..`mi8` modular inverse.
+- `ctz_lemmas.v`, `verif_ctz.v`: counting trailing zero bits (`secp256k1_ctz64_var` and its
+  software emulation).
+- The mathematics that the specifications use: `Word.v`, `Fe.v`, `divstep.v`, `cv_*.v`.
 - `gen_all.py`: writes the theorem that combines everything, and the list of the functions
   (`make theorem`), and prints the specifications (`make specs`).
 - `generated/`: the files that tools wrote, and no others. They are not edited by hand.
@@ -100,6 +215,8 @@ VST 2.17 and Coqprime, for instance from opam: `opam install coq-compcert coq-vs
     make theorem    # writes the files of gen_all.py again
     make specs      # prints the specifications of the functions; needs only Python
     make clean
+
+The long files: `cv_converge.v` takes 18 minutes (one computation).
 
 `gen_all.py` finds the lemmas `body_...` in the files `verif_*.v` by their text (its first
 comment says which forms it knows). If a function has a specification in one of the shared lists
@@ -120,8 +237,10 @@ with the comment before it, after a line with the C function, its status and the
 specs FUNCS="secp256k1_modinv64_521 secp256k1_i128_*"` prints those of the named functions only:
 C names or names of specifications, in which `*` stands for any text and `?` for any character.
 The script takes the text from the files, as it does for the theorem, so nothing has to be
-compiled. The predicates and functions that the specifications are written with are defined in
-the same files and in the files that they import; the output does not have them.
+compiled. What Rocq has for a specification is what `Print` shows for its name, in a file that
+imports `fv521.base` and the file of the specification. The predicates and functions that the
+specifications are written with are defined in the same files and in the files that they import;
+the output does not have them.
 
 `clightgen` writes its output again even when nothing changed, and `make` would then compile
 everything again. `./check.sh` does not touch the files, and `./check.sh --update` only writes a

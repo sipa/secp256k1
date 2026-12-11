@@ -29,6 +29,7 @@ env:
   ECMULTGENKB: 86
   ASM: 'no'
   WIDEMUL: 'auto'
+  CTZ: 'auto'
   WITH_VALGRIND: 'yes'
   EXTRAFLAGS:
   ### secp256k1 modules
@@ -102,6 +103,7 @@ jobs:
           - env_vars: { WIDEMUL: 'int64' }
           - env_vars: { WIDEMUL: 'int128' }
           - env_vars: { WIDEMUL: 'int128_struct' }
+          - env_vars: { WIDEMUL: 'int128_struct', CTZ: 'debruijn' }
           - env_vars: { WIDEMUL: 'int128', ASM: 'x86_64' }
           - env_vars: { CTIMETESTS: 'no', CPPFLAGS: '-DVERIFY' }
           - env_vars: { BUILD: 'distcheck', WITH_VALGRIND: 'no', CTIMETESTS: 'no', BENCH: 'no' }
@@ -336,6 +338,7 @@ jobs:
           - env_vars: { CC: 'i686-linux-gnu-gcc', HOST: 'i686-linux-gnu', ASM: 'auto' }
           - env_vars: { CC: 'clang',                                      ASM: 'no', ECMULTGENKB: 2, ECMULTWINDOW: 2 }
           - env_vars: { CC: 'i686-linux-gnu-gcc', HOST: 'i686-linux-gnu', ASM: 'no', ECMULTGENKB: 2, ECMULTWINDOW: 2 }
+          - env_vars: { CC: 'clang',                                      ASM: 'no', WIDEMUL: 'int128_struct', CTZ: 'debruijn' }
 
     env:
       CTIMETESTS: 'no'
