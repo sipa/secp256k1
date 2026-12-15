@@ -36,3 +36,7 @@ endif()
 if(SECP256K1_ENABLE_MODULE_SILENTPAYMENTS)
   add_example(silentpayments)
 endif()
+
+if(SECP256K1_ENABLE_MODULE_SECP521R1)
+  add_example(secp521r1)
+endif()

@@ -221,6 +221,17 @@ silentpayments_example_LDFLAGS += -lbcrypt
 endif
 TESTS += silentpayments_example
 endif
+if ENABLE_MODULE_SECP521R1
+noinst_PROGRAMS += secp521r1_example
+secp521r1_example_SOURCES = examples/secp521r1.c
+secp521r1_example_CPPFLAGS = -I$(top_srcdir)/include -DSECP256K1_STATIC
+secp521r1_example_LDADD = libsecp256k1.la
+secp521r1_example_LDFLAGS = -static
+if BUILD_WINDOWS
+secp521r1_example_LDFLAGS += -lbcrypt
+endif
+TESTS += secp521r1_example
+endif
 endif
 
 ### Precomputed tables
