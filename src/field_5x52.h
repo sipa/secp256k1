@@ -11,7 +11,7 @@
 
 /** This field implementation represents the value as 5 uint64_t limbs in base
  *  2^52. */
-typedef struct {
+typedef struct secp256k1_fe {
    /* A field element f represents the sum(i=0..4, f.n[i] << (i*52)) mod p,
     * where p is the field modulus, 2^256 - 2^32 - 977.
     *

@@ -115,7 +115,7 @@
 #  pragma message DEBUG_CONFIG_DEF(COMB_SPACING)
 #endif
 
-typedef struct {
+typedef struct secp256k1_ecmult_gen_context {
     /* Whether the context has been built. */
     int built;
 

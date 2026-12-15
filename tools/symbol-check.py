@@ -42,7 +42,8 @@ def grep_expected_symbols() -> list[str]:
         encoding="utf-8"
     )
     lines = grep_output.split("\n")
-    pattern = re.compile(r'\bsecp256k1_\w+')
+    # The functions of the secp521r1 module are prefixed with the name of their curve.
+    pattern = re.compile(r'\bsecp(?:256k1|521r1)_\w+')
     exported: list[str] = [pattern.findall(line)[-1] for line in lines if line.strip()]
     return exported
 

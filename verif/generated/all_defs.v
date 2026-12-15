@@ -22,6 +22,8 @@ Require Import fv521.spec_scalar.
 Require Import fv521.spec_ecmult.
 Require Import fv521.spec_rotr32.
 Require Import fv521.spec_ecmult_gen.
+Require Import fv521.spec_hash.
+Require Import fv521.spec_schnorr.
 Require Import fv521.by_memvals.
 Require Import fv521.mem_bytes.
 Require fv521.i128_spec.
@@ -245,7 +247,17 @@ Definition global_definitions_ext : list (ident * globdef Clight.fundef type) :=
    Gfun(Ctypes.External (EF_runtime "__compcert_i64_umulh"
                    (mksignature (AST.Xlong :: AST.Xlong :: nil) AST.Xlong
                      cc_default)) (tulong :: tulong :: nil) tulong
-     cc_default)) ::
+     cc_default)) :: (___stringlit_4, Gvar v___stringlit_4) ::
+ (___stringlit_10, Gvar v___stringlit_10) ::
+ (___stringlit_8, Gvar v___stringlit_8) ::
+ (___stringlit_9, Gvar v___stringlit_9) ::
+ (___stringlit_3, Gvar v___stringlit_3) ::
+ (___stringlit_1, Gvar v___stringlit_1) ::
+ (___stringlit_6, Gvar v___stringlit_6) ::
+ (___stringlit_5, Gvar v___stringlit_5) ::
+ (___stringlit_11, Gvar v___stringlit_11) ::
+ (___stringlit_2, Gvar v___stringlit_2) ::
+ (___stringlit_7, Gvar v___stringlit_7) ::
  (___builtin_ais_annot,
    Gfun(Ctypes.External (EF_builtin "__builtin_ais_annot"
                    (mksignature (AST.Xptr :: nil) AST.Xvoid
@@ -433,6 +445,8 @@ Definition global_definitions_ext : list (ident * globdef Clight.fundef type) :=
                    (mksignature (AST.Xptr :: AST.Xint :: AST.Xlong :: nil)
                      AST.Xptr cc_default))
      ((tptr tvoid) :: tint :: tulong :: nil) (tptr tvoid) cc_default)) ::
+ (_secp256k1_callback_call, Gfun(Ctypes.Internal f_secp256k1_callback_call)) ::
+ (_secp256k1_memczero, Gfun(Ctypes.Internal f_secp256k1_memczero)) ::
  (_secp256k1_memzero_explicit,
    Gfun(Ctypes.External (EF_external "secp256k1_memzero_explicit"
                    (mksignature (AST.Xptr :: AST.Xlong :: nil) AST.Xvoid cc_default))
@@ -441,6 +455,8 @@ Definition global_definitions_ext : list (ident * globdef Clight.fundef type) :=
  (_debruijn, Gvar v_debruijn) ::
  (_secp256k1_ctz64_var_debruijn, Gfun(Ctypes.Internal f_secp256k1_ctz64_var_debruijn)) ::
  (_secp256k1_ctz64_var, Gfun(Ctypes.Internal f_secp256k1_ctz64_var)) ::
+ (_secp256k1_read_be32, Gfun(Ctypes.Internal f_secp256k1_read_be32)) ::
+ (_secp256k1_write_be32, Gfun(Ctypes.Internal f_secp256k1_write_be32)) ::
  (_secp256k1_read_be64, Gfun(Ctypes.Internal f_secp256k1_read_be64)) ::
  (_secp256k1_write_be64, Gfun(Ctypes.Internal f_secp256k1_write_be64)) ::
  (_secp256k1_rotr32, Gfun(Ctypes.Internal f_secp256k1_rotr32)) ::
@@ -528,9 +544,11 @@ Definition global_definitions_ext : list (ident * globdef Clight.fundef type) :=
  (_secp521r1_scalar_split_261, Gfun(Ctypes.Internal f_secp521r1_scalar_split_261)) ::
  (_secp521r1_scalar_eq, Gfun(Ctypes.Internal f_secp521r1_scalar_eq)) ::
  (_secp521r1_scalar_cmov, Gfun(Ctypes.Internal f_secp521r1_scalar_cmov)) ::
+ (_secp521r1_scalar_one, Gvar v_secp521r1_scalar_one) ::
  (_secp521r1_scalar_clear, Gfun(Ctypes.Internal f_secp521r1_scalar_clear)) ::
  (_secp521r1_scalar_set_b66_seckey, Gfun(Ctypes.Internal f_secp521r1_scalar_set_b66_seckey)) ::
  (_secp521r1_scalar_verify, Gfun(Ctypes.Internal f_secp521r1_scalar_verify)) ::
+ (_secp521r1_ge_const_g, Gvar v_secp521r1_ge_const_g) ::
  (_secp521r1_fe_const_b, Gvar v_secp521r1_fe_const_b) ::
  (_secp521r1_ge_verify, Gfun(Ctypes.Internal f_secp521r1_ge_verify)) ::
  (_secp521r1_gej_verify, Gfun(Ctypes.Internal f_secp521r1_gej_verify)) ::
@@ -602,10 +620,49 @@ Definition global_definitions_ext : list (ident * globdef Clight.fundef type) :=
  (_secp521r1_ecmult_wnaf_small, Gfun(Ctypes.Internal f_secp521r1_ecmult_wnaf_small)) ::
  (_secp521r1_ecmult_strauss_wnaf, Gfun(Ctypes.Internal f_secp521r1_ecmult_strauss_wnaf)) ::
  (_secp521r1_ecmult, Gfun(Ctypes.Internal f_secp521r1_ecmult)) ::
+ (_secp256k1_sha256_initialize, Gfun(Ctypes.Internal f_secp256k1_sha256_initialize)) ::
+ (_secp256k1_sha256_transform_impl, Gfun(Ctypes.Internal f_secp256k1_sha256_transform_impl)) ::
+ (_secp256k1_sha256_transform, Gfun(Ctypes.Internal f_secp256k1_sha256_transform)) ::
+ (_secp256k1_sha256_write, Gfun(Ctypes.Internal f_secp256k1_sha256_write)) ::
+ (_pad, Gvar v_pad) ::
+ (_secp256k1_sha256_finalize, Gfun(Ctypes.Internal f_secp256k1_sha256_finalize)) ::
+ (_secp256k1_sha256_initialize_tagged, Gfun(Ctypes.Internal f_secp256k1_sha256_initialize_tagged)) ::
+ (_secp256k1_sha256_clear, Gfun(Ctypes.Internal f_secp256k1_sha256_clear)) ::
  (_secp521r1_ecmult_gen_prec_table, Gvar v_secp521r1_ecmult_gen_prec_table) ::
  (_secp521r1_ecmult_gen_context_is_built, Gfun(Ctypes.Internal f_secp521r1_ecmult_gen_context_is_built)) ::
  (_secp521r1_ecmult_gen_gej, Gfun(Ctypes.Internal f_secp521r1_ecmult_gen_gej)) ::
  (_secp521r1_ecmult_gen_ge, Gfun(Ctypes.Internal f_secp521r1_ecmult_gen_ge)) ::
+ (_secp256k1_declassify, Gfun(Ctypes.Internal f_secp256k1_declassify)) ::
+ (_secp521r1_pubkey_load, Gfun(Ctypes.Internal f_secp521r1_pubkey_load)) ::
+ (_secp521r1_pubkey_save, Gfun(Ctypes.Internal f_secp521r1_pubkey_save)) ::
+ (_secp521r1_seckey_parse, Gfun(Ctypes.Internal f_secp521r1_seckey_parse)) ::
+ (_secp521r1_seckey_serialize, Gfun(Ctypes.Internal f_secp521r1_seckey_serialize)) ::
+ (_secp521r1_ec_seckey_verify, Gfun(Ctypes.Internal f_secp521r1_ec_seckey_verify)) ::
+ (_secp521r1_ec_pubkey_create_helper, Gfun(Ctypes.Internal f_secp521r1_ec_pubkey_create_helper)) ::
+ (_secp521r1_schnorrsig_tag_aux, Gvar v_secp521r1_schnorrsig_tag_aux) ::
+ (_secp521r1_schnorrsig_tag_nonce, Gvar v_secp521r1_schnorrsig_tag_nonce) ::
+ (_secp521r1_schnorrsig_tag_challenge, Gvar v_secp521r1_schnorrsig_tag_challenge) ::
+ (_secp521r1_sha256_copy, Gfun(Ctypes.Internal f_secp521r1_sha256_copy)) ::
+ (_secp521r1_xsha256_finalize, Gfun(Ctypes.Internal f_secp521r1_xsha256_finalize)) ::
+ (_zero_aux, Gvar v_zero_aux) ::
+ (_secp521r1_nonce_derive, Gfun(Ctypes.Internal f_secp521r1_nonce_derive)) ::
+ (_secp521r1_scalar_set_b32, Gfun(Ctypes.Internal f_secp521r1_scalar_set_b32)) ::
+ (_secp521r1_point_serialize, Gfun(Ctypes.Internal f_secp521r1_point_serialize)) ::
+ (_secp521r1_point_parse_x, Gfun(Ctypes.Internal f_secp521r1_point_parse_x)) ::
+ (_secp521r1_ec_pubkey_parse, Gfun(Ctypes.Internal f_secp521r1_ec_pubkey_parse)) ::
+ (_secp521r1_ec_pubkey_serialize, Gfun(Ctypes.Internal f_secp521r1_ec_pubkey_serialize)) ::
+ (_secp521r1_keypair_save, Gfun(Ctypes.Internal f_secp521r1_keypair_save)) ::
+ (_secp521r1_keypair_seckey_load, Gfun(Ctypes.Internal f_secp521r1_keypair_seckey_load)) ::
+ (_secp521r1_keypair_load, Gfun(Ctypes.Internal f_secp521r1_keypair_load)) ::
+ (_secp521r1_keypair_create, Gfun(Ctypes.Internal f_secp521r1_keypair_create)) ::
+ (_secp521r1_keypair_sec, Gfun(Ctypes.Internal f_secp521r1_keypair_sec)) ::
+ (_secp521r1_keypair_pub, Gfun(Ctypes.Internal f_secp521r1_keypair_pub)) ::
+ (_secp521r1_schnorrsig_challenge, Gfun(Ctypes.Internal f_secp521r1_schnorrsig_challenge)) ::
+ (_secp521r1_schnorrsig_serialize, Gfun(Ctypes.Internal f_secp521r1_schnorrsig_serialize)) ::
+ (_secp521r1_schnorrsig_parse, Gfun(Ctypes.Internal f_secp521r1_schnorrsig_parse)) ::
+ (_secp521r1_schnorrsig_sign_inner, Gfun(Ctypes.Internal f_secp521r1_schnorrsig_sign_inner)) ::
+ (_secp521r1_schnorrsig_sign, Gfun(Ctypes.Internal f_secp521r1_schnorrsig_sign)) ::
+ (_secp521r1_schnorrsig_verify, Gfun(Ctypes.Internal f_secp521r1_schnorrsig_verify)) ::
  (_secp521r1_verif_roots, Gvar v_secp521r1_verif_roots) :: nil).
 
 Definition prog_ext : Clight.program :=
@@ -664,7 +721,8 @@ Qed.
 Definition Gall : funspecs :=
   int128_specs ++ fe_inner_specs ++ i128s_specs ++ modinv_inner_specs ++ modinv_specs ++ fe_specs ++
   group_specs ++ cl_specs ++ by_specs ++ sc_helper_specs ++ scalar_specs ++ ecmult_specs ++
-  rotr32_specs ++ ecmult_gen_specs ++ [memcpy_memvals_spec; mem_bytes.memset_spec] ++
+  rotr32_specs ++ ecmult_gen_specs ++ hash_specs ++ schnorr_specs ++
+  [memcpy_memvals_spec; mem_bytes.memset_spec] ++
   [i128_spec.umul128_spec;
    spec_inv_signed62.fe_from_signed62_spec;
    spec_inv_signed62.fe_to_signed62_spec;

@@ -96,7 +96,7 @@ static void print_buf_plain(const unsigned char *buf, size_t len) {
     stmt; \
 } while(0)
 
-typedef struct {
+typedef struct secp256k1_callback {
     void (*fn)(const char *text, void* data);
     const void* data;
 } secp256k1_callback;

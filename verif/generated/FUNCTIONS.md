@@ -5,10 +5,14 @@ the lemmas are in the directory above this one.
 
 | C function | Status | Specification | Lemma |
 |---|---|---|---|
+| `secp256k1_callback_call` | no specification |  |  |
+| `secp256k1_memczero` | proved | `memczero_spec` (spec_schnorr.v) | `body_memczero` (verif_sb_memczero.v) |
 | `secp256k1_memzero_explicit` | assumed (taken as an external function) | `memzero_explicit_spec` (cl_spec.v) |  |
 | `secp256k1_memclear_explicit` | proved | `memclear_explicit_spec` (cl_spec.v) | `body_memclear_explicit` (verif_cl_clear.v) |
 | `secp256k1_ctz64_var_debruijn` | proved | `ctz64_var_debruijn_spec` (spec_modinv_inner.v) | `body_ctz64_var_debruijn` (verif_ctz.v) |
 | `secp256k1_ctz64_var` | proved | `ctz64_var_spec` (spec_modinv_inner.v) | `body_ctz64_var` (verif_ctz.v) |
+| `secp256k1_read_be32` | proved | `read_be32_spec` (spec_hash.v) | `body_read_be32` (verif_sha_be32.v) |
+| `secp256k1_write_be32` | proved | `write_be32_spec` (spec_hash.v) | `body_write_be32` (verif_sha_be32.v) |
 | `secp256k1_read_be64` | proved | `read_be64_spec` (spec_scalar.v) | `body_read_be64` (verif_sca_read_be64.v) |
 | `secp256k1_write_be64` | proved | `write_be64_spec` (spec_scalar.v) | `body_write_be64` (verif_sca_write_be64.v) |
 | `secp256k1_rotr32` | proved | `rotr32_spec` (spec_rotr32.v) | `body_rotr32` (verif_eg_rotr32.v) |
@@ -162,11 +166,45 @@ the lemmas are in the directory above this one.
 | `secp521r1_ecmult_wnaf_small` | proved | `ecmult_wnaf_small_spec` (spec_ecmult.v) | `body_ecmult_wnaf_small` (verif_eb_wnaf_small.v) |
 | `secp521r1_ecmult_strauss_wnaf` | proved | `ecmult_strauss_wnaf_spec` (spec_ecmult.v) | `body_ecmult_strauss_wnaf` (verif_ec_strauss.v) |
 | `secp521r1_ecmult` | proved | `ecmult_spec` (spec_ecmult.v) | `body_ecmult` (verif_ec_ecmult.v) |
+| `secp256k1_sha256_initialize` | proved | `sha256_initialize_spec` (spec_hash.v) | `body_sha256_initialize` (verif_sha_init.v) |
+| `secp256k1_sha256_transform_impl` | proved | `sha256_transform_impl_spec` (spec_hash.v) | `body_sha256_transform_impl` (verif_sha_transform_impl.v) |
+| `secp256k1_sha256_transform` | proved | `sha256_transform_spec` (spec_hash.v) | `body_sha256_transform` (verif_sha_transform.v) |
+| `secp256k1_sha256_write` | proved | `sha256_write_spec` (spec_hash.v) | `body_sha256_write` (verif_sha_write.v) |
+| `secp256k1_sha256_finalize` | proved | `sha256_finalize_spec` (spec_hash.v) | `body_sha256_finalize` (verif_sha_finalize.v) |
+| `secp256k1_sha256_initialize_tagged` | proved | `sha256_initialize_tagged_spec` (spec_hash.v) | `body_sha256_initialize_tagged` (verif_sha_tagged.v) |
+| `secp256k1_sha256_clear` | proved | `sha256_clear_spec` (spec_hash.v) | `body_sha256_clear` (verif_sha_init.v) |
 | `secp521r1_ecmult_gen_context_is_built` | proved | `ecmult_gen_context_is_built_spec` (spec_ecmult_gen.v) | `body_ecmult_gen_context_is_built` (verif_eg_built.v) |
 | `secp521r1_ecmult_gen_gej` | proved | `ecmult_gen_gej_spec` (spec_ecmult_gen.v) | `body_ecmult_gen_gej` (verif_eg_gej.v) |
 | `secp521r1_ecmult_gen_ge` | proved | `ecmult_gen_ge_spec` (spec_ecmult_gen.v) | `body_ecmult_gen_ge` (verif_eg_ge.v) |
+| `secp256k1_declassify` | proved | `declassify_spec` (spec_schnorr.v) | `body_declassify` (verif_sb_declassify.v) |
+| `secp521r1_pubkey_load` | proved | `pubkey_load_spec` (spec_schnorr.v) | `body_pubkey_load` (verif_sb_pubkey.v) |
+| `secp521r1_pubkey_save` | proved | `pubkey_save_spec` (spec_schnorr.v) | `body_pubkey_save` (verif_sb_pubkey.v) |
+| `secp521r1_seckey_parse` | proved | `seckey_parse_spec` (spec_schnorr.v) | `body_seckey_parse` (verif_sb_seckey.v) |
+| `secp521r1_seckey_serialize` | proved | `seckey_serialize_spec` (spec_schnorr.v) | `body_seckey_serialize` (verif_sb_seckey.v) |
+| `secp521r1_ec_seckey_verify` | proved | `ec_seckey_verify_spec` (spec_schnorr.v) | `body_ec_seckey_verify` (verif_sk_seckey_verify.v) |
+| `secp521r1_ec_pubkey_create_helper` | proved | `ec_pubkey_create_helper_spec` (spec_schnorr.v) | `body_ec_pubkey_create_helper` (verif_sk_pubkey_create_helper.v) |
+| `secp521r1_sha256_copy` | proved | `sha256_copy_spec` (spec_schnorr.v) | `body_sha256_copy` (verif_sn_copy.v) |
+| `secp521r1_xsha256_finalize` | proved | `xsha256_finalize_spec` (spec_schnorr.v) | `body_xsha256_finalize` (verif_sn_xsha256.v) |
+| `secp521r1_nonce_derive` | proved | `nonce_derive_spec` (spec_schnorr.v) | `body_nonce_derive` (verif_sn_nonce.v) |
+| `secp521r1_scalar_set_b32` | proved | `scalar_set_b32_spec` (spec_schnorr.v) | `body_scalar_set_b32` (verif_sb_scalar_set_b32.v) |
+| `secp521r1_point_serialize` | proved | `point_serialize_spec` (spec_schnorr.v) | `body_point_serialize` (verif_sb_point.v) |
+| `secp521r1_point_parse_x` | proved | `point_parse_x_spec` (spec_schnorr.v) | `body_point_parse_x` (verif_sb_point.v) |
+| `secp521r1_ec_pubkey_parse` | proved | `ec_pubkey_parse_spec` (spec_schnorr.v) | `body_ec_pubkey_parse` (verif_sk_pubkey_parse.v) |
+| `secp521r1_ec_pubkey_serialize` | proved | `ec_pubkey_serialize_spec` (spec_schnorr.v) | `body_ec_pubkey_serialize` (verif_sk_pubkey_serialize.v) |
+| `secp521r1_keypair_save` | proved | `keypair_save_spec` (spec_schnorr.v) | `body_keypair_save` (verif_sk_keypair_save.v) |
+| `secp521r1_keypair_seckey_load` | proved | `keypair_seckey_load_spec` (spec_schnorr.v) | `body_keypair_seckey_load` (verif_sk_keypair_seckey_load.v) |
+| `secp521r1_keypair_load` | proved | `keypair_load_spec` (spec_schnorr.v) | `body_keypair_load` (verif_sk_keypair_load.v) |
+| `secp521r1_keypair_create` | proved | `keypair_create_spec` (spec_schnorr.v) | `body_keypair_create` (verif_sk_keypair_create.v) |
+| `secp521r1_keypair_sec` | proved | `keypair_sec_spec` (spec_schnorr.v) | `body_keypair_sec` (verif_sk_keypair_sec.v) |
+| `secp521r1_keypair_pub` | proved | `keypair_pub_spec` (spec_schnorr.v) | `body_keypair_pub` (verif_sk_keypair_pub.v) |
+| `secp521r1_schnorrsig_challenge` | proved | `schnorrsig_challenge_spec` (spec_schnorr.v) | `body_schnorrsig_challenge` (verif_sn_challenge.v) |
+| `secp521r1_schnorrsig_serialize` | proved | `schnorrsig_serialize_spec` (spec_schnorr.v) | `body_schnorrsig_serialize` (verif_sb_sig.v) |
+| `secp521r1_schnorrsig_parse` | proved | `schnorrsig_parse_spec` (spec_schnorr.v) | `body_schnorrsig_parse` (verif_sb_sig.v) |
+| `secp521r1_schnorrsig_sign_inner` | proved | `schnorrsig_sign_inner_spec` (spec_schnorr.v) | `body_schnorrsig_sign_inner` (verif_ss_sign_inner.v) |
+| `secp521r1_schnorrsig_sign` | proved | `schnorrsig_sign_spec` (spec_schnorr.v) | `body_schnorrsig_sign` (verif_ss_sign.v) |
+| `secp521r1_schnorrsig_verify` | proved | `schnorrsig_verify_spec` (spec_schnorr.v) | `body_schnorrsig_verify` (verif_ss_verify.v) |
 
-160 functions: 159 proved, 1 assumed.
+198 functions: 196 proved, 1 assumed, 1 without a specification.
 
 ## What the theorem assumes
 

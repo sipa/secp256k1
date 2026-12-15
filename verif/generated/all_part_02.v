@@ -1,5 +1,5 @@
-(** Part 02 of 7 of the proof of all_correct.v: the functions number 80 to 103 of the
-    program, [secp256k1_modinv64_521_signed62_copy] to [secp521r1_fe_impl_set_b66_limit].
+(** Part 02 of 9 of the proof of all_correct.v: the functions number 79 to 101 of the
+    program, [secp256k1_i128_accum_mul] to [secp521r1_fe_impl_normalizes_to_zero_var].
     Written by gen_all.py; do not edit. *)
 Require Import fv521.base.
 Require Import VST.floyd.extcall_lemmas.
@@ -15,6 +15,8 @@ Require Import fv521.spec_scalar.
 Require Import fv521.spec_ecmult.
 Require Import fv521.spec_rotr32.
 Require Import fv521.spec_ecmult_gen.
+Require Import fv521.spec_hash.
+Require Import fv521.spec_schnorr.
 Require Import fv521.by_memvals.
 Require Import fv521.mem_bytes.
 Require fv521.i128_spec.
@@ -23,6 +25,10 @@ Require fv521.gb_spec.
 Require fv521.verif_gs_clear.
 Require fv521.verif_gs_storage.
 Require Import fv521.generated.all_defs.
+Require fv521.verif_mi1_accum.
+Require fv521.verif_mi1_rshift.
+Require fv521.verif_mi1_to.
+Require fv521.verif_mi2_divsteps_var.
 Require fv521.verif_mi1_copy.
 Require fv521.verif_mi6_normalize.
 Require fv521.verif_mi3_divsteps_61.
@@ -41,9 +47,6 @@ Require fv521.verif_norm.
 Require fv521.verif_norm_weak.
 Require fv521.verif_norm_var.
 Require fv521.verif_norm_zero.
-Require fv521.verif_ops_set_int.
-Require fv521.verif_ops_cmp.
-Require fv521.verif_conv_b66.
 
 Section Part.
 
@@ -64,9 +67,14 @@ Hypothesis H_secp256k1_memzero_explicit :
               (snd memzero_explicit_spec).
 
 Lemma part_02 :
-  semax_func Vprog Gfull (Genv.globalenv prog_ext) (funs_slice 80 24) (G_slice 80 24).
+  semax_func Vprog Gfull (Genv.globalenv prog_ext) (funs_slice 79 23) (G_slice 79 23).
 Proof using Espec H_memcpy H_memset H_secp256k1_memzero_explicit.
   part_start.
+  (* secp256k1_i128_accum_mul *) part_body verif_mi1_accum.body_i128_accum_mul.
+  (* secp256k1_i128_rshift *) part_body verif_mi1_rshift.body_i128_rshift.
+  (* secp256k1_i128_to_u64 *) part_body verif_mi1_to.body_i128_to_u64.
+  (* secp256k1_i128_to_i64 *) part_body verif_mi1_to.body_i128_to_i64.
+  (* secp256k1_modinv64_divsteps_62_var *) part_body verif_mi2_divsteps_var.body_divsteps_62_var.
   (* secp256k1_modinv64_521_signed62_copy *) part_body verif_mi1_copy.body_signed62_copy.
   (* secp256k1_modinv64_521_normalize_62 *) part_body verif_mi6_normalize.body_normalize_62.
   (* secp256k1_modinv64_521_divsteps_61 *) part_body verif_mi3_divsteps_61.body_divsteps_61.
@@ -85,12 +93,6 @@ Proof using Espec H_memcpy H_memset H_secp256k1_memzero_explicit.
   (* secp521r1_fe_impl_normalize_var *) part_body verif_norm_var.body_fe_normalize_var.
   (* secp521r1_fe_impl_normalizes_to_zero *) part_body verif_norm_zero.body_fe_normalizes_to_zero.
   (* secp521r1_fe_impl_normalizes_to_zero_var *) part_body verif_norm_zero.body_fe_normalizes_to_zero_var.
-  (* secp521r1_fe_impl_set_int_unchecked *) part_body verif_ops_set_int.body_fe_set_int.
-  (* secp521r1_fe_impl_is_zero *) part_body verif_ops_set_int.body_fe_is_zero.
-  (* secp521r1_fe_impl_is_odd *) part_body verif_ops_set_int.body_fe_is_odd.
-  (* secp521r1_fe_impl_cmp_var *) part_body verif_ops_cmp.body_fe_cmp_var.
-  (* secp521r1_fe_impl_set_b66_mod *) part_body verif_conv_b66.body_fe_set_b66_mod.
-  (* secp521r1_fe_impl_set_b66_limit *) part_body verif_conv_b66.body_fe_set_b66_limit.
   apply semax_func_nil.
 Qed.
 

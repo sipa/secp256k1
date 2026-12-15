@@ -11,20 +11,35 @@ specifications here say:
 - its multiplication of points (`src/secp521r1/ecmult.h`, `ecmult_impl.h`);
 - its multiplication of the generator in constant time (`secp521r1_ecmult_gen_gej` and
   `secp521r1_ecmult_gen_ge` of `src/secp521r1/ecmult_gen_impl.h`);
+- SHA256 (the functions `secp256k1_sha256_...` of `src/hash_impl.h`);
+- the module itself (`src/modules/secp521r1/main_impl.h`): secret keys, public keys, keypairs
+  and Schnorr signatures, as the BIP draft "Schnorr Signatures for secp521r1" specifies them,
+  with its default signing algorithm (the draft is "the document" below; it is not a file of
+  this repository);
 - the functions below these that they use: functions of the emulated 128-bit integers
   (`src/int128_struct_impl.h`), and `secp256k1_ctz64_var` with its software emulation
-  `secp256k1_ctz64_var_debruijn`, `secp256k1_read_be64`, `secp256k1_write_be64`,
-  `secp256k1_rotr32` and `secp256k1_memclear_explicit` of `src/util.h`.
+  `secp256k1_ctz64_var_debruijn`, `secp256k1_read_be32`, `secp256k1_write_be32`,
+  `secp256k1_read_be64`, `secp256k1_write_be64`, `secp256k1_rotr32`, `secp256k1_memczero` and
+  `secp256k1_memclear_explicit` of `src/util.h`.
 
 The tools are CompCert's `clightgen`, which translates the C code into a Rocq term, and
 Verifiable C (VST), a program logic for that term which is itself proved sound in Rocq with
 respect to CompCert's semantics of C.
 
-The main statement is that of `secp521r1_ecmult`: for a point A of the curve and scalars na and
-ng, the result stands for na A + ng G, where G is the base point of the standards.
-`secp521r1_ecmult_gen_gej`: for a scalar gn, the result stands for gn G, whatever the blinding
-of the context is. Three theorems that are not about code belong to them: the curve has exactly
-n points, so n times every point is infinity (`curve_order.v`); the two tables of
+The main statements are those of the functions of `include/secp256k1_secp521r1.h`: they compute
+the algorithms PubKey, Sign and Verify of the document. `Schnorr.v` has these algorithms as
+functions of Rocq, line by line, with SHA256 as FIPS 180-4 defines it (`Sha256.v`).
+`Schnorr_props.v` proves what the document says about the scheme, for every hash function and
+whatever the nonce is derived from: Verify accepts every signature that Sign returns; for every
+public key, message and point R there is exactly one s for which Verify accepts (R, s); and keys
+and signatures have exactly one encoding.
+
+
+Below these are the two multiplications. `secp521r1_ecmult`: for a point A of the curve and
+scalars na and ng, the result stands for na A + ng G, where G is the base point of the
+standards. `secp521r1_ecmult_gen_gej`: for a scalar gn, the result stands for gn G, whatever the
+blinding of the context is. Three theorems that are not about code belong to them: the curve has
+exactly n points, so n times every point is infinity (`curve_order.v`); the two tables of
 `src/secp521r1/precomputed_ecmult.c`, 4096 entries each, hold the odd multiples of G and of
 2^261 G that the code takes them for (`pre_g_table.v`); and the table of
 `src/secp521r1/precomputed_ecmult_gen.c`, 352 entries, holds the sums of multiples of G that the
@@ -65,15 +80,23 @@ call. The script then lists it as new, and it needs a specification and a lemma:
 them, `generated/FUNCTIONS.md` says "no specification" for it, and the proof of a function that
 calls it fails.
 
-Two properties of the C code are there for the proofs, and differ from the code for secp256k1:
+Three properties of the C code are there for the proofs, and differ from the code for secp256k1:
 
-- The structures that the proofs name have tags (`typedef struct secp256k1_uint128 { ... }
+- The structures of the program have tags (`typedef struct secp256k1_uint128 { ... }
   secp256k1_uint128;`). `clightgen` numbers a structure without a tag by its position in the
   translation unit, system headers included, so that its name changes with every declaration
-  before it.
+  before it. With the module, the context of the library is part of the program, and with it the
+  structures of secp256k1 that are its members (`secp256k1_callback`, `secp256k1_fe`,
+  `secp256k1_scalar`, `secp256k1_ge`, `secp256k1_ecmult_gen_context`, `secp256k1_hash_ctx`);
+  they have tags for this reason only.
 - Structures are copied by functions (`secp256k1_modinv64_521_signed62_copy`,
   `secp521r1_fe_copy`, `secp521r1_scalar_copy`, `secp521r1_ge_copy`, `secp521r1_gej_copy`) and
   not by assignments, for which Verifiable C has no rule.
+- `secp521r1_keypair_create` makes the keypair of an invalid secret key all zeros by conditional
+  moves on the scalar and on the coordinates before they are stored, and not by
+  `secp256k1_memczero` on the stored bytes: that function reads the bytes one by one, and what
+  the proofs know about the stored form of a point does not say what its bytes are (see "Not
+  covered").
 
 ## What is proved
 
@@ -95,6 +118,9 @@ same type (`prog_ext_defs` states this, and that nothing else differs). `Gfull` 
 specification to each function: the ones listed in `generated/FUNCTIONS.md`, and one that cannot
 be used (its precondition is false) for the other external functions, which are the builtin
 functions of the compiler. No function of `prog_ext` calls one of those.
+`secp256k1_callback_call` has a body and no specification, so it has the specification that
+cannot be used too: the functions of the module call it only where an argument check fails, and
+their preconditions exclude that (see "Not covered").
 
 The theorem says that every function body satisfies its specification if the functions that it
 calls satisfy theirs. A specification is a precondition and a postcondition in separation logic;
@@ -255,6 +281,88 @@ same statement for the functions of one slice of the program (`funs_slice`, `G_s
   determines the first entry, because a point of the curve whose double is k G is k times G/2:
   n, the number of points, is odd (`pgn_comb.v`). `pre_gen_init_at` says that the initial memory
   of the variable gives the predicate `ecmult_gen_table_at`.
+- SHA256 (`spec_hash.v`, with the definitions of `Sha256.v`). `Sha256.v` follows FIPS 180-4,
+  with the numbers and the names of its sections: the functions on words, the constants, the
+  padding, the message schedule, the compression of one block (`sha256_compress`), and `sha256
+  m`, the digest of a byte array. Five test vectors are checked there by computation, the
+  longest of 640 bytes, which is eleven blocks. `sha256_at sh data p`: at `p` there is a
+  `secp256k1_sha256` in the state that `secp256k1_sha256_initialize` and writes of, in total,
+  the bytes `data` leave. `secp256k1_sha256_write` appends bytes, `secp256k1_sha256_finalize`
+  writes `sha256 data`, and `secp256k1_sha256_initialize_tagged` leaves the state after the 64
+  bytes SHA256(tag) || SHA256(tag). These functions take a `secp256k1_hash_ctx`, which has a
+  pointer to the function that compresses blocks. `hash_ctx_at` says that this is a pointer to a
+  function that satisfies `sha256_compression_funspec` (the eight words of the state become the
+  hash value after the blocks that it is given), whatever function it is; the calls through the
+  pointer are verified with that specification. `secp256k1_sha256_transform`, the function that
+  the library puts there, is proved to satisfy it.
+- The signature scheme (`Schnorr.v`; not about code). The section "Specification" of the
+  document as functions of Rocq, with the sentences of the document as comments: `bytes` and
+  `int`, the encodings with their header byte (`point_to_bytes`, `scalar_to_bytes`, `sig_to_bytes`,
+  and `point_from_bytes`, `scalar_from_bytes_checked`, `scalar_from_bytes_nonzero_checked`,
+  `sig_from_bytes`), the tagged hash, `xSHA256`, and the algorithms `PubKey`, `Verify` and `Sign`,
+  which give `None` or `false` where the document says "fail". `Sign` is the default signing
+  algorithm; the alternative ones of the document (such as cSHAKE128 in the place of `xSHA256`),
+  SecKeyGen and BatchVerify are not translated. SHA256 is a parameter of these definitions. `Sign`
+  is made of two parts: `default_nonce`, the steps of the document that derive the nonce k, and
+  `sign_with_nonce`, the steps from "Fail if k = 0 or k >= n" on, for any nonce. The last of these
+  steps is the one of the document that verifies the new signature and fails if that fails.
+- What the document says about the scheme (`Schnorr_props.v`, with the lemmas of `sp_*.v`; not
+  about code). Everything there is proved for every function in the place of SHA256, so nothing
+  depends on what the hash computes or on how the nonce is derived; and nothing depends on an
+  axiom (the file prints that). Signing: for every secret key d in 1..n-1, every message and
+  every nonce k in 1..n-1, `sign_with_nonce` gives the signature (R, s) with R = k G and s = k +
+  e d mod n, and `Verify` accepts it for the public key point_to_bytes(d G) (`sign_with_nonce_ok`).
+  So the step that verifies the new signature never fails, and any other way to choose the nonce
+  gives a signature that verifies, if the nonce is in 1..n-1 (`sign_any_nonce`). The sentence of the
+  document is `Sign_verifies`: if PubKey(sk) is pk and Sign(sk, m, a) is sig, then Verify(pk, m,
+  sig) succeeds (`Sign_verifies_key` has it for scalar_to_bytes(d) and point_to_bytes(d G), as the
+  specifications of signing and verification below do). `Sign` fails only for 66 bytes that are not
+  the encoding of a secret key in 1..n-1, or if the nonce is 0 or not below n (`Sign_none_iff`). One
+  s: for every public key that is the encoding of a point, every message and every point R other
+  than infinity, exactly one s in 0..n-1 makes sig_to_bytes(R, s) a signature that `Verify` accepts
+  (`verify_unique_s`). Whatever `Verify` accepts is the encoding of such a point and of an s below n
+  (`verify_sig_form`), so two signatures of a message that it accepts and that have the same R are
+  the same 131 bytes (`verify_same_R`). Encodings: `point_from_bytes`, `scalar_from_bytes_checked`,
+  `scalar_from_bytes_nonzero_checked` and `sig_from_bytes` return what has the encoding that they
+  are given, and fail exactly if nothing has it (`point_from_bytes_point_to_bytes`,
+  `point_from_bytes_some`, `point_from_bytes_none`, and the same three for scalars, for scalars
+  other than 0 and for signatures); different points, scalars and signatures have different
+  encodings (`point_to_bytes_injective`, `scalar_to_bytes_injective`, `sig_to_bytes_injective`);
+  what encodes a point does not encode a scalar (`point_from_bytes_not_scalar_from_bytes_checked`);
+  and a public key has exactly one secret key (`PubKey_inj`, `PubKey_surj`). The group: every point
+  of the curve is k G for exactly one k in 0..n-1 (`curve_generated`, `pt_mul_G521_inj`). This is
+  where the number of points of the curve is needed.
+- Keys and signatures (`spec_schnorr.v`). The specifications of the functions of
+  `include/secp256k1_secp521r1.h` are written with the functions of `Schnorr.v`, for `sha256` of
+  `Sha256.v`. `pubkey_at sh P p`: at `p` there is a `secp521r1_pubkey` that holds the point P, a
+  point of the curve other than infinity. `keypair_at sh d p`: a `secp521r1_keypair` with the 66
+  bytes scalar_to_bytes(d) of the secret key d, which is in 1..n-1, and the public key d G.
+  `secp521r1_ec_seckey_verify` returns whether `PubKey` succeeds for the 66 bytes.
+  `secp521r1_ec_pubkey_parse` returns whether `point_from_bytes` succeeds, and leaves a public key
+  that holds its point, or 144 zero bytes. `secp521r1_ec_pubkey_serialize` writes point_to_bytes(P).
+  `secp521r1_keypair_create` returns whether `PubKey` succeeds, and leaves the keypair of
+  scalar_from_bytes_nonzero_checked(seckey66), or the zero keypair (`keypair_zero`);
+  `secp521r1_keypair_sec` and `secp521r1_keypair_pub` give scalar_to_bytes(d) and the public key of
+  d G. So create, pub and serialize together compute `PubKey`. `secp521r1_schnorrsig_sign` returns
+  whether `Sign` succeeds for the secret key of the keypair, the message and the auxiliary data (32
+  zero bytes if `aux_rand32` is NULL), and writes the signature of `Sign`, or 131 zero bytes. The C
+  code does not verify the signature that it made, as the last step of `Sign` does:
+  `sign_with_nonce_ok` is why the two agree. `secp521r1_schnorrsig_verify` returns `Verify
+  (point_to_bytes P) m sig` for the point P of the public key object. For a public key that
+  `secp521r1_ec_pubkey_parse` made of 66 bytes pk, that is Verify(pk, m, sig) of the document, and
+  Verify fails for the bytes that the function rejects (`Verify_point_from_bytes` in
+  `Schnorr_props.v`). Verification and the functions for keys take any context of the library,
+  `secp256k1_context_static` too (`ctx_base_at`); the two functions that multiply the generator need
+  one that is not the static one (`ctx_at`). The functions inside the module have their
+  specifications in the same file. The ones with mathematics in them: `secp521r1_seckey_parse` and
+  `secp521r1_seckey_serialize` (the encoding of secret keys), `secp521r1_point_parse_x` and
+  `secp521r1_point_serialize` (the encoding of points), `secp521r1_xsha256_finalize` (xSHA256 for an
+  output of 66 bytes, from a SHA256 state: `xsha256_out`), `secp521r1_nonce_derive` (the nonce of
+  the document before its range is checked, from the bytes `nonce_rand`),
+  `secp521r1_schnorrsig_challenge` (the challenge e), `secp521r1_schnorrsig_serialize` and
+  `secp521r1_schnorrsig_parse` (the encoding of signatures, and the checks of sig_from_bytes that
+  need no square root), and `secp521r1_schnorrsig_sign_inner` (the signature for a nonce that is
+  given).
 
 ## Assumptions
 
@@ -266,11 +374,14 @@ specification":
   (`memcpy_memvals_spec` in `by_memvals.v`; the regions do not overlap). It is called in
   `secp521r1_fe_impl_normalize`, `secp521r1_ge_impl_to_bytes` and
   `secp521r1_ge_impl_from_bytes`; the specification that the calls are verified with
-  (`memcpy_spec` in `spec_libc.v`, for memory that holds 64-bit values) is derived from it.
+  (`memcpy_spec` in `spec_libc.v`, for memory that holds 64-bit values) is derived from it. The
+  SHA256 functions and the module call it for bytes; the specification for bytes with known
+  values (`memcpy_bytes_spec` in `mem_bytes.v`) is derived from it too.
 - `H_memset`: `memset(p, c, n)`, for a byte c and n > 0, writes c to each of the n bytes at `p`
   and returns `p`: afterwards the memory is an array of n unsigned char with the value c
   (`memset_spec` in `mem_bytes.v`). It is called in `secp521r1_ecmult_gen_gej`, for the
-  `secp521r1_ge_storage` that the entries of the table are moved into.
+  `secp521r1_ge_storage` that the entries of the table are moved into, and in the module, for
+  keys, public key objects and keypairs.
 - `H_secp256k1_memzero_explicit`: `secp256k1_memzero_explicit` is memory safe
   (`memzero_explicit_spec` in `cl_spec.v`). Its body assigns the function `memset` to a pointer
   variable, for which Verifiable C has no rule (`cl_memzero_note.v` has the details). This
@@ -308,7 +419,11 @@ the initializers of the constants of the field and the group with the values of 
 predicates. These six are variables of the program, and `gl_globals.v` proves that its initial
 memory gives all of them (`globals_init`; it is stated for `prog`, which has the same variables
 as `prog_ext`). `gl_main_example.v` shows how a caller gets them, with a `main` function that is
-written there for this purpose and is not part of the program.
+written there for this purpose and is not part of the program. The module and the functions
+below it read more constants (`schnorr_consts gv` in `spec_schnorr.v` has all of them): the
+scalar 1, the padding of SHA256, the three tags of the hashes, and the zero bytes that stand for
+an absent `aux_rand32`. These are variables of the program too, and `gl_schnorr.v` proves the
+same for them (`schnorr_globals_init`).
 
 The three tables are not variables of the program: `precomputed_ecmult.c` and
 `precomputed_ecmult_gen.c` are other translation units, and `generated/fe_ge.v` only declares
@@ -342,12 +457,20 @@ Clang compile the same code:
   Verifiable C has no means to give a specification to a builtin function. Only the inverse in
   variable time counts trailing zero bits;
 - `volatile` is defined away (it is on the local copy of the flag in `fe_cmov`,
-  `fe_storage_cmov` and `scalar_cmov`, and on the mask of a tooth in `ecmult_gen_gej`);
+  `fe_storage_cmov` and `scalar_cmov`, on the mask of a tooth in `ecmult_gen_gej`, and on the
+  copy of the flag in `secp256k1_memczero`);
 - `ASSERT_INT_CONST_AND_DO(expr, stmt)` is just `stmt` (`fe_ge.c` explains why);
 - `restrict` (`SECP256K1_RESTRICT`, on an argument of `fe_mul`, `fe_mul_inner` and `fe_sqrt`)
   has no meaning in CompCert's semantics, so the proofs do not check it as such. The
   specifications of these functions do not allow the object that is written to overlap with that
   argument;
+- `fe_ge.c` includes `src/secp256k1.c`, the translation unit that the module is a part of, with
+  `SECP256K1_API` defined as `static` (and `SECP256K1_BUILD` and `ENABLE_MODULE_SECP521R1`, as
+  the build defines them). The functions of the public headers then have internal linkage, and
+  CompCert leaves out those that the verified functions do not use, which is nearly all of the
+  library. The functions that are translated are the same as without it;
+- `SECP256K1_CHECKMEM_DEFINE`, which `secp256k1_declassify` is made of, is nothing in a build
+  without valgrind or the memory sanitizer, so that function only reads the flag;
 - CompCert's preprocessor does not define `__GNUC__`, so `util.h` takes its portable variants
   (for instance in `secp256k1_memzero_explicit`).
 
@@ -383,38 +506,30 @@ the exceptions).
   cannot be verified with it: what Verifiable C knows about an integer in memory does not
   determine its bytes (in CompCert's memory model a 64-bit integer can also be stored as eight
   "fragments" that read back as the integer but not as bytes).
-- The code above the two multiplications and next to them: the functions that build and blind
-  the context of the multiplication of the generator, the programs that compute the tables, and
-  the module with the keys and the signatures.
-
-### How the code above uses these functions
-
-By reading, not by proof: in the code above (the functions of `ecmult_gen_impl.h` that build and
-blind the context, the two `*_compute_table_impl.h`, `src/modules/secp521r1/main_impl.h`) the
-calls of field and group functions have aliased arguments only where the specification has a
-case for it (`r` the same object as `a`), and `rzr` is `NULL` in all of them. A proof of that
-code would need the following beyond what is here:
-
-- that `secp521r1_ecmult_gen_context_build` and `secp521r1_ecmult_gen_blind` leave a context as
-  `ecmult_gen_ctx_at` describes it, which the specifications of the multiplication of the
-  generator take as given;
-- predicates for the constants of that code (`secp521r1_ge_const_g` and `secp521r1_scalar_one`,
-  which no function here uses, so that they are not part of the program);
-- that the points given to `ge_set_all_gej_var` are points of the curve, or a second
-  specification of that function for arbitrary coordinates;
-- that the point given to `secp521r1_ecmult` is a point of the curve, which its specification
-  asks for. In the verification of Schnorr signatures it is the public key, which comes from
-  `secp521r1_pubkey_load`; that function reads the 144 bytes of a public key object and only
-  rejects zeros, so it is a point of the curve if the object was made by the library, which is
-  what the API asks of the caller;
-- another way to deal with `secp256k1_memczero` on the bytes that `ge_to_bytes` has written: it
-  reads them one by one, which the specification of `ge_to_bytes` does not support.
-
-The same for the scalars, again by reading: the calls of scalar functions in those files are
-within the specifications. The result is the same object as an argument in calls of
-`scalar_negate`, `scalar_add` and `scalar_mul` (`r` is `a`); the specifications have these
-cases. The flags are 0 or 1, and every scalar that is read comes from `scalar_set_b66`,
-`scalar_set_b66_seckey`, a copy, arithmetic or a constant, so it is below n.
+- What makes the objects that the specifications take as given. The functions of
+  `src/secp256k1.c` that create, copy, randomize and destroy contexts are not verified, and
+  neither are the functions that they call for this: `secp521r1_ecmult_gen_context_build` and
+  `secp521r1_ecmult_gen_blind`, which leave the context of the multiplication of the generator
+  (`ecmult_gen_ctx_at`), and `secp256k1_hash_ctx_init`, which sets the pointer to the
+  compression function (`hash_ctx_at`). The specifications of the module are for a context as
+  these functions leave it; that they leave such a context is by reading. `ctx_base_at` asks for
+  the hash context and for the member `declassify`, which `secp256k1_context_static` has too: it
+  is the context of every function but `secp521r1_keypair_create` and
+  `secp521r1_schnorrsig_sign`. These two multiply the generator, and their `ctx_at` asks for a
+  built `secp521r1_ecmult_gen_context` as well, which the header says as "not
+  secp256k1_context_static".
+- What the functions do for invalid arguments. The specifications are for valid arguments:
+  pointers that are not NULL (except where the header allows NULL), a context of the library,
+  public key and keypair objects that functions of the library filled in, and a message to
+  sign of fewer than 2^32 - 132 bytes (the header: "Must be less than 2^32 - 132"; the document
+  has the same limit for the message of Sign). For these no argument check (`ARG_CHECK`) fails.
+  The other branch of each check, which calls the illegal-argument callback of the context and
+  returns 0, is not reachable then, and `secp256k1_callback_call` has no specification. So
+  nothing is said about a keypair that was not made by `secp521r1_keypair_create` with the
+  result 1 (the header of `secp521r1_schnorrsig_sign`: "Returns 0: the keypair was invalid"),
+  or about a public key object that is all zeros.
+- The other functions of `hash_impl.h` (HMAC-SHA256 and the generator of RFC 6979), the programs
+  that compute the tables, and the code of the other curve and of the other modules.
 
 ### Where a specification says less, or more, than the header
 
@@ -525,6 +640,47 @@ For the multiplication of the generator:
   is not verified, calls it with the member `ge_offset` of the context as the result.
 - `memset` is specified for a length that is not 0, which every call has.
 
+For SHA256:
+
+- `secp256k1_sha256_write` is for a total of less than 2^64 bytes, `secp256k1_sha256_finalize`
+  for less than 2^61 (the length in bits is a 64-bit number; FIPS 180-4 has the same limit), and
+  `secp256k1_sha256_initialize_tagged` for a tag below 2^61 bytes. `hash.h` does not mention a
+  limit.
+- The functions that take a pointer and a length (`bytes_at0`) need no memory at the pointer for
+  the length 0.
+- `secp256k1_sha256_finalize` leaves the object without known contents, which is what the code
+  does (it does not clear it), and the state must come from `secp256k1_sha256_initialize` or
+  `secp256k1_sha256_initialize_tagged` and writes: the buffer and the counter agree
+  (`sha256_at`).
+
+For the module:
+
+- The message of a verification is shorter than 2^60 bytes, where the header names no limit.
+  The challenge hash takes 196 bytes more than the message, which has to stay below the limit
+  of SHA256 above. (The message of a signature is shorter than 2^32 - 132 bytes, as the header
+  and the document require.)
+- The pointer of an empty message (`msg_at`) is NULL, or points to a byte of memory or just past
+  one. The code compares it with NULL and does nothing else with it, and C defines that
+  comparison for these pointers.
+- The context and the key objects are valid ones: see "Not covered" above for `ctx_base_at` and
+  `ctx_at`, and for what is not said about invalid arguments.
+- `secp521r1_keypair_create` leaves, for an invalid secret key, 66 zero bytes and the stored
+  form of the coordinates (0, 0) (`keypair_zero`). In the memory of the machine that form is 144
+  zero bytes; the predicate for stored coordinates (`ge_bytes_rep`) says less, because a group
+  element is stored by `memcpy` of 64-bit words. `secp521r1_ec_pubkey_parse` leaves 144 zero
+  bytes for a rejected input, as bytes, because it writes them with `memset`.
+- `secp521r1_schnorrsig_sign` returns 0 only if the nonce is 0 or not below n, since the keypair
+  is valid. Nothing is said about how likely that is.
+- The output buffers are separate from the inputs (the signature from the message, the
+  serialized key from the key object, and so on). The header does not say whether they may
+  overlap.
+- `secp256k1_memczero` takes memory with known bytes, and a flag that is 0 or 1 (the comment in
+  `util.h` says the same about the flag).
+- `Sign`, `Verify` and `PubKey` of `Schnorr.v` are defined for byte lists of any length, where
+  the document has arrays of 66 and 131 bytes, and they do not test the length: `Verify` gives
+  the same for a signature and for the signature with more bytes after it. The specifications
+  use them for lists of these lengths only.
+
 ## Files
 
 - `fe_ge.c`: the program, as a file that includes the code of the library. `pre_g.c` and
@@ -539,7 +695,9 @@ For the multiplication of the generator:
   `sca`..`sch` scalars; `gs`, `ga`, `gc`, `gm`, `gb`, `gej`, `by` group; `ea`..`ec`
   multiplication of points (`ea` tables of odd multiples, `eb` digits, `ec` Strauss' algorithm
   and `secp521r1_ecmult`; `ecm_lemmas.v` has lemmas for several of them); `gl` constants; `eg`
-  multiplication of the generator; `mem` `memcpy` and `memset` on bytes.
+  multiplication of the generator; `mem` `memcpy` and `memset` on bytes; `sha` SHA256; `sb`,
+  `sk`, `sn`, `ss` the module (bytes and encodings, keys, hashes and nonces, signing and
+  verification).
 - `ctz_lemmas.v`, `verif_ctz.v`: counting trailing zero bits (`secp256k1_ctz64_var` and its
   software emulation).
 - The mathematics that the specifications and the proof about the number of points use:
@@ -547,7 +705,8 @@ For the multiplication of the generator:
   (2^521 - 1 is prime), `Sc.v`, `inv_sqrt_facts.v`, `curve.v`, `curve_order2.v`, `cg_*.v`,
   `Ecm.v`, `curve_order.v`, `co_*.v` (n is the number of points of the curve),
   `generated/n521_prime*.v`, `ecpp_check.v` (n is prime), `eg_model.v`, `eg_comb.v` (the comb of
-  the multiplication of the generator).
+  the multiplication of the generator), `Sha256.v` (FIPS 180-4), `Schnorr.v` (the signature
+  scheme of the document), `Schnorr_props.v`, `sp_*.v` (what holds of the scheme).
 - `pre_g_table.v`, `pg_*.v`: the tables. `pg_decode.v` and `pg_lists.v` compute the entries from
   the initializers in `generated/pre_g.v`, `pg_check_g.v` and `pg_check_g_261.v` check them, and
   `pg_init.v` is about the initial memory.
@@ -580,10 +739,11 @@ VST 2.17 and Coqprime, for instance from opam: `opam install coq-compcert coq-vs
 
 The long files: `cv_converge.v` takes 18 minutes (one computation), `verif_fe_mul_inner.v` 9
 minutes and 10 GB of memory, the six files `generated/n521_prime_1.v` to
-`generated/n521_prime_6.v` 4 to 5 minutes each, and `generated/pre_g.v`, the two tables as a
-Rocq term, 30 minutes and 5.5 GB; it also needs more stack than the usual 8 MB, which the
-Makefile asks for (`ulimit -s`). Nothing but the proofs about the tables waits for it (two more
-minutes). With `-j 40` on a machine with 64 cores everything takes a little over half an hour.
+`generated/n521_prime_6.v` 4 to 5 minutes each, `verif_sha_transform_impl.v` 3 minutes, and
+`generated/pre_g.v`, the two tables as a Rocq term, 30 minutes and 5.5 GB; it also needs more
+stack than the usual 8 MB, which the Makefile asks for (`ulimit -s`). Nothing but the proofs
+about the tables waits for it (two more minutes). With `-j 40` on a machine with 64 cores
+everything takes a little over half an hour.
 
 `gen_all.py` finds the lemmas `body_...` in the files `verif_*.v` by their text (its first
 comment says which forms it knows). If a function has a specification in one of the shared lists

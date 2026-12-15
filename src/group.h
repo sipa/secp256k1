@@ -13,7 +13,7 @@
  *  or occasionally on an isomorphic curve of the form y^2 = x^3 + 7*t^6.
  *  Note: For exhaustive test mode, secp256k1 is replaced by a small subgroup of a different curve.
  */
-typedef struct {
+typedef struct secp256k1_ge {
     secp256k1_fe x;
     secp256k1_fe y;
     int infinity; /* whether this represents the point at infinity */

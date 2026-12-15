@@ -3608,6 +3608,672 @@ static void run_secp521r1_ecmult_gen_blind(void) {
     }
 }
 
+/***** KEY TESTS *****/
+
+/* The 66-byte encoding of the field size p. */
+static const unsigned char secp521r1_test_field_size_bytes[66] = {
+    0x01, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff
+};
+
+/* The serialization of a scalar as a secret key: the header byte is 16, plus 4 if the top bit
+ * of the scalar (bit 520) is set, and the other 65 bytes are the 520 low bits. */
+static void secp521r1_test_seckey_bytes(unsigned char *seckey66, const secp521r1_scalar *sec) {
+    unsigned char b66[66];
+
+    secp521r1_scalar_get_b66(b66, sec);
+    CHECK(b66[0] <= 1);
+    seckey66[0] = 16 + 4 * b66[0];
+    memcpy(seckey66 + 1, b66 + 1, 65);
+}
+
+/* The scalar of a serialized secret key (whose header byte is 16 or 20). */
+static void secp521r1_test_seckey_scalar(secp521r1_scalar *sec, const unsigned char *seckey66) {
+    unsigned char b66[66];
+
+    CHECK(seckey66[0] == 16 || seckey66[0] == 20);
+    b66[0] = seckey66[0] == 20;
+    memcpy(b66 + 1, seckey66 + 1, 65);
+    secp521r1_scalar_set_b66(sec, b66, NULL);
+}
+
+/* A random valid secret key. */
+static void secp521r1_test_random_seckey(unsigned char *seckey66) {
+    unsigned char b66[66];
+
+    secp521r1_testutil_random_scalar_order_b66(b66);
+    seckey66[0] = 16 + 4 * b66[0];
+    memcpy(seckey66 + 1, b66 + 1, 65);
+}
+
+/* The secret key times the generator. */
+static void secp521r1_test_pubkey_ge(secp521r1_ge *ge, const unsigned char *seckey66) {
+    secp521r1_scalar sec;
+
+    secp521r1_test_seckey_scalar(&sec, seckey66);
+    secp521r1_ecmult_gen_ge(&CTX->secp521r1_ecmult_gen_ctx, ge, &sec);
+}
+
+/* The 66-byte encoding of the secret key times the generator: the header byte is 8, plus 2 if
+ * the Y coordinate is odd, plus the top bit of the X coordinate (bit 520), and the other 65
+ * bytes are the 520 low bits of the X coordinate. */
+static void secp521r1_test_pubkey_bytes(unsigned char *pubkey66, const unsigned char *seckey66) {
+    secp521r1_ge ge;
+
+    secp521r1_test_pubkey_ge(&ge, seckey66);
+    secp521r1_fe_normalize_var(&ge.x);
+    secp521r1_fe_normalize_var(&ge.y);
+    secp521r1_fe_get_b66(pubkey66, &ge.x);
+    CHECK(pubkey66[0] <= 1);
+    pubkey66[0] += 8;
+    if (secp521r1_fe_is_odd(&ge.y)) {
+        pubkey66[0] += 2;
+    }
+}
+
+static void secp521r1_test_ec_seckey_verify(void) {
+    unsigned char seckey[66];
+    secp521r1_keypair keypair, zero_keypair;
+    int i;
+
+    memset(&zero_keypair, 0, sizeof(zero_keypair));
+    /* 66 zero bytes are not a secret key: the header byte is not the one of a scalar. */
+    memset(seckey, 0, sizeof(seckey));
+    CHECK(secp521r1_ec_seckey_verify(CTX, seckey) == 0);
+    memset(&keypair, 0x5a, sizeof(keypair));
+    CHECK(secp521r1_keypair_create(CTX, &keypair, seckey) == 0);
+    CHECK(memcmp(&keypair, &zero_keypair, sizeof(keypair)) == 0);
+    /* Zero is not a valid secret key. */
+    seckey[0] = 16;
+    CHECK(secp521r1_ec_seckey_verify(CTX, seckey) == 0);
+    memset(&keypair, 0x5a, sizeof(keypair));
+    CHECK(secp521r1_keypair_create(CTX, &keypair, seckey) == 0);
+    CHECK(memcmp(&keypair, &zero_keypair, sizeof(keypair)) == 0);
+    /* One is. */
+    seckey[65] = 1;
+    CHECK(secp521r1_ec_seckey_verify(CTX, seckey) == 1);
+    CHECK(secp521r1_keypair_create(CTX, &keypair, seckey) == 1);
+    CHECK(memcmp(&keypair, &zero_keypair, sizeof(keypair)) != 0);
+    /* The header byte of a secret key is 16 or 20: bit 4 says that it is a scalar, and bit 2
+     * is its top bit (2^520 + 1 is a valid secret key). Every other header byte is invalid:
+     * there is no reduction, and the header bytes of public keys and signatures are not
+     * accepted. */
+    for (i = 0; i < 256; i++) {
+        seckey[0] = i;
+        CHECK(secp521r1_ec_seckey_verify(CTX, seckey) == (i == 16 || i == 20));
+        memset(&keypair, 0x5a, sizeof(keypair));
+        CHECK(secp521r1_keypair_create(CTX, &keypair, seckey) == (i == 16 || i == 20));
+        CHECK((memcmp(&keypair, &zero_keypair, sizeof(keypair)) == 0) == !(i == 16 || i == 20));
+    }
+    /* The order is not a valid secret key. */
+    CHECK(secp521r1_group_order_bytes[0] == 1);
+    seckey[0] = 20;
+    memcpy(seckey + 1, secp521r1_group_order_bytes + 1, 65);
+    CHECK(secp521r1_ec_seckey_verify(CTX, seckey) == 0);
+    memset(&keypair, 0x5a, sizeof(keypair));
+    CHECK(secp521r1_keypair_create(CTX, &keypair, seckey) == 0);
+    CHECK(memcmp(&keypair, &zero_keypair, sizeof(keypair)) == 0);
+    /* The order minus one is. */
+    seckey[65] -= 1;
+    CHECK(secp521r1_ec_seckey_verify(CTX, seckey) == 1);
+    CHECK(secp521r1_keypair_create(CTX, &keypair, seckey) == 1);
+    /* Without the top bit, the same 65 bytes are a valid secret key too. */
+    seckey[0] = 16;
+    CHECK(secp521r1_ec_seckey_verify(CTX, seckey) == 1);
+    /* The order plus one is not. */
+    seckey[0] = 20;
+    seckey[65] += 2;
+    CHECK(secp521r1_ec_seckey_verify(CTX, seckey) == 0);
+    CHECK(secp521r1_keypair_create(CTX, &keypair, seckey) == 0);
+    /* The largest 521-bit number is not either, and neither are 66 bytes of 0xff. */
+    memset(seckey, 0xff, sizeof(seckey));
+    CHECK(secp521r1_ec_seckey_verify(CTX, seckey) == 0);
+    seckey[0] = 20;
+    CHECK(secp521r1_ec_seckey_verify(CTX, seckey) == 0);
+    CHECK(secp521r1_keypair_create(CTX, &keypair, seckey) == 0);
+    CHECK(memcmp(&keypair, &zero_keypair, sizeof(keypair)) == 0);
+    /* The largest 520-bit number is valid. */
+    seckey[0] = 16;
+    CHECK(secp521r1_ec_seckey_verify(CTX, seckey) == 1);
+    /* Random secret keys are valid. */
+    for (i = 0; i < COUNT; i++) {
+        secp521r1_test_random_seckey(seckey);
+        CHECK(secp521r1_ec_seckey_verify(CTX, seckey) == 1);
+        CHECK(secp521r1_ec_seckey_verify(STATIC_CTX, seckey) == 1);
+        CHECK(secp521r1_keypair_create(CTX, &keypair, seckey) == 1);
+    }
+
+    CHECK_ILLEGAL(CTX, secp521r1_ec_seckey_verify(CTX, NULL));
+}
+
+/* The functions that parse and serialize secret keys. */
+static void secp521r1_test_seckey_serialization(void) {
+    unsigned char seckey[66], seckey2[66], b66[66];
+    secp521r1_scalar sec, sec2;
+
+    secp521r1_testutil_random_scalar_order_test(&sec);
+    secp521r1_scalar_get_b66(b66, &sec);
+    secp521r1_seckey_serialize(seckey, &sec);
+    secp521r1_test_seckey_bytes(seckey2, &sec);
+    CHECK(memcmp(seckey, seckey2, 66) == 0);
+    CHECK(seckey[0] == 16 + 4 * b66[0]);
+    CHECK(memcmp(seckey + 1, b66 + 1, 65) == 0);
+    CHECK(secp521r1_seckey_parse(&sec2, seckey) == 1);
+    CHECK(secp521r1_scalar_eq(&sec, &sec2));
+    /* Zero has a serialization, which is not a valid secret key. */
+    secp521r1_seckey_serialize(seckey, &secp521r1_scalar_zero);
+    CHECK(seckey[0] == 16 && secp256k1_is_zero_array(seckey + 1, 65));
+    CHECK(secp521r1_seckey_parse(&sec2, seckey) == 0);
+}
+
+static void run_secp521r1_ec_keys(void) {
+    int i;
+    secp521r1_test_ec_seckey_verify();
+    for (i = 0; i < COUNT; i++) {
+        secp521r1_test_seckey_serialization();
+    }
+}
+
+/***** PUBLIC KEY AND KEYPAIR TESTS *****/
+
+#include "vectors_point.h"
+
+static void secp521r1_test_ec_pubkey(void) {
+    unsigned char seckey[66];
+    unsigned char buf[66], buf2[66];
+    secp521r1_keypair keypair;
+    secp521r1_pubkey pubkey, pubkey2, zero_pubkey;
+    secp521r1_ge ge, ge2;
+    int i;
+
+    memset(&zero_pubkey, 0, sizeof(zero_pubkey));
+    secp521r1_test_random_seckey(seckey);
+    secp521r1_test_pubkey_bytes(buf, seckey);
+    CHECK(secp521r1_keypair_create(CTX, &keypair, seckey) == 1);
+
+    /* The public key is the secret key times the generator. */
+    CHECK(secp521r1_keypair_pub(CTX, &pubkey, &keypair) == 1);
+    secp521r1_test_pubkey_ge(&ge, seckey);
+    CHECK(secp521r1_pubkey_load(CTX, &ge2, pubkey.data) == 1);
+    CHECK(secp521r1_ge_eq_var(&ge, &ge2));
+
+    /* Its serialization is the X coordinate, with its top bit and the parity of the Y
+     * coordinate in the two lowest bits of the header byte, which is in the range [8, 11]. */
+    CHECK(secp521r1_ec_pubkey_serialize(CTX, buf2, &pubkey) == 1);
+    CHECK(memcmp(buf2, buf, 66) == 0);
+    CHECK((buf2[0] & 0xfc) == 8);
+    CHECK(secp521r1_ec_pubkey_parse(STATIC_CTX, &pubkey2, buf2) == 1);
+    CHECK(memcmp(&pubkey, &pubkey2, sizeof(pubkey)) == 0);
+
+    /* The same X coordinate with the other parity is the negated point. */
+    buf2[0] ^= 2;
+    CHECK(secp521r1_ec_pubkey_parse(CTX, &pubkey2, buf2) == 1);
+    CHECK(memcmp(&pubkey, &pubkey2, sizeof(pubkey)) != 0);
+    CHECK(secp521r1_pubkey_load(CTX, &ge2, pubkey2.data) == 1);
+    secp521r1_ge_neg(&ge2, &ge2);
+    CHECK(secp521r1_ge_eq_var(&ge, &ge2));
+    CHECK(secp521r1_ec_pubkey_serialize(CTX, buf, &pubkey2) == 1);
+    CHECK(memcmp(buf, buf2, 66) == 0);
+
+    /* Parsing fails for X coordinates that are not on the curve (which is the case for the X
+     * coordinate three) and for those that are not below the field size, whatever the parity
+     * bit is. Failures leave an all-zero object. */
+    for (i = 0; i < 2; i++) {
+        memset(buf2, 0, sizeof(buf2));
+        buf2[0] = 8 + 2 * i;
+        buf2[65] = 3;
+        memset(&pubkey2, 0x5a, sizeof(pubkey2));
+        CHECK(secp521r1_ec_pubkey_parse(CTX, &pubkey2, buf2) == 0);
+        CHECK(memcmp(&pubkey2, &zero_pubkey, sizeof(pubkey2)) == 0);
+        memcpy(buf2, secp521r1_test_field_size_bytes, 66);
+        buf2[0] += 8 + 2 * i;
+        CHECK(secp521r1_ec_pubkey_parse(CTX, &pubkey2, buf2) == 0);
+    }
+    /* It fails for every header byte that is not in the range [8, 11]: bit 3, which says
+     * that this is a point, has to be set, and the bits 2 and 4 to 7 must not be. In
+     * particular, the header bytes of secret keys and signatures are not accepted. */
+    CHECK(secp521r1_ec_pubkey_serialize(CTX, buf2, &pubkey) == 1);
+    for (i = 0; i < 256; i++) {
+        if ((i & 0xfc) != 8) {
+            buf2[0] = i;
+            memset(&pubkey2, 0x5a, sizeof(pubkey2));
+            CHECK(secp521r1_ec_pubkey_parse(CTX, &pubkey2, buf2) == 0);
+            CHECK(memcmp(&pubkey2, &zero_pubkey, sizeof(pubkey2)) == 0);
+        }
+    }
+    /* Zero and one are the X coordinates of points. The point with the X coordinate zero and
+     * an even Y coordinate is encoded as the header byte 8 and 65 zero bytes. 66 zero bytes
+     * are not the encoding of a point. */
+    memset(buf2, 0, sizeof(buf2));
+    CHECK(secp521r1_ec_pubkey_parse(CTX, &pubkey2, buf2) == 0);
+    buf2[0] = 8;
+    CHECK(secp521r1_ec_pubkey_parse(CTX, &pubkey2, buf2) == 1);
+    CHECK(memcmp(&pubkey2, &zero_pubkey, sizeof(pubkey2)) != 0);
+    CHECK(secp521r1_ec_pubkey_serialize(CTX, buf, &pubkey2) == 1);
+    CHECK(memcmp(buf, buf2, 66) == 0);
+    /* A header byte of 10 does not make the X coordinate exceed the field size: bit 1 is the
+     * parity bit of the other point with the X coordinate zero. */
+    buf2[0] = 10;
+    CHECK(secp521r1_ec_pubkey_parse(CTX, &pubkey2, buf2) == 1);
+    CHECK(secp521r1_ec_pubkey_serialize(CTX, buf, &pubkey2) == 1);
+    CHECK(memcmp(buf, buf2, 66) == 0);
+    buf2[65] = 1;
+    CHECK(secp521r1_ec_pubkey_parse(CTX, &pubkey2, buf2) == 1);
+
+    /* Illegal arguments. */
+    CHECK_ILLEGAL(CTX, secp521r1_ec_pubkey_parse(CTX, NULL, buf2));
+    memset(&pubkey2, 0x5a, sizeof(pubkey2));
+    CHECK_ILLEGAL(CTX, secp521r1_ec_pubkey_parse(CTX, &pubkey2, NULL));
+    CHECK(memcmp(&pubkey2, &zero_pubkey, sizeof(pubkey2)) == 0);
+    CHECK_ILLEGAL(CTX, secp521r1_ec_pubkey_serialize(CTX, NULL, &pubkey));
+    memset(buf2, 0x5a, sizeof(buf2));
+    CHECK_ILLEGAL(CTX, secp521r1_ec_pubkey_serialize(CTX, buf2, NULL));
+    CHECK(secp256k1_is_zero_array(buf2, sizeof(buf2)));
+    CHECK_ILLEGAL(CTX, secp521r1_ec_pubkey_serialize(CTX, buf2, &zero_pubkey));
+}
+
+static void secp521r1_test_keypair(void) {
+    unsigned char seckey[66], seckey2[66];
+    unsigned char pubkey66[66], buf[66];
+    secp521r1_keypair keypair, zero_keypair;
+    secp521r1_pubkey pubkey, pubkey2, zero_pubkey;
+    secp521r1_scalar sec;
+    int i;
+
+    memset(&zero_keypair, 0, sizeof(zero_keypair));
+    memset(&zero_pubkey, 0, sizeof(zero_pubkey));
+    secp521r1_test_random_seckey(seckey);
+    secp521r1_test_pubkey_bytes(pubkey66, seckey);
+
+    /* A keypair holds the secret key and its public key. */
+    CHECK(secp521r1_keypair_create(CTX, &keypair, seckey) == 1);
+    CHECK(secp521r1_keypair_sec(STATIC_CTX, seckey2, &keypair) == 1);
+    CHECK(memcmp(seckey, seckey2, 66) == 0);
+    CHECK(secp521r1_keypair_pub(STATIC_CTX, &pubkey, &keypair) == 1);
+    CHECK(secp521r1_ec_pubkey_serialize(CTX, buf, &pubkey) == 1);
+    CHECK(memcmp(buf, pubkey66, 66) == 0);
+
+    /* The public key of the negated secret key only differs in its parity bit. */
+    secp521r1_test_seckey_scalar(&sec, seckey);
+    secp521r1_scalar_negate(&sec, &sec);
+    secp521r1_test_seckey_bytes(seckey2, &sec);
+    CHECK(secp521r1_keypair_create(CTX, &keypair, seckey2) == 1);
+    CHECK(secp521r1_keypair_pub(CTX, &pubkey2, &keypair) == 1);
+    CHECK(secp521r1_ec_pubkey_serialize(CTX, buf, &pubkey2) == 1);
+    CHECK(buf[0] == (pubkey66[0] ^ 2));
+    CHECK(memcmp(buf + 1, pubkey66 + 1, 65) == 0);
+
+    /* Creating a keypair from an invalid secret key fails, and results in an all-zero keypair:
+     * for 66 zero bytes, for zero, for the order, for 66 bytes of 0xff, and for a public key. */
+    for (i = 0; i < 5; i++) {
+        memset(seckey2, 0, sizeof(seckey2));
+        if (i == 1) seckey2[0] = 16;
+        if (i == 2) {
+            seckey2[0] = 20;
+            memcpy(seckey2 + 1, secp521r1_group_order_bytes + 1, 65);
+        }
+        if (i == 3) memset(seckey2, 0xff, 66);
+        if (i == 4) memcpy(seckey2, pubkey66, 66);
+        memset(&keypair, 0x5a, sizeof(keypair));
+        CHECK(secp521r1_keypair_create(CTX, &keypair, seckey2) == 0);
+        CHECK(memcmp(&keypair, &zero_keypair, sizeof(keypair)) == 0);
+    }
+
+    /* Illegal arguments. */
+    CHECK_ILLEGAL(CTX, secp521r1_keypair_create(CTX, NULL, seckey));
+    memset(&keypair, 0x5a, sizeof(keypair));
+    CHECK_ILLEGAL(CTX, secp521r1_keypair_create(CTX, &keypair, NULL));
+    CHECK(memcmp(&keypair, &zero_keypair, sizeof(keypair)) == 0);
+    /* Creating a keypair needs a context that is not the static one. */
+    memset(&keypair, 0x5a, sizeof(keypair));
+    CHECK_ILLEGAL(STATIC_CTX, secp521r1_keypair_create(STATIC_CTX, &keypair, seckey));
+    CHECK(memcmp(&keypair, &zero_keypair, sizeof(keypair)) == 0);
+    CHECK(secp521r1_keypair_create(CTX, &keypair, seckey) == 1);
+
+    CHECK_ILLEGAL(CTX, secp521r1_keypair_sec(CTX, NULL, &keypair));
+    memset(seckey2, 0x5a, sizeof(seckey2));
+    CHECK_ILLEGAL(CTX, secp521r1_keypair_sec(CTX, seckey2, NULL));
+    CHECK(secp256k1_is_zero_array(seckey2, sizeof(seckey2)));
+    CHECK_ILLEGAL(CTX, secp521r1_keypair_pub(CTX, NULL, &keypair));
+    memset(&pubkey2, 0x5a, sizeof(pubkey2));
+    CHECK_ILLEGAL(CTX, secp521r1_keypair_pub(CTX, &pubkey2, NULL));
+    CHECK(memcmp(&pubkey2, &zero_pubkey, sizeof(pubkey2)) == 0);
+    /* An all-zero keypair, which is what a failed keypair creation leaves behind, is not valid. */
+    memset(&pubkey2, 0x5a, sizeof(pubkey2));
+    CHECK_ILLEGAL(CTX, secp521r1_keypair_pub(CTX, &pubkey2, &zero_keypair));
+    CHECK(memcmp(&pubkey2, &zero_pubkey, sizeof(pubkey2)) == 0);
+}
+
+/* The test vectors of vectors_point.h for the function point_from_bytes of the BIP draft,
+ * which were made by an independent implementation of it. They have the two points with the
+ * X coordinate 0, other edge cases of the X coordinate, and arrays that are not the encoding
+ * of a point. secp521r1_ec_pubkey_parse computes that function, and
+ * secp521r1_ec_pubkey_serialize its inverse point_to_bytes. */
+static void secp521r1_test_point_vectors(void) {
+    size_t i;
+
+    for (i = 0; i < sizeof(secp521r1_point_vectors) / sizeof(secp521r1_point_vectors[0]); i++) {
+        const struct secp521r1_point_vector *v = &secp521r1_point_vectors[i];
+        unsigned char buf[66];
+        secp521r1_pubkey pubkey;
+        secp521r1_ge ge;
+
+        CHECK(secp521r1_ec_pubkey_parse(CTX, &pubkey, v->encoded) == v->valid);
+        if (v->valid) {
+            /* The point has the coordinates of the vector, and the array is its encoding. */
+            CHECK(secp521r1_pubkey_load(CTX, &ge, pubkey.data) == 1);
+            secp521r1_fe_normalize_var(&ge.x);
+            secp521r1_fe_normalize_var(&ge.y);
+            secp521r1_fe_get_b66(buf, &ge.x);
+            CHECK(memcmp(buf, v->x, 66) == 0);
+            secp521r1_fe_get_b66(buf, &ge.y);
+            CHECK(memcmp(buf, v->y, 66) == 0);
+            CHECK(secp521r1_ec_pubkey_serialize(CTX, buf, &pubkey) == 1);
+            CHECK(memcmp(buf, v->encoded, 66) == 0);
+        }
+    }
+}
+
+static void run_secp521r1_keypair(void) {
+    int i;
+    secp521r1_test_point_vectors();
+    for (i = 0; i < COUNT; i++) {
+        secp521r1_test_ec_pubkey();
+        secp521r1_test_keypair();
+    }
+}
+
+/***** SCHNORR SIGNATURE TESTS *****/
+
+#include "vectors_schnorr.h"
+
+/* The signature encoding, which packs the top bit of the X coordinate of R, the parity of its
+ * Y coordinate and the top bit of s in the header byte. */
+static void secp521r1_test_schnorrsig_serialization(void) {
+    unsigned char r66[66], r66_2[66], s66[66];
+    unsigned char sig[131], sig2[131];
+    secp521r1_fe rx, rx2;
+    secp521r1_scalar s, s2;
+    int ry_odd, ry_odd2;
+    int i;
+
+    /* A random valid X coordinate, parity and s. */
+    secp521r1_testutil_random_fe_test(&rx);
+    secp521r1_fe_get_b66(r66, &rx);
+    CHECK(r66[0] <= 1);
+    ry_odd = testrand_bits(1);
+    r66[0] += 8 + 2 * ry_odd;
+    secp521r1_testutil_random_scalar_order_test(&s);
+    if (testrand_int(8) == 0) s = secp521r1_scalar_zero;
+    secp521r1_scalar_get_b66(s66, &s);
+    CHECK(s66[0] <= 1);
+
+    secp521r1_schnorrsig_serialize(sig, r66, &s);
+    CHECK(sig[0] == r66[0] + 16 + 4 * s66[0]);
+    CHECK((sig[0] & 0xf8) == 24);
+    CHECK(memcmp(sig + 1, r66 + 1, 65) == 0);
+    CHECK(memcmp(sig + 66, s66 + 1, 65) == 0);
+    CHECK(secp521r1_schnorrsig_parse(r66_2, &rx2, &ry_odd2, &s2, sig) == 1);
+    CHECK(memcmp(r66, r66_2, 66) == 0);
+    CHECK(secp521r1_fe_equal(&rx, &rx2));
+    CHECK(ry_odd == ry_odd2);
+    CHECK(secp521r1_scalar_eq(&s, &s2));
+
+    /* The header byte must be in the range [24, 31]: the bits 3 and 4, which say that there
+     * is a point and a scalar, have to be set, and the bits 5 to 7 must not be. */
+    for (i = 0; i < 256; i++) {
+        if ((i & 0xf8) != 24) {
+            memcpy(sig2, sig, 131);
+            sig2[0] = i;
+            CHECK(secp521r1_schnorrsig_parse(r66_2, &rx2, &ry_odd2, &s2, sig2) == 0);
+        }
+    }
+    /* The X coordinate must be less than the field size, whatever the parity bit and the top
+     * bit of s are. */
+    memcpy(sig2, sig, 131);
+    memset(sig2 + 1, 0xff, 65);
+    sig2[0] |= 1;
+    CHECK(secp521r1_schnorrsig_parse(r66_2, &rx2, &ry_odd2, &s2, sig2) == 0);
+    sig2[65] = 0xfe;
+    CHECK(secp521r1_schnorrsig_parse(r66_2, &rx2, &ry_odd2, &s2, sig2) == 1);
+    CHECK(r66_2[0] == 8 + 1 + 2 * ry_odd && r66_2[65] == 0xfe);
+    CHECK(ry_odd2 == ry_odd);
+    /* s must be less than the order, whatever the two lowest bits of the header byte are. */
+    memcpy(sig2, sig, 131);
+    memcpy(sig2 + 66, secp521r1_group_order_bytes + 1, 65);
+    sig2[0] |= 4;
+    CHECK(secp521r1_schnorrsig_parse(r66_2, &rx2, &ry_odd2, &s2, sig2) == 0);
+    sig2[130] -= 1;
+    CHECK(secp521r1_schnorrsig_parse(r66_2, &rx2, &ry_odd2, &s2, sig2) == 1);
+    secp521r1_scalar_add(&s2, &s2, &secp521r1_scalar_one);
+    CHECK(secp521r1_scalar_is_zero(&s2));
+    /* Without the top bit, the same 65 bytes are a valid s: the order minus 2^520. */
+    sig2[0] &= 0xfb;
+    sig2[130] += 1;
+    CHECK(secp521r1_schnorrsig_parse(r66_2, &rx2, &ry_odd2, &s2, sig2) == 1);
+}
+
+static void secp521r1_test_schnorrsig_api(void) {
+    static const unsigned char zero_sig[131] = {0};
+    unsigned char seckey[66];
+    unsigned char msg[32], aux[32];
+    unsigned char sig[131], sig2[131];
+    secp521r1_keypair keypair, zero_keypair;
+    secp521r1_pubkey pubkey, zero_pubkey;
+
+    memset(&zero_keypair, 0, sizeof(zero_keypair));
+    memset(&zero_pubkey, 0, sizeof(zero_pubkey));
+    secp521r1_test_random_seckey(seckey);
+    testrand256(msg);
+    testrand256(aux);
+    CHECK(secp521r1_keypair_create(CTX, &keypair, seckey) == 1);
+    CHECK(secp521r1_keypair_pub(CTX, &pubkey, &keypair) == 1);
+    CHECK(secp521r1_schnorrsig_sign(CTX, sig, msg, sizeof(msg), &keypair, aux) == 1);
+
+    CHECK_ILLEGAL(CTX, secp521r1_schnorrsig_sign(CTX, NULL, msg, sizeof(msg), &keypair, aux));
+    CHECK_ILLEGAL(CTX, secp521r1_schnorrsig_sign(CTX, sig2, NULL, sizeof(msg), &keypair, aux));
+    CHECK_ILLEGAL(CTX, secp521r1_schnorrsig_sign(CTX, sig2, msg, sizeof(msg), NULL, aux));
+    /* The message must be shorter than 2^32 - 132 bytes. The length is checked before the
+     * message is read. */
+    CHECK_ILLEGAL(CTX, secp521r1_schnorrsig_sign(CTX, sig2, msg, 0xFFFFFFFFul - 131, &keypair, aux));
+    CHECK_ILLEGAL(CTX, secp521r1_schnorrsig_sign(CTX, sig2, msg, (size_t)-1, &keypair, aux));
+    /* Signing needs a context that is not the static one. */
+    CHECK_ILLEGAL(STATIC_CTX, secp521r1_schnorrsig_sign(STATIC_CTX, sig2, msg, sizeof(msg), &keypair, aux));
+    /* Signing with an all-zero keypair is illegal, and results in an all-zero signature. */
+    memset(sig2, 0x5a, sizeof(sig2));
+    CHECK_ILLEGAL(CTX, secp521r1_schnorrsig_sign(CTX, sig2, msg, sizeof(msg), &zero_keypair, aux));
+    CHECK(memcmp(sig2, zero_sig, 131) == 0);
+    /* The message can be NULL if and only if it is empty. */
+    CHECK(secp521r1_schnorrsig_sign(CTX, sig2, NULL, 0, &keypair, aux) == 1);
+    CHECK(secp521r1_schnorrsig_verify(CTX, sig2, NULL, 0, &pubkey) == 1);
+    CHECK(secp521r1_schnorrsig_verify(CTX, sig2, msg, 0, &pubkey) == 1);
+    CHECK(secp521r1_schnorrsig_verify(CTX, sig2, msg, 1, &pubkey) == 0);
+
+    CHECK_ILLEGAL(CTX, secp521r1_schnorrsig_verify(CTX, NULL, msg, sizeof(msg), &pubkey));
+    CHECK_ILLEGAL(CTX, secp521r1_schnorrsig_verify(CTX, sig, NULL, sizeof(msg), &pubkey));
+    CHECK_ILLEGAL(CTX, secp521r1_schnorrsig_verify(CTX, sig, msg, sizeof(msg), NULL));
+    CHECK_ILLEGAL(CTX, secp521r1_schnorrsig_verify(CTX, sig, msg, sizeof(msg), &zero_pubkey));
+    CHECK(secp521r1_schnorrsig_verify(CTX, sig, msg, sizeof(msg), &pubkey) == 1);
+    /* The all-zero signature is invalid. */
+    CHECK(secp521r1_schnorrsig_verify(CTX, zero_sig, msg, sizeof(msg), &pubkey) == 0);
+}
+
+static void secp521r1_test_schnorrsig_sign_verify(void) {
+    static const unsigned char zero_aux[32] = {0};
+    unsigned char seckey[66], seckey2[66];
+    unsigned char msg[202], aux[32];
+    unsigned char sig[131], sig2[131], sig3[131];
+    unsigned char r66[66], pk66[66];
+    /* Messages of length msglen and (msglen ^ 1) are used. */
+    size_t msglen = testrand_int(sizeof(msg) - 1);
+    secp521r1_keypair keypair, keypair2;
+    secp521r1_pubkey pubkey, pubkey2, negpubkey;
+    secp521r1_fe rx;
+    secp521r1_scalar s;
+    int ry_odd;
+    int i;
+
+    secp521r1_test_random_seckey(seckey);
+    secp521r1_test_random_seckey(seckey2);
+    testrand_bytes_test(msg, sizeof(msg));
+    testrand256(aux);
+    CHECK(secp521r1_keypair_create(CTX, &keypair, seckey) == 1);
+    CHECK(secp521r1_keypair_pub(CTX, &pubkey, &keypair) == 1);
+    CHECK(secp521r1_keypair_create(CTX, &keypair2, seckey2) == 1);
+    CHECK(secp521r1_keypair_pub(CTX, &pubkey2, &keypair2) == 1);
+    /* The negation of the public key: the same X coordinate with the other parity bit. */
+    CHECK(secp521r1_ec_pubkey_serialize(CTX, pk66, &pubkey) == 1);
+    pk66[0] ^= 2;
+    CHECK(secp521r1_ec_pubkey_parse(CTX, &negpubkey, pk66) == 1);
+
+    CHECK(secp521r1_schnorrsig_sign(CTX, sig, msg, msglen, &keypair, aux) == 1);
+    CHECK(secp521r1_schnorrsig_verify(CTX, sig, msg, msglen, &pubkey) == 1);
+    /* Verification does not need a full context. */
+    CHECK(secp521r1_schnorrsig_verify(STATIC_CTX, sig, msg, msglen, &pubkey) == 1);
+    CHECK((sig[0] & 0xf8) == 24);
+    CHECK(secp521r1_schnorrsig_parse(r66, &rx, &ry_odd, &s, sig) == 1);
+
+    /* Signing is deterministic. */
+    CHECK(secp521r1_schnorrsig_sign(CTX, sig2, msg, msglen, &keypair, aux) == 1);
+    CHECK(memcmp(sig, sig2, 131) == 0);
+    /* Not providing auxiliary randomness is the same as providing zeroes. */
+    CHECK(secp521r1_schnorrsig_sign(CTX, sig2, msg, msglen, &keypair, NULL) == 1);
+    CHECK(secp521r1_schnorrsig_sign(CTX, sig3, msg, msglen, &keypair, zero_aux) == 1);
+    CHECK(memcmp(sig2, sig3, 131) == 0);
+    CHECK(secp521r1_schnorrsig_verify(CTX, sig2, msg, msglen, &pubkey) == 1);
+    /* The auxiliary randomness, the message, its length and the key all affect the nonce, and
+     * thereby the 520 low bits of r. */
+    CHECK(memcmp(sig + 1, sig2 + 1, 65) != 0);
+    aux[testrand_int(32)] ^= 1 << testrand_int(8);
+    CHECK(secp521r1_schnorrsig_sign(CTX, sig2, msg, msglen, &keypair, aux) == 1);
+    CHECK(memcmp(sig + 1, sig2 + 1, 65) != 0);
+    CHECK(secp521r1_schnorrsig_sign(CTX, sig3, msg, msglen, &keypair2, aux) == 1);
+    CHECK(memcmp(sig2 + 1, sig3 + 1, 65) != 0);
+    CHECK(secp521r1_schnorrsig_verify(CTX, sig3, msg, msglen, &pubkey2) == 1);
+    CHECK(secp521r1_schnorrsig_sign(CTX, sig3, msg, msglen ^ 1, &keypair, aux) == 1);
+    CHECK(memcmp(sig2 + 1, sig3 + 1, 65) != 0);
+    CHECK(secp521r1_schnorrsig_verify(CTX, sig3, msg, msglen ^ 1, &pubkey) == 1);
+
+    /* The signature is not valid for another key, for the negated key, or for another
+     * message. */
+    CHECK(secp521r1_schnorrsig_verify(CTX, sig, msg, msglen, &pubkey2) == 0);
+    CHECK(secp521r1_schnorrsig_verify(CTX, sig, msg, msglen, &negpubkey) == 0);
+    CHECK(secp521r1_schnorrsig_verify(CTX, sig, msg, msglen ^ 1, &pubkey) == 0);
+    if (msglen > 0) {
+        msg[testrand_int(msglen)] ^= 1 << testrand_int(8);
+        CHECK(secp521r1_schnorrsig_verify(CTX, sig, msg, msglen, &pubkey) == 0);
+        CHECK(secp521r1_schnorrsig_sign(CTX, sig, msg, msglen, &keypair, aux) == 1);
+        CHECK(secp521r1_schnorrsig_verify(CTX, sig, msg, msglen, &pubkey) == 1);
+    }
+    /* A signature with any flipped bit is invalid. */
+    for (i = 0; i < 8; i++) {
+        memcpy(sig3, sig, 131);
+        sig3[testrand_int(131)] ^= 1 << testrand_int(8);
+        CHECK(secp521r1_schnorrsig_verify(CTX, sig3, msg, msglen, &pubkey) == 0);
+    }
+    /* So is one whose s is negated. */
+    CHECK(secp521r1_schnorrsig_parse(r66, &rx, &ry_odd, &s, sig) == 1);
+    secp521r1_scalar_negate(&s, &s);
+    secp521r1_schnorrsig_serialize(sig3, r66, &s);
+    CHECK(secp521r1_schnorrsig_verify(CTX, sig3, msg, msglen, &pubkey) == 0);
+}
+
+/* Signatures with a given nonce: for a nonce and its negation, and for a secret key and its
+ * negation. */
+static void secp521r1_test_schnorrsig_sign_inner(void) {
+    unsigned char msg[32];
+    unsigned char sig[131], sig2[131];
+    unsigned char pk66[66], negpk66[66];
+    secp521r1_scalar d, negd, k, negk;
+    secp521r1_ge pk, negpk;
+    secp521r1_pubkey pubkey, negpubkey;
+
+    testrand256(msg);
+    secp521r1_testutil_random_scalar_order_test(&d);
+    secp521r1_testutil_random_scalar_order_test(&k);
+    secp521r1_scalar_negate(&negd, &d);
+    secp521r1_scalar_negate(&negk, &k);
+    secp521r1_ecmult_gen_ge(&CTX->secp521r1_ecmult_gen_ctx, &pk, &d);
+    secp521r1_fe_normalize_var(&pk.x);
+    secp521r1_fe_normalize_var(&pk.y);
+    secp521r1_point_serialize(pk66, &pk);
+    secp521r1_pubkey_save(pubkey.data, &pk);
+    secp521r1_ge_neg(&negpk, &pk);
+    secp521r1_fe_normalize_var(&negpk.y);
+    secp521r1_point_serialize(negpk66, &negpk);
+    secp521r1_pubkey_save(negpubkey.data, &negpk);
+    /* The encodings of a point and of its negation only differ in the parity bit. */
+    CHECK(negpk66[0] == (pk66[0] ^ 2));
+    CHECK(memcmp(negpk66 + 1, pk66 + 1, 65) == 0);
+
+    secp521r1_schnorrsig_sign_inner(CTX, sig, msg, sizeof(msg), &d, pk66, &k);
+    CHECK(secp521r1_schnorrsig_verify(CTX, sig, msg, sizeof(msg), &pubkey) == 1);
+    /* The negated nonce gives another valid signature. Its R has the same X coordinate, and
+     * the other parity bit. */
+    secp521r1_schnorrsig_sign_inner(CTX, sig2, msg, sizeof(msg), &d, pk66, &negk);
+    CHECK(secp521r1_schnorrsig_verify(CTX, sig2, msg, sizeof(msg), &pubkey) == 1);
+    CHECK(((sig[0] ^ sig2[0]) & 3) == 2);
+    CHECK(memcmp(sig + 1, sig2 + 1, 65) == 0);
+    CHECK(memcmp(sig + 66, sig2 + 66, 65) != 0);
+    /* The negated secret key signs for the negated public key, and not for the public key. */
+    secp521r1_schnorrsig_sign_inner(CTX, sig2, msg, sizeof(msg), &negd, negpk66, &k);
+    CHECK(secp521r1_schnorrsig_verify(CTX, sig2, msg, sizeof(msg), &negpubkey) == 1);
+    CHECK(secp521r1_schnorrsig_verify(CTX, sig2, msg, sizeof(msg), &pubkey) == 0);
+    /* A signature by the negated secret key for the challenge of the public key is not valid
+     * for either of them. */
+    secp521r1_schnorrsig_sign_inner(CTX, sig2, msg, sizeof(msg), &negd, pk66, &k);
+    CHECK(secp521r1_schnorrsig_verify(CTX, sig2, msg, sizeof(msg), &pubkey) == 0);
+    CHECK(secp521r1_schnorrsig_verify(CTX, sig2, msg, sizeof(msg), &negpubkey) == 0);
+}
+
+/* The test vectors of vectors_schnorr.h, which were made for the BIP draft by an independent
+ * implementation of it. */
+static void secp521r1_test_schnorrsig_vectors(void) {
+    size_t i;
+
+    for (i = 0; i < sizeof(secp521r1_schnorr_vectors) / sizeof(secp521r1_schnorr_vectors[0]); i++) {
+        const struct secp521r1_schnorr_vector *v = &secp521r1_schnorr_vectors[i];
+        secp521r1_pubkey pubkey;
+
+        if (v->has_seckey) {
+            unsigned char sig[131];
+            unsigned char buf[66];
+            secp521r1_keypair keypair;
+
+            CHECK(secp521r1_keypair_create(CTX, &keypair, v->seckey) == 1);
+            CHECK(secp521r1_keypair_pub(CTX, &pubkey, &keypair) == 1);
+            CHECK(secp521r1_ec_pubkey_serialize(CTX, buf, &pubkey) == 1);
+            CHECK(memcmp(buf, v->pubkey, 66) == 0);
+            CHECK(secp521r1_schnorrsig_sign(CTX, sig, v->msg, v->msglen, &keypair, v->aux_rand) == 1);
+            /* The signatures of the vectors that were created with cSHAKE128 differ from the
+             * ones that this library creates, and are only verified. */
+            CHECK((memcmp(sig, v->sig, 131) == 0) == v->sign_xsha256);
+            CHECK(secp521r1_ec_pubkey_parse(CTX, &pubkey, v->pubkey) == 1);
+            CHECK(secp521r1_schnorrsig_verify(CTX, sig, v->msg, v->msglen, &pubkey) == 1);
+        }
+        if (!secp521r1_ec_pubkey_parse(CTX, &pubkey, v->pubkey)) {
+            /* Vectors with an invalid public key. */
+            CHECK(v->result == 0);
+            continue;
+        }
+        CHECK(secp521r1_schnorrsig_verify(CTX, v->sig, v->msg, v->msglen, &pubkey) == v->result);
+    }
+}
+
+static void run_secp521r1_schnorrsig(void) {
+    int i;
+    secp521r1_test_schnorrsig_api();
+    secp521r1_test_schnorrsig_vectors();
+    for (i = 0; i < COUNT; i++) {
+        secp521r1_test_schnorrsig_serialization();
+        secp521r1_test_schnorrsig_sign_verify();
+        secp521r1_test_schnorrsig_sign_inner();
+    }
+}
+
 /* --- Test registry --- */
 static const struct tf_test_entry tests_secp521r1[] = {
     /* Field tests */
@@ -3642,6 +4308,12 @@ static const struct tf_test_entry tests_secp521r1[] = {
     CASE(secp521r1_ecmult_constants),
     CASE(secp521r1_ecmult_gen_ge),
     CASE(secp521r1_ecmult_gen_blind),
+    /* Key tests */
+    CASE(secp521r1_ec_keys),
+    /* Public key and keypair tests */
+    CASE(secp521r1_keypair),
+    /* Schnorr signature tests */
+    CASE(secp521r1_schnorrsig),
 };
 
 #endif /* SECP256K1_MODULE_SECP521R1_TESTS_H */

@@ -102,6 +102,8 @@ SPEC_LISTS = [
     ("spec_ecmult", "ecmult_specs"),
     ("spec_rotr32", "rotr32_specs"),
     ("spec_ecmult_gen", "ecmult_gen_specs"),
+    ("spec_hash", "hash_specs"),
+    ("spec_schnorr", "schnorr_specs"),
 ]
 # The tactics for what the rule for an external function asks about the type of its result:
 # RET_VALUE if it follows from the result that the specification names (an integer), RET_SEP

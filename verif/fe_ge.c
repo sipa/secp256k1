@@ -6,9 +6,9 @@
  * precomputed_ecmult_gen.h declare them, and pre_g.c and pre_gen.c are the translation units
  * that have them.
  *
- * Four things differ from how the library itself may compile this code. They are needed
- * because Verifiable C has no rules for the constructs, and the last two do not change what
- * the code computes:
+ * Five things differ from how the library itself may compile this code. They are needed
+ * because Verifiable C has no rules for the constructs, or to keep code out that the proofs
+ * are not about, and the last three do not change what the code computes:
  * - USE_FORCE_WIDEMUL_INT128_STRUCT selects the 128-bit integers that int128_struct_impl.h
  *   builds from 64-bit integers. CompCert has no 128-bit integer type. Where the library uses
  *   a native 128-bit type instead (the default with GCC and Clang on 64-bit platforms), the
@@ -22,10 +22,18 @@
  * - ASSERT_INT_CONST_AND_DO(expr, stmt) is defined as just stmt. In the library it additionally
  *   contains a switch statement with expr as a case label, which only exists to make compilation
  *   fail if expr is not an integer constant expression.
+ * - SECP256K1_API is defined as "static", which gives the functions of the public headers
+ *   internal linkage. The module is part of secp256k1.c, which also has the context type and
+ *   the argument checks that the module uses, and all other public functions of the library.
+ *   CompCert leaves out static functions that nothing refers to, so only the functions of the
+ *   table below, with what they call, are translated.
  */
 #define USE_FORCE_WIDEMUL_INT128_STRUCT 1
 #define USE_FORCE_CTZ_DEBRUIJN 1
 #define volatile
+#define SECP256K1_API static
+#define SECP256K1_BUILD
+#define ENABLE_MODULE_SECP521R1 1
 
 #include "../include/secp256k1.h"
 #include "../src/util.h"
@@ -40,6 +48,7 @@
 #include "../src/secp521r1/group_impl.h"
 #include "../src/secp521r1/ecmult_impl.h"
 #include "../src/secp521r1/ecmult_gen_impl.h"
+#include "../src/secp256k1.c"
 
 /* CompCert leaves out static functions that nothing refers to, and all functions above are static.
  * This table refers to the functions that the proofs are about, so that all of them are
@@ -153,5 +162,21 @@ secp521r1_verif_fn const secp521r1_verif_roots[] = {
     /* The multiplication of the generator. */
     (secp521r1_verif_fn)secp521r1_ecmult_gen_context_is_built,
     (secp521r1_verif_fn)secp521r1_ecmult_gen_gej,
-    (secp521r1_verif_fn)secp521r1_ecmult_gen_ge
+    (secp521r1_verif_fn)secp521r1_ecmult_gen_ge,
+    /* SHA256. */
+    (secp521r1_verif_fn)secp256k1_sha256_transform,
+    (secp521r1_verif_fn)secp256k1_sha256_initialize,
+    (secp521r1_verif_fn)secp256k1_sha256_initialize_tagged,
+    (secp521r1_verif_fn)secp256k1_sha256_write,
+    (secp521r1_verif_fn)secp256k1_sha256_finalize,
+    (secp521r1_verif_fn)secp256k1_sha256_clear,
+    /* Keys and Schnorr signatures. */
+    (secp521r1_verif_fn)secp521r1_ec_seckey_verify,
+    (secp521r1_verif_fn)secp521r1_ec_pubkey_parse,
+    (secp521r1_verif_fn)secp521r1_ec_pubkey_serialize,
+    (secp521r1_verif_fn)secp521r1_keypair_create,
+    (secp521r1_verif_fn)secp521r1_keypair_sec,
+    (secp521r1_verif_fn)secp521r1_keypair_pub,
+    (secp521r1_verif_fn)secp521r1_schnorrsig_sign,
+    (secp521r1_verif_fn)secp521r1_schnorrsig_verify
 };

@@ -12,13 +12,13 @@
 
 #include "../include/secp256k1.h"
 
-typedef struct {
+typedef struct secp256k1_hash_ctx {
     secp256k1_sha256_compression_function fn_sha256_compression;
 } secp256k1_hash_ctx;
 
 static void secp256k1_hash_ctx_init(secp256k1_hash_ctx *hash_ctx);
 
-typedef struct {
+typedef struct secp256k1_sha256 {
     uint32_t s[8];
     unsigned char buf[64];
     uint64_t bytes;

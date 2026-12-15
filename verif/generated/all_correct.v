@@ -2,7 +2,7 @@
 
     [all_correct] is the statement of Verifiable C that every function of the program
     [prog_ext] satisfies its specification in [Gfull], if the functions that it calls do:
-    the specifications of [Gall] for the 159 functions with a proof and for the external
+    the specifications of [Gall] for the 196 functions with a proof and for the external
     functions of the hypotheses, and specifications that say nothing ([vacuous_funspec])
     for all other functions.
 
@@ -10,8 +10,8 @@
     verified (secp256k1_memzero_explicit) is
     an external function: its definition is replaced by a declaration.
 
-    These definitions are in all_defs.v. The proof is in 7 parts, all_part_01.v to
-    all_part_07.v, each for the functions of one slice of the program. *)
+    These definitions are in all_defs.v. The proof is in 9 parts, all_part_01.v to
+    all_part_09.v, each for the functions of one slice of the program. *)
 Require Import fv521.base.
 Require Import VST.floyd.extcall_lemmas.
 Require Import fv521.spec_int128.
@@ -26,6 +26,8 @@ Require Import fv521.spec_scalar.
 Require Import fv521.spec_ecmult.
 Require Import fv521.spec_rotr32.
 Require Import fv521.spec_ecmult_gen.
+Require Import fv521.spec_hash.
+Require Import fv521.spec_schnorr.
 Require Import fv521.by_memvals.
 Require Import fv521.mem_bytes.
 Require fv521.i128_spec.
@@ -41,6 +43,8 @@ Require fv521.generated.all_part_04.
 Require fv521.generated.all_part_05.
 Require fv521.generated.all_part_06.
 Require fv521.generated.all_part_07.
+Require fv521.generated.all_part_08.
+Require fv521.generated.all_part_09.
 
 Section Correct.
 
@@ -64,13 +68,15 @@ Theorem all_correct :
   semax_func Vprog Gfull (Genv.globalenv prog_ext) (prog_funct prog_ext) Gfull.
 Proof.
   apply slices_begin.
-  apply (slices_app 0 80 (@all_part_01.part_01 Espec H_memcpy H_memset H_secp256k1_memzero_explicit)).
-  apply (slices_app 80 24 (@all_part_02.part_02 Espec H_memcpy H_memset H_secp256k1_memzero_explicit)).
-  apply (slices_app 104 24 (@all_part_03.part_03 Espec H_memcpy H_memset H_secp256k1_memzero_explicit)).
-  apply (slices_app 128 24 (@all_part_04.part_04 Espec H_memcpy H_memset H_secp256k1_memzero_explicit)).
-  apply (slices_app 152 24 (@all_part_05.part_05 Espec H_memcpy H_memset H_secp256k1_memzero_explicit)).
-  apply (slices_app 176 24 (@all_part_06.part_06 Espec H_memcpy H_memset H_secp256k1_memzero_explicit)).
-  apply (slices_app 200 18 (@all_part_07.part_07 Espec H_memcpy H_memset H_secp256k1_memzero_explicit)).
+  apply (slices_app 0 79 (@all_part_01.part_01 Espec H_memcpy H_memset H_secp256k1_memzero_explicit)).
+  apply (slices_app 79 23 (@all_part_02.part_02 Espec H_memcpy H_memset H_secp256k1_memzero_explicit)).
+  apply (slices_app 102 23 (@all_part_03.part_03 Espec H_memcpy H_memset H_secp256k1_memzero_explicit)).
+  apply (slices_app 125 23 (@all_part_04.part_04 Espec H_memcpy H_memset H_secp256k1_memzero_explicit)).
+  apply (slices_app 148 23 (@all_part_05.part_05 Espec H_memcpy H_memset H_secp256k1_memzero_explicit)).
+  apply (slices_app 171 23 (@all_part_06.part_06 Espec H_memcpy H_memset H_secp256k1_memzero_explicit)).
+  apply (slices_app 194 23 (@all_part_07.part_07 Espec H_memcpy H_memset H_secp256k1_memzero_explicit)).
+  apply (slices_app 217 23 (@all_part_08.part_08 Espec H_memcpy H_memset H_secp256k1_memzero_explicit)).
+  apply (slices_app 240 16 (@all_part_09.part_09 Espec H_memcpy H_memset H_secp256k1_memzero_explicit)).
   apply slices_end. reflexivity.
 Qed.
 
