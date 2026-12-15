@@ -30,6 +30,9 @@
 #include "ecmult_gen_compute_table_impl.h"
 #include "testutil.h"
 #include "util.h"
+#ifdef ENABLE_MODULE_SECP521R1
+#include "secp521r1/testutil.h"
+#endif
 
 #if defined(__GNUC__)
 # pragma GCC diagnostic push
@@ -362,6 +365,10 @@ static void test_exhaustive_sign(const secp256k1_context *ctx, const secp256k1_g
 #include "modules/ellswift/tests_exhaustive_impl.h"
 #endif
 
+#ifdef ENABLE_MODULE_SECP521R1
+#include "modules/secp521r1/tests_exhaustive_impl.h"
+#endif
+
 int main(int argc, char** argv) {
     int i;
     secp256k1_gej groupj[EXHAUSTIVE_TEST_ORDER];
@@ -402,6 +409,9 @@ int main(int argc, char** argv) {
     /* Recreate the ecmult{,_gen} tables using the right generator (as selected via EXHAUSTIVE_TEST_ORDER) */
     secp256k1_ecmult_gen_compute_table(&secp256k1_ecmult_gen_prec_table[0][0], &secp256k1_ge_const_g, COMB_BLOCKS, COMB_TEETH, COMB_SPACING);
     secp256k1_ecmult_compute_two_tables(secp256k1_pre_g, secp256k1_pre_g_128, WINDOW_G, &secp256k1_ge_const_g);
+#ifdef ENABLE_MODULE_SECP521R1
+    secp521r1_test_exhaustive_compute_tables();
+#endif
 
     while (count--) {
         /* Build context */
@@ -464,6 +474,10 @@ int main(int argc, char** argv) {
     #if !EXHAUSTIVE_TEST_CURVE_HAS_EVEN_ORDER
         test_exhaustive_ellswift(ctx, group);
     #endif
+#endif
+#ifdef ENABLE_MODULE_SECP521R1
+        /* The secp521r1 module has its own groups of order EXHAUSTIVE_TEST_ORDER. */
+        secp521r1_test_exhaustive(ctx, count == 0);
 #endif
 
         secp256k1_context_destroy(ctx);
