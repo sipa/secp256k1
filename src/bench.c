@@ -36,6 +36,10 @@ static void help(const char *executable_path, int default_iters) {
     printf("    - Silent payments (optional module)\n");
 #endif
 
+#ifdef ENABLE_MODULE_SECP521R1
+    printf("    - secp521r1 Schnorr signatures (optional module)\n");
+#endif
+
     printf("\n");
     printf("The default number of iterations for each benchmark is %d. This can be\n", default_iters);
     printf("customized using the SECP256K1_BENCH_ITERS environment variable.\n");
@@ -76,6 +80,14 @@ static void help(const char *executable_path, int default_iters) {
     printf("    silentpayments                       : all Silent payments benchmarks (scan_nomatch, scan_worstcase)\n");
     printf("    silentpayments_scan_nomatch          : Silent payments scanning common case (no match)\n");
     printf("    silentpayments_scan_worstcase        : Silent payments scanning worst case (block-sized tx, all match)\n");
+#endif
+
+#ifdef ENABLE_MODULE_SECP521R1
+    printf("    secp521r1                            : all secp521r1 algorithms (keygen, key parsing, Schnorr)\n");
+    printf("    secp521r1_ec_keygen                  : secp521r1 EC public key generation\n");
+    printf("    secp521r1_ec_pubkey_parse            : secp521r1 parsing of a public key\n");
+    printf("    secp521r1_schnorrsig_sign            : secp521r1 Schnorr signing algorithm\n");
+    printf("    secp521r1_schnorrsig_verify          : secp521r1 Schnorr verification algorithm\n");
 #endif
 
     printf("\n");
@@ -184,6 +196,10 @@ static void bench_keygen_run(void *arg, int iters) {
 # include "modules/silentpayments/bench_impl.h"
 #endif
 
+#ifdef ENABLE_MODULE_SECP521R1
+# include "modules/secp521r1/bench_impl.h"
+#endif
+
 int main(int argc, char** argv) {
     int i;
     secp256k1_pubkey pubkey;
@@ -197,7 +213,9 @@ int main(int argc, char** argv) {
                          "ecdsa_recover", "schnorrsig", "schnorrsig_verify", "schnorrsig_sign", "ec",
                          "keygen", "ec_keygen", "ellswift", "encode", "ellswift_encode", "decode",
                          "ellswift_decode", "ellswift_keygen", "ellswift_ecdh", "silentpayments",
-                         "silentpayments_scan_nomatch", "silentpayments_scan_worstcase"};
+                         "silentpayments_scan_nomatch", "silentpayments_scan_worstcase", "secp521r1",
+                         "secp521r1_ec_keygen", "secp521r1_ec_pubkey_parse",
+                         "secp521r1_schnorrsig_sign", "secp521r1_schnorrsig_verify"};
     int invalid_args = have_invalid_args(argc, argv, valid_args, ARRAY_SIZE(valid_args));
 
     int default_iters = 20000;
@@ -264,6 +282,16 @@ int main(int argc, char** argv) {
     }
 #endif
 
+#ifndef ENABLE_MODULE_SECP521R1
+    if (have_flag(argc, argv, "secp521r1") || have_flag(argc, argv, "secp521r1_ec_keygen") ||
+        have_flag(argc, argv, "secp521r1_ec_pubkey_parse") ||
+        have_flag(argc, argv, "secp521r1_schnorrsig_sign") || have_flag(argc, argv, "secp521r1_schnorrsig_verify")) {
+        fprintf(stderr, "./bench: secp521r1 module not enabled.\n");
+        fprintf(stderr, "See README.md for configuration instructions.\n\n");
+        return EXIT_FAILURE;
+    }
+#endif
+
     /* ECDSA benchmark */
     data.ctx = secp256k1_context_create(SECP256K1_CONTEXT_NONE);
 
@@ -311,6 +339,11 @@ int main(int argc, char** argv) {
 #ifdef ENABLE_MODULE_SILENTPAYMENTS
     /* SilentPayments benchmarks */
     run_silentpayments_bench(iters, argc, argv);
+#endif
+
+#ifdef ENABLE_MODULE_SECP521R1
+    /* secp521r1 benchmarks */
+    run_secp521r1_bench(iters, argc, argv);
 #endif
 
 

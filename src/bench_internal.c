@@ -34,6 +34,10 @@ static void help(const char *executable_path, int default_iters) {
     printf("    ecmult     : all point multiplication operations (ecmult_wnaf) \n");
     printf("    hash       : all hash algorithms (hmac, rng6979, sha256)\n");
     printf("    context    : all context object operations (context_create)\n");
+#ifdef ENABLE_MODULE_SECP521R1
+    printf("    secp521r1  : all scalar, field, group, and point multiplication operations\n");
+    printf("                 of the secp521r1 module\n");
+#endif
     printf("\n");
 }
 
@@ -401,6 +405,10 @@ static void bench_context(void* arg, int iters) {
     }
 }
 
+#ifdef ENABLE_MODULE_SECP521R1
+#include "secp521r1/bench_internal_impl.h"
+#endif
+
 int main(int argc, char **argv) {
     bench_inv data;
     int d = argc == 1; /* default */
@@ -455,6 +463,10 @@ int main(int argc, char **argv) {
     if (d || have_flag(argc, argv, "hash") || have_flag(argc, argv, "rng6979")) run_benchmark("hash_rfc6979_hmac_sha256", bench_rfc6979_hmac_sha256, bench_setup, NULL, &data, 10, iters);
 
     if (d || have_flag(argc, argv, "context")) run_benchmark("context_create", bench_context, bench_setup, NULL, &data, 10, iters);
+
+#ifdef ENABLE_MODULE_SECP521R1
+    run_secp521r1_bench_internal(iters, argc, argv);
+#endif
 
     return EXIT_SUCCESS;
 }

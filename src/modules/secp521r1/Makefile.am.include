@@ -2,6 +2,7 @@ include_HEADERS += include/secp256k1_secp521r1.h
 noinst_HEADERS += src/modules/secp521r1/main_impl.h
 noinst_HEADERS += src/modules/secp521r1/tests_impl.h
 noinst_HEADERS += src/modules/secp521r1/tests_exhaustive_impl.h
+noinst_HEADERS += src/modules/secp521r1/bench_impl.h
 noinst_HEADERS += src/modules/secp521r1/vectors_point.h
 noinst_HEADERS += src/modules/secp521r1/vectors_schnorr.h
 noinst_HEADERS += src/secp521r1/field.h
@@ -28,6 +29,7 @@ noinst_HEADERS += src/secp521r1/ecmult_gen_compute_table.h
 noinst_HEADERS += src/secp521r1/ecmult_gen_compute_table_impl.h
 noinst_HEADERS += src/secp521r1/precomputed_ecmult_gen.h
 noinst_HEADERS += src/secp521r1/testutil.h
+noinst_HEADERS += src/secp521r1/bench_internal_impl.h
 
 ### Precomputed tables
 ### (see the comments in the corresponding section of the top-level Makefile.am)
