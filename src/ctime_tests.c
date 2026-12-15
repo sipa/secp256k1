@@ -40,6 +40,10 @@
 #include "../include/secp256k1_ellswift.h"
 #endif
 
+#ifdef ENABLE_MODULE_SECP521R1
+#include "../include/secp256k1_secp521r1.h"
+#endif
+
 #ifdef ENABLE_MODULE_SILENTPAYMENTS
 #include "../include/secp256k1_silentpayments.h"
 
@@ -65,6 +69,9 @@ static int nonce_function_custom(unsigned char *nonce32, const unsigned char *ms
 #endif
 
 static void run_tests(secp256k1_context *ctx, unsigned char *key);
+#ifdef ENABLE_MODULE_SECP521R1
+static void run_secp521r1_tests(secp256k1_context *ctx);
+#endif
 
 int main(void) {
     secp256k1_context* ctx;
@@ -85,6 +92,9 @@ int main(void) {
     }
 
     run_tests(ctx, key);
+#ifdef ENABLE_MODULE_SECP521R1
+    run_secp521r1_tests(ctx);
+#endif
 
     /* Test context randomisation. Do this last because it leaves the context
      * tainted. */
@@ -407,4 +417,74 @@ static void run_tests(secp256k1_context *ctx, unsigned char *key) {
 
 #if defined(__GNUC__)
 # pragma GCC diagnostic pop
+#endif
+
+#ifdef ENABLE_MODULE_SECP521R1
+static void run_secp521r1_tests(secp256k1_context *ctx) {
+    secp521r1_pubkey pubkey;
+    secp521r1_keypair keypair;
+    unsigned char key[66];
+    unsigned char msg[32];
+    unsigned char aux_rand[32];
+    unsigned char sig[131];
+    int i;
+    int ret;
+
+    /* The header byte of a secret key is 16, plus 4 for the top bit of its 521 bits. With
+     * that bit set, the other bytes must make it a number below the group order. */
+    key[0] = 20;
+    for (i = 1; i < 66; i++) {
+        key[i] = i + 65;
+    }
+    for (i = 0; i < 32; i++) {
+        msg[i] = i + 1;
+        aux_rand[i] = i + 33;
+    }
+
+    /* The public key to verify the signatures with, computed while the secret key is not
+     * yet treated as a secret. */
+    CHECK(secp521r1_keypair_create(ctx, &keypair, key) == 1);
+    CHECK(secp521r1_keypair_pub(ctx, &pubkey, &keypair) == 1);
+
+    /* Test secret key verification. */
+    SECP256K1_CHECKMEM_UNDEFINE(key, 66);
+    ret = secp521r1_ec_seckey_verify(ctx, key);
+    SECP256K1_CHECKMEM_DEFINE(&ret, sizeof(ret));
+    CHECK(ret == 1);
+
+    /* Test keypair_create and keypair_sec. */
+    SECP256K1_CHECKMEM_UNDEFINE(key, 66);
+    ret = secp521r1_keypair_create(ctx, &keypair, key);
+    SECP256K1_CHECKMEM_DEFINE(&ret, sizeof(ret));
+    CHECK(ret == 1);
+
+    SECP256K1_CHECKMEM_UNDEFINE(key, 66);
+    SECP256K1_CHECKMEM_UNDEFINE(&keypair, sizeof(keypair));
+    ret = secp521r1_keypair_sec(ctx, key, &keypair);
+    SECP256K1_CHECKMEM_DEFINE(&ret, sizeof(ret));
+    CHECK(ret == 1);
+
+    /* Test Schnorr signing, without and with auxiliary randomness (which is treated as a secret). */
+    SECP256K1_CHECKMEM_UNDEFINE(key, 66);
+    ret = secp521r1_keypair_create(ctx, &keypair, key);
+    SECP256K1_CHECKMEM_DEFINE(&ret, sizeof(ret));
+    CHECK(ret == 1);
+    ret = secp521r1_schnorrsig_sign(ctx, sig, msg, sizeof(msg), &keypair, NULL);
+    SECP256K1_CHECKMEM_DEFINE(sig, sizeof(sig));
+    SECP256K1_CHECKMEM_DEFINE(&ret, sizeof(ret));
+    CHECK(ret == 1);
+    CHECK(secp521r1_schnorrsig_verify(ctx, sig, msg, sizeof(msg), &pubkey) == 1);
+
+    SECP256K1_CHECKMEM_UNDEFINE(key, 66);
+    ret = secp521r1_keypair_create(ctx, &keypair, key);
+    SECP256K1_CHECKMEM_DEFINE(&ret, sizeof(ret));
+    CHECK(ret == 1);
+    SECP256K1_CHECKMEM_UNDEFINE(&keypair, sizeof(keypair));
+    SECP256K1_CHECKMEM_UNDEFINE(aux_rand, 32);
+    ret = secp521r1_schnorrsig_sign(ctx, sig, msg, sizeof(msg), &keypair, aux_rand);
+    SECP256K1_CHECKMEM_DEFINE(sig, sizeof(sig));
+    SECP256K1_CHECKMEM_DEFINE(&ret, sizeof(ret));
+    CHECK(ret == 1);
+    CHECK(secp521r1_schnorrsig_verify(ctx, sig, msg, sizeof(msg), &pubkey) == 1);
+}
 #endif
