@@ -263,7 +263,7 @@ Proof. intros. unfold ecmult_consts. cancel. Qed.
 Lemma schnorr_consts_intro : forall gv,
   ecmult_gen_table_at gv * pre_g_at gv * pre_g_261_at gv * modinfo_fe_at gv * fe_one_rep gv *
   fe_const_b_rep gv * sc_order_at gv * sc_order_c_at gv * sc_one_at gv *
-  hash_consts gv * tag_aux_at gv * tag_nonce_at gv * tag_challenge_at gv *
+  hash_consts gv * midstate_aux_at gv * midstate_nonce_at gv * midstate_challenge_at gv *
   zero_aux_at gv * ctz64_table_at gv |-- schnorr_consts gv.
 Proof. intros. unfold schnorr_consts. apply derives_refl. Qed.
 

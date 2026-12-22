@@ -1,8 +1,9 @@
 (** The initial memory of the read-only global constants of the Schnorr signature code gives
     the predicates that the specifications take as preconditions, in addition to those of
     gl_globals.v: [sc_one_at] for the scalar 1, [hash_consts] for the padding of SHA256,
-    [tag_aux_at], [tag_nonce_at] and [tag_challenge_at] for the three tags, and [zero_aux_at]
-    for the array of 32 zero bytes (spec_schnorr.v, spec_hash.v). [schnorr_globals_init] has
+    [midstate_aux_at], [midstate_nonce_at] and [midstate_challenge_at] for the SHA256 states of
+    the three tags, and [zero_aux_at] for the array of 32 zero bytes (spec_schnorr.v,
+    spec_hash.v). [schnorr_globals_init] has
     them together with the constants of gl_globals.v.
 
     The three tables secp521r1_pre_g, secp521r1_pre_g_261 and secp521r1_ecmult_gen_prec_table
@@ -118,27 +119,99 @@ Proof.
     rewrite Ptrofs.add_zero_l, Ptrofs.unsigned_repr by rep_lia. exact Hlen.
 Qed.
 
+(** ** Initializers that are lists of 32-bit integers *)
+
+(** A list of [Init_int32] at an address that is aligned to 4 is an array of [uint32_t]. *)
+Lemma init_int32_array : forall gv sh b xs i,
+  (4 | Ptrofs.unsigned i) ->
+  Ptrofs.unsigned i + 4 * Zlength xs < Ptrofs.modulus ->
+  init_data_list2pred gv (map Init_int32 xs) sh (Vptr b i)
+  |-- data_at sh (tarray tuint (Zlength xs)) (map Vint xs) (Vptr b i).
+Proof.
+  induction xs; intros i Hi Hxs; simpl.
+  - rewrite data_at_zero_array_eq; auto; first [reflexivity | apply derives_refl].
+  - replace (4 * Zlength (a :: xs))%Z with (4 + (4 * Zlength xs)) in Hxs by list_solve.
+    specialize (Zlength_nonneg xs); intros L.
+    unfold Ptrofs.add. rewrite ! Ptrofs.unsigned_repr; try rep_lia.
+    rewrite (split2_data_at_Tarray sh tuint (Zlength (a :: xs)) 1
+            (Vint a :: map Vint xs) (Vint a :: map Vint xs)
+            (sublist 0 1 (Vint a :: map Vint xs))
+            (sublist 1 (Zlength (a :: xs)) (Vint a :: map Vint xs)) (Vptr b i)); try list_solve.
+    apply sepcon_derives.
+    + rewrite (data_at_singleton_array_eq sh tuint (Vint a)) by trivial.
+      erewrite mapsto_data_at'; auto; trivial.
+      * apply derives_refl.
+      * red; simpl; intuition auto with *.
+        econstructor. reflexivity. simpl; trivial.
+    + eapply derives_trans. apply IHxs; clear IHxs.
+      * rewrite ! Ptrofs.unsigned_repr; try rep_lia.
+        apply Z.divide_add_r; [ trivial | apply Z.divide_refl].
+      * rewrite ! Ptrofs.unsigned_repr; rep_lia.
+      * rewrite Zlength_cons.
+        replace (Z.succ (Zlength xs) - 1) with (Zlength xs) by lia.
+        apply derives_refl'. f_equal. list_solve.
+        unfold field_address0. rewrite if_true; simpl; trivial.
+        red; intuition auto with *.
+        -- reflexivity.
+        -- red. rewrite sizeof_Tarray, Z.max_r. simpl sizeof; rep_lia. list_solve.
+        -- eapply align_compatible_rec_Tarray; intros.
+           econstructor. reflexivity.
+           apply Z.divide_add_r; [ trivial | exists i0; rewrite Z.mul_comm; reflexivity].
+Qed.
+
+(** A read-only global array of [n] uint32_t that is initialized with [l]. *)
+Lemma u32_array_init_at : forall gv i v l n,
+  headptr (gv i) ->
+  gvar_volatile v = false -> gvar_readonly v = true ->
+  gvar_init v = map Init_int32 (map Int.repr l) -> Zlength l = n ->
+  4 * n < Ptrofs.modulus ->
+  globvar2pred gv (i, v) |-- data_at Ers (tarray tuint n) (u32s l) (gv i).
+Proof.
+  intros gv i v l n Hp Hvol Hro Hinit Hlen Hn.
+  unfold globvar2pred. cbn [fst snd]. rewrite Hvol, Hro, Hinit.
+  destruct Hp as [b ->].
+  eapply derives_trans; [apply (init_int32_array gv)|].
+  - rewrite Ptrofs.unsigned_zero. apply Z.divide_0_r.
+  - rewrite Ptrofs.unsigned_zero, Zlength_map, Hlen. lia.
+  - rewrite Zlength_map, Hlen. apply derives_refl.
+Qed.
+
+(** clightgen writes a 32-bit constant of 2^31 or more as the negative number that is
+    congruent to it modulo 2^32. *)
+Lemma repr32_mod : forall x y,
+  x mod Int.modulus = y mod Int.modulus -> Int.repr x = Int.repr y.
+Proof.
+  intros x y H. apply Int.eqm_samerepr. unfold Int.eqm.
+  eapply Zbits.eqmod_trans; [apply Zbits.eqmod_mod; reflexivity |].
+  rewrite H. apply Zbits.eqmod_sym. apply Zbits.eqmod_mod. reflexivity.
+Qed.
+
+Ltac init32_eq :=
+  cbn [gvar_init map];
+  repeat (apply f_equal2; [apply f_equal; apply repr32_mod; reflexivity |]);
+  reflexivity.
+
 (** ** The constants *)
 
-Lemma tag_aux_init : forall gv, headptr (gv _secp521r1_schnorrsig_tag_aux) ->
-  globvar2pred gv (_secp521r1_schnorrsig_tag_aux, v_secp521r1_schnorrsig_tag_aux)
-  |-- tag_aux_at gv.
+Lemma midstate_aux_init : forall gv, headptr (gv _midstate_aux) ->
+  globvar2pred gv (_midstate_aux, v_midstate_aux) |-- midstate_aux_at gv.
 Proof.
-  intros. apply bytes_init_at; auto; try reflexivity. apply sn_lemmas.utf8_bytes.
+  intros. apply u32_array_init_at; auto; try reflexivity.
+  unfold v_midstate_aux, midstate_aux. init32_eq.
 Qed.
 
-Lemma tag_nonce_init : forall gv, headptr (gv _secp521r1_schnorrsig_tag_nonce) ->
-  globvar2pred gv (_secp521r1_schnorrsig_tag_nonce, v_secp521r1_schnorrsig_tag_nonce)
-  |-- tag_nonce_at gv.
+Lemma midstate_nonce_init : forall gv, headptr (gv _midstate_nonce) ->
+  globvar2pred gv (_midstate_nonce, v_midstate_nonce) |-- midstate_nonce_at gv.
 Proof.
-  intros. apply bytes_init_at; auto; try reflexivity. apply sn_lemmas.utf8_bytes.
+  intros. apply u32_array_init_at; auto; try reflexivity.
+  unfold v_midstate_nonce, midstate_nonce. init32_eq.
 Qed.
 
-Lemma tag_challenge_init : forall gv, headptr (gv _secp521r1_schnorrsig_tag_challenge) ->
-  globvar2pred gv (_secp521r1_schnorrsig_tag_challenge, v_secp521r1_schnorrsig_tag_challenge)
-  |-- tag_challenge_at gv.
+Lemma midstate_challenge_init : forall gv, headptr (gv _midstate_challenge) ->
+  globvar2pred gv (_midstate_challenge, v_midstate_challenge) |-- midstate_challenge_at gv.
 Proof.
-  intros. apply bytes_init_at; auto; try reflexivity. apply sn_lemmas.utf8_bytes.
+  intros. apply u32_array_init_at; auto; try reflexivity.
+  unfold v_midstate_challenge, midstate_challenge. init32_eq.
 Qed.
 
 Lemma zero_aux_init : forall gv, headptr (gv _zero_aux) ->
@@ -196,7 +269,7 @@ Lemma schnorr_globals_init : forall gv, Component.globals_ok gv ->
   globvars2pred gv (prog_vars prog)
   |-- fe_one_rep gv * fe_const_b_rep gv * modinfo_fe_at gv * sc_consts gv *
       ctz64_table_at gv * sc_one_at gv * hash_consts gv *
-      tag_aux_at gv * tag_nonce_at gv * tag_challenge_at gv *
+      midstate_aux_at gv * midstate_nonce_at gv * midstate_challenge_at gv *
       zero_aux_at gv * TT.
 Proof.
   intros gv Hgv. rewrite prog_vars_eq. unfold prog_var_list, globvars2pred.
@@ -218,17 +291,18 @@ Proof.
                ltac:(discriminate) eq_refl).
   sep_apply (globvar2pred_headptr' gv _pad v_pad Hgv ltac:(discriminate) eq_refl).
   sep_apply (globvar2pred_headptr' gv _zero_aux v_zero_aux Hgv ltac:(discriminate) eq_refl).
-  sep_apply (globvar2pred_headptr' gv _secp521r1_schnorrsig_tag_aux
-               v_secp521r1_schnorrsig_tag_aux Hgv ltac:(discriminate) eq_refl).
-  sep_apply (globvar2pred_headptr' gv _secp521r1_schnorrsig_tag_nonce
-               v_secp521r1_schnorrsig_tag_nonce Hgv ltac:(discriminate) eq_refl).
-  sep_apply (globvar2pred_headptr' gv _secp521r1_schnorrsig_tag_challenge
-               v_secp521r1_schnorrsig_tag_challenge Hgv ltac:(discriminate) eq_refl).
+  sep_apply (globvar2pred_headptr' gv _midstate_aux v_midstate_aux Hgv
+               ltac:(discriminate) eq_refl).
+  sep_apply (globvar2pred_headptr' gv _midstate_nonce v_midstate_nonce Hgv
+               ltac:(discriminate) eq_refl).
+  sep_apply (globvar2pred_headptr' gv _midstate_challenge v_midstate_challenge Hgv
+               ltac:(discriminate) eq_refl).
   Intros.
   sep_apply fe_one_init_rep. sep_apply fe_const_b_init_rep. sep_apply modinfo_fe_init.
   sep_apply sc_order_init. sep_apply sc_order_c_init. sep_apply sc_order_half_init.
   sep_apply ctz64_table_init. sep_apply sc_one_init. sep_apply hash_consts_init.
-  sep_apply tag_aux_init. sep_apply tag_nonce_init. sep_apply tag_challenge_init.
+  sep_apply midstate_aux_init. sep_apply midstate_nonce_init.
+  sep_apply midstate_challenge_init.
   sep_apply zero_aux_init.
   unfold sc_consts. cancel.
 Qed.
@@ -238,7 +312,7 @@ Lemma schnorr_main_pre_globals : forall {Z : Type} (ora : Z) gv gargs,
   main_pre prog ora gv gargs
   |-- fe_one_rep gv * fe_const_b_rep gv * modinfo_fe_at gv * sc_consts gv *
       ctz64_table_at gv * sc_one_at gv * hash_consts gv *
-      tag_aux_at gv * tag_nonce_at gv * tag_challenge_at gv *
+      midstate_aux_at gv * midstate_nonce_at gv * midstate_challenge_at gv *
       zero_aux_at gv * TT.
 Proof.
   intros. unfold main_pre. Intros. subst gv.
@@ -254,7 +328,7 @@ Lemma schnorr_main_pre_old_globals : forall {Z : Type} (ora : Z) gv,
   |-- PROP () LOCAL (gvars gv)
       SEP (has_ext ora; fe_one_rep gv; fe_const_b_rep gv; modinfo_fe_at gv; sc_consts gv;
            ctz64_table_at gv; sc_one_at gv; hash_consts gv;
-           tag_aux_at gv; tag_nonce_at gv; tag_challenge_at gv;
+           midstate_aux_at gv; midstate_nonce_at gv; midstate_challenge_at gv;
            zero_aux_at gv; TT).
 Proof.
   intros. rewrite main_pre_start_old. go_lowerx. Intros.
@@ -268,8 +342,8 @@ Qed.
       [Ltac expand_main_pre ::= expand_main_pre_schnorr_consts.]
     before [start_function], the precondition has
       [SEP (has_ext tt; fe_one_rep gv; fe_const_b_rep gv; modinfo_fe_at gv; sc_consts gv;
-            ctz64_table_at gv; sc_one_at gv; hash_consts gv; tag_aux_at gv; tag_nonce_at gv;
-            tag_challenge_at gv; zero_aux_at gv; TT)]
+            ctz64_table_at gv; sc_one_at gv; hash_consts gv; midstate_aux_at gv;
+            midstate_nonce_at gv; midstate_challenge_at gv; zero_aux_at gv; TT)]
     instead of one [mapsto] for each word and each byte of the global variables, as with
     [expand_main_pre_consts] of gl_globals.v for the constants of that file. *)
 Ltac expand_main_pre_schnorr_consts :=

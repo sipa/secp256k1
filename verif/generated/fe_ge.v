@@ -218,6 +218,9 @@ Definition _me : ident := $"me".
 Definition _memcpy : ident := $"memcpy".
 Definition _memset : ident := $"memset".
 Definition _mid34 : ident := $"mid34".
+Definition _midstate_aux : ident := $"midstate_aux".
+Definition _midstate_challenge : ident := $"midstate_challenge".
+Definition _midstate_nonce : ident := $"midstate_nonce".
 Definition _modinfo : ident := $"modinfo".
 Definition _modulus : ident := $"modulus".
 Definition _modulus_inv62 : ident := $"modulus_inv62".
@@ -328,6 +331,7 @@ Definition _secp256k1_sha256 : ident := $"secp256k1_sha256".
 Definition _secp256k1_sha256_clear : ident := $"secp256k1_sha256_clear".
 Definition _secp256k1_sha256_finalize : ident := $"secp256k1_sha256_finalize".
 Definition _secp256k1_sha256_initialize : ident := $"secp256k1_sha256_initialize".
+Definition _secp256k1_sha256_initialize_midstate : ident := $"secp256k1_sha256_initialize_midstate".
 Definition _secp256k1_sha256_initialize_tagged : ident := $"secp256k1_sha256_initialize_tagged".
 Definition _secp256k1_sha256_transform : ident := $"secp256k1_sha256_transform".
 Definition _secp256k1_sha256_transform_impl : ident := $"secp256k1_sha256_transform_impl".
@@ -475,6 +479,8 @@ Definition _secp521r1_keypair_save : ident := $"secp521r1_keypair_save".
 Definition _secp521r1_keypair_sec : ident := $"secp521r1_keypair_sec".
 Definition _secp521r1_keypair_seckey_load : ident := $"secp521r1_keypair_seckey_load".
 Definition _secp521r1_nonce_derive : ident := $"secp521r1_nonce_derive".
+Definition _secp521r1_nonce_sha256_tagged : ident := $"secp521r1_nonce_sha256_tagged".
+Definition _secp521r1_nonce_sha256_tagged_aux : ident := $"secp521r1_nonce_sha256_tagged_aux".
 Definition _secp521r1_point_parse_x : ident := $"secp521r1_point_parse_x".
 Definition _secp521r1_point_serialize : ident := $"secp521r1_point_serialize".
 Definition _secp521r1_pre_g : ident := $"secp521r1_pre_g".
@@ -513,11 +519,9 @@ Definition _secp521r1_scalar_verify : ident := $"secp521r1_scalar_verify".
 Definition _secp521r1_schnorrsig_challenge : ident := $"secp521r1_schnorrsig_challenge".
 Definition _secp521r1_schnorrsig_parse : ident := $"secp521r1_schnorrsig_parse".
 Definition _secp521r1_schnorrsig_serialize : ident := $"secp521r1_schnorrsig_serialize".
+Definition _secp521r1_schnorrsig_sha256_tagged : ident := $"secp521r1_schnorrsig_sha256_tagged".
 Definition _secp521r1_schnorrsig_sign : ident := $"secp521r1_schnorrsig_sign".
 Definition _secp521r1_schnorrsig_sign_inner : ident := $"secp521r1_schnorrsig_sign_inner".
-Definition _secp521r1_schnorrsig_tag_aux : ident := $"secp521r1_schnorrsig_tag_aux".
-Definition _secp521r1_schnorrsig_tag_challenge : ident := $"secp521r1_schnorrsig_tag_challenge".
-Definition _secp521r1_schnorrsig_tag_nonce : ident := $"secp521r1_schnorrsig_tag_nonce".
 Definition _secp521r1_schnorrsig_verify : ident := $"secp521r1_schnorrsig_verify".
 Definition _secp521r1_seckey_parse : ident := $"secp521r1_seckey_parse".
 Definition _secp521r1_seckey_serialize : ident := $"secp521r1_seckey_serialize".
@@ -26373,6 +26377,30 @@ Definition f_secp256k1_sha256_initialize := {|
                   (Econst_int (Int.repr 0) tint))))))))))
 |}.
 
+Definition f_secp256k1_sha256_initialize_midstate := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_hash, (tptr (Tstruct _secp256k1_sha256 noattr))) ::
+                (_bytes, tulong) :: (_state, (tptr tuint)) :: nil);
+  fn_vars := nil;
+  fn_temps := nil;
+  fn_body :=
+(Ssequence
+  (Scall None
+    (Evar _memcpy (Tfunction ((tptr tvoid) :: (tptr tvoid) :: tulong :: nil)
+                    (tptr tvoid) cc_default))
+    ((Efield
+       (Ederef (Etempvar _hash (tptr (Tstruct _secp256k1_sha256 noattr)))
+         (Tstruct _secp256k1_sha256 noattr)) _s (tarray tuint 8)) ::
+     (Etempvar _state (tptr tuint)) :: (Esizeof (tarray tuint 8) tulong) ::
+     nil))
+  (Sassign
+    (Efield
+      (Ederef (Etempvar _hash (tptr (Tstruct _secp256k1_sha256 noattr)))
+        (Tstruct _secp256k1_sha256 noattr)) _bytes tulong)
+    (Etempvar _bytes tulong)))
+|}.
+
 Definition f_secp256k1_sha256_transform_impl := {|
   fn_return := tvoid;
   fn_callconv := cc_default;
@@ -39161,59 +39189,97 @@ Definition f_secp521r1_ec_pubkey_create_helper := {|
       (Sreturn (Some (Etempvar _ret tint))))))
 |}.
 
-Definition v_secp521r1_schnorrsig_tag_aux := {|
-  gvar_info := (tarray tuchar 21);
-  gvar_init := (Init_int8 (Int.repr 115) :: Init_int8 (Int.repr 101) ::
-                Init_int8 (Int.repr 99) :: Init_int8 (Int.repr 112) ::
-                Init_int8 (Int.repr 53) :: Init_int8 (Int.repr 50) ::
-                Init_int8 (Int.repr 49) :: Init_int8 (Int.repr 114) ::
-                Init_int8 (Int.repr 49) :: Init_int8 (Int.repr 45) ::
-                Init_int8 (Int.repr 115) :: Init_int8 (Int.repr 99) ::
-                Init_int8 (Int.repr 104) :: Init_int8 (Int.repr 110) ::
-                Init_int8 (Int.repr 111) :: Init_int8 (Int.repr 114) ::
-                Init_int8 (Int.repr 114) :: Init_int8 (Int.repr 47) ::
-                Init_int8 (Int.repr 97) :: Init_int8 (Int.repr 117) ::
-                Init_int8 (Int.repr 120) :: nil);
+Definition v_midstate_aux := {|
+  gvar_info := (tarray tuint 8);
+  gvar_init := (Init_int32 (Int.repr (-2108822047)) ::
+                Init_int32 (Int.repr (-1624026159)) ::
+                Init_int32 (Int.repr 352387033) ::
+                Init_int32 (Int.repr 347082456) ::
+                Init_int32 (Int.repr 1124153505) ::
+                Init_int32 (Int.repr 2101240104) ::
+                Init_int32 (Int.repr (-2087629641)) ::
+                Init_int32 (Int.repr (-1226724969)) :: nil);
   gvar_readonly := true;
   gvar_volatile := false
 |}.
 
-Definition v_secp521r1_schnorrsig_tag_nonce := {|
-  gvar_info := (tarray tuchar 23);
-  gvar_init := (Init_int8 (Int.repr 115) :: Init_int8 (Int.repr 101) ::
-                Init_int8 (Int.repr 99) :: Init_int8 (Int.repr 112) ::
-                Init_int8 (Int.repr 53) :: Init_int8 (Int.repr 50) ::
-                Init_int8 (Int.repr 49) :: Init_int8 (Int.repr 114) ::
-                Init_int8 (Int.repr 49) :: Init_int8 (Int.repr 45) ::
-                Init_int8 (Int.repr 115) :: Init_int8 (Int.repr 99) ::
-                Init_int8 (Int.repr 104) :: Init_int8 (Int.repr 110) ::
-                Init_int8 (Int.repr 111) :: Init_int8 (Int.repr 114) ::
-                Init_int8 (Int.repr 114) :: Init_int8 (Int.repr 47) ::
-                Init_int8 (Int.repr 110) :: Init_int8 (Int.repr 111) ::
-                Init_int8 (Int.repr 110) :: Init_int8 (Int.repr 99) ::
-                Init_int8 (Int.repr 101) :: nil);
+Definition f_secp521r1_nonce_sha256_tagged_aux := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_sha, (tptr (Tstruct _secp256k1_sha256 noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := nil;
+  fn_body :=
+(Scall None
+  (Evar _secp256k1_sha256_initialize_midstate (Tfunction
+                                                ((tptr (Tstruct _secp256k1_sha256 noattr)) ::
+                                                 tulong :: (tptr tuint) ::
+                                                 nil) tvoid cc_default))
+  ((Etempvar _sha (tptr (Tstruct _secp256k1_sha256 noattr))) ::
+   (Econst_int (Int.repr 64) tint) ::
+   (Evar _midstate_aux (tarray tuint 8)) :: nil))
+|}.
+
+Definition v_midstate_nonce := {|
+  gvar_info := (tarray tuint 8);
+  gvar_init := (Init_int32 (Int.repr 80148323) ::
+                Init_int32 (Int.repr (-1784800533)) ::
+                Init_int32 (Int.repr (-1648147904)) ::
+                Init_int32 (Int.repr 564326895) ::
+                Init_int32 (Int.repr (-729047156)) ::
+                Init_int32 (Int.repr (-1764737038)) ::
+                Init_int32 (Int.repr 250860144) ::
+                Init_int32 (Int.repr 36249384) :: nil);
   gvar_readonly := true;
   gvar_volatile := false
 |}.
 
-Definition v_secp521r1_schnorrsig_tag_challenge := {|
-  gvar_info := (tarray tuchar 27);
-  gvar_init := (Init_int8 (Int.repr 115) :: Init_int8 (Int.repr 101) ::
-                Init_int8 (Int.repr 99) :: Init_int8 (Int.repr 112) ::
-                Init_int8 (Int.repr 53) :: Init_int8 (Int.repr 50) ::
-                Init_int8 (Int.repr 49) :: Init_int8 (Int.repr 114) ::
-                Init_int8 (Int.repr 49) :: Init_int8 (Int.repr 45) ::
-                Init_int8 (Int.repr 115) :: Init_int8 (Int.repr 99) ::
-                Init_int8 (Int.repr 104) :: Init_int8 (Int.repr 110) ::
-                Init_int8 (Int.repr 111) :: Init_int8 (Int.repr 114) ::
-                Init_int8 (Int.repr 114) :: Init_int8 (Int.repr 47) ::
-                Init_int8 (Int.repr 99) :: Init_int8 (Int.repr 104) ::
-                Init_int8 (Int.repr 97) :: Init_int8 (Int.repr 108) ::
-                Init_int8 (Int.repr 108) :: Init_int8 (Int.repr 101) ::
-                Init_int8 (Int.repr 110) :: Init_int8 (Int.repr 103) ::
-                Init_int8 (Int.repr 101) :: nil);
+Definition f_secp521r1_nonce_sha256_tagged := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_sha, (tptr (Tstruct _secp256k1_sha256 noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := nil;
+  fn_body :=
+(Scall None
+  (Evar _secp256k1_sha256_initialize_midstate (Tfunction
+                                                ((tptr (Tstruct _secp256k1_sha256 noattr)) ::
+                                                 tulong :: (tptr tuint) ::
+                                                 nil) tvoid cc_default))
+  ((Etempvar _sha (tptr (Tstruct _secp256k1_sha256 noattr))) ::
+   (Econst_int (Int.repr 64) tint) ::
+   (Evar _midstate_nonce (tarray tuint 8)) :: nil))
+|}.
+
+Definition v_midstate_challenge := {|
+  gvar_info := (tarray tuint 8);
+  gvar_init := (Init_int32 (Int.repr (-2060576982)) ::
+                Init_int32 (Int.repr (-1787344006)) ::
+                Init_int32 (Int.repr (-898457620)) ::
+                Init_int32 (Int.repr 216031959) ::
+                Init_int32 (Int.repr (-1696911799)) ::
+                Init_int32 (Int.repr 1941642411) ::
+                Init_int32 (Int.repr (-82709384)) ::
+                Init_int32 (Int.repr (-1521488350)) :: nil);
   gvar_readonly := true;
   gvar_volatile := false
+|}.
+
+Definition f_secp521r1_schnorrsig_sha256_tagged := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_sha, (tptr (Tstruct _secp256k1_sha256 noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := nil;
+  fn_body :=
+(Scall None
+  (Evar _secp256k1_sha256_initialize_midstate (Tfunction
+                                                ((tptr (Tstruct _secp256k1_sha256 noattr)) ::
+                                                 tulong :: (tptr tuint) ::
+                                                 nil) tvoid cc_default))
+  ((Etempvar _sha (tptr (Tstruct _secp256k1_sha256 noattr))) ::
+   (Econst_int (Int.repr 64) tint) ::
+   (Evar _midstate_challenge (tarray tuint 8)) :: nil))
 |}.
 
 Definition f_secp521r1_sha256_copy := {|
@@ -39489,16 +39555,11 @@ Definition f_secp521r1_nonce_derive := {|
   fn_body :=
 (Ssequence
   (Scall None
-    (Evar _secp256k1_sha256_initialize_tagged (Tfunction
-                                                ((tptr (Tstruct _secp256k1_hash_ctx noattr)) ::
-                                                 (tptr (Tstruct _secp256k1_sha256 noattr)) ::
-                                                 (tptr tuchar) :: tulong ::
-                                                 nil) tvoid cc_default))
-    ((Etempvar _hash_ctx (tptr (Tstruct _secp256k1_hash_ctx noattr))) ::
-     (Eaddrof (Evar _sha (Tstruct _secp256k1_sha256 noattr))
-       (tptr (Tstruct _secp256k1_sha256 noattr))) ::
-     (Evar _secp521r1_schnorrsig_tag_aux (tarray tuchar 21)) ::
-     (Esizeof (tarray tuchar 21) tulong) :: nil))
+    (Evar _secp521r1_nonce_sha256_tagged_aux (Tfunction
+                                               ((tptr (Tstruct _secp256k1_sha256 noattr)) ::
+                                                nil) tvoid cc_default))
+    ((Eaddrof (Evar _sha (Tstruct _secp256k1_sha256 noattr))
+       (tptr (Tstruct _secp256k1_sha256 noattr))) :: nil))
   (Ssequence
     (Scall None
       (Evar _secp256k1_write_be32 (Tfunction ((tptr tuchar) :: tuint :: nil)
@@ -39592,18 +39653,12 @@ Definition f_secp521r1_nonce_derive := {|
                       (Econst_int (Int.repr 1) tint) tint))))
               (Ssequence
                 (Scall None
-                  (Evar _secp256k1_sha256_initialize_tagged (Tfunction
-                                                              ((tptr (Tstruct _secp256k1_hash_ctx noattr)) ::
-                                                               (tptr (Tstruct _secp256k1_sha256 noattr)) ::
-                                                               (tptr tuchar) ::
-                                                               tulong :: nil)
-                                                              tvoid
-                                                              cc_default))
-                  ((Etempvar _hash_ctx (tptr (Tstruct _secp256k1_hash_ctx noattr))) ::
-                   (Eaddrof (Evar _sha (Tstruct _secp256k1_sha256 noattr))
-                     (tptr (Tstruct _secp256k1_sha256 noattr))) ::
-                   (Evar _secp521r1_schnorrsig_tag_nonce (tarray tuchar 23)) ::
-                   (Esizeof (tarray tuchar 23) tulong) :: nil))
+                  (Evar _secp521r1_nonce_sha256_tagged (Tfunction
+                                                         ((tptr (Tstruct _secp256k1_sha256 noattr)) ::
+                                                          nil) tvoid
+                                                         cc_default))
+                  ((Eaddrof (Evar _sha (Tstruct _secp256k1_sha256 noattr))
+                     (tptr (Tstruct _secp256k1_sha256 noattr))) :: nil))
                 (Ssequence
                   (Scall None
                     (Evar _secp256k1_write_be32 (Tfunction
@@ -41219,16 +41274,11 @@ Definition f_secp521r1_schnorrsig_challenge := {|
   fn_body :=
 (Ssequence
   (Scall None
-    (Evar _secp256k1_sha256_initialize_tagged (Tfunction
-                                                ((tptr (Tstruct _secp256k1_hash_ctx noattr)) ::
-                                                 (tptr (Tstruct _secp256k1_sha256 noattr)) ::
-                                                 (tptr tuchar) :: tulong ::
+    (Evar _secp521r1_schnorrsig_sha256_tagged (Tfunction
+                                                ((tptr (Tstruct _secp256k1_sha256 noattr)) ::
                                                  nil) tvoid cc_default))
-    ((Etempvar _hash_ctx (tptr (Tstruct _secp256k1_hash_ctx noattr))) ::
-     (Eaddrof (Evar _sha (Tstruct _secp256k1_sha256 noattr))
-       (tptr (Tstruct _secp256k1_sha256 noattr))) ::
-     (Evar _secp521r1_schnorrsig_tag_challenge (tarray tuchar 27)) ::
-     (Esizeof (tarray tuchar 27) tulong) :: nil))
+    ((Eaddrof (Evar _sha (Tstruct _secp256k1_sha256 noattr))
+       (tptr (Tstruct _secp256k1_sha256 noattr))) :: nil))
   (Ssequence
     (Scall None
       (Evar _secp256k1_sha256_write (Tfunction
@@ -42185,7 +42235,7 @@ Definition f_secp521r1_schnorrsig_verify := {|
 |}.
 
 Definition v_secp521r1_verif_roots := {|
-  gvar_info := (tarray (tptr (Tfunction nil tvoid cc_default)) 116);
+  gvar_info := (tarray (tptr (Tfunction nil tvoid cc_default)) 117);
   gvar_init := (Init_addrof _secp256k1_modinv64_521 (Ptrofs.repr 0) ::
                 Init_addrof _secp256k1_modinv64_521_var (Ptrofs.repr 0) ::
                 Init_addrof _secp521r1_fe_clear (Ptrofs.repr 0) ::
@@ -42290,6 +42340,7 @@ Definition v_secp521r1_verif_roots := {|
                 Init_addrof _secp521r1_ecmult_gen_ge (Ptrofs.repr 0) ::
                 Init_addrof _secp256k1_sha256_transform (Ptrofs.repr 0) ::
                 Init_addrof _secp256k1_sha256_initialize (Ptrofs.repr 0) ::
+                Init_addrof _secp256k1_sha256_initialize_midstate (Ptrofs.repr 0) ::
                 Init_addrof _secp256k1_sha256_initialize_tagged (Ptrofs.repr 0) ::
                 Init_addrof _secp256k1_sha256_write (Ptrofs.repr 0) ::
                 Init_addrof _secp256k1_sha256_finalize (Ptrofs.repr 0) ::
@@ -42862,6 +42913,7 @@ Definition global_definitions : list (ident * globdef fundef type) :=
  (_secp521r1_ecmult_strauss_wnaf, Gfun(Internal f_secp521r1_ecmult_strauss_wnaf)) ::
  (_secp521r1_ecmult, Gfun(Internal f_secp521r1_ecmult)) ::
  (_secp256k1_sha256_initialize, Gfun(Internal f_secp256k1_sha256_initialize)) ::
+ (_secp256k1_sha256_initialize_midstate, Gfun(Internal f_secp256k1_sha256_initialize_midstate)) ::
  (_secp256k1_sha256_transform_impl, Gfun(Internal f_secp256k1_sha256_transform_impl)) ::
  (_secp256k1_sha256_transform, Gfun(Internal f_secp256k1_sha256_transform)) ::
  (_secp256k1_sha256_write, Gfun(Internal f_secp256k1_sha256_write)) ::
@@ -42880,9 +42932,12 @@ Definition global_definitions : list (ident * globdef fundef type) :=
  (_secp521r1_seckey_serialize, Gfun(Internal f_secp521r1_seckey_serialize)) ::
  (_secp521r1_ec_seckey_verify, Gfun(Internal f_secp521r1_ec_seckey_verify)) ::
  (_secp521r1_ec_pubkey_create_helper, Gfun(Internal f_secp521r1_ec_pubkey_create_helper)) ::
- (_secp521r1_schnorrsig_tag_aux, Gvar v_secp521r1_schnorrsig_tag_aux) ::
- (_secp521r1_schnorrsig_tag_nonce, Gvar v_secp521r1_schnorrsig_tag_nonce) ::
- (_secp521r1_schnorrsig_tag_challenge, Gvar v_secp521r1_schnorrsig_tag_challenge) ::
+ (_midstate_aux, Gvar v_midstate_aux) ::
+ (_secp521r1_nonce_sha256_tagged_aux, Gfun(Internal f_secp521r1_nonce_sha256_tagged_aux)) ::
+ (_midstate_nonce, Gvar v_midstate_nonce) ::
+ (_secp521r1_nonce_sha256_tagged, Gfun(Internal f_secp521r1_nonce_sha256_tagged)) ::
+ (_midstate_challenge, Gvar v_midstate_challenge) ::
+ (_secp521r1_schnorrsig_sha256_tagged, Gfun(Internal f_secp521r1_schnorrsig_sha256_tagged)) ::
  (_secp521r1_sha256_copy, Gfun(Internal f_secp521r1_sha256_copy)) ::
  (_secp521r1_xsha256_finalize, Gfun(Internal f_secp521r1_xsha256_finalize)) ::
  (_zero_aux, Gvar v_zero_aux) ::

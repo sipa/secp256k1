@@ -13,27 +13,15 @@ Require fv521.Sha256 fv521.Schnorr.
 Require Import fv521.sn_lemmas fv521.sn_mem fv521.conv_b66_lemmas.
 
 Definition Gprog : funspecs :=
-  [sha256_initialize_tagged_spec; write_be32_spec; sha256_write_spec; sha256_clear_spec;
-   memclear_explicit_spec; xsha256_finalize_spec].
+  [nonce_sha256_tagged_aux_spec; nonce_sha256_tagged_spec; write_be32_spec;
+   sha256_write_spec; sha256_clear_spec; memclear_explicit_spec; xsha256_finalize_spec].
 
 (** SHA256 stays folded: [simpl] on it for variables does not end in practice. In the proof
-    below the tags, every digest and every output of secp521r1_xsha256_finalize are variables
-    with a name ([name_val] of sn_lemmas.v). *)
+    below every digest and every output of secp521r1_xsha256_finalize are variables with a name
+    ([name_val] of sn_lemmas.v). *)
 #[local] Opaque Sha256.sha256.
 
-(** ** The tags *)
-
-Lemma tag_aux_length : Zlength tag_aux = 21.
-Proof. reflexivity. Qed.
-
-Lemma tag_aux_bytes : is_bytes tag_aux.
-Proof. apply utf8_bytes. Qed.
-
-Lemma tag_nonce_length : Zlength tag_nonce = 23.
-Proof. reflexivity. Qed.
-
-Lemma tag_nonce_bytes : is_bytes tag_nonce.
-Proof. apply utf8_bytes. Qed.
+(** ** The bytes that are hashed *)
 
 (** What secp521r1_nonce_derive computes before it clears the top bits, with the bytes that
     are hashed grouped in the order in which the C code writes them to the hash object: the
@@ -134,10 +122,9 @@ Proof.
   pose proof (opt_list_bytes a (Zrepeat 0 32) 32 Ha ltac:(apply is_bytes_Zrepeat; lia)) as BA.
   pose proof (nonce_rand_eq key66 (opt_list a (Zrepeat 0 32)) pk66 m Lkey LA Lpk) as Erand.
   pose proof (Zlength_nonneg m) as Lm0.
-  pose proof tag_aux_length as Lta. pose proof tag_aux_bytes as Bta.
-  pose proof tag_nonce_length as Ltn. pose proof tag_nonce_bytes as Btn.
-  unfold tag_aux_at, tag_nonce_at.
-  name_val tag_aux ta Eta. name_val tag_nonce tn Etn.
+  pose proof (Sha256.sha256_length tag_aux) as Lha.
+  pose proof (Sha256.sha256_length tag_nonce) as Lhn.
+  name_val (Sha256.sha256 tag_aux) ha Eha. name_val (Sha256.sha256 tag_nonce) hn Ehn.
   (* The four bytes of the two lengths. *)
   assert (W1 : is_word32 98) by (unfold is_word32; lia).
   assert (W2 : is_word32 (132 + Zlength m)) by (unfold is_word32; lia).
@@ -149,13 +136,9 @@ Proof.
   name_val (be_bytes 4 98) l1 El1. name_val (be_bytes 4 (132 + Zlength m)) l2 El2.
   assert (N1 : Zlength l1 <> 0) by lia.
   assert (N2 : Zlength l2 <> 0) by lia.
-  rewrite <- (bytes_at0_eq Ers ta _ ltac:(lia)), <- (bytes_at0_eq Ers tn _ ltac:(lia)).
   rewrite <- (bytes_at0_eq shp pk66 pk ltac:(lia)).
-  (* The first hash: the mask. *)
-  forward_call (hash_ctx, v_sha, gv _secp521r1_schnorrsig_tag_aux, shc, Tsh, Ers, ta, gv).
-  { rewrite Lta. entailer!. }
-  pose proof (Sha256.sha256_length ta) as Lha.
-  name_val (Sha256.sha256 ta) ha Eha.
+  (* The first hash: the mask. Its state after the 64 bytes of the tag. *)
+  forward_call (v_sha, Tsh, ha ++ ha, gv).
   (* The length of the input of xSHA256: the 32 bytes of the auxiliary random data and the 66
      bytes of the public key. *)
   forward_call (v_len, Tsh, 98).
@@ -231,10 +214,7 @@ Proof.
   thaw FR.
   rewrite <- (bytes_at_eq Tsh t 66 v_masked_key Lt), <- (bytes_at_eq shk key66 66 key Lkey).
   (* The second hash: the 66 bytes of which the nonce is made. *)
-  forward_call (hash_ctx, v_sha, gv _secp521r1_schnorrsig_tag_nonce, shc, Tsh, Ers, tn, gv).
-  { rewrite Ltn. entailer!. }
-  pose proof (Sha256.sha256_length tn) as Lhn.
-  name_val (Sha256.sha256 tn) hn Ehn.
+  forward_call (v_sha, Tsh, hn ++ hn, gv).
   (* The length of the input of xSHA256: the 66 bytes of the masked key, the 66 bytes of the
      public key, and the message. *)
   forward_call (v_len, Tsh, 132 + Zlength m).
@@ -280,8 +260,6 @@ Proof.
   forward_call (v_masked_key, 66, Tsh).
   rewrite <- (uchars_memory_block Tsh 66 v_masked_key) by lia.
   rewrite Erand, <- (bytes66_mod_521_upd r Lr Br).
-  rewrite (bytes_at0_eq Ers ta _ ltac:(lia)), (bytes_at0_eq Ers tn _ ltac:(lia)).
   rewrite (bytes_at0_eq shp pk66 pk ltac:(lia)).
-  unfold tag_aux_at, tag_nonce_at. rewrite <- (val_is_eq _ _ Eta), <- (val_is_eq _ _ Etn).
   entailer!.
 Qed.

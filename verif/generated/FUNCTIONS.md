@@ -167,6 +167,7 @@ the lemmas are in the directory above this one.
 | `secp521r1_ecmult_strauss_wnaf` | proved | `ecmult_strauss_wnaf_spec` (spec_ecmult.v) | `body_ecmult_strauss_wnaf` (verif_ec_strauss.v) |
 | `secp521r1_ecmult` | proved | `ecmult_spec` (spec_ecmult.v) | `body_ecmult` (verif_ec_ecmult.v) |
 | `secp256k1_sha256_initialize` | proved | `sha256_initialize_spec` (spec_hash.v) | `body_sha256_initialize` (verif_sha_init.v) |
+| `secp256k1_sha256_initialize_midstate` | proved | `sha256_initialize_midstate_spec` (spec_hash.v) | `body_sha256_initialize_midstate` (verif_sha_midstate.v) |
 | `secp256k1_sha256_transform_impl` | proved | `sha256_transform_impl_spec` (spec_hash.v) | `body_sha256_transform_impl` (verif_sha_transform_impl.v) |
 | `secp256k1_sha256_transform` | proved | `sha256_transform_spec` (spec_hash.v) | `body_sha256_transform` (verif_sha_transform.v) |
 | `secp256k1_sha256_write` | proved | `sha256_write_spec` (spec_hash.v) | `body_sha256_write` (verif_sha_write.v) |
@@ -183,6 +184,9 @@ the lemmas are in the directory above this one.
 | `secp521r1_seckey_serialize` | proved | `seckey_serialize_spec` (spec_schnorr.v) | `body_seckey_serialize` (verif_sb_seckey.v) |
 | `secp521r1_ec_seckey_verify` | proved | `ec_seckey_verify_spec` (spec_schnorr.v) | `body_ec_seckey_verify` (verif_sk_seckey_verify.v) |
 | `secp521r1_ec_pubkey_create_helper` | proved | `ec_pubkey_create_helper_spec` (spec_schnorr.v) | `body_ec_pubkey_create_helper` (verif_sk_pubkey_create_helper.v) |
+| `secp521r1_nonce_sha256_tagged_aux` | proved | `nonce_sha256_tagged_aux_spec` (spec_schnorr.v) | `body_nonce_sha256_tagged_aux` (verif_sn_midstate.v) |
+| `secp521r1_nonce_sha256_tagged` | proved | `nonce_sha256_tagged_spec` (spec_schnorr.v) | `body_nonce_sha256_tagged` (verif_sn_midstate.v) |
+| `secp521r1_schnorrsig_sha256_tagged` | proved | `schnorrsig_sha256_tagged_spec` (spec_schnorr.v) | `body_schnorrsig_sha256_tagged` (verif_sn_midstate.v) |
 | `secp521r1_sha256_copy` | proved | `sha256_copy_spec` (spec_schnorr.v) | `body_sha256_copy` (verif_sn_copy.v) |
 | `secp521r1_xsha256_finalize` | proved | `xsha256_finalize_spec` (spec_schnorr.v) | `body_xsha256_finalize` (verif_sn_xsha256.v) |
 | `secp521r1_nonce_derive` | proved | `nonce_derive_spec` (spec_schnorr.v) | `body_nonce_derive` (verif_sn_nonce.v) |
@@ -204,7 +208,7 @@ the lemmas are in the directory above this one.
 | `secp521r1_schnorrsig_sign` | proved | `schnorrsig_sign_spec` (spec_schnorr.v) | `body_schnorrsig_sign` (verif_ss_sign.v) |
 | `secp521r1_schnorrsig_verify` | proved | `schnorrsig_verify_spec` (spec_schnorr.v) | `body_schnorrsig_verify` (verif_ss_verify.v) |
 
-198 functions: 196 proved, 1 assumed, 1 without a specification.
+202 functions: 200 proved, 1 assumed, 1 without a specification.
 
 ## What the theorem assumes
 

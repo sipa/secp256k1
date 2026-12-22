@@ -4263,9 +4263,65 @@ static void secp521r1_test_schnorrsig_vectors(void) {
     }
 }
 
+/* Checks that the hashes initialized by secp521r1_nonce_sha256_tagged_aux,
+ * secp521r1_nonce_sha256_tagged and secp521r1_schnorrsig_sha256_tagged have the expected
+ * state. */
+static void secp521r1_test_schnorrsig_sha256_tagged(void) {
+    static const unsigned char tag_aux[] = {'s', 'e', 'c', 'p', '5', '2', '1', 'r', '1', '-', 's', 'c', 'h', 'n', 'o', 'r', 'r', '/', 'a', 'u', 'x'};
+    static const unsigned char tag_nonce[] = {'s', 'e', 'c', 'p', '5', '2', '1', 'r', '1', '-', 's', 'c', 'h', 'n', 'o', 'r', 'r', '/', 'n', 'o', 'n', 'c', 'e'};
+    static const unsigned char tag_challenge[] = {'s', 'e', 'c', 'p', '5', '2', '1', 'r', '1', '-', 's', 'c', 'h', 'n', 'o', 'r', 'r', '/', 'c', 'h', 'a', 'l', 'l', 'e', 'n', 'g', 'e'};
+    const secp256k1_hash_ctx *hash_ctx = &CTX->hash_ctx;
+    secp256k1_sha256 sha_optimized;
+
+    secp521r1_nonce_sha256_tagged_aux(&sha_optimized);
+    test_sha256_tag_midstate(hash_ctx, &sha_optimized, tag_aux, sizeof(tag_aux));
+    secp521r1_nonce_sha256_tagged(&sha_optimized);
+    test_sha256_tag_midstate(hash_ctx, &sha_optimized, tag_nonce, sizeof(tag_nonce));
+    secp521r1_schnorrsig_sha256_tagged(&sha_optimized);
+    test_sha256_tag_midstate(hash_ctx, &sha_optimized, tag_challenge, sizeof(tag_challenge));
+}
+
+static size_t secp521r1_test_sha256_blocks = 0;
+static void secp521r1_test_counting_sha256_compression(uint32_t *s, const unsigned char *blocks64, size_t n_blocks) {
+    secp521r1_test_sha256_blocks += n_blocks;
+    secp256k1_sha256_transform(s, blocks64, n_blocks);
+}
+
+/* The mask and the nonce of a signature take the number of calls of the SHA256 compression
+ * function that the BIP draft gives for 32-byte messages, which is 9, also for the other short
+ * messages here. The challenge hash, which is all that a verification hashes, takes 3 more. */
+static void secp521r1_test_schnorrsig_sha256_cost(void) {
+    static const size_t msglens[] = {0, 1, 32, 35};
+    secp256k1_context *ctx = secp256k1_context_create(SECP256K1_CONTEXT_NONE);
+    unsigned char sk[66], msg[35], aux_rand[32], sig[131];
+    secp521r1_keypair keypair;
+    secp521r1_pubkey pubkey;
+    size_t i;
+
+    secp256k1_context_set_sha256_compression(ctx, secp521r1_test_counting_sha256_compression);
+    secp521r1_test_random_seckey(sk);
+    testrand_bytes_test(msg, sizeof(msg));
+    testrand256(aux_rand);
+    secp521r1_test_sha256_blocks = 0;
+    CHECK(secp521r1_keypair_create(ctx, &keypair, sk) == 1);
+    CHECK(secp521r1_keypair_pub(ctx, &pubkey, &keypair) == 1);
+    CHECK(secp521r1_test_sha256_blocks == 0);
+    for (i = 0; i < sizeof(msglens) / sizeof(msglens[0]); i++) {
+        secp521r1_test_sha256_blocks = 0;
+        CHECK(secp521r1_schnorrsig_sign(ctx, sig, msg, msglens[i], &keypair, (i & 1) ? aux_rand : NULL) == 1);
+        CHECK(secp521r1_test_sha256_blocks == 9 + 3);
+        secp521r1_test_sha256_blocks = 0;
+        CHECK(secp521r1_schnorrsig_verify(ctx, sig, msg, msglens[i], &pubkey) == 1);
+        CHECK(secp521r1_test_sha256_blocks == 3);
+    }
+    secp256k1_context_destroy(ctx);
+}
+
 static void run_secp521r1_schnorrsig(void) {
     int i;
     secp521r1_test_schnorrsig_api();
+    secp521r1_test_schnorrsig_sha256_tagged();
+    secp521r1_test_schnorrsig_sha256_cost();
     secp521r1_test_schnorrsig_vectors();
     for (i = 0; i < COUNT; i++) {
         secp521r1_test_schnorrsig_serialization();

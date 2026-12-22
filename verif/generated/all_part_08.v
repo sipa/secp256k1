@@ -1,5 +1,5 @@
 (** Part 08 of 9 of the proof of all_correct.v: the functions number 217 to 239 of the
-    program, [secp521r1_ecmult_strauss_wnaf] to [secp521r1_scalar_set_b32].
+    program, [secp521r1_ecmult_strauss_wnaf] to [secp521r1_schnorrsig_sha256_tagged].
     Written by gen_all.py; do not edit. *)
 Require Import fv521.base.
 Require Import VST.floyd.extcall_lemmas.
@@ -28,6 +28,7 @@ Require Import fv521.generated.all_defs.
 Require fv521.verif_ec_strauss.
 Require fv521.verif_ec_ecmult.
 Require fv521.verif_sha_init.
+Require fv521.verif_sha_midstate.
 Require fv521.verif_sha_transform_impl.
 Require fv521.verif_sha_transform.
 Require fv521.verif_sha_write.
@@ -41,10 +42,7 @@ Require fv521.verif_sb_pubkey.
 Require fv521.verif_sb_seckey.
 Require fv521.verif_sk_seckey_verify.
 Require fv521.verif_sk_pubkey_create_helper.
-Require fv521.verif_sn_copy.
-Require fv521.verif_sn_xsha256.
-Require fv521.verif_sn_nonce.
-Require fv521.verif_sb_scalar_set_b32.
+Require fv521.verif_sn_midstate.
 
 Section Part.
 
@@ -71,6 +69,7 @@ Proof using Espec H_memcpy H_memset H_secp256k1_memzero_explicit.
   (* secp521r1_ecmult_strauss_wnaf *) part_body verif_ec_strauss.body_ecmult_strauss_wnaf.
   (* secp521r1_ecmult *) part_body verif_ec_ecmult.body_ecmult.
   (* secp256k1_sha256_initialize *) part_body verif_sha_init.body_sha256_initialize.
+  (* secp256k1_sha256_initialize_midstate *) part_body verif_sha_midstate.body_sha256_initialize_midstate.
   (* secp256k1_sha256_transform_impl *) part_body verif_sha_transform_impl.body_sha256_transform_impl.
   (* secp256k1_sha256_transform *) part_body verif_sha_transform.body_sha256_transform.
   (* secp256k1_sha256_write *) part_body verif_sha_write.body_sha256_write.
@@ -87,10 +86,9 @@ Proof using Espec H_memcpy H_memset H_secp256k1_memzero_explicit.
   (* secp521r1_seckey_serialize *) part_body verif_sb_seckey.body_seckey_serialize.
   (* secp521r1_ec_seckey_verify *) part_body verif_sk_seckey_verify.body_ec_seckey_verify.
   (* secp521r1_ec_pubkey_create_helper *) part_body verif_sk_pubkey_create_helper.body_ec_pubkey_create_helper.
-  (* secp521r1_sha256_copy *) part_body verif_sn_copy.body_sha256_copy.
-  (* secp521r1_xsha256_finalize *) part_body verif_sn_xsha256.body_xsha256_finalize.
-  (* secp521r1_nonce_derive *) part_body verif_sn_nonce.body_nonce_derive.
-  (* secp521r1_scalar_set_b32 *) part_body verif_sb_scalar_set_b32.body_scalar_set_b32.
+  (* secp521r1_nonce_sha256_tagged_aux *) part_body verif_sn_midstate.body_nonce_sha256_tagged_aux.
+  (* secp521r1_nonce_sha256_tagged *) part_body verif_sn_midstate.body_nonce_sha256_tagged.
+  (* secp521r1_schnorrsig_sha256_tagged *) part_body verif_sn_midstate.body_schnorrsig_sha256_tagged.
   apply semax_func_nil.
 Qed.
 

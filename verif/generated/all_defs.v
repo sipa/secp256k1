@@ -621,6 +621,7 @@ Definition global_definitions_ext : list (ident * globdef Clight.fundef type) :=
  (_secp521r1_ecmult_strauss_wnaf, Gfun(Ctypes.Internal f_secp521r1_ecmult_strauss_wnaf)) ::
  (_secp521r1_ecmult, Gfun(Ctypes.Internal f_secp521r1_ecmult)) ::
  (_secp256k1_sha256_initialize, Gfun(Ctypes.Internal f_secp256k1_sha256_initialize)) ::
+ (_secp256k1_sha256_initialize_midstate, Gfun(Ctypes.Internal f_secp256k1_sha256_initialize_midstate)) ::
  (_secp256k1_sha256_transform_impl, Gfun(Ctypes.Internal f_secp256k1_sha256_transform_impl)) ::
  (_secp256k1_sha256_transform, Gfun(Ctypes.Internal f_secp256k1_sha256_transform)) ::
  (_secp256k1_sha256_write, Gfun(Ctypes.Internal f_secp256k1_sha256_write)) ::
@@ -639,9 +640,12 @@ Definition global_definitions_ext : list (ident * globdef Clight.fundef type) :=
  (_secp521r1_seckey_serialize, Gfun(Ctypes.Internal f_secp521r1_seckey_serialize)) ::
  (_secp521r1_ec_seckey_verify, Gfun(Ctypes.Internal f_secp521r1_ec_seckey_verify)) ::
  (_secp521r1_ec_pubkey_create_helper, Gfun(Ctypes.Internal f_secp521r1_ec_pubkey_create_helper)) ::
- (_secp521r1_schnorrsig_tag_aux, Gvar v_secp521r1_schnorrsig_tag_aux) ::
- (_secp521r1_schnorrsig_tag_nonce, Gvar v_secp521r1_schnorrsig_tag_nonce) ::
- (_secp521r1_schnorrsig_tag_challenge, Gvar v_secp521r1_schnorrsig_tag_challenge) ::
+ (_midstate_aux, Gvar v_midstate_aux) ::
+ (_secp521r1_nonce_sha256_tagged_aux, Gfun(Ctypes.Internal f_secp521r1_nonce_sha256_tagged_aux)) ::
+ (_midstate_nonce, Gvar v_midstate_nonce) ::
+ (_secp521r1_nonce_sha256_tagged, Gfun(Ctypes.Internal f_secp521r1_nonce_sha256_tagged)) ::
+ (_midstate_challenge, Gvar v_midstate_challenge) ::
+ (_secp521r1_schnorrsig_sha256_tagged, Gfun(Ctypes.Internal f_secp521r1_schnorrsig_sha256_tagged)) ::
  (_secp521r1_sha256_copy, Gfun(Ctypes.Internal f_secp521r1_sha256_copy)) ::
  (_secp521r1_xsha256_finalize, Gfun(Ctypes.Internal f_secp521r1_xsha256_finalize)) ::
  (_zero_aux, Gvar v_zero_aux) ::

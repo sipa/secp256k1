@@ -166,6 +166,7 @@ secp521r1_verif_fn const secp521r1_verif_roots[] = {
     /* SHA256. */
     (secp521r1_verif_fn)secp256k1_sha256_transform,
     (secp521r1_verif_fn)secp256k1_sha256_initialize,
+    (secp521r1_verif_fn)secp256k1_sha256_initialize_midstate,
     (secp521r1_verif_fn)secp256k1_sha256_initialize_tagged,
     (secp521r1_verif_fn)secp256k1_sha256_write,
     (secp521r1_verif_fn)secp256k1_sha256_finalize,

@@ -289,12 +289,15 @@ same statement for the functions of one slice of the program (`funs_slice`, `G_s
   `secp256k1_sha256` in the state that `secp256k1_sha256_initialize` and writes of, in total,
   the bytes `data` leave. `secp256k1_sha256_write` appends bytes, `secp256k1_sha256_finalize`
   writes `sha256 data`, and `secp256k1_sha256_initialize_tagged` leaves the state after the 64
-  bytes SHA256(tag) || SHA256(tag). These functions take a `secp256k1_hash_ctx`, which has a
-  pointer to the function that compresses blocks. `hash_ctx_at` says that this is a pointer to a
-  function that satisfies `sha256_compression_funspec` (the eight words of the state become the
-  hash value after the blocks that it is given), whatever function it is; the calls through the
-  pointer are verified with that specification. `secp256k1_sha256_transform`, the function that
-  the library puts there, is proved to satisfy it.
+  bytes SHA256(tag) || SHA256(tag). `secp256k1_sha256_initialize_midstate` leaves the state
+  after bytes that are not hashed again: it is given the eight words of the SHA256 state after
+  them, a whole number of blocks, and their length. The functions that hash take a
+  `secp256k1_hash_ctx`, which has a pointer to the function that compresses blocks.
+  `hash_ctx_at` says that this is a pointer to a function that satisfies
+  `sha256_compression_funspec` (the eight words of the state become the hash value after the
+  blocks that it is given), whatever function it is; the calls through the pointer are verified
+  with that specification. `secp256k1_sha256_transform`, the function that the library puts
+  there, is proved to satisfy it.
 - The signature scheme (`Schnorr.v`; not about code). The section "Specification" of the
   document as functions of Rocq, with the sentences of the document as comments: `bytes` and
   `int`, the encodings with their header byte (`point_to_bytes`, `scalar_to_bytes`, `sig_to_bytes`,
@@ -356,13 +359,17 @@ same statement for the functions of one slice of the program (`funs_slice`, `G_s
   one that is not the static one (`ctx_at`). The functions inside the module have their
   specifications in the same file. The ones with mathematics in them: `secp521r1_seckey_parse` and
   `secp521r1_seckey_serialize` (the encoding of secret keys), `secp521r1_point_parse_x` and
-  `secp521r1_point_serialize` (the encoding of points), `secp521r1_xsha256_finalize` (xSHA256 for an
-  output of 66 bytes, from a SHA256 state: `xsha256_out`), `secp521r1_nonce_derive` (the nonce of
-  the document before its range is checked, from the bytes `nonce_rand`),
-  `secp521r1_schnorrsig_challenge` (the challenge e), `secp521r1_schnorrsig_serialize` and
-  `secp521r1_schnorrsig_parse` (the encoding of signatures, and the checks of sig_from_bytes that
-  need no square root), and `secp521r1_schnorrsig_sign_inner` (the signature for a nonce that is
-  given).
+  `secp521r1_point_serialize` (the encoding of points), `secp521r1_nonce_sha256_tagged_aux`,
+  `secp521r1_nonce_sha256_tagged` and `secp521r1_schnorrsig_sha256_tagged` (the SHA256 state of a
+  tagged hash before its input; the code does not hash the tags, it has the states after the 64
+  bytes SHA256(tag) || SHA256(tag) as constants, and `midstate_aux_eq`, `midstate_nonce_eq` and
+  `midstate_challenge_eq` say, by computing SHA256 as `Sha256.v` defines it, that the constants are
+  these states), `secp521r1_xsha256_finalize` (xSHA256 for an output of 66 bytes, from a SHA256
+  state: `xsha256_out`), `secp521r1_nonce_derive` (the nonce of the document before its range is
+  checked, from the bytes `nonce_rand`), `secp521r1_schnorrsig_challenge` (the challenge e),
+  `secp521r1_schnorrsig_serialize` and `secp521r1_schnorrsig_parse` (the encoding of signatures, and
+  the checks of sig_from_bytes that need no square root), and `secp521r1_schnorrsig_sign_inner` (the
+  signature for a nonce that is given).
 
 ## Assumptions
 
@@ -377,6 +384,9 @@ specification":
   (`memcpy_spec` in `spec_libc.v`, for memory that holds 64-bit values) is derived from it. The
   SHA256 functions and the module call it for bytes; the specification for bytes with known
   values (`memcpy_bytes_spec` in `mem_bytes.v`) is derived from it too.
+  `secp256k1_sha256_initialize_midstate` calls it for the eight 32-bit words of a state; the
+  specification for arrays of `uint32_t` (`memcpy_u32s_spec` in `by_u32.v`) is the third that is
+  derived from it.
 - `H_memset`: `memset(p, c, n)`, for a byte c and n > 0, writes c to each of the n bytes at `p`
   and returns `p`: afterwards the memory is an array of n unsigned char with the value c
   (`memset_spec` in `mem_bytes.v`). It is called in `secp521r1_ecmult_gen_gej`, for the
@@ -421,9 +431,9 @@ memory gives all of them (`globals_init`; it is stated for `prog`, which has the
 as `prog_ext`). `gl_main_example.v` shows how a caller gets them, with a `main` function that is
 written there for this purpose and is not part of the program. The module and the functions
 below it read more constants (`schnorr_consts gv` in `spec_schnorr.v` has all of them): the
-scalar 1, the padding of SHA256, the three tags of the hashes, and the zero bytes that stand for
-an absent `aux_rand32`. These are variables of the program too, and `gl_schnorr.v` proves the
-same for them (`schnorr_globals_init`).
+scalar 1, the padding of SHA256, the SHA256 states of the three tags, and the zero bytes that
+stand for an absent `aux_rand32`. These are variables of the program too, and `gl_schnorr.v`
+proves the same for them (`schnorr_globals_init`).
 
 The three tables are not variables of the program: `precomputed_ecmult.c` and
 `precomputed_ecmult_gen.c` are other translation units, and `generated/fe_ge.v` only declares
@@ -649,9 +659,12 @@ For SHA256:
 - The functions that take a pointer and a length (`bytes_at0`) need no memory at the pointer for
   the length 0.
 - `secp256k1_sha256_finalize` leaves the object without known contents, which is what the code
-  does (it does not clear it), and the state must come from `secp256k1_sha256_initialize` or
-  `secp256k1_sha256_initialize_tagged` and writes: the buffer and the counter agree
-  (`sha256_at`).
+  does (it does not clear it), and the state must come from `secp256k1_sha256_initialize`,
+  `secp256k1_sha256_initialize_tagged` or `secp256k1_sha256_initialize_midstate`, and writes:
+  the buffer and the counter agree (`sha256_at`).
+- `secp256k1_sha256_initialize_midstate` is for words that are the SHA256 state after some
+  bytes, with the length of these bytes, a multiple of 64, as the argument `bytes`. The function
+  itself takes any eight words.
 
 For the module:
 

@@ -2,7 +2,7 @@
 
     [all_correct] is the statement of Verifiable C that every function of the program
     [prog_ext] satisfies its specification in [Gfull], if the functions that it calls do:
-    the specifications of [Gall] for the 196 functions with a proof and for the external
+    the specifications of [Gall] for the 200 functions with a proof and for the external
     functions of the hypotheses, and specifications that say nothing ([vacuous_funspec])
     for all other functions.
 
@@ -76,7 +76,7 @@ Proof.
   apply (slices_app 171 23 (@all_part_06.part_06 Espec H_memcpy H_memset H_secp256k1_memzero_explicit)).
   apply (slices_app 194 23 (@all_part_07.part_07 Espec H_memcpy H_memset H_secp256k1_memzero_explicit)).
   apply (slices_app 217 23 (@all_part_08.part_08 Espec H_memcpy H_memset H_secp256k1_memzero_explicit)).
-  apply (slices_app 240 16 (@all_part_09.part_09 Espec H_memcpy H_memset H_secp256k1_memzero_explicit)).
+  apply (slices_app 240 20 (@all_part_09.part_09 Espec H_memcpy H_memset H_secp256k1_memzero_explicit)).
   apply slices_end. reflexivity.
 Qed.
 

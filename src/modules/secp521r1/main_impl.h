@@ -79,9 +79,35 @@ static int secp521r1_ec_pubkey_create_helper(const secp521r1_ecmult_gen_context 
     return ret;
 }
 
-static const unsigned char secp521r1_schnorrsig_tag_aux[] = {'s', 'e', 'c', 'p', '5', '2', '1', 'r', '1', '-', 's', 'c', 'h', 'n', 'o', 'r', 'r', '/', 'a', 'u', 'x'};
-static const unsigned char secp521r1_schnorrsig_tag_nonce[] = {'s', 'e', 'c', 'p', '5', '2', '1', 'r', '1', '-', 's', 'c', 'h', 'n', 'o', 'r', 'r', '/', 'n', 'o', 'n', 'c', 'e'};
-static const unsigned char secp521r1_schnorrsig_tag_challenge[] = {'s', 'e', 'c', 'p', '5', '2', '1', 'r', '1', '-', 's', 'c', 'h', 'n', 'o', 'r', 'r', '/', 'c', 'h', 'a', 'l', 'l', 'e', 'n', 'g', 'e'};
+/* Initializes SHA256 with fixed midstate. This midstate was computed by applying
+ * SHA256 to SHA256("secp521r1-schnorr/aux")||SHA256("secp521r1-schnorr/aux"). */
+static void secp521r1_nonce_sha256_tagged_aux(secp256k1_sha256 *sha) {
+    static const uint32_t midstate_aux[8] = {
+        0x824dede1ul, 0x9f3353d1ul, 0x1500ffd9ul, 0x14b00ed8ul,
+        0x430138a1ul, 0x7d3e6128ul, 0x83914cb7ul, 0xb6e1a997ul
+    };
+    secp256k1_sha256_initialize_midstate(sha, 64, midstate_aux);
+}
+
+/* Initializes SHA256 with fixed midstate. This midstate was computed by applying
+ * SHA256 to SHA256("secp521r1-schnorr/nonce")||SHA256("secp521r1-schnorr/nonce"). */
+static void secp521r1_nonce_sha256_tagged(secp256k1_sha256 *sha) {
+    static const uint32_t midstate_nonce[8] = {
+        0x04c6f763ul, 0x959e1aebul, 0x9dc34240ul, 0x21a2f1eful,
+        0xd48b9f8cul, 0x96d03ff2ul, 0x0ef3d270ul, 0x02291f28ul
+    };
+    secp256k1_sha256_initialize_midstate(sha, 64, midstate_nonce);
+}
+
+/* Initializes SHA256 with fixed midstate. This midstate was computed by applying
+ * SHA256 to SHA256("secp521r1-schnorr/challenge")||SHA256("secp521r1-schnorr/challenge"). */
+static void secp521r1_schnorrsig_sha256_tagged(secp256k1_sha256 *sha) {
+    static const uint32_t midstate_challenge[8] = {
+        0x852e172aul, 0x95774b7aul, 0xca729fecul, 0x0ce062d7ul,
+        0x9adb2e49ul, 0x73bb1cabul, 0xfb11f478ul, 0xa54fee22ul
+    };
+    secp256k1_sha256_initialize_midstate(sha, 64, midstate_challenge);
+}
 
 /** Copy the state of a SHA256 computation. Only the bytes of the buffer that are waiting for
  *  the rest of their block are copied. */
@@ -104,7 +130,7 @@ static void secp521r1_sha256_copy(secp256k1_sha256 *dst, const secp256k1_sha256 
  *
  *      v_0 || v_1 || v_2,  where  v_i = hash_<name>(z || bytes(4, i))
  *
- *  The tag and z are hashed only once: the three hashes continue from copies of the state.
+ *  z is hashed only once: the three hashes continue from copies of the state.
  *  sha cannot be used afterwards without initializing it again. */
 static void secp521r1_xsha256_finalize(const secp256k1_hash_ctx *hash_ctx, secp256k1_sha256 *sha, unsigned char *out66) {
     secp256k1_sha256 sha_ctr;
@@ -148,7 +174,7 @@ static void secp521r1_nonce_derive(const secp256k1_hash_ctx *hash_ctx, unsigned 
 
     VERIFY_CHECK(msglen <= 0xFFFFFFFFul - 132);
 
-    secp256k1_sha256_initialize_tagged(hash_ctx, &sha, secp521r1_schnorrsig_tag_aux, sizeof(secp521r1_schnorrsig_tag_aux));
+    secp521r1_nonce_sha256_tagged_aux(&sha);
     secp256k1_write_be32(len, 32 + 66);
     secp256k1_sha256_write(hash_ctx, &sha, len, 4);
     secp256k1_sha256_write(hash_ctx, &sha, aux_rand32 != NULL ? aux_rand32 : zero_aux, 32);
@@ -158,7 +184,7 @@ static void secp521r1_nonce_derive(const secp256k1_hash_ctx *hash_ctx, unsigned 
         masked_key[i] ^= key66[i];
     }
 
-    secp256k1_sha256_initialize_tagged(hash_ctx, &sha, secp521r1_schnorrsig_tag_nonce, sizeof(secp521r1_schnorrsig_tag_nonce));
+    secp521r1_nonce_sha256_tagged(&sha);
     secp256k1_write_be32(len, (uint32_t)(66 + 66 + msglen));
     secp256k1_sha256_write(hash_ctx, &sha, len, 4);
     secp256k1_sha256_write(hash_ctx, &sha, masked_key, 66);
@@ -350,7 +376,7 @@ static void secp521r1_schnorrsig_challenge(const secp256k1_hash_ctx *hash_ctx, s
     unsigned char buf[32];
     secp256k1_sha256 sha;
 
-    secp256k1_sha256_initialize_tagged(hash_ctx, &sha, secp521r1_schnorrsig_tag_challenge, sizeof(secp521r1_schnorrsig_tag_challenge));
+    secp521r1_schnorrsig_sha256_tagged(&sha);
     secp256k1_sha256_write(hash_ctx, &sha, r66, 66);
     secp256k1_sha256_write(hash_ctx, &sha, pk66, 66);
     secp256k1_sha256_write(hash_ctx, &sha, msg, msglen);

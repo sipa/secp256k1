@@ -189,6 +189,23 @@ Definition sha256_initialize_spec :=
  POST [ tvoid ]
    PROP () RETURN () SEP (sha256_at shh [] hash).
 
+(** The object for a state that was computed before: it is afterwards as if [data], a whole
+    number of blocks, had been written to it, if [state] holds the eight words of the state
+    after these blocks and [bytes] is their length (the function checks with VERIFY_CHECK
+    that this is a multiple of 64). *)
+Definition sha256_initialize_midstate_spec :=
+ DECLARE _secp256k1_sha256_initialize_midstate
+ WITH hash : val, state : val, shh : share, shs : share, data : list Z
+ PRE [ tptr t_sha256, tulong, tptr tuint ]
+   PROP (writable_share shh; readable_share shs; is_bytes data; Zlength data mod 64 = 0)
+   PARAMS (hash; Vlong (Int64.repr (Zlength data)); state)
+   SEP (data_at_ shh t_sha256 hash;
+        data_at shs (tarray tuint 8) (u32s (sha256_blocks sha256_H0 data)) state)
+ POST [ tvoid ]
+   PROP () RETURN ()
+   SEP (sha256_at shh data hash;
+        data_at shs (tarray tuint 8) (u32s (sha256_blocks sha256_H0 data)) state).
+
 (** Appends the bytes [bs] to what was written so far. [data] can be any value if there are no
     bytes. The counter of the bytes, a 64-bit integer, does not overflow (the function checks
     this with VERIFY_CHECK); secp256k1_sha256_finalize is what asks for less than 2^61 bytes,
@@ -251,5 +268,5 @@ Definition sha256_clear_spec :=
 
 Definition hash_specs : funspecs :=
   [read_be32_spec; write_be32_spec; sha256_transform_impl_spec; sha256_transform_spec;
-   sha256_initialize_spec; sha256_write_spec; sha256_finalize_spec;
-   sha256_initialize_tagged_spec; sha256_clear_spec].
+   sha256_initialize_spec; sha256_initialize_midstate_spec; sha256_write_spec;
+   sha256_finalize_spec; sha256_initialize_tagged_spec; sha256_clear_spec].

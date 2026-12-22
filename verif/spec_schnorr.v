@@ -49,10 +49,37 @@ Definition opt_list (o : option (list Z)) (dflt : list Z) : list Z :=
 Definition opt_len (o : option (list Z)) (n : Z) : Prop :=
   match o with Some l => Zlength l = n /\ Forall (fun b => 0 <= b < 256) l | None => True end.
 
-(** The tags, as the C code has them: arrays of unsigned char. *)
+(** The tags, as bytes. *)
 Definition tag_aux : list Z := Schnorr.utf8 "secp521r1-schnorr/aux"%string.
 Definition tag_nonce : list Z := Schnorr.utf8 "secp521r1-schnorr/nonce"%string.
 Definition tag_challenge : list Z := Schnorr.utf8 "secp521r1-schnorr/challenge"%string.
+
+(** The C code does not hash the tags. It has the SHA256 states after the first block of the
+    three tagged hashes, the 64 bytes SHA256(tag) || SHA256(tag), as constants: the arrays
+    midstate_aux, midstate_nonce and midstate_challenge of main_impl.h. These are their
+    values, and they are these states ([midstate_aux_eq] and the two lemmas after it, which
+    compute SHA256 as Sha256.v defines it). *)
+Definition midstate_aux : list Z :=
+  [0x824dede1; 0x9f3353d1; 0x1500ffd9; 0x14b00ed8; 0x430138a1; 0x7d3e6128; 0x83914cb7; 0xb6e1a997].
+Definition midstate_nonce : list Z :=
+  [0x04c6f763; 0x959e1aeb; 0x9dc34240; 0x21a2f1ef; 0xd48b9f8c; 0x96d03ff2; 0x0ef3d270; 0x02291f28].
+Definition midstate_challenge : list Z :=
+  [0x852e172a; 0x95774b7a; 0xca729fec; 0x0ce062d7; 0x9adb2e49; 0x73bb1cab; 0xfb11f478; 0xa54fee22].
+
+Lemma midstate_aux_eq :
+  Sha256.sha256_blocks Sha256.sha256_H0 (Sha256.sha256 tag_aux ++ Sha256.sha256 tag_aux)
+  = midstate_aux.
+Proof. vm_compute. reflexivity. Qed.
+
+Lemma midstate_nonce_eq :
+  Sha256.sha256_blocks Sha256.sha256_H0 (Sha256.sha256 tag_nonce ++ Sha256.sha256 tag_nonce)
+  = midstate_nonce.
+Proof. vm_compute. reflexivity. Qed.
+
+Lemma midstate_challenge_eq :
+  Sha256.sha256_blocks Sha256.sha256_H0 (Sha256.sha256 tag_challenge ++ Sha256.sha256 tag_challenge)
+  = midstate_challenge.
+Proof. vm_compute. reflexivity. Qed.
 
 (** The tagged hash for a tag that is given as bytes: [Schnorr.hash Sha256.sha256 name x] is
     [tagged (Schnorr.utf8 name) x]. *)
@@ -293,12 +320,12 @@ Qed.
 #[export] Hint Resolve test_eq_null_weak : valid_pointer.
 
 (** The read-only global constants of the module. *)
-Definition tag_aux_at (gv : globals) : mpred :=
-  bytes_at Ers tag_aux (gv _secp521r1_schnorrsig_tag_aux).
-Definition tag_nonce_at (gv : globals) : mpred :=
-  bytes_at Ers tag_nonce (gv _secp521r1_schnorrsig_tag_nonce).
-Definition tag_challenge_at (gv : globals) : mpred :=
-  bytes_at Ers tag_challenge (gv _secp521r1_schnorrsig_tag_challenge).
+Definition midstate_aux_at (gv : globals) : mpred :=
+  data_at Ers (tarray tuint 8) (u32s midstate_aux) (gv _midstate_aux).
+Definition midstate_nonce_at (gv : globals) : mpred :=
+  data_at Ers (tarray tuint 8) (u32s midstate_nonce) (gv _midstate_nonce).
+Definition midstate_challenge_at (gv : globals) : mpred :=
+  data_at Ers (tarray tuint 8) (u32s midstate_challenge) (gv _midstate_challenge).
 Definition zero_aux_at (gv : globals) : mpred := bytes_at Ers (Zrepeat 0 32) (gv _zero_aux).
 Definition sc_one_at (gv : globals) : mpred := scalar_rep Ers 1 (gv _secp521r1_scalar_one).
 
@@ -309,7 +336,7 @@ Definition sc_one_at (gv : globals) : mpred := scalar_rep Ers 1 (gv _secp521r1_s
 Definition schnorr_consts (gv : globals) : mpred :=
   (ecmult_gen_table_at gv * pre_g_at gv * pre_g_261_at gv * modinfo_fe_at gv * fe_one_rep gv *
    fe_const_b_rep gv * sc_order_at gv * sc_order_c_at gv * sc_one_at gv *
-   hash_consts gv * tag_aux_at gv * tag_nonce_at gv * tag_challenge_at gv *
+   hash_consts gv * midstate_aux_at gv * midstate_nonce_at gv * midstate_challenge_at gv *
    zero_aux_at gv * ctz64_table_at gv)%logic.
 
 (** * Helpers *)
@@ -406,6 +433,46 @@ Definition ec_pubkey_create_helper_spec :=
         ge_rep_m shp 1 false 1 false x y false p;
         bytes_at shk sk seckey; schnorr_consts gv).
 
+(** The SHA256 state of the tagged hash for the mask of the nonce derivation, before its
+    input: the 64 bytes [data] = SHA256(tag) || SHA256(tag) have been written. The function
+    copies the state from the constant midstate_aux. (The 64 bytes are an argument of the
+    specification, with an equation, so that proofs can treat them as a variable.) *)
+Definition nonce_sha256_tagged_aux_spec :=
+ DECLARE _secp521r1_nonce_sha256_tagged_aux
+ WITH sha : val, sh : share, data : list Z, gv : globals
+ PRE [ tptr t_sha256 ]
+   PROP (writable_share sh; data = Sha256.sha256 tag_aux ++ Sha256.sha256 tag_aux)
+   PARAMS (sha) GLOBALS (gv)
+   SEP (data_at_ sh t_sha256 sha; midstate_aux_at gv)
+ POST [ tvoid ]
+   PROP () RETURN ()
+   SEP (sha256_at sh data sha; midstate_aux_at gv).
+
+(** The same for the tagged hash of the nonce. *)
+Definition nonce_sha256_tagged_spec :=
+ DECLARE _secp521r1_nonce_sha256_tagged
+ WITH sha : val, sh : share, data : list Z, gv : globals
+ PRE [ tptr t_sha256 ]
+   PROP (writable_share sh; data = Sha256.sha256 tag_nonce ++ Sha256.sha256 tag_nonce)
+   PARAMS (sha) GLOBALS (gv)
+   SEP (data_at_ sh t_sha256 sha; midstate_nonce_at gv)
+ POST [ tvoid ]
+   PROP () RETURN ()
+   SEP (sha256_at sh data sha; midstate_nonce_at gv).
+
+(** The same for the tagged hash of the challenge. *)
+Definition schnorrsig_sha256_tagged_spec :=
+ DECLARE _secp521r1_schnorrsig_sha256_tagged
+ WITH sha : val, sh : share, data : list Z, gv : globals
+ PRE [ tptr t_sha256 ]
+   PROP (writable_share sh;
+         data = Sha256.sha256 tag_challenge ++ Sha256.sha256 tag_challenge)
+   PARAMS (sha) GLOBALS (gv)
+   SEP (data_at_ sh t_sha256 sha; midstate_challenge_at gv)
+ POST [ tvoid ]
+   PROP () RETURN ()
+   SEP (sha256_at sh data sha; midstate_challenge_at gv).
+
 (** A copy of the state of a SHA256 computation. *)
 Definition sha256_copy_spec :=
  DECLARE _secp521r1_sha256_copy
@@ -455,7 +522,8 @@ Definition nonce_derive_spec :=
    GLOBALS (gv)
    SEP (hash_ctx_at shc hash_ctx; data_at_ sho (tarray tuchar 66) nonce;
         bytes_at shk key66 key; opt_bytes_at sha a aux; bytes_at shp pk66 pk;
-        bytes_at0 shm m msg; hash_consts gv; tag_aux_at gv; tag_nonce_at gv; zero_aux_at gv)
+        bytes_at0 shm m msg; hash_consts gv; midstate_aux_at gv; midstate_nonce_at gv;
+        zero_aux_at gv)
  POST [ tvoid ]
    PROP () RETURN ()
    SEP (hash_ctx_at shc hash_ctx;
@@ -464,7 +532,8 @@ Definition nonce_derive_spec :=
              (Schnorr.int (nonce_rand key66 (opt_list a (Zrepeat 0 32)) pk66 m) mod 2 ^ 521))
           nonce;
         bytes_at shk key66 key; opt_bytes_at sha a aux; bytes_at shp pk66 pk;
-        bytes_at0 shm m msg; hash_consts gv; tag_aux_at gv; tag_nonce_at gv; zero_aux_at gv).
+        bytes_at0 shm m msg; hash_consts gv; midstate_aux_at gv; midstate_nonce_at gv;
+        zero_aux_at gv).
 
 (** The scalar that 32 bytes stand for, most significant byte first: a number below 2^256,
     which is below n. *)
@@ -585,13 +654,13 @@ Definition schnorrsig_challenge_spec :=
          Zlength pk66 = 66; is_bytes pk66)
    PARAMS (hash_ctx; e; r; msg; Vlong (Int64.repr (Zlength m)); pk) GLOBALS (gv)
    SEP (hash_ctx_at shc hash_ctx; data_at_ she t_scalar e; bytes_at shr r66 r;
-        bytes_at0 shm m msg; bytes_at shp pk66 pk; hash_consts gv; tag_challenge_at gv;
+        bytes_at0 shm m msg; bytes_at shp pk66 pk; hash_consts gv; midstate_challenge_at gv;
         sc_order_at gv; sc_order_c_at gv)
  POST [ tvoid ]
    PROP () RETURN ()
    SEP (hash_ctx_at shc hash_ctx;
         scalar_rep she (Schnorr.challenge Sha256.sha256 r66 pk66 m) e; bytes_at shr r66 r;
-        bytes_at0 shm m msg; bytes_at shp pk66 pk; hash_consts gv; tag_challenge_at gv;
+        bytes_at0 shm m msg; bytes_at shp pk66 pk; hash_consts gv; midstate_challenge_at gv;
         sc_order_at gv; sc_order_c_at gv).
 
 (** sig_to_bytes of the document, from point_to_bytes(R) = [r66], whose header byte is in the
@@ -806,6 +875,7 @@ Definition schnorrsig_verify_spec :=
 Definition schnorr_specs : funspecs :=
   [declassify_spec; memczero_spec; pubkey_load_spec; pubkey_save_spec; seckey_parse_spec;
    seckey_serialize_spec; ec_seckey_verify_spec; ec_pubkey_create_helper_spec;
+   nonce_sha256_tagged_aux_spec; nonce_sha256_tagged_spec; schnorrsig_sha256_tagged_spec;
    sha256_copy_spec; xsha256_finalize_spec; nonce_derive_spec; scalar_set_b32_spec;
    point_serialize_spec; point_parse_x_spec; ec_pubkey_parse_spec; ec_pubkey_serialize_spec;
    keypair_save_spec; keypair_seckey_load_spec; keypair_load_spec; keypair_create_spec;
